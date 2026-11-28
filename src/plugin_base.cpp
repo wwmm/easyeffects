@@ -186,8 +186,12 @@ void on_process(void* userdata, spa_io_position* position) {
   }
 
   if (resetting) {
-    std::ranges::copy(left_in, left_out.begin());
-    std::ranges::copy(right_in, right_out.begin());
+    if (out_left != nullptr && out_left != in_left) {
+      std::ranges::copy(left_in, left_out.begin());
+    }
+    if (out_right != nullptr && out_right != in_right) {
+      std::ranges::copy(right_in, right_out.begin());
+    }
   } else if (!d->pb->enable_probe) {
     if (DbMain::copyFilterInputBuffers()) {
       auto copy_left_in = std::span(d->pb->copy_left_in);
@@ -297,16 +301,18 @@ void on_filter_state_changed(void* userdata,
   }
 }
 
-const struct pw_filter_events filter_events = {.version = 0,
-                                               .destroy = nullptr,
-                                               .state_changed = on_filter_state_changed,
-                                               .io_changed = nullptr,
-                                               .param_changed = nullptr,
-                                               .add_buffer = nullptr,
-                                               .remove_buffer = nullptr,
-                                               .process = on_process,
-                                               .drained = nullptr,
-                                               .command = nullptr};
+const struct pw_filter_events filter_events = {
+    .version = 0,
+    .destroy = nullptr,
+    .state_changed = on_filter_state_changed,
+    .io_changed = nullptr,
+    .param_changed = nullptr,
+    .add_buffer = nullptr,
+    .remove_buffer = nullptr,
+    .process = on_process,
+    .drained = nullptr,
+    .command = nullptr,
+};
 
 }  // namespace
 

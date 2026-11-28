@@ -73,7 +73,7 @@ ColumnLayout {
                 Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
             }
 
-            function updateRouteDescription() {
+            function updateRouteDescription(): string {
                 const proxyIndex = model.index(currentIndex, 0);
 
                 return model.data(proxyIndex, ModelNodes.DeviceRouteDescription);
@@ -144,7 +144,7 @@ ColumnLayout {
                 const presetName = preset.currentText;
                 const deviceRoute = device.deviceRouteDescription;
 
-                if (Common.isEmpty(presetName)) {
+                if (Common.emptyString(presetName)) {
                     return;
                 }
 

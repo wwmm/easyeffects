@@ -43,11 +43,13 @@ class Units : public QObject {
   Q_PROPERTY(QString kHz MEMBER kHz CONSTANT)
   Q_PROPERTY(QString lu MEMBER lu CONSTANT)
   Q_PROPERTY(QString lufs MEMBER lufs CONSTANT)
+  Q_PROPERTY(QString oct MEMBER oct CONSTANT)
   Q_PROPERTY(QString st MEMBER st CONSTANT)
   Q_PROPERTY(QString m MEMBER m CONSTANT)
   Q_PROPERTY(QString cm MEMBER cm CONSTANT)
   Q_PROPERTY(QString degC MEMBER degC CONSTANT)
   Q_PROPERTY(QString bits MEMBER bits CONSTANT)
+  Q_PROPERTY(QString px MEMBER px CONSTANT)
   Q_PROPERTY(QString frames MEMBER frames CONSTANT)
   Q_PROPERTY(QString fps MEMBER fps CONSTANT)
   Q_PROPERTY(QString k MEMBER k CONSTANT)
@@ -76,11 +78,13 @@ class Units : public QObject {
     kHz = ki18nc("kiloHertz unit abbreviation", "kHz").toString();
     lu = ki18nc("loudness unit abbreviation", "LU").toString();
     lufs = ki18nc("loudness full scale unit abbreviation", "LUFS").toString();
+    oct = ki18nc("octave unit (music interval) abbreviation", "oct").toString();
     st = ki18nc("semitone unit (music interval) abbreviation", "st").toString();
     m = ki18nc("meter unit abbreviation", "m").toString();
     cm = ki18nc("centimeter unit abbreviation", "cm").toString();
     degC = ki18nc("degrees Celsius unit abbreviation", "°C").toString();
     bits = ki18nc("bit unit (plural)", "bits").toString();
+    px = ki18nc("pixel unit abbreviation", "px").toString();
     frames = ki18nc("frame unit (plural)", "frames").toString();
     fps = ki18nc("frames per second abbreviation", "fps").toString();
 
@@ -106,11 +110,13 @@ class Units : public QObject {
   QString kHz;
   QString lu;
   QString lufs;
+  QString oct;
   QString st;
   QString m;
   QString cm;
   QString degC;
   QString bits;
+  QString px;
   QString frames;
   QString fps;
   QString k;
