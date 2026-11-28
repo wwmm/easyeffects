@@ -47,7 +47,7 @@ class LimiterHistoryDrain {
       return 0;
     }
 
-    const auto latency_blocks = 1U + (latency - 1U) / quantum;
+    const auto latency_blocks = 1U + ((latency - 1U) / quantum);
     if (latency_blocks > max_blocks - 2U) {
       return 0;
     }

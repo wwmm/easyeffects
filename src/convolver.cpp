@@ -161,8 +161,8 @@ Convolver::Convolver(const std::string& tag, pw::Manager* pipe_manager, Pipeline
 
           ready = success;
           if (pf_data.reset_history_on_pause) {
-            const auto frames = static_cast<std::uint64_t>(data.sampleCount()) + 2ULL * blocksize;
-            const auto delay = success && data.rate != 0 ? (frames * 1000 + data.rate - 1) / data.rate : 0;
+            const auto frames = static_cast<std::uint64_t>(data.sampleCount()) + (2ULL * blocksize);
+            const auto delay = success && data.rate != 0 ? ((frames * 1000) + data.rate - 1) / data.rate : 0;
             pf_data.history_delay_ms.store(delay);
           }
         }
