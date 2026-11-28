@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 #include "easyeffects_db_limiter.h"
+#include "limiter_history.hpp"
 #include "pipeline_type.hpp"
 #include "plugin_base.hpp"
 #include "pw_manager.hpp"
@@ -74,6 +75,12 @@ class Limiter : public PluginBase {
 
  private:
   uint latency_n_frames = 0U;
+  LimiterHistoryDrain history_drain;
+  LimiterPause pause;
+  std::uint64_t last_process_ns = 0;
+  uint last_rate = 0;
+
+  void filter_state_changed(pw_filter_state old, pw_filter_state state) override;
 
   float gain_l_port_value = 0.0F;
   float gain_r_port_value = 0.0F;

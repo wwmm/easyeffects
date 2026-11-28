@@ -50,6 +50,8 @@ class Equalizer : public PluginBase {
 
   void clear_data() override;
 
+  void reset_history(std::uint64_t revision) override;
+
   void setup() override;
 
   void process(std::span<float>& left_in,

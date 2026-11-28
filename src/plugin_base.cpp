@@ -71,6 +71,10 @@ void on_process(void* userdata, spa_io_position* position) {
     return;
   }
 
+  // A background reset must never make the real-time thread wait.
+  std::unique_lock history_lock(d->history_mutex, std::defer_lock);
+  const bool resetting = d->reset_history_on_pause && !history_lock.try_lock();
+
   // We had to add the following checks for dummy array sizes. See #4085
   if (d->pb->dummy_left.size() != n_samples) {
     d->pb->dummy_left.resize(n_samples);
@@ -89,7 +93,7 @@ void on_process(void* userdata, spa_io_position* position) {
     d->pb->copy_right_in.resize(n_samples);
   }
 
-  if (rate != d->pb->rate || n_samples != d->pb->n_samples) {
+  if (!resetting && (rate != d->pb->rate || n_samples != d->pb->n_samples)) {
     d->pb->rate = rate;
     d->pb->n_samples = n_samples;
 
@@ -181,7 +185,10 @@ void on_process(void* userdata, spa_io_position* position) {
     right_out = d->pb->dummy_right;
   }
 
-  if (!d->pb->enable_probe) {
+  if (resetting) {
+    std::ranges::copy(left_in, left_out.begin());
+    std::ranges::copy(right_in, right_out.begin());
+  } else if (!d->pb->enable_probe) {
     if (DbMain::copyFilterInputBuffers()) {
       auto copy_left_in = std::span(d->pb->copy_left_in);
       auto copy_right_in = std::span(d->pb->copy_right_in);
@@ -259,12 +266,15 @@ auto update_filter([[maybe_unused]] struct spa_loop* loop,
 }
 
 void on_filter_state_changed(void* userdata,
-                             [[maybe_unused]] pw_filter_state old,
+                             pw_filter_state old,
                              pw_filter_state state,
                              [[maybe_unused]] const char* error) {
   auto* d = static_cast<PluginBase::data*>(userdata);
 
   d->pb->state = state;
+  if (old != state) {
+    d->pb->filter_state_changed(old, state);
+  }
 
   switch (state) {
     case PW_FILTER_STATE_ERROR:
@@ -580,6 +590,7 @@ void PluginBase::disconnect_from_pw() {
     spa_hook_remove(&listener);
   }
 
+  filter_state_changed(state, PW_FILTER_STATE_UNCONNECTED);
   pw_filter_disconnect(filter);
 
   connected_to_pw = false;
@@ -596,6 +607,24 @@ void PluginBase::disconnect_from_pw() {
 }
 
 void PluginBase::clear_data() {}
+
+void PluginBase::filter_state_changed(pw_filter_state old, pw_filter_state state) {
+  if (!pf_data.reset_history_on_pause) {
+    return;
+  }
+
+  const auto revision = ++pf_data.pause_revision;
+  const auto delay = pf_data.history_delay_ms.load();
+  if (old == PW_FILTER_STATE_STREAMING && state == PW_FILTER_STATE_PAUSED && delay != 0) {
+    QTimer::singleShot(std::chrono::milliseconds(delay), Qt::PreciseTimer, this, [this, revision] {
+      if (pf_data.pause_revision.load() == revision) {
+        reset_history(revision);
+      }
+    });
+  }
+}
+
+void PluginBase::reset_history([[maybe_unused]] std::uint64_t revision) {}
 
 void PluginBase::setup() {}
 

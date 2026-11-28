@@ -77,6 +77,8 @@ Equalizer::Equalizer(const std::string& tag, pw::Manager* pipe_manager, Pipeline
     util::debug(std::format("{}{} is not installed", log_tag, lv2_plugin_uri));
   }
 
+  pf_data.reset_history_on_pause = pipe_type == PipelineType::output;
+  pf_data.history_delay_ms.store(250);
   init_common_controls<DbEqualizer>(settings);
 
   BIND_LV2_PORT("mode", mode, setMode, DbEqualizer::modeChanged);
@@ -204,6 +206,38 @@ void Equalizer::clear_data() {
   }
 
   setup();
+}
+
+void Equalizer::reset_history(std::uint64_t revision) {
+  // Advance the IIR state by up to a quarter second of silence.
+  if (settings->mode() != 0) {
+    return;
+  }
+  QMetaObject::invokeMethod(
+      baseWorker,
+      [this, revision] {
+        std::unique_lock gate(pf_data.history_mutex, std::try_to_lock);
+        std::unique_lock lock(data_mutex, std::try_to_lock);
+        if (!gate.owns_lock() || !lock.owns_lock() || pf_data.pause_revision.load() != revision ||
+            bypass || !ready || !lv2_wrapper->has_instance() || n_samples == 0) {
+          return;
+        }
+        const auto blocks = static_cast<std::uint64_t>(rate) / (4ULL * n_samples);
+        if (blocks == 0 || blocks > 64) {
+          return;
+        }
+
+        std::vector<float> silence(n_samples), discard_l(n_samples), discard_r(n_samples);
+        auto in = std::span(silence);
+        auto out_l = std::span(discard_l);
+        auto out_r = std::span(discard_r);
+        lv2_wrapper->connect_data_ports(in, in, out_l, out_r);
+        for (std::uint64_t block = 0; block < blocks && pf_data.pause_revision.load() == revision; ++block) {
+          lv2_wrapper->run();
+        }
+        // Live processing reconnects all four audio ports on every call.
+      },
+      Qt::QueuedConnection);
 }
 
 void Equalizer::setup() {

@@ -41,6 +41,8 @@ class ConvolverZita {
 
   auto process(std::span<float> dataLeft, std::span<float> dataRight) -> bool;
 
+  auto restart_history() -> bool;
+
   void stop();
 
   void reset_kernel_to_original();

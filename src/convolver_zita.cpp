@@ -62,6 +62,26 @@ void ConvolverZita::stop() {
   }
 }
 
+auto ConvolverZita::restart_history() -> bool {
+  if (!ready || !conv || conv->state() != Convproc::ST_PROC || conv->stop_process() != 0) {
+    return false;
+  }
+
+  // start_process resets the history of the configured engine. The FFT plans
+  // and impulse data stay in place. This method runs on the Convolver worker.
+  ready = false;
+  const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(20);
+  while (!conv->check_stop()) {
+    if (std::chrono::steady_clock::now() >= deadline) {
+      return false;
+    }
+    std::this_thread::sleep_for(std::chrono::microseconds(100));
+  }
+
+  ready = conv->start_process(ZITA_SCHED_PRIORITY, ZITA_SCHED_CLASS) == 0;
+  return ready;
+}
+
 auto ConvolverZita::init(ConvolverKernelManager::KernelData data,
                          uint bufferSize,
                          const int& ir_width,
