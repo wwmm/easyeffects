@@ -599,7 +599,7 @@ KirigamiSettings.ConfigurationView {
                     value: DbSpectrum.height
                     decimals: 0
                     stepSize: 1
-                    unit: i18n("px")
+                    unit: Units.px
                     onValueModified: v => {
                         DbSpectrum.height = v;
                     }

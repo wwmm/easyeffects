@@ -168,7 +168,7 @@ Kirigami.Dialog {
                 value: bandMenu.bandDB[bandName]
                 decimals: 2
                 stepSize: 0.01
-                unit: i18n("oct")
+                unit: Units.oct
                 onValueModified: v => {
                     bandMenu.bandDB[bandName] = v;
                 }
