@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-11-28 19:02+0000\n"
-"PO-Revision-Date: 2026-11-18 22:51+0000\n"
+"PO-Revision-Date: 2026-11-29 08:55+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remus-"
 "gabriel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/easyeffects/"
@@ -4371,10 +4371,9 @@ msgid "LUFS"
 msgstr "LUFS"
 
 #: src/units.hpp:81
-#, fuzzy
 msgctxt "octave unit (music interval) abbreviation"
 msgid "oct"
-msgstr "oct"
+msgstr "oct."
 
 #: src/units.hpp:82
 msgctxt "semitone unit (music interval) abbreviation"
@@ -4402,7 +4401,6 @@ msgid "bits"
 msgstr "biți"
 
 #: src/units.hpp:87
-#, fuzzy
 msgctxt "pixel unit abbreviation"
 msgid "px"
 msgstr "px"
