@@ -9,9 +9,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-11-28 19:02+0000\n"
-"PO-Revision-Date: 2026-11-18 06:51+0000\n"
-"Last-Translator: Giusy Digital "
-"<digitalone1@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-29 08:55+0000\n"
+"Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
 "it/>\n"
 "Language: it_IT\n"
@@ -4320,7 +4320,7 @@ msgstr "dBFS"
 #: src/units.hpp:73
 msgctxt "decibel per octaves unit abbreviation"
 msgid "dB/oct"
-msgstr "dB/oct"
+msgstr "dB/ott"
 
 #: src/units.hpp:74
 msgctxt "seconds unit abbreviation"
@@ -4358,7 +4358,6 @@ msgid "LUFS"
 msgstr "LUFS"
 
 #: src/units.hpp:81
-#, fuzzy
 msgctxt "octave unit (music interval) abbreviation"
 msgid "oct"
 msgstr "ott"
@@ -4389,7 +4388,6 @@ msgid "bits"
 msgstr "bit"
 
 #: src/units.hpp:87
-#, fuzzy
 msgctxt "pixel unit abbreviation"
 msgid "px"
 msgstr "px"
