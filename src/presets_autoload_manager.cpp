@@ -33,6 +33,7 @@
 #include <vector>
 #include "easyeffects_db.h"
 #include "pipeline_type.hpp"
+#include "presets_autoload_profile.hpp"
 #include "presets_directory_manager.hpp"
 #include "presets_list_model.hpp"
 #include "util.hpp"
@@ -131,14 +132,10 @@ void AutoloadManager::remove(const PipelineType& pipeline_type,
     return;
   }
 
-  nlohmann::json json;
+  const auto profile = read_autoload_profile(path);
 
-  std::ifstream is(path);
-
-  is >> json;
-
-  if (preset_name.toStdString() == json.value("preset-name", "") &&
-      device_route.toStdString() == json.value("device-profile", "")) {
+  if (profile && preset_name.toStdString() == profile->value("preset-name", "") &&
+      device_route.toStdString() == profile->value("device-profile", "")) {
     std::filesystem::remove(path);
 
     util::debug(std::format("Removed autoload: {}", path.string()));
@@ -153,13 +150,11 @@ auto AutoloadManager::find(const PipelineType& pipeline_type, const QString& dev
     return "";
   }
 
-  nlohmann::json json;
+  if (const auto profile = read_autoload_profile(path)) {
+    return profile->value("preset-name", "");
+  }
 
-  std::ifstream is(path);
-
-  is >> json;
-
-  return json.value("preset-name", "");
+  return {};
 }
 
 void AutoloadManager::load(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route) {
@@ -225,13 +220,9 @@ auto AutoloadManager::getProfiles(const PipelineType& pipeline_type) -> std::vec
     while (it != std::filesystem::directory_iterator{}) {
       if (std::filesystem::is_regular_file(it->status()) &&
           it->path().extension().string() == DirectoryManager::json_ext) {
-        nlohmann::json json;
-
-        std::ifstream is(autoload_dir / it->path());
-
-        is >> json;
-
-        list.push_back(json);
+        if (const auto profile = read_autoload_profile(it->path())) {
+          list.push_back(*profile);
+        }
       }
 
       ++it;

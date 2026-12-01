@@ -30,11 +30,9 @@
 #include <qtypes.h>
 #include <qvariant.h>
 #include <filesystem>
-#include <fstream>
 #include <iterator>
-#include <nlohmann/json.hpp>
-#include <nlohmann/json_fwd.hpp>
 #include "config.h"
+#include "presets_autoload_profile.hpp"
 
 ListModel::ListModel(QObject* parent, const ModelType& model_type)
     : QAbstractListModel(parent), proxy(new QSortFilterProxyModel(this)), model_type(model_type) {
@@ -106,21 +104,20 @@ QVariant ListModel::data(const QModelIndex& index, int role) const {
   }
 
   if (model_type == ModelType::Autoload) {
-    nlohmann::json json;
-
-    std::ifstream is(*it);
-
-    is >> json;
+    const auto profile = presets::read_autoload_profile(*it);
+    if (!profile) {
+      return {};
+    }
 
     switch (static_cast<Roles>(role)) {
       case Roles::DeviceName:
-        return QString::fromStdString(json.value("device", ""));
+        return QString::fromStdString(profile->value("device", ""));
       case Roles::DeviceDescription:
-        return QString::fromStdString(json.value("device-description", ""));
+        return QString::fromStdString(profile->value("device-description", ""));
       case Roles::DeviceProfile:
-        return QString::fromStdString(json.value("device-profile", ""));
+        return QString::fromStdString(profile->value("device-profile", ""));
       case Roles::DevicePreset:
-        return QString::fromStdString(json.value("preset-name", ""));
+        return QString::fromStdString(profile->value("preset-name", ""));
       default:
         return {};
     }
