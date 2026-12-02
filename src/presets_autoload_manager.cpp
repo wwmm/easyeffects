@@ -237,28 +237,28 @@ auto AutoloadManager::getProfiles(const PipelineType& pipeline_type) -> std::vec
 
   auto it = std::filesystem::directory_iterator{autoload_dir};
 
-  try {
-    while (it != std::filesystem::directory_iterator{}) {
-      if (std::filesystem::is_regular_file(it->status()) &&
-          it->path().extension().string() == DirectoryManager::json_ext) {
-        nlohmann::json json;
+  while (it != std::filesystem::directory_iterator{}) {
+    if (std::filesystem::is_regular_file(it->status()) &&
+        it->path().extension().string() == DirectoryManager::json_ext) {
+      nlohmann::json json;
 
-        std::ifstream is(autoload_dir / it->path());
+      std::ifstream is(autoload_dir / it->path());
 
+      try {
         is >> json;
 
         list.push_back(json);
+      } catch (const nlohmann::json::exception& e) {
+        util::warning(std::format("Cannot parse {} preset JSON format: {}", it->path().stem().string(), e.what()));
+      } catch (...) {
+        util::warning(std::format("Cannot parse {} preset JSON format: generic error", it->path().stem().string()));
       }
-
-      ++it;
     }
 
-    return list;
-  } catch (const std::exception& e) {
-    util::warning(e.what());
-
-    return list;
+    ++it;
   }
+
+  return list;
 }
 
 void AutoloadManager::addAutoload(const PipelineType& pipelineType,
