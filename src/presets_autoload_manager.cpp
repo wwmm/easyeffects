@@ -135,13 +135,19 @@ void AutoloadManager::remove(const PipelineType& pipeline_type,
 
   std::ifstream is(path);
 
-  is >> json;
+  try {
+    is >> json;
 
-  if (preset_name.toStdString() == json.value("preset-name", "") &&
-      device_route.toStdString() == json.value("device-profile", "")) {
-    std::filesystem::remove(path);
+    if (preset_name.toStdString() == json.value("preset-name", "") &&
+        device_route.toStdString() == json.value("device-profile", "")) {
+      std::filesystem::remove(path);
 
-    util::debug(std::format("Removed autoload: {}", path.string()));
+      util::debug(std::format("Removed autoload: {}", path.string()));
+    }
+  } catch (const nlohmann::json::exception& e) {
+    util::warning(std::format("Cannot parse {} autoload JSON format: {}", path.stem().string(), e.what()));
+  } catch (...) {
+    util::warning(std::format("Cannot parse {} autoload JSON format: generic error", path.stem().string()));
   }
 }
 
@@ -157,9 +163,19 @@ auto AutoloadManager::find(const PipelineType& pipeline_type, const QString& dev
 
   std::ifstream is(path);
 
-  is >> json;
+  try {
+    is >> json;
 
-  return json.value("preset-name", "");
+    return json.value("preset-name", "");
+  } catch (const nlohmann::json::exception& e) {
+    util::warning(std::format("Cannot parse {} autoload JSON format: {}", path.stem().string(), e.what()));
+
+    return "";
+  } catch (...) {
+    util::warning(std::format("Cannot parse {} autoload JSON format: generic error", path.stem().string()));
+
+    return "";
+  }
 }
 
 void AutoloadManager::load(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route) {
