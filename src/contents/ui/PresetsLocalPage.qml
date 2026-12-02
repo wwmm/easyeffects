@@ -177,7 +177,7 @@ ColumnLayout {
         id: listviewRow
 
         ListView {
-            id: listView
+            id: mainListView
 
             Layout.fillWidth: true
             Layout.fillHeight: true
@@ -189,7 +189,7 @@ ColumnLayout {
             Kirigami.PlaceholderMessage {
                 anchors.centerIn: parent
                 width: parent.width - (Kirigami.Units.largeSpacing * 4)
-                visible: listView.count === 0
+                visible: mainListView.count === 0
                 text: i18n("Empty List") // qmllint disable
             }
 
@@ -200,7 +200,7 @@ ColumnLayout {
 
                 hoverEnabled: true
                 highlighted: false
-                width: listView.width
+                width: mainListView.width
                 checked: columnLayout.pipeline === 1 ? DbMain.lastLoadedOutputPreset === name : DbMain.lastLoadedInputPreset === name
                 onClicked: {
                     PresetsManager.loadLocalPresetFile(columnLayout.pipeline, name);

@@ -201,7 +201,7 @@ Kirigami.ScrollablePage {
                     anchors.fill: parent
 
                     ListView {
-                        id: listView
+                        id: mainListView
 
                         clip: true
                         reuseItems: true
@@ -224,7 +224,7 @@ Kirigami.ScrollablePage {
                         Kirigami.PlaceholderMessage {
                             anchors.centerIn: parent
                             width: parent.width - (Kirigami.Units.largeSpacing * 4)
-                            visible: listView.count === 0
+                            visible: mainListView.count === 0
                             text: i18n("Empty List") // qmllint disable
                         }
 
@@ -236,7 +236,7 @@ Kirigami.ScrollablePage {
                             required property int index
 
                             hoverEnabled: true
-                            width: listView.width
+                            width: mainListView.width
                             highlighted: listItemDelegate.ListView.isCurrentItem
                             onClicked: {
                                 rnnoisePage.pluginDB.modelName = name;

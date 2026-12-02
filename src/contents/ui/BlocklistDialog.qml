@@ -99,7 +99,7 @@ Kirigami.Dialog {
             id: listviewRow
 
             ListView {
-                id: listView
+                id: mainListView
 
                 Layout.fillWidth: true
                 Layout.fillHeight: true
@@ -112,7 +112,7 @@ Kirigami.Dialog {
                 Kirigami.PlaceholderMessage {
                     anchors.centerIn: parent
                     width: parent.width - (Kirigami.Units.largeSpacing * 4)
-                    visible: listView.count === 0
+                    visible: mainListView.count === 0
                     text: i18n("Empty List") // qmllint disable
                     explanation: i18n("No application excluded") // qmllint disable
                 }
@@ -132,7 +132,7 @@ Kirigami.Dialog {
                     hoverEnabled: true
                     highlighted: false
                     down: false
-                    width: listView.width
+                    width: mainListView.width
 
                     Kirigami.PromptDialog {
                         id: deleteDialog

@@ -282,7 +282,7 @@ Kirigami.ScrollablePage {
                 }
 
                 contentItem: ListView {
-                    id: listview
+                    id: mainListView
 
                     implicitWidth: contentItem.childrenRect.width < midsideEqualizerPage.width ? contentItem.childrenRect.width : midsideEqualizerPage.width - 4 * (bandsCard.leftPadding + bandsCard.rightPadding)
                     clip: true

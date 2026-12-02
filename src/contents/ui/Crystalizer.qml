@@ -80,7 +80,7 @@ Kirigami.ScrollablePage {
             }
 
             contentItem: ListView {
-                id: listview
+                id: mainListView
 
                 implicitWidth: contentItem.childrenRect.width < crystalizerPage.width ? contentItem.childrenRect.width : crystalizerPage.width - 4 * (cardControls.leftPadding + cardControls.rightPadding)
                 clip: true
