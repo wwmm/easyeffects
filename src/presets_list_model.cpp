@@ -35,6 +35,7 @@
 #include <nlohmann/json.hpp>
 #include <nlohmann/json_fwd.hpp>
 #include "config.h"
+#include "util.hpp"
 
 ListModel::ListModel(QObject* parent, const ModelType& model_type)
     : QAbstractListModel(parent), proxy(new QSortFilterProxyModel(this)), model_type(model_type) {
@@ -110,19 +111,29 @@ QVariant ListModel::data(const QModelIndex& index, int role) const {
 
     std::ifstream is(*it);
 
-    is >> json;
+    try {
+      is >> json;
 
-    switch (static_cast<Roles>(role)) {
-      case Roles::DeviceName:
-        return QString::fromStdString(json.value("device", ""));
-      case Roles::DeviceDescription:
-        return QString::fromStdString(json.value("device-description", ""));
-      case Roles::DeviceProfile:
-        return QString::fromStdString(json.value("device-profile", ""));
-      case Roles::DevicePreset:
-        return QString::fromStdString(json.value("preset-name", ""));
-      default:
-        return {};
+      switch (static_cast<Roles>(role)) {
+        case Roles::DeviceName:
+          return QString::fromStdString(json.value("device", ""));
+        case Roles::DeviceDescription:
+          return QString::fromStdString(json.value("device-description", ""));
+        case Roles::DeviceProfile:
+          return QString::fromStdString(json.value("device-profile", ""));
+        case Roles::DevicePreset:
+          return QString::fromStdString(json.value("preset-name", ""));
+        default:
+          return {};
+      }
+    } catch (const nlohmann::json::exception& e) {
+      util::warning(std::format("Cannot parse {} autoload JSON format: {}", it->stem().string(), e.what()));
+
+      return {};
+    } catch (...) {
+      util::warning(std::format("Cannot parse {} autoload JSON format: generic error", it->stem().string()));
+
+      return {};
     }
   }
 
