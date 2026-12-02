@@ -8,6 +8,7 @@ Description:
 - Vertical level meters in various effects UI are now showing the measurement unit.
 
 - Bug fixes∶
+- The application is not crashing anymore when an autoload preset cannot be parsed.
 - The Convolver is put in the passthrough mode when settings are reset.
 
 - Other notes∶
