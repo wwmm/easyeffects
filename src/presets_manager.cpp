@@ -271,11 +271,6 @@ auto Manager::load_blocklist(const PipelineType& pipeline_type, const nlohmann::
 }
 
 bool Manager::savePresetFile(const PipelineType& pipeline_type, const QString& name) {
-  /**
-   * TODO: we have to test if the file was really save instead of assuming we
-   * always succeed
-   */
-
   nlohmann::json json;
 
   std::filesystem::path output_file;
@@ -324,11 +319,17 @@ bool Manager::savePresetFile(const PipelineType& pipeline_type, const QString& n
     }
   }
 
-  std::ofstream o(output_file.string());
+  std::ofstream o(output_file);
 
   o << std::setw(4) << json << '\n';
-
   // std::cout << std::setw(4) << json << std::endl;
+  o.close();
+
+  if (!o) {
+    util::warning(std::format("An error occurred while saving preset: {}", output_file.string()));
+
+    return false;
+  }
 
   util::debug(std::format("Saved preset: {}", output_file.string()));
 
@@ -344,9 +345,12 @@ bool Manager::add(const PipelineType& pipeline_type, const QString& name) {
     }
   }
 
-  savePresetFile(pipeline_type, name);
+  if (!savePresetFile(pipeline_type, name)) {
+    return false;
+  };
 
-  // adding this here just to increase how frequently we update the most used presets list
+  // Adding this here just to increase how frequently we update the most used
+  // presets list.
   update_used_presets_list(pipeline_type, "");
 
   return true;
