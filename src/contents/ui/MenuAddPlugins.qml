@@ -39,7 +39,7 @@ Kirigami.Dialog {
     anchors.centerIn: parent
 
     ListView {
-        id: listView
+        id: mainListView
 
         currentIndex: -1
         clip: true
@@ -50,7 +50,7 @@ Kirigami.Dialog {
         Kirigami.PlaceholderMessage {
             anchors.centerIn: parent
             width: parent.width - (Kirigami.Units.largeSpacing * 4)
-            visible: listView.count === 0
+            visible: mainListView.count === 0
             text: i18n("Empty List") // qmllint disable
         }
     }
@@ -191,11 +191,11 @@ Kirigami.Dialog {
                 }
 
                 onAccepted: {
-                    listView.currentItem?.addFilter(); // qmllint disable
+                    mainListView.currentItem?.addFilter(); // qmllint disable
                 }
 
-                Keys.onDownPressed: listView.incrementCurrentIndex()
-                Keys.onUpPressed: listView.decrementCurrentIndex()
+                Keys.onDownPressed: mainListView.incrementCurrentIndex()
+                Keys.onUpPressed: mainListView.decrementCurrentIndex()
             }
 
             Controls.ToolButton {
