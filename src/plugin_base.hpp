@@ -27,6 +27,7 @@
 #include <sys/types.h>
 #include <QTimer>
 #include <atomic>
+#include <cstdint>
 #include <memory>
 #include <mutex>
 #include <span>
@@ -68,6 +69,11 @@ class PluginBase : public QObject {
   };
 
   struct data {
+    bool reset_history_on_pause = false;
+    std::atomic<unsigned> history_delay_ms{0};
+    std::atomic<std::uint64_t> pause_revision{0};
+    std::mutex history_mutex;
+
     struct port* in_left = nullptr;
     struct port* in_right = nullptr;
 
@@ -140,6 +146,10 @@ class PluginBase : public QObject {
   void set_native_ui_update_frequency(const uint& value);
 
   virtual void clear_data();
+
+  virtual void filter_state_changed(pw_filter_state old, pw_filter_state state);
+
+  virtual void reset_history(std::uint64_t revision);
 
   virtual void setup();
 

@@ -63,6 +63,7 @@ Convolver::Convolver(const std::string& tag, pw::Manager* pipe_manager, Pipeline
                                                          tags::plugin_name::BaseName::convolver + "#" + instance_id)),
       kernel_manager(ConvolverKernelManager(settings, pipe_type)),
       worker(new ConvolverWorker) {
+  pf_data.reset_history_on_pause = pipe_type == PipelineType::output;
   init_common_controls<DbConvolver>(settings);
 
   dry = (settings->dry() <= util::minimum_db_d_level) ? 0.0F : static_cast<float>(util::db_to_linear(settings->dry()));
@@ -159,6 +160,11 @@ Convolver::Convolver(const std::string& tag, pw::Manager* pipe_manager, Pipeline
           }
 
           ready = success;
+          if (pf_data.reset_history_on_pause) {
+            const auto frames = static_cast<std::uint64_t>(data.sampleCount()) + (2ULL * blocksize);
+            const auto delay = success && data.rate != 0 ? ((frames * 1000) + data.rate - 1) / data.rate : 0;
+            pf_data.history_delay_ms.store(delay);
+          }
         }
       },
       Qt::QueuedConnection);
@@ -251,6 +257,32 @@ void Convolver::clear_data() {
   setup();
 }
 
+void Convolver::reset_history(std::uint64_t revision) {
+  QMetaObject::invokeMethod(
+      worker,
+      [this, revision] {
+        // The audio callback also tries this gate and can continue with dry audio
+        // if it resumes while the worker owns the engine.
+        std::unique_lock gate(pf_data.history_mutex, std::try_to_lock);
+        std::unique_lock lock(data_mutex, std::try_to_lock);
+        if (!gate.owns_lock() || !lock.owns_lock() || pf_data.pause_revision.load() != revision || !ready) {
+          return;
+        }
+
+        ready = zita.restart_history();
+        if (ready) {
+          buf_in_L.clear();
+          buf_in_R.clear();
+          buf_out_L.clear();
+          buf_out_R.clear();
+        } else {
+          pf_data.history_delay_ms.store(0);
+          QMetaObject::invokeMethod(this, &Convolver::setup, Qt::QueuedConnection);
+        }
+      },
+      Qt::QueuedConnection);
+}
+
 void Convolver::setup() {
   if (rate == 0 || n_samples == 0) {
     // Some signals may be emitted before PipeWire calls our setup function
@@ -260,6 +292,7 @@ void Convolver::setup() {
   std::scoped_lock<std::mutex> lock(data_mutex);
 
   ready = false;
+  pf_data.history_delay_ms.store(0);
 
   /**
    * As zita uses fftw we have to be careful when reinitializing it.

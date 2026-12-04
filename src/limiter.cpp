@@ -24,6 +24,7 @@
 #include <spa/utils/defs.h>
 #include <QApplication>
 #include <algorithm>
+#include <chrono>
 #include <format>
 #include <memory>
 #include <mutex>
@@ -38,6 +39,23 @@
 #include "pw_manager.hpp"
 #include "tags_plugin_name.hpp"
 #include "util.hpp"
+
+namespace {
+
+auto monotonic_time_ns() -> std::uint64_t {
+  const auto now = std::chrono::steady_clock::now().time_since_epoch();
+  return std::chrono::duration_cast<std::chrono::nanoseconds>(now).count();
+}
+
+}  // namespace
+
+void Limiter::filter_state_changed(pw_filter_state old, pw_filter_state state) {
+  if (pipeline_type == PipelineType::output && old == PW_FILTER_STATE_STREAMING && state == PW_FILTER_STATE_PAUSED) {
+    pause.paused(monotonic_time_ns());
+  } else if (state != PW_FILTER_STATE_STREAMING && state != PW_FILTER_STATE_PAUSED) {
+    pause.clear();
+  }
+}
 
 Limiter::Limiter(const std::string& tag, pw::Manager* pipe_manager, PipelineType pipe_type, QString instance_id)
     : PluginBase(tag,
@@ -169,6 +187,14 @@ void Limiter::process(std::span<float>& left_in,
                       std::span<float>& probe_right) {
   std::scoped_lock<std::mutex> lock(data_mutex);
 
+  bool drain = false;
+  if (pipeline_type == PipelineType::output) {
+    const auto now = monotonic_time_ns();
+    drain = pause.resume(now, last_process_ns) && rate == last_rate;
+    last_process_ns = now;
+    last_rate = rate;
+  }
+
   if (bypass) {
     std::ranges::copy(left_in, left_out.begin());
     std::ranges::copy(right_in, right_out.begin());
@@ -189,6 +215,10 @@ void Limiter::process(std::span<float>& left_in,
 
   if (input_gain != 1.0F) {
     apply_gain(left_in, right_in, input_gain);
+  }
+
+  if (drain) {
+    history_drain.run(*lv2_wrapper, latency_n_frames);
   }
 
   lv2_wrapper->connect_data_ports(left_in, right_in, left_out, right_out, probe_left, probe_right);

@@ -41,25 +41,15 @@ namespace apo {
 using namespace tags::equalizer;
 
 static auto stringToApoFilter(const std::string& s) -> ApoFilter {
-  static const std::unordered_map<std::string_view, ApoFilter> filterMap = {{"OFF", ApoFilter::OFF},
-                                                                            {"PK", ApoFilter::PK},
-                                                                            {"MODAL", ApoFilter::MODAL},
-                                                                            {"PEQ", ApoFilter::PEQ},
-                                                                            {"LP", ApoFilter::LP},
-                                                                            {"LPQ", ApoFilter::LPQ},
-                                                                            {"HP", ApoFilter::HP},
-                                                                            {"HPQ", ApoFilter::HPQ},
-                                                                            {"BP", ApoFilter::BP},
-                                                                            {"LS", ApoFilter::LS},
-                                                                            {"LSC", ApoFilter::LSC},
-                                                                            {"LS 6DB", ApoFilter::LS_6DB},
-                                                                            {"LS 12DB", ApoFilter::LS_12DB},
-                                                                            {"HS", ApoFilter::HS},
-                                                                            {"HSC", ApoFilter::HSC},
-                                                                            {"HS 6DB", ApoFilter::HS_6DB},
-                                                                            {"HS 12DB", ApoFilter::HS_12DB},
-                                                                            {"NO", ApoFilter::NO},
-                                                                            {"AP", ApoFilter::AP}};
+  static const std::unordered_map<std::string_view, ApoFilter> filterMap = {
+      {"OFF", ApoFilter::OFF},         {"PK", ApoFilter::PK},           {"MODAL", ApoFilter::MODAL},
+      {"PEQ", ApoFilter::PEQ},         {"LP", ApoFilter::LP},           {"LPQ", ApoFilter::LPQ},
+      {"HP", ApoFilter::HP},           {"HPQ", ApoFilter::HPQ},         {"BP", ApoFilter::BP},
+      {"LS", ApoFilter::LS},           {"LSC", ApoFilter::LSC},         {"LS 6DB", ApoFilter::LS_6DB},
+      {"LS 12DB", ApoFilter::LS_12DB}, {"HS", ApoFilter::HS},           {"HSC", ApoFilter::HSC},
+      {"HS 6DB", ApoFilter::HS_6DB},   {"HS 12DB", ApoFilter::HS_12DB}, {"NO", ApoFilter::NO},
+      {"AP", ApoFilter::AP},
+  };
 
   auto it = filterMap.find(s);
 
