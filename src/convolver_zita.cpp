@@ -27,6 +27,7 @@
 #include <format>
 #include <mutex>
 #include <span>
+#include <utility>
 #include <thread>
 #include "convolver_kernel_manager.hpp"
 #include "util.hpp"
@@ -91,7 +92,7 @@ auto ConvolverZita::init(ConvolverKernelManager::KernelData data,
 
   conv->set_options(0);
 
-  kernel = data;
+  kernel = std::move(data);
   original_kernel = kernel;
 
   this->bufferSize = bufferSize;

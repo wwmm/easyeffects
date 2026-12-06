@@ -497,11 +497,10 @@ Manager::Manager(QObject* parent)
                 !DbMain::outputSinkBlocklist().contains(DbStreamOutputs::outputDevice())) {
               connectStreamOutput(node.id);
             }
-          } else if (node.media_class == tags::pipewire::media_class::input_stream) {
-            if (DbMain::processAllInputs() && !node.is_blocklisted &&
-                !DbMain::inputSourceBlocklist().contains(DbStreamInputs::inputDevice())) {
-              connectStreamInput(node.id);
-            }
+          } else if (node.media_class == tags::pipewire::media_class::input_stream &&
+                     DbMain::processAllInputs() && !node.is_blocklisted &&
+                     !DbMain::inputSourceBlocklist().contains(DbStreamInputs::inputDevice())) {
+            connectStreamInput(node.id);
           }
         }
       },
@@ -727,12 +726,11 @@ void Manager::refreshDefaultDevicesForEeDefault() {
       Q_EMIT defaultOutputDeviceNameChanged();
     }
 
-    if (!best.isEmpty() && (DbStreamOutputs::useDefaultOutputDevice() || DbStreamOutputs::outputDevice().isEmpty())) {
-      if (DbStreamOutputs::outputDevice() != best) {
-        util::debug(std::format("EE sink is default: following hardware sink {}", best.toStdString()));
+    if (!best.isEmpty() && (DbStreamOutputs::useDefaultOutputDevice() || DbStreamOutputs::outputDevice().isEmpty()) &&
+        DbStreamOutputs::outputDevice() != best) {
+      util::debug(std::format("EE sink is default: following hardware sink {}", best.toStdString()));
 
-        DbStreamOutputs::setOutputDevice(best);
-      }
+      DbStreamOutputs::setOutputDevice(best);
     }
   }
 
@@ -745,12 +743,11 @@ void Manager::refreshDefaultDevicesForEeDefault() {
       Q_EMIT defaultInputDeviceNameChanged();
     }
 
-    if (!best.isEmpty() && (DbStreamInputs::useDefaultInputDevice() || DbStreamInputs::inputDevice().isEmpty())) {
-      if (DbStreamInputs::inputDevice() != best) {
-        util::debug(std::format("EE source is default: following hardware source {}", best.toStdString()));
+    if (!best.isEmpty() && (DbStreamInputs::useDefaultInputDevice() || DbStreamInputs::inputDevice().isEmpty()) &&
+        DbStreamInputs::inputDevice() != best) {
+      util::debug(std::format("EE source is default: following hardware source {}", best.toStdString()));
 
-        DbStreamInputs::setInputDevice(best);
-      }
+      DbStreamInputs::setInputDevice(best);
     }
   }
 }

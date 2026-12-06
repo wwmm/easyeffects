@@ -80,7 +80,7 @@ struct CoreServices {
   std::unique_ptr<StreamOutputEffects> soe;
   std::unique_ptr<GlobalShortcuts> global_shortcuts;
 
-  CoreServices(bool is_primary) {
+  explicit CoreServices(bool is_primary) {
     util::debug(std::format("easyffects version: {}.{}.{}", VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH));
 
     if (is_primary) {
