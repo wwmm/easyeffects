@@ -1,5 +1,5 @@
 /**
- * Copyright © 2025-2026 Wellington Wallace
+ * Copyright Â© 2025-2026 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -31,11 +31,54 @@ Kirigami.Page {
     required property var streamDB
     required property var pluginsDB
     required property EffectsBase pipelineInstance
+    readonly property var pluginLabels: readPluginLabels(streamDB.pluginLabels)
     property string logTag: "PageStreamsEffects"
     property int minLeftLevel: -99
     property int minRightLevel: -99
 
     padding: 0
+
+    function readPluginLabels(serialized: string): var {
+        try {
+            const labels = JSON.parse(serialized);
+            return labels && typeof labels === "object" && !Array.isArray(labels) ? labels : {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    Kirigami.PromptDialog {
+        id: renameEffectDialog
+
+        property string pluginName
+
+        title: i18n("Rename Effect") // qmllint disable
+        standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+
+        onOpened: {
+            effectNameField.forceActiveFocus();
+            effectNameField.selectAll();
+        }
+        onAccepted: {
+            if (!pageStreamsEffects.streamDB.plugins.includes(pluginName))
+                return;
+
+            const labels = pageStreamsEffects.readPluginLabels(pageStreamsEffects.streamDB.pluginLabels);
+            const name = effectNameField.text.trim();
+            if (name.length > 0)
+                labels[pluginName] = name;
+            else
+                delete labels[pluginName];
+            pageStreamsEffects.streamDB.pluginLabels = JSON.stringify(labels);
+        }
+
+        Controls.TextField {
+            id: effectNameField
+
+            Accessible.name: renameEffectDialog.title
+            onAccepted: renameEffectDialog.accept()
+        }
+    }
 
     Component.onCompleted: {
         updateStackPages();
@@ -385,8 +428,15 @@ Kirigami.Page {
                         newList.push(pluginsListModel.get(n).name);
                     }
 
-                    if (!Common.equalStringArrays(pageStreamsEffects.streamDB.plugins, newList))
+                    if (!Common.equalStringArrays(pageStreamsEffects.streamDB.plugins, newList)) {
+                        const labels = pageStreamsEffects.readPluginLabels(pageStreamsEffects.streamDB.pluginLabels);
+                        for (const name of Object.keys(labels)) {
+                            if (!newList.includes(name))
+                                delete labels[name];
+                        }
+                        pageStreamsEffects.streamDB.pluginLabels = JSON.stringify(labels);
                         pageStreamsEffects.streamDB.plugins = newList;
+                    }
 
                     if (newList.length === 0) {
                         pageStreamsEffects.streamDB.visiblePlugin = "";
@@ -461,9 +511,21 @@ Kirigami.Page {
                     model: pluginsListModel
 
                     delegate: DelegatePluginsList {
+                        id: effectDelegate
+
                         listModel: pluginsListModel
                         listView: pluginsListView
                         streamDB: pageStreamsEffects.streamDB
+                        customName: {
+                            const label = pageStreamsEffects.pluginLabels[effectDelegate.name];
+                            return typeof label === "string" ? label : "";
+                        }
+                        onRenameRequested: {
+                            renameEffectDialog.pluginName = effectDelegate.name;
+                            effectNameField.text = effectDelegate.customName;
+                            effectNameField.placeholderText = effectDelegate.translatedName;
+                            renameEffectDialog.open();
+                        }
                         onSelectedChanged: name => {
                             if (pageStreamsEffects.streamDB.visiblePlugin !== name) {
                                 pageStreamsEffects.streamDB.visiblePlugin = name;

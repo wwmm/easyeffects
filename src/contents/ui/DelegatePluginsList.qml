@@ -34,12 +34,15 @@ Item {
     required property int index
     required property string name
     required property string translatedName
+    required property string customName
     required property var pluginDB
     required property var streamDB
 
     readonly property bool bypass: delegateItem.pluginDB?.bypass ?? false
+    readonly property string displayName: customName || translatedName
 
     signal selectedChanged(string name)
+    signal renameRequested
 
     width: ListView.view.width
 
@@ -103,7 +106,8 @@ Item {
 
             Controls.Label {
                 Layout.fillWidth: true
-                text: DbMain.collapsePluginsList === false ? delegateItem.translatedName : delegateItem.translatedName.charAt(0)
+                text: DbMain.collapsePluginsList === false ? delegateItem.displayName : delegateItem.displayName.charAt(0)
+                textFormat: Text.PlainText
                 color: bypass ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor
                 elide: Text.ElideRight
             }
@@ -122,6 +126,12 @@ Item {
                         checkable: true
                         checked: !bypass
                         onTriggered: pluginRowItem.toggledEffect(checked)
+                    },
+                    Kirigami.Action {
+                        text: i18n("Rename this effect") // qmllint disable
+                        icon.name: "edit-rename"
+                        displayHint: Kirigami.DisplayHint.AlwaysHide
+                        onTriggered: delegateItem.renameRequested()
                     },
                     Kirigami.Action {
                         text: i18n("Remove this effect") // qmllint disable
