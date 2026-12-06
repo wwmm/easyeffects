@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-11-28 19:02+0000\n"
+"POT-Creation-Date: 2026-12-06 18:50+0000\n"
 "PO-Revision-Date: 2026-10-28 06:51+0000\n"
 "Last-Translator: Fjuro <fjuro@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -552,7 +552,7 @@ msgstr "Přidat do vyloučených aplikací"
 #: src/contents/ui/BlocklistDialog.qml:116
 #: src/contents/ui/ConvolverImpulseDialog.qml:89
 #: src/contents/ui/MenuAddPlugins.qml:54
-#: src/contents/ui/PageStreamsEffects.qml:127
+#: src/contents/ui/PageStreamsEffects.qml:170
 #: src/contents/ui/PresetsAutoloadPage.qml:176
 #: src/contents/ui/PresetsCommunityPage.qml:104
 #: src/contents/ui/PresetsLocalPage.qml:193 src/contents/ui/RNNoise.qml:228
@@ -720,7 +720,7 @@ msgstr "Odkaz"
 
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
-#: src/contents/ui/PageStreamsEffects.qml:491
+#: src/contents/ui/PageStreamsEffects.qml:553
 msgid "Input device"
 msgstr "Vstupní zařízení"
 
@@ -1251,7 +1251,7 @@ msgstr "Předvolby prolínání kanálů"
 msgid "Default"
 msgstr "Výchozí"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:665
+#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:727
 #: src/contents/ui/PreferencesSheet.qml:65 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Předvolby"
@@ -1515,11 +1515,16 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "Není nastaven žádný popis"
 
-#: src/contents/ui/DelegatePluginsList.qml:119
+#: src/contents/ui/DelegatePluginsList.qml:123
 msgid "Toggle this effect"
 msgstr "Přepnout tento efekt"
 
-#: src/contents/ui/DelegatePluginsList.qml:127
+#: src/contents/ui/DelegatePluginsList.qml:131
+#, fuzzy
+msgid "Rename this effect"
+msgstr "Odstranit tento efekt"
+
+#: src/contents/ui/DelegatePluginsList.qml:137
 msgid "Remove this effect"
 msgstr "Odstranit tento efekt"
 
@@ -2656,13 +2661,13 @@ msgstr "Zvukové efekty jsou povoleny."
 msgid "Audio effects are disabled."
 msgstr "Zvukové efekty jsou zakázány."
 
-#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:491
+#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:553
 #, fuzzy
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Přehrávače"
 
-#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:500
+#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:562
 #, fuzzy
 msgctxt "Devices recording audio"
 msgid "Recorders"
@@ -2881,64 +2886,69 @@ msgstr "Vstupní zařízení postranního řetězce"
 msgid "Reaction"
 msgstr "Reakce"
 
-#: src/contents/ui/PageStreamsEffects.qml:128
+#: src/contents/ui/PageStreamsEffects.qml:55
+#, fuzzy
+msgid "Rename Effect"
+msgstr "Přejmenovat předvolbu"
+
+#: src/contents/ui/PageStreamsEffects.qml:171
 msgid "No audio application available"
 msgstr "Není dostupná žádná zvuková aplikace"
 
-#: src/contents/ui/PageStreamsEffects.qml:143
+#: src/contents/ui/PageStreamsEffects.qml:186
 msgid "No Effects"
 msgstr "Žádné efekty"
 
-#: src/contents/ui/PageStreamsEffects.qml:144
+#: src/contents/ui/PageStreamsEffects.qml:187
 msgid "Audio stream not modified"
 msgstr "Zvukový proud není modifikovaný"
 
-#: src/contents/ui/PageStreamsEffects.qml:420
+#: src/contents/ui/PageStreamsEffects.qml:470
 msgid "Add effect"
 msgstr "Přidat efekt"
 
-#: src/contents/ui/PageStreamsEffects.qml:434
+#: src/contents/ui/PageStreamsEffects.qml:484
 msgid "Close"
 msgstr "Zavřít"
 
-#: src/contents/ui/PageStreamsEffects.qml:438
+#: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Expand the list of effects pipeline"
 msgstr "Rozbalit seznam pipeline efektů"
 
-#: src/contents/ui/PageStreamsEffects.qml:438
+#: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Reduce the list of effects pipeline"
 msgstr "Zmenšit seznam pipeliny efektů"
 
-#: src/contents/ui/PageStreamsEffects.qml:500
+#: src/contents/ui/PageStreamsEffects.qml:562
 msgid "Output device"
 msgstr "Výstupní zařízení"
 
-#: src/contents/ui/PageStreamsEffects.qml:678
+#: src/contents/ui/PageStreamsEffects.qml:740
 msgid "Excluded apps"
 msgstr "Vyloučené aplikace"
 
-#: src/contents/ui/PageStreamsEffects.qml:691
-#: src/contents/ui/PageStreamsEffects.qml:709
+#: src/contents/ui/PageStreamsEffects.qml:753
+#: src/contents/ui/PageStreamsEffects.qml:771
 msgid "Input monitoring"
 msgstr "Monitorování vstupu"
 
-#: src/contents/ui/PageStreamsEffects.qml:718
+#: src/contents/ui/PageStreamsEffects.qml:780
 msgid "Toggle input monitoring"
 msgstr "Přepnout monitorování vstupu"
 
-#: src/contents/ui/PageStreamsEffects.qml:738
+#: src/contents/ui/PageStreamsEffects.qml:800
 msgid "Set input monitoring volume"
 msgstr "Nastavit hlasitost monitorování vstupu"
 
-#: src/contents/ui/PageStreamsEffects.qml:757
+#: src/contents/ui/PageStreamsEffects.qml:819
 msgid "Monitoring volume"
 msgstr "Hlasitost monitorování"
 
-#: src/contents/ui/PageStreamsEffects.qml:790
+#: src/contents/ui/PageStreamsEffects.qml:852
 msgid "Share audio"
 msgstr "Sdílet zvuk"
 
-#: src/contents/ui/PageStreamsEffects.qml:791
+#: src/contents/ui/PageStreamsEffects.qml:853
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "Odeslat zpracovaný zvuk z plochy do virtuálního zdroje"
 
@@ -4285,67 +4295,67 @@ msgstr "(Reproduktory)"
 msgid "Output Level Meter"
 msgstr "Měřič výstupní úrovně"
 
-#: src/presets_manager.cpp:797 src/presets_manager.cpp:804
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:840
+#: src/presets_manager.cpp:812 src/presets_manager.cpp:819
+#: src/presets_manager.cpp:829 src/presets_manager.cpp:836
+#: src/presets_manager.cpp:846 src/presets_manager.cpp:855
 msgid "Preset not loaded correctly"
 msgstr "Předvolba nebyla správně načtena"
 
-#: src/presets_manager.cpp:797
+#: src/presets_manager.cpp:812
 msgid "Wrong format in excluded apps list"
 msgstr "Nesprávný formát v seznamu vyloučených aplikací"
 
-#: src/presets_manager.cpp:805
+#: src/presets_manager.cpp:820
 msgid "Generic error while loading excluded apps list"
 msgstr "Obecná chyba při načítání seznamu vyloučených aplikací"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:829
 msgid "Wrong format in effects list"
 msgstr "Nesprávný formát v seznamu efektů"
 
-#: src/presets_manager.cpp:821
+#: src/presets_manager.cpp:836
 msgid "Generic error while loading effects list"
 msgstr "Obecná chyba při načítání seznamu efektů"
 
-#: src/presets_manager.cpp:832
+#: src/presets_manager.cpp:847
 msgid "One or more parameters have a wrong format"
 msgstr "Jeden nebo více parametrů má nesprávný formát"
 
-#: src/presets_manager.cpp:841
+#: src/presets_manager.cpp:856
 msgid "Generic error while loading the effect"
 msgstr "Obecná chyba při načítání efektu"
 
-#: src/pw_model_nodes.cpp:512
+#: src/pw_model_nodes.cpp:506
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Running"
 msgstr "Běží"
 
-#: src/pw_model_nodes.cpp:514
+#: src/pw_model_nodes.cpp:508
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Suspended"
 msgstr "Pozastaveno"
 
-#: src/pw_model_nodes.cpp:516
+#: src/pw_model_nodes.cpp:510
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Idle"
 msgstr "Neaktivní"
 
-#: src/pw_model_nodes.cpp:518
+#: src/pw_model_nodes.cpp:512
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Creating"
 msgstr "Tvoření"
 
-#: src/pw_model_nodes.cpp:520
+#: src/pw_model_nodes.cpp:514
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Error"
 msgstr "Chyba"
 
-#: src/pw_model_nodes.cpp:522
+#: src/pw_model_nodes.cpp:516
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Unknown"

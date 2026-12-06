@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-11-28 19:02+0000\n"
+"POT-Creation-Date: 2026-12-06 18:50+0000\n"
 "PO-Revision-Date: 2026-06-25 10:01+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -558,7 +558,7 @@ msgstr "விலக்கப்பட்ட பயன்பாடுகளி�
 #: src/contents/ui/BlocklistDialog.qml:116
 #: src/contents/ui/ConvolverImpulseDialog.qml:89
 #: src/contents/ui/MenuAddPlugins.qml:54
-#: src/contents/ui/PageStreamsEffects.qml:127
+#: src/contents/ui/PageStreamsEffects.qml:170
 #: src/contents/ui/PresetsAutoloadPage.qml:176
 #: src/contents/ui/PresetsCommunityPage.qml:104
 #: src/contents/ui/PresetsLocalPage.qml:193 src/contents/ui/RNNoise.qml:228
@@ -726,7 +726,7 @@ msgstr "இணைப்பு"
 
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
-#: src/contents/ui/PageStreamsEffects.qml:491
+#: src/contents/ui/PageStreamsEffects.qml:553
 msgid "Input device"
 msgstr "உள்ளீட்டு சாதனம்"
 
@@ -1257,7 +1257,7 @@ msgstr "கிராச்ஃபீட் முன்னமைவுகள்"
 msgid "Default"
 msgstr "இயல்புநிலை"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:665
+#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:727
 #: src/contents/ui/PreferencesSheet.qml:65 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "முன்னமைவுகள்"
@@ -1518,11 +1518,16 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "விளக்கம் எதுவும் அமைக்கப்படவில்லை"
 
-#: src/contents/ui/DelegatePluginsList.qml:119
+#: src/contents/ui/DelegatePluginsList.qml:123
 msgid "Toggle this effect"
 msgstr "இந்த விளைவை மாற்றவும்"
 
-#: src/contents/ui/DelegatePluginsList.qml:127
+#: src/contents/ui/DelegatePluginsList.qml:131
+#, fuzzy
+msgid "Rename this effect"
+msgstr "இந்த விளைவை அகற்றவும்"
+
+#: src/contents/ui/DelegatePluginsList.qml:137
 msgid "Remove this effect"
 msgstr "இந்த விளைவை அகற்றவும்"
 
@@ -2651,13 +2656,13 @@ msgstr "ஆடியோ விளைவுகள் இயக்கப்பட�
 msgid "Audio effects are disabled."
 msgstr "ஆடியோ விளைவுகள் முடக்கப்பட்டுள்ளன."
 
-#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:491
+#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:553
 #, fuzzy
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "வீரர்கள்"
 
-#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:500
+#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:562
 #, fuzzy
 msgctxt "Devices recording audio"
 msgid "Recorders"
@@ -2886,66 +2891,71 @@ msgstr "பக்க சங்கிலி உள்ளீட்டு சாத
 msgid "Reaction"
 msgstr "எதிர்வினை"
 
-#: src/contents/ui/PageStreamsEffects.qml:128
+#: src/contents/ui/PageStreamsEffects.qml:55
+#, fuzzy
+msgid "Rename Effect"
+msgstr "முன்னமைவை மறுபெயரிடவும்"
+
+#: src/contents/ui/PageStreamsEffects.qml:171
 msgid "No audio application available"
 msgstr "ஆடியோ பயன்பாடு இல்லை"
 
-#: src/contents/ui/PageStreamsEffects.qml:143
+#: src/contents/ui/PageStreamsEffects.qml:186
 msgid "No Effects"
 msgstr "விளைவுகள் இல்லை"
 
-#: src/contents/ui/PageStreamsEffects.qml:144
+#: src/contents/ui/PageStreamsEffects.qml:187
 msgid "Audio stream not modified"
 msgstr "ஆடியோ ச்ட்ரீம் மாற்றப்படவில்லை"
 
-#: src/contents/ui/PageStreamsEffects.qml:420
+#: src/contents/ui/PageStreamsEffects.qml:470
 msgid "Add effect"
 msgstr "விளைவைச் சேர்க்கவும்"
 
-#: src/contents/ui/PageStreamsEffects.qml:434
+#: src/contents/ui/PageStreamsEffects.qml:484
 msgid "Close"
 msgstr "மூடு"
 
-#: src/contents/ui/PageStreamsEffects.qml:438
+#: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Expand the list of effects pipeline"
 msgstr "விளைவுகளின் பட்டியலை விரிவாக்கவும்"
 
-#: src/contents/ui/PageStreamsEffects.qml:438
+#: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Reduce the list of effects pipeline"
 msgstr "விளைவு பைப்லைன் பட்டியலைக் குறைக்கவும்"
 
-#: src/contents/ui/PageStreamsEffects.qml:500
+#: src/contents/ui/PageStreamsEffects.qml:562
 msgid "Output device"
 msgstr "வெளியீட்டு சாதனம்"
 
-#: src/contents/ui/PageStreamsEffects.qml:678
+#: src/contents/ui/PageStreamsEffects.qml:740
 msgid "Excluded apps"
 msgstr "விலக்கப்பட்ட பயன்பாடுகள்"
 
-#: src/contents/ui/PageStreamsEffects.qml:691
-#: src/contents/ui/PageStreamsEffects.qml:709
+#: src/contents/ui/PageStreamsEffects.qml:753
+#: src/contents/ui/PageStreamsEffects.qml:771
 msgid "Input monitoring"
 msgstr "உள்ளீடு கண்காணிப்பு"
 
-#: src/contents/ui/PageStreamsEffects.qml:718
+#: src/contents/ui/PageStreamsEffects.qml:780
 #, fuzzy
 msgid "Toggle input monitoring"
 msgstr "மைக்ரோஃபோன் கண்காணிப்பை நிலைமாற்று"
 
-#: src/contents/ui/PageStreamsEffects.qml:738
+#: src/contents/ui/PageStreamsEffects.qml:800
 #, fuzzy
 msgid "Set input monitoring volume"
 msgstr "உள்ளீடு கண்காணிப்பு"
 
-#: src/contents/ui/PageStreamsEffects.qml:757
+#: src/contents/ui/PageStreamsEffects.qml:819
 msgid "Monitoring volume"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:790
+#: src/contents/ui/PageStreamsEffects.qml:852
 msgid "Share audio"
 msgstr "ஆடியோவைப் பகிரவும்"
 
-#: src/contents/ui/PageStreamsEffects.qml:791
+#: src/contents/ui/PageStreamsEffects.qml:853
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "செயலாக்கப்பட்ட டெச்க்டாப் ஆடியோவை மெய்நிகர் மூலத்திற்கு அனுப்பவும்"
 
@@ -4287,67 +4297,67 @@ msgstr "(பேச்சாளர்கள்)"
 msgid "Output Level Meter"
 msgstr "வெளியீட்டு நிலை மீட்டர்"
 
-#: src/presets_manager.cpp:797 src/presets_manager.cpp:804
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:840
+#: src/presets_manager.cpp:812 src/presets_manager.cpp:819
+#: src/presets_manager.cpp:829 src/presets_manager.cpp:836
+#: src/presets_manager.cpp:846 src/presets_manager.cpp:855
 msgid "Preset not loaded correctly"
 msgstr "முன்னமைவு சரியாக ஏற்றப்படவில்லை"
 
-#: src/presets_manager.cpp:797
+#: src/presets_manager.cpp:812
 msgid "Wrong format in excluded apps list"
 msgstr "விலக்கப்பட்ட ஆப்ச் பட்டியலில் தவறான வடிவம்"
 
-#: src/presets_manager.cpp:805
+#: src/presets_manager.cpp:820
 msgid "Generic error while loading excluded apps list"
 msgstr "விலக்கப்பட்ட ஆப்ச் பட்டியலை ஏற்றும்போது பொதுவான பிழை"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:829
 msgid "Wrong format in effects list"
 msgstr "விளைவுகள் பட்டியலில் தவறான வடிவம்"
 
-#: src/presets_manager.cpp:821
+#: src/presets_manager.cpp:836
 msgid "Generic error while loading effects list"
 msgstr "விளைவுகள் பட்டியலை ஏற்றும்போது பொதுவான பிழை"
 
-#: src/presets_manager.cpp:832
+#: src/presets_manager.cpp:847
 msgid "One or more parameters have a wrong format"
 msgstr "ஒன்று அல்லது அதற்கு மேற்பட்ட அளவுருக்கள் தவறான வடிவமைப்பைக் கொண்டுள்ளன"
 
-#: src/presets_manager.cpp:841
+#: src/presets_manager.cpp:856
 msgid "Generic error while loading the effect"
 msgstr "விளைவை ஏற்றும்போது பொதுவான பிழை"
 
-#: src/pw_model_nodes.cpp:512
+#: src/pw_model_nodes.cpp:506
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Running"
 msgstr "இயங்கும்"
 
-#: src/pw_model_nodes.cpp:514
+#: src/pw_model_nodes.cpp:508
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Suspended"
 msgstr "இடைநீக்கம்"
 
-#: src/pw_model_nodes.cpp:516
+#: src/pw_model_nodes.cpp:510
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Idle"
 msgstr "நிலையிக்கம்"
 
-#: src/pw_model_nodes.cpp:518
+#: src/pw_model_nodes.cpp:512
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Creating"
 msgstr "உருவாக்குதல்"
 
-#: src/pw_model_nodes.cpp:520
+#: src/pw_model_nodes.cpp:514
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Error"
 msgstr "பிழை"
 
-#: src/pw_model_nodes.cpp:522
+#: src/pw_model_nodes.cpp:516
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Unknown"
