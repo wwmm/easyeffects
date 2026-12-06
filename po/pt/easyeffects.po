@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-11-28 19:02+0000\n"
+"POT-Creation-Date: 2026-12-06 18:50+0000\n"
 "PO-Revision-Date: 2026-05-24 16:57+0000\n"
 "Last-Translator: ssantos <ssantos@web.de>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/easyeffects/"
@@ -561,7 +561,7 @@ msgstr "Adicionar às aplicações excluídas"
 #: src/contents/ui/BlocklistDialog.qml:116
 #: src/contents/ui/ConvolverImpulseDialog.qml:89
 #: src/contents/ui/MenuAddPlugins.qml:54
-#: src/contents/ui/PageStreamsEffects.qml:127
+#: src/contents/ui/PageStreamsEffects.qml:170
 #: src/contents/ui/PresetsAutoloadPage.qml:176
 #: src/contents/ui/PresetsCommunityPage.qml:104
 #: src/contents/ui/PresetsLocalPage.qml:193 src/contents/ui/RNNoise.qml:228
@@ -729,7 +729,7 @@ msgstr "Ligação"
 
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
-#: src/contents/ui/PageStreamsEffects.qml:491
+#: src/contents/ui/PageStreamsEffects.qml:553
 msgid "Input device"
 msgstr "Dispositivo de entrada"
 
@@ -1260,7 +1260,7 @@ msgstr "Predefinições de alimentação cruzada"
 msgid "Default"
 msgstr "Padrão"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:665
+#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:727
 #: src/contents/ui/PreferencesSheet.qml:65 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Predefinições"
@@ -1523,11 +1523,16 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "Nenhuma descrição definida"
 
-#: src/contents/ui/DelegatePluginsList.qml:119
+#: src/contents/ui/DelegatePluginsList.qml:123
 msgid "Toggle this effect"
 msgstr "Ative/desative este efeito"
 
-#: src/contents/ui/DelegatePluginsList.qml:127
+#: src/contents/ui/DelegatePluginsList.qml:131
+#, fuzzy
+msgid "Rename this effect"
+msgstr "Remover este efeito"
+
+#: src/contents/ui/DelegatePluginsList.qml:137
 msgid "Remove this effect"
 msgstr "Remover este efeito"
 
@@ -2665,13 +2670,13 @@ msgstr "Os efeitos de áudio estão ativados."
 msgid "Audio effects are disabled."
 msgstr "Os efeitos de áudio estão desativados."
 
-#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:491
+#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:553
 #, fuzzy
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Reprodutores"
 
-#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:500
+#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:562
 #, fuzzy
 msgctxt "Devices recording audio"
 msgid "Recorders"
@@ -2902,66 +2907,71 @@ msgstr "dispositivo de entrada de sidechain"
 msgid "Reaction"
 msgstr "Reação"
 
-#: src/contents/ui/PageStreamsEffects.qml:128
+#: src/contents/ui/PageStreamsEffects.qml:55
+#, fuzzy
+msgid "Rename Effect"
+msgstr "Renomear Predefinição"
+
+#: src/contents/ui/PageStreamsEffects.qml:171
 msgid "No audio application available"
 msgstr "Não há aplicação de áudio disponível"
 
-#: src/contents/ui/PageStreamsEffects.qml:143
+#: src/contents/ui/PageStreamsEffects.qml:186
 msgid "No Effects"
 msgstr "Sem Efeitos"
 
-#: src/contents/ui/PageStreamsEffects.qml:144
+#: src/contents/ui/PageStreamsEffects.qml:187
 msgid "Audio stream not modified"
 msgstr "Fluxo de áudio não modificado"
 
-#: src/contents/ui/PageStreamsEffects.qml:420
+#: src/contents/ui/PageStreamsEffects.qml:470
 msgid "Add effect"
 msgstr "Adicionar efeito"
 
-#: src/contents/ui/PageStreamsEffects.qml:434
+#: src/contents/ui/PageStreamsEffects.qml:484
 msgid "Close"
 msgstr "Fechar"
 
-#: src/contents/ui/PageStreamsEffects.qml:438
+#: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Expand the list of effects pipeline"
 msgstr "Expanda a lista de pipelines de efeitos"
 
-#: src/contents/ui/PageStreamsEffects.qml:438
+#: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Reduce the list of effects pipeline"
 msgstr "Reduzir a lista de efeitos no pipeline"
 
-#: src/contents/ui/PageStreamsEffects.qml:500
+#: src/contents/ui/PageStreamsEffects.qml:562
 msgid "Output device"
 msgstr "Dispositivo de saída"
 
-#: src/contents/ui/PageStreamsEffects.qml:678
+#: src/contents/ui/PageStreamsEffects.qml:740
 msgid "Excluded apps"
 msgstr "Apps excluídas"
 
-#: src/contents/ui/PageStreamsEffects.qml:691
-#: src/contents/ui/PageStreamsEffects.qml:709
+#: src/contents/ui/PageStreamsEffects.qml:753
+#: src/contents/ui/PageStreamsEffects.qml:771
 msgid "Input monitoring"
 msgstr "Monitoramento de entrada"
 
-#: src/contents/ui/PageStreamsEffects.qml:718
+#: src/contents/ui/PageStreamsEffects.qml:780
 #, fuzzy
 msgid "Toggle input monitoring"
 msgstr "Alternar monitorar o microfone"
 
-#: src/contents/ui/PageStreamsEffects.qml:738
+#: src/contents/ui/PageStreamsEffects.qml:800
 #, fuzzy
 msgid "Set input monitoring volume"
 msgstr "Monitoramento de entrada"
 
-#: src/contents/ui/PageStreamsEffects.qml:757
+#: src/contents/ui/PageStreamsEffects.qml:819
 msgid "Monitoring volume"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:790
+#: src/contents/ui/PageStreamsEffects.qml:852
 msgid "Share audio"
 msgstr "Partilhar áudio"
 
-#: src/contents/ui/PageStreamsEffects.qml:791
+#: src/contents/ui/PageStreamsEffects.qml:853
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "Envie o áudio processado da área de trabalho para a fonte virtual"
 
@@ -4356,74 +4366,74 @@ msgstr "(Oradores)"
 msgid "Output Level Meter"
 msgstr "Medidor do Nível de Saída"
 
-#: src/presets_manager.cpp:797 src/presets_manager.cpp:804
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:840
+#: src/presets_manager.cpp:812 src/presets_manager.cpp:819
+#: src/presets_manager.cpp:829 src/presets_manager.cpp:836
+#: src/presets_manager.cpp:846 src/presets_manager.cpp:855
 #, fuzzy
 msgid "Preset not loaded correctly"
 msgstr "Predefinição não carregada corretamente"
 
-#: src/presets_manager.cpp:797
+#: src/presets_manager.cpp:812
 #, fuzzy
 msgid "Wrong format in excluded apps list"
 msgstr "Formato errado na lista de apps excluídas"
 
-#: src/presets_manager.cpp:805
+#: src/presets_manager.cpp:820
 #, fuzzy
 msgid "Generic error while loading excluded apps list"
 msgstr "Erro genérico ao carregar a lista de apps excluídos"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:829
 #, fuzzy
 msgid "Wrong format in effects list"
 msgstr "Formato errado na lista de efeitos"
 
-#: src/presets_manager.cpp:821
+#: src/presets_manager.cpp:836
 #, fuzzy
 msgid "Generic error while loading effects list"
 msgstr "Erro genérico ao carregar a lista de efeitos"
 
-#: src/presets_manager.cpp:832
+#: src/presets_manager.cpp:847
 #, fuzzy
 msgid "One or more parameters have a wrong format"
 msgstr "Um ou mais parâmetros tem um formato errado"
 
-#: src/presets_manager.cpp:841
+#: src/presets_manager.cpp:856
 #, fuzzy
 msgid "Generic error while loading the effect"
 msgstr "Erro genérico ao carregar o efeito"
 
-#: src/pw_model_nodes.cpp:512
+#: src/pw_model_nodes.cpp:506
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Running"
 msgstr "Executando"
 
-#: src/pw_model_nodes.cpp:514
+#: src/pw_model_nodes.cpp:508
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Suspended"
 msgstr "Suspenso"
 
-#: src/pw_model_nodes.cpp:516
+#: src/pw_model_nodes.cpp:510
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Idle"
 msgstr "Parado"
 
-#: src/pw_model_nodes.cpp:518
+#: src/pw_model_nodes.cpp:512
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Creating"
 msgstr "Criando"
 
-#: src/pw_model_nodes.cpp:520
+#: src/pw_model_nodes.cpp:514
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Error"
 msgstr "Erro"
 
-#: src/pw_model_nodes.cpp:522
+#: src/pw_model_nodes.cpp:516
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Unknown"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-11-28 19:02+0000\n"
+"POT-Creation-Date: 2026-12-06 18:50+0000\n"
 "PO-Revision-Date: 2025-09-23 14:01+0000\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -569,7 +569,7 @@ msgstr "به برنامه‌های حذف‌شده اضافه کنید"
 #: src/contents/ui/BlocklistDialog.qml:116
 #: src/contents/ui/ConvolverImpulseDialog.qml:89
 #: src/contents/ui/MenuAddPlugins.qml:54
-#: src/contents/ui/PageStreamsEffects.qml:127
+#: src/contents/ui/PageStreamsEffects.qml:170
 #: src/contents/ui/PresetsAutoloadPage.qml:176
 #: src/contents/ui/PresetsCommunityPage.qml:104
 #: src/contents/ui/PresetsLocalPage.qml:193 src/contents/ui/RNNoise.qml:228
@@ -742,7 +742,7 @@ msgstr "پیوند"
 
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
-#: src/contents/ui/PageStreamsEffects.qml:491
+#: src/contents/ui/PageStreamsEffects.qml:553
 #, fuzzy
 msgid "Input device"
 msgstr "دستگاه ورودی"
@@ -1297,7 +1297,7 @@ msgstr "کراس‌فید"
 msgid "Default"
 msgstr "پیش فرض"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:665
+#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:727
 #: src/contents/ui/PreferencesSheet.qml:65 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "تنظیمات از پیش تعیین شده"
@@ -1580,12 +1580,17 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "توضیحات"
 
-#: src/contents/ui/DelegatePluginsList.qml:119
+#: src/contents/ui/DelegatePluginsList.qml:123
 #, fuzzy
 msgid "Toggle this effect"
 msgstr "فعال/غیرفعال کردن این افکت"
 
-#: src/contents/ui/DelegatePluginsList.qml:127
+#: src/contents/ui/DelegatePluginsList.qml:131
+#, fuzzy
+msgid "Rename this effect"
+msgstr "حذف این افکت"
+
+#: src/contents/ui/DelegatePluginsList.qml:137
 #, fuzzy
 msgid "Remove this effect"
 msgstr "حذف این افکت"
@@ -2742,13 +2747,13 @@ msgstr ""
 msgid "Audio effects are disabled."
 msgstr ""
 
-#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:491
+#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:553
 #, fuzzy
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "پلیرها"
 
-#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:500
+#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:562
 #, fuzzy
 msgctxt "Devices recording audio"
 msgid "Recorders"
@@ -2978,72 +2983,77 @@ msgstr "دستگاه ورودی"
 msgid "Reaction"
 msgstr "کاهش"
 
-#: src/contents/ui/PageStreamsEffects.qml:128
+#: src/contents/ui/PageStreamsEffects.qml:55
+#, fuzzy
+msgid "Rename Effect"
+msgstr "ایجاد یک پیش‌تنظیم جدید"
+
+#: src/contents/ui/PageStreamsEffects.qml:171
 #, fuzzy
 msgid "No audio application available"
 msgstr "هیچ برنامه صوتی موجود نیست"
 
-#: src/contents/ui/PageStreamsEffects.qml:143
+#: src/contents/ui/PageStreamsEffects.qml:186
 msgid "No Effects"
 msgstr "بدون افکت"
 
-#: src/contents/ui/PageStreamsEffects.qml:144
+#: src/contents/ui/PageStreamsEffects.qml:187
 #, fuzzy
 msgid "Audio stream not modified"
 msgstr "جریان صوتی تغییر نکرده است"
 
-#: src/contents/ui/PageStreamsEffects.qml:420
+#: src/contents/ui/PageStreamsEffects.qml:470
 #, fuzzy
 msgid "Add effect"
 msgstr "افزودن افکت"
 
-#: src/contents/ui/PageStreamsEffects.qml:434
+#: src/contents/ui/PageStreamsEffects.qml:484
 msgid "Close"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:438
+#: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Expand the list of effects pipeline"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:438
+#: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Reduce the list of effects pipeline"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:500
+#: src/contents/ui/PageStreamsEffects.qml:562
 #, fuzzy
 msgid "Output device"
 msgstr "دستگاه خروجی"
 
-#: src/contents/ui/PageStreamsEffects.qml:678
+#: src/contents/ui/PageStreamsEffects.qml:740
 #, fuzzy
 msgid "Excluded apps"
 msgstr "برنامه های مستثنی شده"
 
-#: src/contents/ui/PageStreamsEffects.qml:691
-#: src/contents/ui/PageStreamsEffects.qml:709
+#: src/contents/ui/PageStreamsEffects.qml:753
+#: src/contents/ui/PageStreamsEffects.qml:771
 #, fuzzy
 msgid "Input monitoring"
 msgstr "فعال‌سازی پایش ورودی"
 
-#: src/contents/ui/PageStreamsEffects.qml:718
+#: src/contents/ui/PageStreamsEffects.qml:780
 #, fuzzy
 msgid "Toggle input monitoring"
 msgstr "فعال‌سازی پایش ورودی"
 
-#: src/contents/ui/PageStreamsEffects.qml:738
+#: src/contents/ui/PageStreamsEffects.qml:800
 #, fuzzy
 msgid "Set input monitoring volume"
 msgstr "فعال‌سازی پایش ورودی"
 
-#: src/contents/ui/PageStreamsEffects.qml:757
+#: src/contents/ui/PageStreamsEffects.qml:819
 msgid "Monitoring volume"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:790
+#: src/contents/ui/PageStreamsEffects.qml:852
 msgid "Share audio"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:791
+#: src/contents/ui/PageStreamsEffects.qml:853
 msgid "Send the processed desktop audio to the virtual source"
 msgstr ""
 
@@ -4482,74 +4492,74 @@ msgstr ""
 msgid "Output Level Meter"
 msgstr "سطح سنج خروجی"
 
-#: src/presets_manager.cpp:797 src/presets_manager.cpp:804
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:840
+#: src/presets_manager.cpp:812 src/presets_manager.cpp:819
+#: src/presets_manager.cpp:829 src/presets_manager.cpp:836
+#: src/presets_manager.cpp:846 src/presets_manager.cpp:855
 #, fuzzy
 msgid "Preset not loaded correctly"
 msgstr "پیش‌تنظیم به‌درستی بارگذاری نشد"
 
-#: src/presets_manager.cpp:797
+#: src/presets_manager.cpp:812
 #, fuzzy
 msgid "Wrong format in excluded apps list"
 msgstr "فرمت نادرست در فهرست برنامه‌های مستثنی‌شده"
 
-#: src/presets_manager.cpp:805
+#: src/presets_manager.cpp:820
 #, fuzzy
 msgid "Generic error while loading excluded apps list"
 msgstr "خطای عمومی هنگام بارگذاری فهرست برنامه‌های مستثنی‌شده"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:829
 #, fuzzy
 msgid "Wrong format in effects list"
 msgstr "فرمت نادرست در فهرست جلوه ها"
 
-#: src/presets_manager.cpp:821
+#: src/presets_manager.cpp:836
 #, fuzzy
 msgid "Generic error while loading effects list"
 msgstr "خطای عمومی هنگام بارگذاری فهرست جلوه ها"
 
-#: src/presets_manager.cpp:832
+#: src/presets_manager.cpp:847
 #, fuzzy
 msgid "One or more parameters have a wrong format"
 msgstr "یک یا چند پارامتر فرمت نادرستی دارند"
 
-#: src/presets_manager.cpp:841
+#: src/presets_manager.cpp:856
 #, fuzzy
 msgid "Generic error while loading the effect"
 msgstr "خطای عمومی هنگام بارگذاری جلوه"
 
-#: src/pw_model_nodes.cpp:512
+#: src/pw_model_nodes.cpp:506
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Running"
 msgstr "در حال اجرا"
 
-#: src/pw_model_nodes.cpp:514
+#: src/pw_model_nodes.cpp:508
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Suspended"
 msgstr "معلق"
 
-#: src/pw_model_nodes.cpp:516
+#: src/pw_model_nodes.cpp:510
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Idle"
 msgstr "بیکار"
 
-#: src/pw_model_nodes.cpp:518
+#: src/pw_model_nodes.cpp:512
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Creating"
 msgstr "در حال ایجاد"
 
-#: src/pw_model_nodes.cpp:520
+#: src/pw_model_nodes.cpp:514
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Error"
 msgstr "خطا"
 
-#: src/pw_model_nodes.cpp:522
+#: src/pw_model_nodes.cpp:516
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Unknown"

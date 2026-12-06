@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-11-28 19:02+0000\n"
+"POT-Creation-Date: 2026-12-06 18:50+0000\n"
 "PO-Revision-Date: 2026-11-30 14:51+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin "
 "<aindriu80@users.noreply.hosted.weblate.org>\n"
@@ -17,8 +17,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 :(n>"
-"6 && n<11) ? 3 : 4;\n"
+"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 :"
+"(n>6 && n<11) ? 3 : 4;\n"
 "X-Generator: Weblate 2026.12.dev0\n"
 
 #: src/autostart.cpp:92
@@ -537,7 +537,7 @@ msgstr "Cuir le hIarratais Eisiata"
 #: src/contents/ui/BlocklistDialog.qml:116
 #: src/contents/ui/ConvolverImpulseDialog.qml:89
 #: src/contents/ui/MenuAddPlugins.qml:54
-#: src/contents/ui/PageStreamsEffects.qml:127
+#: src/contents/ui/PageStreamsEffects.qml:170
 #: src/contents/ui/PresetsAutoloadPage.qml:176
 #: src/contents/ui/PresetsCommunityPage.qml:104
 #: src/contents/ui/PresetsLocalPage.qml:193 src/contents/ui/RNNoise.qml:228
@@ -694,7 +694,7 @@ msgstr "Nasc"
 
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
-#: src/contents/ui/PageStreamsEffects.qml:491
+#: src/contents/ui/PageStreamsEffects.qml:553
 msgid "Input device"
 msgstr "Gléas ionchuir"
 
@@ -1194,7 +1194,7 @@ msgstr "Réamhshocruithe Trasbheathú"
 msgid "Default"
 msgstr "Réamhshocrú"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:665
+#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:727
 #: src/contents/ui/PreferencesSheet.qml:65 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Réamhshocruithe"
@@ -1456,11 +1456,16 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "Níl aon tuairisc socraithe"
 
-#: src/contents/ui/DelegatePluginsList.qml:119
+#: src/contents/ui/DelegatePluginsList.qml:123
 msgid "Toggle this effect"
 msgstr "Scoraigh an éifeacht seo"
 
-#: src/contents/ui/DelegatePluginsList.qml:127
+#: src/contents/ui/DelegatePluginsList.qml:131
+#, fuzzy
+msgid "Rename this effect"
+msgstr "Bain an éifeacht seo"
+
+#: src/contents/ui/DelegatePluginsList.qml:137
 msgid "Remove this effect"
 msgstr "Bain an éifeacht seo"
 
@@ -2527,12 +2532,12 @@ msgstr "Tá éifeachtaí fuaime cumasaithe."
 msgid "Audio effects are disabled."
 msgstr "Tá éifeachtaí fuaime díchumasaithe."
 
-#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:491
+#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:553
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Imreoirí"
 
-#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:500
+#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:562
 msgctxt "Devices recording audio"
 msgid "Recorders"
 msgstr "Taifeadáin"
@@ -2742,64 +2747,69 @@ msgstr "Gléas ionchuir slabhra taobh"
 msgid "Reaction"
 msgstr "Imoibriú"
 
-#: src/contents/ui/PageStreamsEffects.qml:128
+#: src/contents/ui/PageStreamsEffects.qml:55
+#, fuzzy
+msgid "Rename Effect"
+msgstr "Bain an éifeacht seo"
+
+#: src/contents/ui/PageStreamsEffects.qml:171
 msgid "No audio application available"
 msgstr "Níl aon fheidhmchlár fuaime ar fáil"
 
-#: src/contents/ui/PageStreamsEffects.qml:143
+#: src/contents/ui/PageStreamsEffects.qml:186
 msgid "No Effects"
 msgstr "Gan Éifeachtaí"
 
-#: src/contents/ui/PageStreamsEffects.qml:144
+#: src/contents/ui/PageStreamsEffects.qml:187
 msgid "Audio stream not modified"
 msgstr "Níor athraíodh an sruth fuaime"
 
-#: src/contents/ui/PageStreamsEffects.qml:420
+#: src/contents/ui/PageStreamsEffects.qml:470
 msgid "Add effect"
 msgstr "Cuir éifeacht leis"
 
-#: src/contents/ui/PageStreamsEffects.qml:434
+#: src/contents/ui/PageStreamsEffects.qml:484
 msgid "Close"
 msgstr "Dún"
 
-#: src/contents/ui/PageStreamsEffects.qml:438
+#: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Expand the list of effects pipeline"
 msgstr "Leathnaigh an liosta de phíblíne éifeachtaí"
 
-#: src/contents/ui/PageStreamsEffects.qml:438
+#: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Reduce the list of effects pipeline"
 msgstr "Laghdaigh an liosta éifeachtaí píblíne"
 
-#: src/contents/ui/PageStreamsEffects.qml:500
+#: src/contents/ui/PageStreamsEffects.qml:562
 msgid "Output device"
 msgstr "Gléas aschuir"
 
-#: src/contents/ui/PageStreamsEffects.qml:678
+#: src/contents/ui/PageStreamsEffects.qml:740
 msgid "Excluded apps"
 msgstr "Aipeanna eisiata"
 
-#: src/contents/ui/PageStreamsEffects.qml:691
-#: src/contents/ui/PageStreamsEffects.qml:709
+#: src/contents/ui/PageStreamsEffects.qml:753
+#: src/contents/ui/PageStreamsEffects.qml:771
 msgid "Input monitoring"
 msgstr "Monatóireacht ionchuir"
 
-#: src/contents/ui/PageStreamsEffects.qml:718
+#: src/contents/ui/PageStreamsEffects.qml:780
 msgid "Toggle input monitoring"
 msgstr "Scoránaigh monatóireacht ionchuir"
 
-#: src/contents/ui/PageStreamsEffects.qml:738
+#: src/contents/ui/PageStreamsEffects.qml:800
 msgid "Set input monitoring volume"
 msgstr "Socraigh airde fuaime na monatóireachta ionchuir"
 
-#: src/contents/ui/PageStreamsEffects.qml:757
+#: src/contents/ui/PageStreamsEffects.qml:819
 msgid "Monitoring volume"
 msgstr "Monatóireacht ar an méid"
 
-#: src/contents/ui/PageStreamsEffects.qml:790
+#: src/contents/ui/PageStreamsEffects.qml:852
 msgid "Share audio"
 msgstr "Comhroinn fuaim"
 
-#: src/contents/ui/PageStreamsEffects.qml:791
+#: src/contents/ui/PageStreamsEffects.qml:853
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "Seol an fhuaim deisce próiseáilte chuig an bhfoinse fhíorúil"
 
@@ -4120,62 +4130,62 @@ msgstr "(Cainteoirí)"
 msgid "Output Level Meter"
 msgstr "Méadar Leibhéal Aschurtha"
 
-#: src/presets_manager.cpp:797 src/presets_manager.cpp:804
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:840
+#: src/presets_manager.cpp:812 src/presets_manager.cpp:819
+#: src/presets_manager.cpp:829 src/presets_manager.cpp:836
+#: src/presets_manager.cpp:846 src/presets_manager.cpp:855
 msgid "Preset not loaded correctly"
 msgstr "Níor lódáileadh an réamhshocrú i gceart"
 
-#: src/presets_manager.cpp:797
+#: src/presets_manager.cpp:812
 msgid "Wrong format in excluded apps list"
 msgstr "Formáid mhícheart i liosta na n-aipeanna eisiata"
 
-#: src/presets_manager.cpp:805
+#: src/presets_manager.cpp:820
 msgid "Generic error while loading excluded apps list"
 msgstr "Earráid ghinearálta agus liosta na n-aipeanna eisiata á luchtú"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:829
 msgid "Wrong format in effects list"
 msgstr "Formáid mhícheart sa liosta éifeachtaí"
 
-#: src/presets_manager.cpp:821
+#: src/presets_manager.cpp:836
 msgid "Generic error while loading effects list"
 msgstr "Earráid ghinearálta agus liosta na n-éifeachtaí á luchtú"
 
-#: src/presets_manager.cpp:832
+#: src/presets_manager.cpp:847
 msgid "One or more parameters have a wrong format"
 msgstr "Tá formáid mhícheart ag paraiméadar amháin nó níos mó"
 
-#: src/presets_manager.cpp:841
+#: src/presets_manager.cpp:856
 msgid "Generic error while loading the effect"
 msgstr "Earráid ghinearálta agus an éifeacht á luchtú"
 
-#: src/pw_model_nodes.cpp:512
+#: src/pw_model_nodes.cpp:506
 msgctxt "Status of PipeWire stream"
 msgid "Running"
 msgstr "Ag rith"
 
-#: src/pw_model_nodes.cpp:514
+#: src/pw_model_nodes.cpp:508
 msgctxt "Status of PipeWire stream"
 msgid "Suspended"
 msgstr "Ar fionraí"
 
-#: src/pw_model_nodes.cpp:516
+#: src/pw_model_nodes.cpp:510
 msgctxt "Status of PipeWire stream"
 msgid "Idle"
 msgstr "Díomhaoin"
 
-#: src/pw_model_nodes.cpp:518
+#: src/pw_model_nodes.cpp:512
 msgctxt "Status of PipeWire stream"
 msgid "Creating"
 msgstr "Ag cruthú"
 
-#: src/pw_model_nodes.cpp:520
+#: src/pw_model_nodes.cpp:514
 msgctxt "Status of PipeWire stream"
 msgid "Error"
 msgstr "Earráid"
 
-#: src/pw_model_nodes.cpp:522
+#: src/pw_model_nodes.cpp:516
 msgctxt "Status of PipeWire stream"
 msgid "Unknown"
 msgstr "Neamhaithnid"
@@ -4781,10 +4791,6 @@ msgstr "Éifeachtaí fuaime simplí"
 
 #~ msgid "F1 Gain"
 #~ msgstr "F1 Gnóthachan"
-
-#, fuzzy
-#~ msgid "Remove This Effect"
-#~ msgstr "Bain an éifeacht seo"
 
 #~ msgid "APO Presets"
 #~ msgstr "Réamhshocruithe APO"
