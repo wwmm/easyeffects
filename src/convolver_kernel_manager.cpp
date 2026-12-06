@@ -621,7 +621,8 @@ auto ConvolverKernelManager::readSofaKernelFile(const std::string& file_path) ->
 
       float coords[3] = {static_cast<float>(settings->targetSofaAzimuth()),
                          static_cast<float>(settings->targetSofaElevation()),
-                         static_cast<float>(settings->targetSofaRadius())};
+                         static_cast<float>(settings->targetSofaRadius()),
+      };
 
       mysofa_s2c(coords);
 

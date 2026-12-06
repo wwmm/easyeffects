@@ -59,7 +59,8 @@ static auto stringToApoFilter(const std::string& s) -> ApoFilter {
                                                                             {"HS 6DB", ApoFilter::HS_6DB},
                                                                             {"HS 12DB", ApoFilter::HS_12DB},
                                                                             {"NO", ApoFilter::NO},
-                                                                            {"AP", ApoFilter::AP}};
+                                                                            {"AP", ApoFilter::AP},
+  };
 
   auto it = filterMap.find(s);
 

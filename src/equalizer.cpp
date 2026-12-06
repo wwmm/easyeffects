@@ -342,7 +342,8 @@ void Equalizer::sortBands() {
                                                 .q = channel->property(band_q[n].data()).value<double>(),
                                                 .width = channel->property(band_width[n].data()).value<double>(),
                                                 .solo = channel->property(band_solo[n].data()).value<bool>(),
-                                                .mute = channel->property(band_mute[n].data()).value<bool>()}));
+                                                .mute = channel->property(band_mute[n].data()).value<bool>(),
+                                            }));
     }
 
     for (int n = 0; const auto& p : sorted_bands) {

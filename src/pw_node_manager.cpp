@@ -54,6 +54,7 @@
 #include <pw_objects.hpp>
 #include <span>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 #include "db_manager.hpp"
@@ -165,17 +166,10 @@ auto NodeManager::registerNode(pw_registry* registry, uint32_t id, const char* t
     }
 
     if (std::strcmp(key_media_role, "DSP") == 0) {
-      if (const auto* key_media_category = spa_dict_lookup(props, PW_KEY_MEDIA_CATEGORY)) {
-        if (std::strcmp(key_media_category, "Filter") == 0) {
-          if (const auto* key_node_name = spa_dict_lookup(props, PW_KEY_NODE_NAME)) {
-            if (std::string node_name(key_node_name); node_name.size() > 3U) {
-              if (node_name.starts_with("ee_")) {
-                is_ee_filter = true;
-              }
-            }
-          }
-        }
-      }
+      const auto* category = spa_dict_lookup(props, PW_KEY_MEDIA_CATEGORY);
+      const auto* name = spa_dict_lookup(props, PW_KEY_NODE_NAME);
+      is_ee_filter = category && std::strcmp(category, "Filter") == 0 && name &&
+                     std::string_view(name).starts_with("ee_") && std::string_view(name).size() > 3U;
     }
   }
 
@@ -306,10 +300,9 @@ void NodeManager::onNodeInfo(void* object, const pw_node_info* info) {
   // Exclude blocklisted App id.
   // To be checked here because PW_KEY_APP_ID is not set in on_registry_global.
 
-  if (const auto* app_id = spa_dict_lookup(info->props, PW_KEY_APP_ID)) {
-    if (std::ranges::find(nm->blocklist_app_id, app_id) != nm->blocklist_app_id.end()) {
-      ignore_node = true;
-    }
+  if (const auto* app_id = spa_dict_lookup(info->props, PW_KEY_APP_ID);
+      app_id && std::ranges::find(nm->blocklist_app_id, app_id) != nm->blocklist_app_id.end()) {
+    ignore_node = true;
   }
 
   /**
@@ -318,10 +311,9 @@ void NodeManager::onNodeInfo(void* object, const pw_node_info* info) {
    * Useful to exclude OBS recording streams.
    */
 
-  if (const auto* is_capture_sink = spa_dict_lookup(info->props, PW_KEY_STREAM_CAPTURE_SINK)) {
-    if (std::strcmp(is_capture_sink, "true") == 0 && DbMain::excludeMonitorStreams()) {
-      ignore_node = true;
-    }
+  if (const auto* is_capture_sink = spa_dict_lookup(info->props, PW_KEY_STREAM_CAPTURE_SINK);
+      is_capture_sink && std::strcmp(is_capture_sink, "true") == 0 && DbMain::excludeMonitorStreams()) {
+    ignore_node = true;
   }
 
   if (nd->nd_info->media_class == tags::pipewire::media_class::input_stream) {
