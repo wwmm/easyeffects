@@ -162,6 +162,8 @@ class Lv2Wrapper {
 
   bool instance_active = false;
 
+  bool reopen_ui = false;
+
   std::mutex instance_mutex;
 
   NativeUi native_ui;
