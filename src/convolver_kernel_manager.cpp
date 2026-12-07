@@ -48,10 +48,8 @@ ConvolverKernelManager::ConvolverKernelManager(DbConvolver* settings, const Pipe
       pipeline_type(pipeline_type),
       app_data_dir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation).toStdString()),
       local_dir_irs(app_data_dir + "/irs") {
-  /**
-   * Flatpak specific path (.flatpak-info always present for apps running in
-   * the flatpak sandbox)
-   */
+  // Flatpak specific path (.flatpak-info always present for apps running in
+  // the flatpak sandbox)
   if (std::filesystem::is_regular_file(tags::app::flatpak_info_file)) {
     system_data_dir_irs.emplace_back("/app/extensions/Presets/irs");
   }
@@ -619,9 +617,10 @@ auto ConvolverKernelManager::readSofaKernelFile(const std::string& file_path) ->
       kernel_data.sofaMetadata.min_radius = lookup->radius_min;
       kernel_data.sofaMetadata.max_radius = lookup->radius_max;
 
-      float coords[3] = {static_cast<float>(settings->targetSofaAzimuth()),
-                         static_cast<float>(settings->targetSofaElevation()),
-                         static_cast<float>(settings->targetSofaRadius()),
+      float coords[3] = {
+          static_cast<float>(settings->targetSofaAzimuth()),
+          static_cast<float>(settings->targetSofaElevation()),
+          static_cast<float>(settings->targetSofaRadius()),
       };
 
       mysofa_s2c(coords);

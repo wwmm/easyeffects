@@ -351,8 +351,8 @@ void StreamOutputEffects::connect_filters() {
       }
     }
 
-    // Checking if we have to link the Echo Canceller probe to the output device.
-    // Here we can loop the plugins in normal order,
+    // Checking if we have to link the Echo Canceller probe to the output
+    // device. Here we can loop the plugins in normal order,
 
     for (const auto& name : list) {
       if (!plugins.contains(name) || plugins[name] == nullptr) {
@@ -395,9 +395,10 @@ void StreamOutputEffects::connect_filters() {
     }
   }
 
-  /*
-   * The correct thing to do would be to check if at least one pair of filters are actually linked. But filtersLinked
-   * is used only to enable or disable qml frame animation. So let's keep the approach simple.
+  /**
+   * The correct thing to do would be to check if at least one pair of filters
+   * are actually linked. But filtersLinked is used only to enable or disable
+   * QML frame animation. So let's keep the approach simple.
    */
 
   filtersLinked = true;

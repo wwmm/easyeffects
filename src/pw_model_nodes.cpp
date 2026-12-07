@@ -633,6 +633,11 @@ auto Nodes::app_is_blocklisted_by_media_name(const auto& blocklist,
       return false;
     }
 
+    /**
+     * Check if the string starts with the first part of the blocklist item.
+     * Then compare the media name against the second part of the blocklist
+     * item.
+     */
     const auto candidates = {name, app_id, process_binary};
     return std::ranges::any_of(candidates, [&](const auto& str) {
       return str.startsWith(blocklist_item.first(colon)) && blocklist_item.sliced(colon + 1) == media_name;

@@ -17,7 +17,7 @@
  * along with Easy Effects. If not, see <https://www.gnu.org/licenses/>.
  */
 
-//pragma explanation: https://doc.qt.io/qt-6/qtqml-documents-structure.html
+// pragma explanation: https://doc.qt.io/qt-6/qtqml-documents-structure.html
 pragma ComponentBehavior: Bound
 import QtCore
 import QtQuick

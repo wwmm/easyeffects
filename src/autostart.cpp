@@ -63,7 +63,8 @@ void on_request_background_called([[maybe_unused]] GObject* source,
       error_message = error->message;
 
       if (error->code == 19) {
-        // 19 seemingly corresponds to the "cancelled" error which actually means the permission is in a revoked state.
+        // 19 seemingly corresponds to the "cancelled" error which actually
+        // means the permission is in a revoked state.
 
         reason = "Background access has been denied";
 

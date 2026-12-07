@@ -24,8 +24,11 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.delegates as Delegates
 
-//The ItemDelegate must be inside an Item for Kirigami.ListItemDragHandle to work.
-//The item being dragged cannot be the direct child.
+/**
+ * The ItemDelegate must be inside an Item for Kirigami.ListItemDragHandle
+ * to work.
+ * The item being dragged cannot be the direct child.
+ */
 Item {
     id: delegateItem
 
@@ -80,10 +83,8 @@ Item {
             }
 
             function removedEffect() {
-                /**
-                 * If the selected item is removed we set the one before
-                 * it as the visible plugin.
-                 */
+                // If the selected item is removed we set the one before
+                // it as the visible plugin.
 
                 if (delegateItem.listModel.count > 1 && delegateItem.index > 0 && delegateItem.ListView.view.currentIndex === delegateItem.index) {
                     delegateItem.streamDB.visiblePlugin = delegateItem.listModel.get(delegateItem.index - 1).name;

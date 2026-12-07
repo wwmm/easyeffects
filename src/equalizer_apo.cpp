@@ -41,25 +41,14 @@ namespace apo {
 using namespace tags::equalizer;
 
 static auto stringToApoFilter(const std::string& s) -> ApoFilter {
-  static const std::unordered_map<std::string_view, ApoFilter> filterMap = {{"OFF", ApoFilter::OFF},
-                                                                            {"PK", ApoFilter::PK},
-                                                                            {"MODAL", ApoFilter::MODAL},
-                                                                            {"PEQ", ApoFilter::PEQ},
-                                                                            {"LP", ApoFilter::LP},
-                                                                            {"LPQ", ApoFilter::LPQ},
-                                                                            {"HP", ApoFilter::HP},
-                                                                            {"HPQ", ApoFilter::HPQ},
-                                                                            {"BP", ApoFilter::BP},
-                                                                            {"LS", ApoFilter::LS},
-                                                                            {"LSC", ApoFilter::LSC},
-                                                                            {"LS 6DB", ApoFilter::LS_6DB},
-                                                                            {"LS 12DB", ApoFilter::LS_12DB},
-                                                                            {"HS", ApoFilter::HS},
-                                                                            {"HSC", ApoFilter::HSC},
-                                                                            {"HS 6DB", ApoFilter::HS_6DB},
-                                                                            {"HS 12DB", ApoFilter::HS_12DB},
-                                                                            {"NO", ApoFilter::NO},
-                                                                            {"AP", ApoFilter::AP},
+  static const std::unordered_map<std::string_view, ApoFilter> filterMap = {
+      {"OFF", ApoFilter::OFF},         {"PK", ApoFilter::PK},           {"MODAL", ApoFilter::MODAL},
+      {"PEQ", ApoFilter::PEQ},         {"LP", ApoFilter::LP},           {"LPQ", ApoFilter::LPQ},
+      {"HP", ApoFilter::HP},           {"HPQ", ApoFilter::HPQ},         {"BP", ApoFilter::BP},
+      {"LS", ApoFilter::LS},           {"LSC", ApoFilter::LSC},         {"LS 6DB", ApoFilter::LS_6DB},
+      {"LS 12DB", ApoFilter::LS_12DB}, {"HS", ApoFilter::HS},           {"HSC", ApoFilter::HSC},
+      {"HS 6DB", ApoFilter::HS_6DB},   {"HS 12DB", ApoFilter::HS_12DB}, {"NO", ApoFilter::NO},
+      {"AP", ApoFilter::AP},
   };
 
   auto it = filterMap.find(s);
@@ -635,8 +624,11 @@ auto import_graphiceq_preset(DbEqualizer* settings,
           channel->setProperty(band_frequency[n].data(), bands[n].freq);
           channel->setProperty(band_type[n].data(), channel->bandTypeLabels().indexOf("Bell"));
         } else {
-          // If the frequency is not in the valid range, we assume the filter is
-          // unsupported or disabled, so reset to default frequency and set type Off.
+          /**
+           * If the frequency is not in the valid range, we assume the filter is
+           * unsupported or disabled, so reset to default frequency and set
+           * type Off.
+           */
           channel->resetProperty(band_frequency[n].data());
           channel->setProperty(band_type[n].data(), channel->bandTypeLabels().indexOf("Off"));
         }
@@ -702,7 +694,8 @@ auto export_apo_preset(DbEqualizer* settings,
     try {
       apo_band.type = EqualizerToApoFilter.at(current_band_type.toStdString());
     } catch (std::out_of_range const&) {
-      // LSP filters not supported in APO defaults to Peak/Bell (see ticket #3882)
+      // LSP filters not supported in APO defaults to Peak/Bell
+      // (see ticket #3882)
       apo_band.type = ApoFilter::PK;
     }
 

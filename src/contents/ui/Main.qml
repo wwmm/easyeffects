@@ -77,9 +77,11 @@ Kirigami.ApplicationWindow {
              */
 
             /**
-             * The idea was doing what is described above. But for some reason Qt sometimes shows a warning about
-             * visible conflicting with visibility. And in the worse cases the window may never be shown. It does not
-             * matter how many times we restart EE. So for now letś disable the visibility management.
+             * The idea was doing what is described above. But for some reason
+             * Qt sometimes shows a warning about visible conflicting with
+             * visibility. And in the worse cases the window may never be
+             * shown. It does not matter how many times we restart EE. So for
+             * now let's disable the visibility management.
              */
 
             // appWindow.visibility = DbMain.visibility;

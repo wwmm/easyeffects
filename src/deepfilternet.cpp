@@ -84,7 +84,8 @@ DeepFilterNet::DeepFilterNet(const std::string& tag,
   BIND_LADSPA_PORT_DB_EXPONENTIAL("Max DF processing threshold (dB)", maxDfProcessingThreshold,
                                   setMaxDfProcessingThreshold, DbDeepFilterNet::maxDfProcessingThresholdChanged, false);
 
-  // DPDFNet's attenuation port has the same 0-100 dB range as DeepFilterNet's, so the setting is shared
+  // DPDFNet's attenuation port has the same 0-100 dB range as DeepFilterNet's,
+  // so the setting is shared
   const auto set_dpdfnet_attenuation = [this] {
     if (dpdfnetInstalled) {
       dpdfnet_l->set_control_port_value_clamp("Attenuation Limit (dB)", settings->attenuationLimit());
@@ -121,8 +122,9 @@ void DeepFilterNet::reset() {
 }
 
 void DeepFilterNet::clear_data() {
-  /*
-   * For some reason this plugin does not seem to destroy its threads properly. So recreating it often is a problem.
+  /**
+   * For some reason this plugin does not seem to destroy its threads properly.
+   * So recreating it often is a problem.
    * See https://github.com/wwmm/easyeffects/issues/4652#issuecomment-4657311365
    */
 

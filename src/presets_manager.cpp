@@ -739,7 +739,8 @@ void Manager::autoload(const PipelineType& pipeline_type, const QString& device_
 void Manager::set_last_preset_keys(const PipelineType& pipeline_type,
                                    const QString& preset_name,
                                    const QString& package_name) {
-  // In order to avoid race conditions, the community package key should be set before the preset name.
+  // In order to avoid race conditions, the community package key should be
+  // set before the preset name.
 
   if (package_name.isEmpty()) {
     switch (pipeline_type) {

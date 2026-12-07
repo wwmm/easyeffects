@@ -223,8 +223,11 @@ void ListModel::emit_data_changed(const std::filesystem::path& path) {
 }
 
 void ListModel::update(const QList<std::filesystem::path>& paths) {
-  // Incremental row operations only. Wrapping them in beginResetModel()/endResetModel()
-  // is not allowed (no other change signals may be emitted during a reset).
+  /**
+   * Incremental row operations only. Wrapping them in
+   * beginResetModel()/endResetModel() is not allowed (no other change
+   * signals may be emitted during a reset).
+   */
   const auto current_list = listPaths;
 
   for (const auto& v : current_list) {

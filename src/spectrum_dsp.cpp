@@ -173,7 +173,8 @@ auto Analyzer::configure(size_t fft_size, size_t zero_padding, WindowType window
 
   resolution_bandwidth = sample_rate * sum_of_squares / (sum * sum);
 
-  // Parseval with window energy correction: the bin powers add up to the mean square of the signal.
+  // Parseval with window energy correction: the bin powers add up to the
+  // mean square of the signal.
   power_scale = 1.0 / (static_cast<double>(transform_size) * sum_of_squares);
 
   raw_power.assign(bins, 0.0);
