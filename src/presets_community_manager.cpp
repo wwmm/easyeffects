@@ -292,7 +292,8 @@ bool CommunityManager::import_from_community_package(const PipelineType& pipelin
     return false;
   }
 
-  // Now we know that the preset is OK to be copied, but we first check for addons.
+  // Now we know that the preset is OK to be copied, but we first check
+  // for addons.
   if (!import_addons_from_community_package(pipeline_type, p, package.toStdString())) {
     util::warning(
         std::format("Can't import addons for the community preset: {}; Import stage aborted, please reload the "

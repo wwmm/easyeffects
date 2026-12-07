@@ -98,9 +98,7 @@ Item {
     }
 
     Component.onDestruction: {
-        /*
-         * Workaround for what seems to be a QtGraphs 6.12 beta1 bug.
-         */
+        // Workaround for what seems to be a QtGraphs 6.12 beta1 bug.
 
         chart.removeSeries(barSeries);
         chart.removeSeries(splineSeries);
@@ -311,9 +309,10 @@ Item {
         borderColors: [DbGraph.borderColors]
 
         Connections {
-            /*
-             * For some strange reason qt graphs properties are not updated when the corresponding database property
-             * changes. Probably a qt graph bug where the binding is broken internally.
+            /**
+             * For some strange reason qt graphs properties are not updated
+             * when the corresponding database property changes. Probably a
+             * Qt graph bug where the binding is broken internally.
              */
 
             target: DbGraph

@@ -46,7 +46,8 @@ class Modules : public QAbstractListModel {
   explicit Modules(QObject* parent = nullptr);
 
   /**
-   * Deleting the default constructor because we want Qt to call our custom create method.
+   * Deleting the default constructor because we want Qt to call our custom
+   * create method.
    * If this is not done qml will create its own class instance.
    */
   Modules() = delete;
@@ -69,7 +70,8 @@ class Modules : public QAbstractListModel {
 
     Q_ASSERT(qmlEngine->thread() == singletonInstance->thread());
 
-    // Explicitly specify C++ ownership so that the engine doesn't delete the instance.
+    // Explicitly specify C++ ownership so that the engine doesn't delete
+    // the instance.
 
     QJSEngine::setObjectOwnership(singletonInstance, QJSEngine::CppOwnership);
 

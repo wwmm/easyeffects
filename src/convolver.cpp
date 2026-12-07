@@ -211,8 +211,9 @@ Convolver::Convolver(const std::string& tag, pw::Manager* pipe_manager, Pipeline
         }
 
         /**
-         * Setting valid rate instead of zero allows the convolver ui to properly show the impulse response file
-         * parameters even if nothing is playing audio.
+         * Setting valid rate instead of zero allows the convolver ui to
+         * properly show the impulse response file parameters even if
+         * nothing is playing audio.
          */
 
         uint r = 0;

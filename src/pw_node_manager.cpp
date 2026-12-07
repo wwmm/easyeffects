@@ -131,9 +131,7 @@ void NodeManager::setMonitorChannelVolumes(uint64_t serial, bool state) {
   if (auto* proxy = model_nodes.get_proxy_by_serial(serial); proxy != nullptr) {
     std::array<char, 1024U> buffer{};
 
-    /*
-     * POD code written by AI. Fuck this damn pod API. I hate it...
-     */
+    // POD code written by AI. Fuck this damn pod API. I hate it...
 
     auto builder = SPA_POD_BUILDER_INIT(buffer.data(), sizeof(buffer));  // NOLINT
 
@@ -562,9 +560,7 @@ void NodeManager::onNodeInfo(void* object, const pw_node_info* info) {
     nd->nd_info->is_blocklisted =
         blocklisted_media_name ? true : nm->model_nodes.get_node_by_id(nd->nd_info->id).is_blocklisted;
 
-    /*
-     * This information is updated elsewhere through the device object event
-     */
+    // This information is updated elsewhere through the device object event
     nd->nd_info->device_route_name = nm->model_nodes.get_node_by_id(nd->nd_info->id).device_route_name;
     nd->nd_info->device_route_description = nm->model_nodes.get_node_by_id(nd->nd_info->id).device_route_description;
 

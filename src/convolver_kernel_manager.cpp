@@ -48,10 +48,8 @@ ConvolverKernelManager::ConvolverKernelManager(DbConvolver* settings, const Pipe
       pipeline_type(pipeline_type),
       app_data_dir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation).toStdString()),
       local_dir_irs(app_data_dir + "/irs") {
-  /**
-   * Flatpak specific path (.flatpak-info always present for apps running in
-   * the flatpak sandbox)
-   */
+  // Flatpak specific path (.flatpak-info always present for apps running in
+  // the flatpak sandbox)
   if (std::filesystem::is_regular_file(tags::app::flatpak_info_file)) {
     system_data_dir_irs.emplace_back("/app/extensions/Presets/irs");
   }

@@ -624,8 +624,11 @@ auto import_graphiceq_preset(DbEqualizer* settings,
           channel->setProperty(band_frequency[n].data(), bands[n].freq);
           channel->setProperty(band_type[n].data(), channel->bandTypeLabels().indexOf("Bell"));
         } else {
-          // If the frequency is not in the valid range, we assume the filter is
-          // unsupported or disabled, so reset to default frequency and set type Off.
+          /**
+           * If the frequency is not in the valid range, we assume the filter is
+           * unsupported or disabled, so reset to default frequency and set
+           * type Off.
+           */
           channel->resetProperty(band_frequency[n].data());
           channel->setProperty(band_type[n].data(), channel->bandTypeLabels().indexOf("Off"));
         }
@@ -691,7 +694,8 @@ auto export_apo_preset(DbEqualizer* settings,
     try {
       apo_band.type = EqualizerToApoFilter.at(current_band_type.toStdString());
     } catch (std::out_of_range const&) {
-      // LSP filters not supported in APO defaults to Peak/Bell (see ticket #3882)
+      // LSP filters not supported in APO defaults to Peak/Bell
+      // (see ticket #3882)
       apo_band.type = ApoFilter::PK;
     }
 

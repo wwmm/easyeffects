@@ -210,11 +210,11 @@ void Spectrum::process(std::span<float>& left_in,
   }
 
   /**
-   * OK, we have the latest_samples_mono array that contains capture_size samples. We
-   * want to export it to the GUI thread. We don't wakeup the GUI thread from
-   * realtime, we only want to update the buffer and let the GUI thread follow
-   * its scheduling and have access to our new buffer. We accept losing old
-   * data.
+   * OK, we have the latest_samples_mono array that contains capture_size
+   * samples. We want to export it to the GUI thread. We don't wakeup the GUI
+   * thread from realtime, we only want to update the buffer and let the GUI
+   * thread follow its scheduling and have access to our new buffer. We accept
+   * losing old data.
    *
    * For that, we want to synchronise both threads. Realtime shouldn't have to
    * wait (ie loop or syscall). It is fine if GUI waits a little.
