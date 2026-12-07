@@ -27,6 +27,7 @@
 #include <format>
 #include <mutex>
 #include <span>
+#include <thread>
 #include <utility>
 #include <thread>
 #include "convolver_kernel_manager.hpp"

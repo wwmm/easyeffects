@@ -619,9 +619,10 @@ auto ConvolverKernelManager::readSofaKernelFile(const std::string& file_path) ->
       kernel_data.sofaMetadata.min_radius = lookup->radius_min;
       kernel_data.sofaMetadata.max_radius = lookup->radius_max;
 
-      float coords[3] = {static_cast<float>(settings->targetSofaAzimuth()),
-                         static_cast<float>(settings->targetSofaElevation()),
-                         static_cast<float>(settings->targetSofaRadius()),
+      float coords[3] = {
+          static_cast<float>(settings->targetSofaAzimuth()),
+          static_cast<float>(settings->targetSofaElevation()),
+          static_cast<float>(settings->targetSofaRadius()),
       };
 
       mysofa_s2c(coords);
