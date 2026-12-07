@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-06 18:50+0000\n"
-"PO-Revision-Date: 2026-11-29 08:55+0000\n"
+"PO-Revision-Date: 2026-12-07 10:51+0000\n"
 "Last-Translator: Bundy01 <bundy01@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/easyeffects/main/"
 "fr/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: src/autostart.cpp:92
 msgid ""
@@ -1460,9 +1460,8 @@ msgid "Toggle this effect"
 msgstr "Basculer cet effet"
 
 #: src/contents/ui/DelegatePluginsList.qml:131
-#, fuzzy
 msgid "Rename this effect"
-msgstr "Supprimer cet effet"
+msgstr "Renommer cet effet"
 
 #: src/contents/ui/DelegatePluginsList.qml:137
 msgid "Remove this effect"
@@ -2745,9 +2744,8 @@ msgid "Reaction"
 msgstr "Réaction"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
-#, fuzzy
 msgid "Rename Effect"
-msgstr "Supprimer Cet Effet"
+msgstr "Renommer l'Effet"
 
 #: src/contents/ui/PageStreamsEffects.qml:171
 msgid "No audio application available"

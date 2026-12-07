@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-06 18:50+0000\n"
-"PO-Revision-Date: 2026-11-30 14:51+0000\n"
+"PO-Revision-Date: 2026-12-07 10:51+0000\n"
 "Last-Translator: Gerald Chen <ramdomptm@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/easyeffects/main/zh_Hans/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: src/autostart.cpp:92
 msgid ""
@@ -1445,9 +1445,8 @@ msgid "Toggle this effect"
 msgstr "切换此音效"
 
 #: src/contents/ui/DelegatePluginsList.qml:131
-#, fuzzy
 msgid "Rename this effect"
-msgstr "移除此音效"
+msgstr "重命名此音效"
 
 #: src/contents/ui/DelegatePluginsList.qml:137
 msgid "Remove this effect"
@@ -2693,9 +2692,8 @@ msgid "Reaction"
 msgstr "响应"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
-#, fuzzy
 msgid "Rename Effect"
-msgstr "重命名预设"
+msgstr "重命名音效"
 
 #: src/contents/ui/PageStreamsEffects.qml:171
 msgid "No audio application available"
