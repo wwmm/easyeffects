@@ -5,6 +5,7 @@ Date: UNRELEASED_DATE
 Description: 
 - Features∶
 - Effects in the input/output pipeline list can be renamed using custom labels.
+- Effects native windows can be shown even when players are not reproducing or the microphone is not recording audio.
 - Exposed level meters for LSP Loudness effect.
 - Vertical level meters in various effects UI are now showing the measurement unit.
 
