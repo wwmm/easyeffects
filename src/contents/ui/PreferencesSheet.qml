@@ -19,7 +19,9 @@
 
 pragma ComponentBehavior: Bound
 import QtGraphs
-import QtQml // Despite of what Qt extension says this import is needed. We crash without it
+// Despite of what Qt extension says, QtQml import is needed. We crash
+// without it.
+import QtQml
 import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts

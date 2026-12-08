@@ -209,8 +209,11 @@ Item {
         if (areaSeries.visible === true) {
             areaLineSeries.replace(processedData);
 
-            // For some reason letting QtGraphs use a baseline over the x axis causes graphical artifacts
-            // Reuse baseline array, only regenerate when size or log mode changes
+            /**
+             * For some reason letting QtGraphs use a baseline over the x axis
+             * causes graphical artifacts. Reuse baseline array, only
+             * regenerate when size or log mode changes.
+             */
 
             if (!widgetRoot.baselineCache || widgetRoot.baselineCache.length !== processedData.length || widgetRoot.baselineLogMode !== widgetRoot.logarithmicVerticalAxis) {
                 let baseline = [];

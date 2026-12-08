@@ -242,7 +242,8 @@ void ListModel::update(const QList<std::filesystem::path>& paths) {
     }
   }
 
-  // Re-read rows which survived the refresh in case they were modified externally.
+  // Re-read rows which survived the refresh in case they were modified
+  // externally.
   if (!listPaths.empty()) {
     Q_EMIT dataChanged(index(0), index(listPaths.size() - 1));
   }

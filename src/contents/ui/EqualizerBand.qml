@@ -77,7 +77,8 @@ Controls.ItemDelegate {
         Controls.Label {
             Layout.alignment: Qt.AlignHCenter
             text: "Q " + Common.toLocaleLabel(delegate.bandDB[`band${delegate.index}Q`], 2, "")
-            enabled: delegate.bandDB[delegate.bandTypeName] !== 0 // disable when filter is Off
+            // disable when filter is Off
+            enabled: delegate.bandDB[delegate.bandTypeName] !== 0
         }
 
         Controls.Slider {

@@ -290,7 +290,8 @@ auto Spectrum::compute_band_levels(std::span<const double> band_edges, std::span
   int curr_control = db_control.load();
 
   if ((curr_control & static_cast<int>(DB_BIT::NEWDATA)) != 0) {
-    // CAS loop to toggle the buffer used and remove NEWDATA flag, waiting for !BUSY.
+    // CAS loop to toggle the buffer used and remove NEWDATA flag, waiting
+    // for !BUSY.
     int next_control = 0;
     do {
       curr_control &= ~static_cast<int>(DB_BIT::BUSY);

@@ -182,7 +182,8 @@ void StreamOutputEffects::update_pipeline() {
       }
     } else {
       if (DbMain::outputInactivityTimerEnable()) {
-        // if the timer is enabled, wait for the timeout, then unlink plugin pipeline
+        // if the timer is enabled, wait for the timeout, then unlink plugin
+        // pipeline
 
         QTimer::singleShot(DbMain::outputInactivityTimeout() * 1000, this, [this] {
           if (!apps_want_to_play() && !list_proxies.empty()) {

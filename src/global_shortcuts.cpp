@@ -128,7 +128,9 @@ void GlobalShortcuts::process_activated_signal([[maybe_unused]] const QDBusObjec
 }
 
 void GlobalShortcuts::bind_shortcuts() {
-  // For security reasons, it's better to show the session handle only in development/debug mode.
+  // For security reasons, it's better to show the session handle only
+  // in development/debug mode.
+
   // util::info("Session handle object response:" + session_obj_path.path().toStdString());
 
   // a(sa{sv})

@@ -41,7 +41,8 @@ Kirigami.ScrollablePage {
 
     function applyCurrentScale() {
         const baseIndex = naturalNoteIndex[scaleRoot.currentIndex];
-        const accidental = scaleAccidental.currentIndex; // 0=natural, 1=sharp, 2=flat
+        // accidental: 0=natural; 1=sharp; 2=flat.
+        const accidental = scaleAccidental.currentIndex;
         const offset = accidental === 1 ? 1 : (accidental === 2 ? -1 : 0);
         const rootIndex = (baseIndex + offset + 12) % 12;
         const pattern = scaleType.currentIndex === 0 ? majorPattern : minorPattern;

@@ -253,10 +253,12 @@ ColumnLayout {
                             text: i18n("Rename") // qmllint disable
                             icon.name: "dialog-ok"
                             onTriggered: {
-                                // remove the final preset extension if specified
+                                // remove the final preset extension if
+                                // specified
                                 const newName = newNameTextField.text.replace(Validators.removeExtRegex, "");
 
-                                // trim to exclude names containing only multiple spaces
+                                // trim to exclude names containing only
+                                // multiple spaces
                                 if (newName.trim().length !== 0) {
                                     if (PresetsManager.renameLocalPresetFile(columnLayout.pipeline, listItemDelegate.name, newName) === true) {
                                         appWindow.showStatus(i18n("Renamed the %1 local preset to %2", `<strong>${listItemDelegate.name}</strong>`, `<strong>${newName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable

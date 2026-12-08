@@ -352,7 +352,8 @@ void Lv2Wrapper::destroy_instance() {
     return;
   }
 
-  // The native window uses the instance. It is closed now and opened again by create_instance.
+  // The native window uses the instance. It is closed now and opened again
+  // by create_instance.
   if (native_ui.has_ui()) {
     native_ui.close();
 
