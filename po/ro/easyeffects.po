@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-06 18:50+0000\n"
-"PO-Revision-Date: 2026-11-29 08:55+0000\n"
+"PO-Revision-Date: 2026-12-08 02:51+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remus-"
 "gabriel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/easyeffects/"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: src/autostart.cpp:92
 msgid ""
@@ -1465,9 +1465,8 @@ msgid "Toggle this effect"
 msgstr "Activează acest efect"
 
 #: src/contents/ui/DelegatePluginsList.qml:131
-#, fuzzy
 msgid "Rename this effect"
-msgstr "Elimină acest efect"
+msgstr "Redenumește acest efect"
 
 #: src/contents/ui/DelegatePluginsList.qml:137
 msgid "Remove this effect"
@@ -2754,9 +2753,8 @@ msgid "Reaction"
 msgstr "Reacție"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
-#, fuzzy
 msgid "Rename Effect"
-msgstr "Elimină acest efect"
+msgstr "Redenumește efectul"
 
 #: src/contents/ui/PageStreamsEffects.qml:171
 msgid "No audio application available"
