@@ -256,11 +256,11 @@ void NativeUi::load() {
 }
 
 void NativeUi::notify() {
+  std::scoped_lock<std::mutex> lk(ui_mutex);
+
   if (!ui_descriptor || !ui_handle || !ui_descriptor->port_event || !wrapper->has_instance()) {
     return;
   }
-
-  std::scoped_lock<std::mutex> lk(ui_mutex);
 
   for (const auto& p : wrapper->ports) {
     if (p.type == PortType::TYPE_CONTROL && !p.is_input) {
@@ -270,11 +270,11 @@ void NativeUi::notify() {
 }
 
 void NativeUi::update() {
+  std::scoped_lock<std::mutex> lk(ui_mutex);
+
   if (!idle_iface || !ui_handle || !wrapper->has_instance()) {
     return;
   }
-
-  std::scoped_lock<std::mutex> lk(ui_mutex);
 
   idle_iface->idle(ui_handle);
 }
@@ -301,6 +301,8 @@ void NativeUi::close() {
 }
 
 void NativeUi::port_event(uint port_index, float value) {
+  std::scoped_lock<std::mutex> lk(ui_mutex);
+
   if (!ui_descriptor || !ui_handle) {
     return;
   }

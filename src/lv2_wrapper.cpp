@@ -330,6 +330,12 @@ auto Lv2Wrapper::create_instance(const uint& rate) -> bool {
   lilv_instance_activate(instance);
   instance_active = true;
 
+  if (reopen_ui) {
+    reopen_ui = false;
+
+    native_ui.load();
+  }
+
   return true;
 }
 
@@ -344,6 +350,13 @@ void Lv2Wrapper::destroy_instance() {
     instance_active = false;
 
     return;
+  }
+
+  // The native window uses the instance. It is closed now and opened again by create_instance.
+  if (native_ui.has_ui()) {
+    native_ui.close();
+
+    reopen_ui = true;
   }
 
   if (instance_active) {
@@ -571,6 +584,8 @@ bool Lv2Wrapper::has_ui() {
   return native_ui.has_ui();
 }
 void Lv2Wrapper::close_ui() {
+  reopen_ui = false;
+
   native_ui.close();
 }
 void Lv2Wrapper::ui_port_event(const uint& port_index, const float& value) {
