@@ -289,7 +289,8 @@ void RNNoise::process([[maybe_unused]] std::span<float>& left_in,
                       [[maybe_unused]] std::span<float>& probe_right) {}
 
 auto RNNoise::search_model_path(const std::string& name) -> std::string {
-  // Given the model name without extension, search the full path on the filesystem.
+  // Given the model name without extension, search the full path on
+  // the filesystem.
   const auto model_filename = name + rnnn_ext;
 
   const auto community_package = (pipeline_type == PipelineType::input) ? DbMain::lastLoadedInputCommunityPackage()

@@ -676,7 +676,8 @@ Kirigami.Page {
                 onTriggered: {
                     headerFrameAnimation.timeDiff += headerFrameAnimation.frameTime;
 
-                    // Rounding to the nearest frame keeps a cap equal to the refresh rate from skipping frames
+                    // Rounding to the nearest frame keeps a cap equal to the
+                    // refresh rate from skipping frames
                     if (headerFrameAnimation.timeDiff < invFps - 0.5 * headerFrameAnimation.frameTime) {
                         return;
                     }
@@ -904,9 +905,12 @@ Kirigami.Page {
                     Kirigami.Action {
                         id: actionLevelSaturation
 
-                        // Reserve the space for the warning icon.
-                        // This is to stop the rest of the action bar on the right side from moving
-                        // crazy when the icon enables or disables.
+                        /**
+                         * Reserve the space for the warning icon.
+                         * This is to stop the rest of the action bar on the
+                         * right side from moving crazy when the icon enables
+                         * or disables.
+                         */
                         property bool active: false
 
                         displayComponent: Controls.ToolButton {

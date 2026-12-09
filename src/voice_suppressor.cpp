@@ -211,7 +211,8 @@ void VoiceSuppressor::process(std::span<float>& left_in,
       fft_mag_L[k] = std::hypot(Lr, Li);
       fft_mag_R[k] = std::hypot(Rr, Ri);
 
-      // Inner product between the left channel and the complexity conjugated of the right channel
+      // Inner product between the left channel and the complexity conjugated
+      // of the right channel
 
       fft_cross_real[k] = (Lr * Rr) + (Li * Ri);
       fft_cross_img[k] = (Li * Rr) - (Lr * Ri);
@@ -436,7 +437,8 @@ auto VoiceSuppressor::calc_instantaneous_frequency(const int& k) -> double {
   previous_wrapped[k] = wrapped;
   previous_unwrapped[k] = unwrapped;
 
-  // Instantaneous frequency. This is the frequency at which the channel phase is changing
+  // Instantaneous frequency. This is the frequency at which the channel phase
+  // is changing
 
   return dphi / (2.0 * std::numbers::pi_v<double> * block_time);
 }

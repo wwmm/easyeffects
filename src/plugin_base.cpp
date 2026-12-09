@@ -618,10 +618,11 @@ auto PluginBase::get_latency_seconds() -> float {
 void PluginBase::showNativeUi() {
   if (lv2_wrapper != nullptr && lv2_wrapper->found_plugin && !lv2_wrapper->has_instance()) {
     /**
-     * The LV2 instance is only created once audio goes through the filter and PipeWire tells us the
-     * sampling rate. When the pipeline is idle we use PipeWire's default rate and quantum so that the
-     * native window can be shown. If the audio arrives with a different rate setup() is called again
-     * and the instance is recreated.
+     * The LV2 instance is only created once audio goes through the filter
+     * and PipeWire tells us the sampling rate. When the pipeline is idle we
+     * use PipeWire's default rate and quantum so that the
+     * native window can be shown. If the audio arrives with a different rate
+     * setup() is called again and the instance is recreated.
      */
 
     if (rate == 0U) {
@@ -639,8 +640,8 @@ void PluginBase::showNativeUi() {
 
   native_ui_timer->start();
 
-  // using invokeMethod to force this code to run in the base class worker thread and
-  // avoid load in QML or main thread.
+  // using invokeMethod to force this code to run in the base class
+  // worker thread and avoid load in QML or main thread.
 
   // NOLINTBEGIN(clang-analyzer-cplusplus.NewDeleteLeaks)
   QMetaObject::invokeMethod(

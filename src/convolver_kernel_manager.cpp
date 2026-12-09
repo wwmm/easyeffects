@@ -170,7 +170,8 @@ auto ConvolverKernelManager::combineKernels(const std::string& kernel1_name,
 }
 
 auto ConvolverKernelManager::searchKernelPath(const std::string& name) -> std::string {
-  // Given the irs name without extension, search the full path on the filesystem.
+  // Given the irs name without extension, search the full path on
+  // the filesystem.
 
   const std::vector<std::string> extensions = {irs_ext, sofa_ext};
 

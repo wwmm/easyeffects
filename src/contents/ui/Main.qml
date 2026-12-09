@@ -510,7 +510,8 @@ Kirigami.ApplicationWindow {
         }
     }
 
-    // Overlay instead of footer: resizing the window layout while toolbars are being set up crashes Qt.
+    // Overlay instead of footer: resizing the window layout while toolbars
+    // are being set up crashes Qt.
     Kirigami.InlineMessage {
         id: statusMessage
 
