@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-06 18:50+0000\n"
-"PO-Revision-Date: 2026-11-03 06:51+0000\n"
+"PO-Revision-Date: 2026-12-13 02:51+0000\n"
 "Last-Translator: Andrei Stepanov <adem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/easyeffects/main/"
 "ru/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: src/autostart.cpp:92
 msgid ""
@@ -631,9 +631,8 @@ msgid "Knee"
 msgstr "Излом"
 
 #: src/contents/ui/Compressor.qml:169 src/contents/ui/Expander.qml:129
-#, fuzzy
 msgid "Time and Threshold"
-msgstr "Полоса 1 порог"
+msgstr "Время и порог"
 
 #: src/contents/ui/Compressor.qml:179 src/contents/ui/Expander.qml:139
 #: src/contents/ui/Gate.qml:83 src/contents/ui/Gate.qml:898
@@ -658,7 +657,7 @@ msgstr "Восстановление"
 #: src/contents/ui/MultibandGate.qml:230
 msgctxt "Compressor control"
 msgid "Hold"
-msgstr ""
+msgstr "Удержание"
 
 # #, fuzzy
 #: src/contents/ui/Compressor.qml:267 src/contents/ui/Compressor.qml:365
@@ -899,9 +898,8 @@ msgstr "Обработанный"
 #: src/contents/ui/Compressor.qml:542 src/contents/ui/Expander.qml:502
 #: src/contents/ui/Gate.qml:516 src/contents/ui/MultibandCompressor.qml:682
 #: src/contents/ui/MultibandGate.qml:657
-#, fuzzy
 msgid "Dry/Wet balance"
-msgstr "Боковой баланс"
+msgstr "Баланс «сухой/обработанный»"
 
 #: src/contents/ui/Compressor.qml:560 src/contents/ui/Deesser.qml:135
 #: src/contents/ui/Expander.qml:520 src/contents/ui/Gate.qml:534
@@ -1480,20 +1478,18 @@ msgid "Toggle this effect"
 msgstr "Включить/отключить этот эффект"
 
 #: src/contents/ui/DelegatePluginsList.qml:131
-#, fuzzy
 msgid "Rename this effect"
-msgstr "Убрать этот эффект"
+msgstr "Переименовать этот эффект"
 
 #: src/contents/ui/DelegatePluginsList.qml:137
 msgid "Remove this effect"
 msgstr "Убрать этот эффект"
 
 #: src/contents/ui/DelegateStreamsList.qml:95
-#, fuzzy
 msgid "channel"
 msgid_plural "channels"
-msgstr[0] "кан."
-msgstr[1] "кан."
+msgstr[0] "канал"
+msgstr[1] "канала"
 
 #: src/contents/ui/DelegateStreamsList.qml:106
 #: src/contents/ui/EchoCanceller.qml:64 src/contents/ui/EchoCanceller.qml:97
@@ -1657,45 +1653,39 @@ msgstr "БИХ (IIR)"
 
 #: src/contents/ui/Equalizer.qml:148 src/contents/ui/Filter.qml:97
 #: src/contents/ui/MidSideEqualizer.qml:142
-#, fuzzy
 msgctxt "Filter mode"
 msgid "Linear phase (FIR)"
-msgstr "Линейная фаза"
+msgstr "Линейная фаза (КИХ)"
 
 #: src/contents/ui/Equalizer.qml:148 src/contents/ui/Filter.qml:97
 #: src/contents/ui/MidSideEqualizer.qml:142
-#, fuzzy
 msgctxt "Filter mode"
 msgid "Linear phase (FFT)"
-msgstr "Линейная фаза"
+msgstr "Линейная фаза (БПФ)"
 
 #: src/contents/ui/Equalizer.qml:148 src/contents/ui/Filter.qml:97
 #: src/contents/ui/MidSideEqualizer.qml:142
-#, fuzzy
 msgctxt "Filter mode"
 msgid "Linear phase (SPM)"
-msgstr "Линейная фаза"
+msgstr "Линейная фаза (SPM)"
 
 #: src/contents/ui/Equalizer.qml:148 src/contents/ui/Filter.qml:97
 #: src/contents/ui/MidSideEqualizer.qml:142
-#, fuzzy
 msgctxt "Filter mode"
 msgid "Minimum phase (FIR)"
-msgstr "Минимальный диапазон"
+msgstr "Минимальная фаза (КИХ)"
 
 #: src/contents/ui/Equalizer.qml:148 src/contents/ui/Filter.qml:97
 #: src/contents/ui/MidSideEqualizer.qml:142
-#, fuzzy
 msgctxt "Filter mode"
 msgid "Minimum phase (FFT)"
-msgstr "Минимальный диапазон"
+msgstr "Минимальная фаза (БПФ)"
 
 #: src/contents/ui/Equalizer.qml:148 src/contents/ui/Filter.qml:97
 #: src/contents/ui/MidSideEqualizer.qml:142
-#, fuzzy
 msgctxt "Filter mode"
 msgid "Minimum phase (SPM)"
-msgstr "Минимальный диапазон"
+msgstr "Минимальная фаза (SPM)"
 
 #: src/contents/ui/Equalizer.qml:158 src/contents/ui/Filter.qml:107
 #: src/contents/ui/MidSideEqualizer.qml:152
@@ -1783,10 +1773,9 @@ msgstr "Экспорт APO"
 #: src/contents/ui/MultibandCompressor.qml:708
 #: src/contents/ui/MultibandCompressor.qml:973
 #: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:948
-#, fuzzy
 msgctxt "Number of the band"
 msgid "Band %1"
-msgstr "Полоса 1"
+msgstr "Полоса %1"
 
 #: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
 msgctxt "Filter type"
@@ -2534,10 +2523,9 @@ msgid "Clipping"
 msgstr "Клиппинг"
 
 #: src/contents/ui/Loudness.qml:293
-#, fuzzy
 msgctxt "Loudness control"
 msgid "Compensate"
-msgstr "Компенсирующая задержка (мс)"
+msgstr "Компенсация"
 
 #: src/contents/ui/Main.qml:305
 msgid "Reset Settings?"
@@ -2736,7 +2724,7 @@ msgstr "Линейная фаза"
 #: src/contents/ui/MultibandGate.qml:571
 msgctxt "Filter parameter"
 msgid "Crossover slope"
-msgstr ""
+msgstr "Крутизна разделения"
 
 # #, fuzzy
 #: src/contents/ui/MultibandCompressor.qml:609
@@ -2785,9 +2773,8 @@ msgid "Reaction"
 msgstr "Реакция"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
-#, fuzzy
 msgid "Rename Effect"
-msgstr "Переименовать предустановку"
+msgstr "Переименовать эффект"
 
 #: src/contents/ui/PageStreamsEffects.qml:171
 msgid "No audio application available"
@@ -3710,11 +3697,8 @@ msgid "Save Preset"
 msgstr "Сохранить предустановку"
 
 #: src/contents/ui/PresetsLocalPage.qml:214
-#, fuzzy
 msgid "Save current settings to the preset: %1"
-msgstr ""
-"Сохранить текущие настройки в предустановку:\n"
-"%1"
+msgstr "Сохранить текущие настройки в предустановку: %1"
 
 #: src/contents/ui/PresetsLocalPage.qml:220
 msgid "Saved the current settings to %1 local preset."
@@ -3729,12 +3713,8 @@ msgid "Remove Preset"
 msgstr "Удалить предустановку"
 
 #: src/contents/ui/PresetsLocalPage.qml:232
-#, fuzzy
 msgid "Are you sure you want to remove the preset %1 from the list?"
-msgstr ""
-"Уверены, что хотите убрать эту предустановку\n"
-"%1\n"
-"из списка?"
+msgstr "Уверены, что хотите удалить предустановку %1 из списка?"
 
 #: src/contents/ui/PresetsLocalPage.qml:238
 msgid "Removed the %1 local preset."
@@ -4417,7 +4397,6 @@ msgid "LUFS"
 msgstr "LUFS"
 
 #: src/units.hpp:81
-#, fuzzy
 msgctxt "octave unit (music interval) abbreviation"
 msgid "oct"
 msgstr "окт"
@@ -4448,7 +4427,6 @@ msgid "bits"
 msgstr "бит(-а)"
 
 #: src/units.hpp:87
-#, fuzzy
 msgctxt "pixel unit abbreviation"
 msgid "px"
 msgstr "пкс"
