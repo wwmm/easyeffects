@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-06 18:50+0000\n"
-"PO-Revision-Date: 2026-12-08 02:51+0000\n"
+"PO-Revision-Date: 2026-12-15 06:51+0000\n"
 "Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Translator: Albano Battistella <albano_battistella@hotmail.com>\n"
 
 #: src/autostart.cpp:92
@@ -2399,7 +2399,7 @@ msgstr "Limiter"
 
 #: src/contents/ui/Limiter.qml:178
 msgid "Stereo Link"
-msgstr "Relazione Canali"
+msgstr "Link stereo"
 
 #: src/contents/ui/Limiter.qml:406 src/contents/ui/Limiter.qml:652
 msgid "Automatic level"
