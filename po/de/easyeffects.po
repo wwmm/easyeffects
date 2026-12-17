@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: EasyEffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-06 18:50+0000\n"
-"PO-Revision-Date: 2026-10-29 08:47+0000\n"
-"Last-Translator: Ettore Atalan "
-"<atalanttore@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-17 06:51+0000\n"
+"Last-Translator: Arka Khorchidian <arkakhorchidianbrand@gmail.com>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/easyeffects/main/"
 "de/>\n"
 "Language: de\n"
@@ -18,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: src/autostart.cpp:92
 msgid ""
@@ -952,7 +951,7 @@ msgstr "Hebung"
 #: src/contents/ui/MultibandCompressor.qml:1051
 #: src/contents/ui/MultibandGate.qml:1026
 msgid "Pre-Mix"
-msgstr ""
+msgstr "Vormischung"
 
 #: src/contents/ui/Compressor.qml:585 src/contents/ui/Expander.qml:545
 #: src/contents/ui/Gate.qml:561 src/contents/ui/Limiter.qml:302
@@ -1446,7 +1445,7 @@ msgstr "F1 Teilen"
 
 #: src/contents/ui/Deesser.qml:201
 msgid "F2 peak"
-msgstr ""
+msgstr "F2-Spitze"
 
 #: src/contents/ui/Deesser.qml:218
 msgid "F1 gain"
@@ -2652,7 +2651,7 @@ msgstr "Einstellungen zurücksetzen?"
 
 #: src/contents/ui/Main.qml:306
 msgid "Are you sure you want to reset all Easy Effects settings?"
-msgstr ""
+msgstr "Möchtest du wirklich alle Einstellungen von Easy Effects zurücksetzen?"
 
 #: src/contents/ui/Main.qml:328 src/contents/ui/Main.qml:459
 #: src/contents/ui/PipeWirePage.qml:34
@@ -2934,11 +2933,11 @@ msgstr "Schließen"
 
 #: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Expand the list of effects pipeline"
-msgstr ""
+msgstr "Liste der Effekt-Pipeline erweitern"
 
 #: src/contents/ui/PageStreamsEffects.qml:488
 msgid "Reduce the list of effects pipeline"
-msgstr ""
+msgstr "Liste der Effekt-Pipeline verkleinern"
 
 #: src/contents/ui/PageStreamsEffects.qml:562
 msgid "Output device"
@@ -3167,6 +3166,7 @@ msgstr "Dienstmodus aktivieren"
 #: src/contents/ui/PreferencesSheet.qml:91
 msgid "Easy Effects is active in background when the window is closed."
 msgstr ""
+"Easy Effects bleibt im Hintergrund aktiv, wenn das Fenster geschlossen wird."
 
 #: src/contents/ui/PreferencesSheet.qml:103
 msgid "Autostart on login"
@@ -3174,11 +3174,11 @@ msgstr "Automatischer Start bei der Anmeldung"
 
 #: src/contents/ui/PreferencesSheet.qml:104
 msgid "Easy Effects is launched at user session startup."
-msgstr ""
+msgstr "Easy Effects wird beim Start der Benutzersitzung gestartet."
 
 #: src/contents/ui/PreferencesSheet.qml:117
 msgid "Show the tray icon"
-msgstr ""
+msgstr "Symbol im Infobereich anzeigen"
 
 #: src/contents/ui/PreferencesSheet.qml:130
 msgid "Do not show the application window"
@@ -4242,7 +4242,7 @@ msgstr "Liste leeren"
 
 #: src/contents/ui/TrayIcon.qml:134 src/contents/ui/TrayIcon.qml:146
 msgid "Are you sure you want to clear this list?"
-msgstr ""
+msgstr "Möchtest du diese Liste wirklich leeren?"
 
 #: src/contents/ui/TrayIcon.qml:155
 msgid "Input Presets"
@@ -4429,7 +4429,7 @@ msgstr "Crystalizer"
 
 #: src/tags_plugin_name.cpp:58
 msgid "Deep Noise Remover"
-msgstr ""
+msgstr "Deep Noise Remover"
 
 #: src/tags_plugin_name.cpp:60
 #, fuzzy
