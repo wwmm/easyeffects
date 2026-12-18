@@ -14,7 +14,7 @@ Description:
 - The Convolver is put in the passthrough mode when settings are reset.
 
 - Other notes∶
-- 
+- Our desktop files for applications menu and autostart service have been updated removing the `StartupNotify` key which caused a little issue on Gnome. If this change causes problems on other desktop environments, let us know in the issue section.
 
 ---
 Version: 8.3.3
