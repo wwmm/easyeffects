@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-06 18:50+0000\n"
+"POT-Creation-Date: 2026-12-17 21:02-0300\n"
 "PO-Revision-Date: 2026-12-07 10:51+0000\n"
 "Last-Translator: Gerald Chen <ramdomptm@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -20,7 +20,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.12.2.dev0\n"
 
-#: src/autostart.cpp:92
+#: src/autostart.cpp:93
 msgid ""
 "Cannot enable autostart option because background access has been denied. "
 "Please allow \"Run in Background\" permission for Easy Effects in your "
@@ -238,7 +238,7 @@ msgstr "动态范围"
 msgid "Output gain"
 msgstr "输出增益"
 
-#: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:408
+#: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:519
 #: src/contents/ui/Crossfeed.qml:150 src/contents/ui/Crusher.qml:236
@@ -252,7 +252,7 @@ msgstr "输出增益"
 #: src/contents/ui/Maximizer.qml:122 src/contents/ui/MidSideEqualizer.qml:315
 #: src/contents/ui/MultibandCompressor.qml:1010
 #: src/contents/ui/MultibandGate.qml:985 src/contents/ui/Pitch.qml:268
-#: src/contents/ui/RNNoise.qml:320 src/contents/ui/Reverb.qml:318
+#: src/contents/ui/Reverb.qml:318 src/contents/ui/RNNoise.qml:320
 #: src/contents/ui/Speex.qml:177 src/contents/ui/StereoTools.qml:392
 msgctxt "Library in use (plugin credit)"
 msgid "Using %1"
@@ -271,21 +271,21 @@ msgstr "强制静音"
 msgid "Force silence when the level is below the silence threshold"
 msgstr "当电平低于阈值时强制静音"
 
-#: src/contents/ui/Autogain.qml:270 src/contents/ui/Autotune.qml:436
+#: src/contents/ui/Autogain.qml:270 src/contents/ui/Autotune.qml:437
 #: src/contents/ui/DeepFilterNet.qml:294 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 msgid "Reset settings"
 msgstr "重置设置"
 
-#: src/contents/ui/Autotune.qml:92 src/contents/ui/Autotune.qml:120
+#: src/contents/ui/Autotune.qml:93 src/contents/ui/Autotune.qml:121
 msgid "Tuning"
 msgstr "调音中"
 
-#: src/contents/ui/Autotune.qml:107 src/contents/ui/Compressor.qml:79
+#: src/contents/ui/Autotune.qml:108 src/contents/ui/Compressor.qml:79
 #: src/contents/ui/Compressor.qml:318 src/contents/ui/Crusher.qml:97
 #: src/contents/ui/Deesser.qml:89 src/contents/ui/Delay.qml:71
-#: src/contents/ui/Delay.qml:224 src/contents/ui/Equalizer.qml:144
-#: src/contents/ui/EqualizerBandMenu.qml:61 src/contents/ui/Expander.qml:79
+#: src/contents/ui/Delay.qml:224 src/contents/ui/EqualizerBandMenu.qml:61
+#: src/contents/ui/Equalizer.qml:144 src/contents/ui/Expander.qml:79
 #: src/contents/ui/Expander.qml:278 src/contents/ui/Gate.qml:295
 #: src/contents/ui/Limiter.qml:72 src/contents/ui/Loudness.qml:74
 #: src/contents/ui/MidSideEqualizer.qml:138
@@ -294,136 +294,136 @@ msgstr "调音中"
 msgid "Mode"
 msgstr "模式"
 
-#: src/contents/ui/Autotune.qml:111
+#: src/contents/ui/Autotune.qml:112
 msgctxt "Operating mode"
 msgid "Auto"
 msgstr "自动"
 
-#: src/contents/ui/Autotune.qml:111
+#: src/contents/ui/Autotune.qml:112
 msgctxt "Operating mode"
 msgid "Manual"
 msgstr "使用手册"
 
-#: src/contents/ui/Autotune.qml:137
+#: src/contents/ui/Autotune.qml:138
 msgid "Correction"
 msgstr "矫正"
 
-#: src/contents/ui/Autotune.qml:153
+#: src/contents/ui/Autotune.qml:154
 msgctxt "Autotune preference"
 msgid "Bias"
 msgstr "偏差"
 
-#: src/contents/ui/Autotune.qml:169 src/contents/ui/Deesser.qml:171
+#: src/contents/ui/Autotune.qml:170 src/contents/ui/Deesser.qml:171
 #: src/contents/ui/Filter.qml:137 src/contents/ui/Reverb.qml:126
 msgid "Filter"
 msgstr "滤波器"
 
-#: src/contents/ui/Autotune.qml:186
+#: src/contents/ui/Autotune.qml:187
 msgid "Offset"
 msgstr "偏移"
 
-#: src/contents/ui/Autotune.qml:205 src/contents/ui/Autotune.qml:244
+#: src/contents/ui/Autotune.qml:206 src/contents/ui/Autotune.qml:245
 msgid "Scale"
 msgstr "范围"
 
-#: src/contents/ui/Autotune.qml:218
+#: src/contents/ui/Autotune.qml:219
 msgctxt "Autotune fundamental note"
 msgid "Root"
 msgstr "根音"
 
-#: src/contents/ui/Autotune.qml:222 src/contents/ui/Autotune.qml:261
+#: src/contents/ui/Autotune.qml:223 src/contents/ui/Autotune.qml:262
 #: src/contents/ui/Harmonizer.qml:45
 msgctxt "Musical note"
 msgid "C"
 msgstr "C"
 
-#: src/contents/ui/Autotune.qml:222 src/contents/ui/Autotune.qml:279
+#: src/contents/ui/Autotune.qml:223 src/contents/ui/Autotune.qml:280
 #: src/contents/ui/Harmonizer.qml:51
 msgctxt "Musical note"
 msgid "D"
 msgstr "D"
 
-#: src/contents/ui/Autotune.qml:222 src/contents/ui/Autotune.qml:297
+#: src/contents/ui/Autotune.qml:223 src/contents/ui/Autotune.qml:298
 #: src/contents/ui/Harmonizer.qml:57
 msgctxt "Musical note"
 msgid "E"
 msgstr "E"
 
-#: src/contents/ui/Autotune.qml:222 src/contents/ui/Autotune.qml:306
+#: src/contents/ui/Autotune.qml:223 src/contents/ui/Autotune.qml:307
 #: src/contents/ui/Harmonizer.qml:60
 msgctxt "Musical note"
 msgid "F"
 msgstr "F"
 
-#: src/contents/ui/Autotune.qml:222 src/contents/ui/Autotune.qml:324
+#: src/contents/ui/Autotune.qml:223 src/contents/ui/Autotune.qml:325
 #: src/contents/ui/Harmonizer.qml:66
 msgctxt "Musical note"
 msgid "G"
 msgstr "G"
 
-#: src/contents/ui/Autotune.qml:222 src/contents/ui/Autotune.qml:342
+#: src/contents/ui/Autotune.qml:223 src/contents/ui/Autotune.qml:343
 #: src/contents/ui/Harmonizer.qml:72
 msgctxt "Musical note"
 msgid "A"
 msgstr "A"
 
-#: src/contents/ui/Autotune.qml:222 src/contents/ui/Autotune.qml:360
+#: src/contents/ui/Autotune.qml:223 src/contents/ui/Autotune.qml:361
 #: src/contents/ui/Harmonizer.qml:78
 msgctxt "Musical note"
 msgid "B"
 msgstr "B"
 
-#: src/contents/ui/Autotune.qml:231
+#: src/contents/ui/Autotune.qml:232
 msgctxt "Autotune modified note"
 msgid "Accidental"
 msgstr "变音"
 
-#: src/contents/ui/Autotune.qml:248
+#: src/contents/ui/Autotune.qml:249
 msgctxt "Sound scale"
 msgid "Major"
 msgstr "大调"
 
-#: src/contents/ui/Autotune.qml:248
+#: src/contents/ui/Autotune.qml:249
 msgctxt "Sound scale"
 msgid "Minor"
 msgstr "小调"
 
-#: src/contents/ui/Autotune.qml:270
+#: src/contents/ui/Autotune.qml:271
 msgctxt "Musical note"
 msgid "C♯"
 msgstr "C♯"
 
-#: src/contents/ui/Autotune.qml:288
+#: src/contents/ui/Autotune.qml:289
 msgctxt "Musical note"
 msgid "D♯"
 msgstr "D♯"
 
-#: src/contents/ui/Autotune.qml:315
+#: src/contents/ui/Autotune.qml:316
 msgctxt "Musical note"
 msgid "F♯"
 msgstr "F♯"
 
-#: src/contents/ui/Autotune.qml:333
+#: src/contents/ui/Autotune.qml:334
 msgctxt "Musical note"
 msgid "G♯"
 msgstr "G♯"
 
-#: src/contents/ui/Autotune.qml:351
+#: src/contents/ui/Autotune.qml:352
 msgctxt "Musical note"
 msgid "A♯"
 msgstr "A♯"
 
-#: src/contents/ui/Autotune.qml:377 src/contents/ui/Deesser.qml:276
+#: src/contents/ui/Autotune.qml:378 src/contents/ui/Deesser.qml:276
 #: src/contents/ui/MultibandCompressor.qml:368
 #: src/contents/ui/MultibandGate.qml:258
 msgid "Level"
 msgstr "电平"
 
-#: src/contents/ui/Autotune.qml:388
+#: src/contents/ui/Autotune.qml:389
 msgid "Pitch error"
 msgstr "音调误差"
 
-#: src/contents/ui/Autotune.qml:425
+#: src/contents/ui/Autotune.qml:426
 msgid "Fast correction"
 msgstr "快速矫正"
 
@@ -493,11 +493,11 @@ msgstr "聆听"
 #: src/contents/ui/Exciter.qml:252 src/contents/ui/Expander.qml:922
 #: src/contents/ui/Filter.qml:266 src/contents/ui/Gate.qml:1050
 #: src/contents/ui/Harmonizer.qml:285 src/contents/ui/Limiter.qml:663
-#: src/contents/ui/Loudness.qml:304 src/contents/ui/Main.qml:479
+#: src/contents/ui/Loudness.qml:304 src/contents/ui/Main.qml:481
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1059
-#: src/contents/ui/MultibandGate.qml:1034 src/contents/ui/RNNoise.qml:345
-#: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
+#: src/contents/ui/MultibandGate.qml:1034 src/contents/ui/Reverb.qml:357
+#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Speex.qml:195
 #: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:185
 msgid "Reset"
 msgstr "重置"
@@ -505,7 +505,7 @@ msgstr "重置"
 #: src/contents/ui/BassLoudness.qml:83 src/contents/ui/Compressor.qml:495
 #: src/contents/ui/EeInputOutputGain.qml:147 src/contents/ui/Expander.qml:455
 #: src/contents/ui/Gate.qml:469 src/contents/ui/Loudness.qml:193
-#: src/contents/ui/Main.qml:370 src/contents/ui/StereoTools.qml:268
+#: src/contents/ui/Main.qml:372 src/contents/ui/StereoTools.qml:268
 msgid "Output"
 msgstr "输出"
 
@@ -838,7 +838,7 @@ msgid "High-pass"
 msgstr "高通"
 
 #: src/contents/ui/Compressor.qml:433 src/contents/ui/Compressor.qml:447
-#: src/contents/ui/Equalizer.qml:162 src/contents/ui/EqualizerBandMenu.qml:51
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Equalizer.qml:162
 #: src/contents/ui/Expander.qml:389 src/contents/ui/Expander.qml:403
 #: src/contents/ui/Filter.qml:111 src/contents/ui/Gate.qml:407
 #: src/contents/ui/Gate.qml:421 src/contents/ui/MidSideEqualizer.qml:156
@@ -957,6 +957,79 @@ msgstr "包络"
 msgid "Stereo split"
 msgstr "分离立体声"
 
+#: src/contents/ui/ConvolverImpulseDialog.qml:49
+msgid "Imported a new Convolver impulse file."
+msgstr "已导入新卷积脉冲响应文件。"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:51
+msgid "Failed to import the Convolver impulse file."
+msgstr "无法导入卷积脉冲响应文件。"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:65
+#: src/contents/ui/MenuAddPlugins.qml:186
+#: src/contents/ui/PresetsCommunityPage.qml:64
+#: src/contents/ui/PresetsLocalPage.qml:164
+msgid "Search"
+msgstr "搜索"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:108
+msgid "Remove Impulse Response"
+msgstr "移除脉冲响应"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:109
+msgid "Are you sure you want to remove this impulse response from the list?"
+msgstr "确定要将此脉冲响应移出列表吗？"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:113
+msgid "Removed the %1 Convolver impulse."
+msgstr "已移除卷积脉冲响应 %1。"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:115
+msgid "Failed to remove the %1 Convolver impulse."
+msgstr "无法移除卷积脉冲响应 %1。"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:123
+msgid "Rename Impulse"
+msgstr "重命名脉冲响应"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:128
+#: src/contents/ui/PresetsLocalPage.qml:253
+msgid "Rename"
+msgstr "重命名"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:137
+msgid "Renamed the %1 impulse to %2"
+msgstr "已将脉冲响应 %1 重命名为 %2"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:140
+msgid "Failed to rename the %1 impulse to %2"
+msgstr "无法将脉冲响应 %1 重命名为 %2"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:148
+#: src/contents/ui/HearingTestDialog.qml:224
+#: src/contents/ui/PresetsLocalPage.qml:275
+msgid "Cancel"
+msgstr "取消"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:187
+msgid "Rename this impulse"
+msgstr "重命名此脉冲响应"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:195
+msgid "Delete this impulse"
+msgstr "删除此脉冲响应"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:234
+msgid "Import impulse"
+msgstr "导入脉冲响应"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:244
+#: src/contents/ui/HearingTestDialog.qml:47
+#: src/contents/ui/MenuAddPlugins.qml:202 src/contents/ui/PresetsDialog.qml:126
+msgctxt "@action:button"
+msgid "Close"
+msgstr "关闭"
+
 #: src/contents/ui/Convolver.qml:65
 msgid "Loaded the %1 Convolver impulse."
 msgstr "已加载卷积脉冲响应 %1。"
@@ -1049,79 +1122,6 @@ msgstr "立体声宽度"
 msgid "Autogain"
 msgstr "自动增益"
 
-#: src/contents/ui/ConvolverImpulseDialog.qml:49
-msgid "Imported a new Convolver impulse file."
-msgstr "已导入新卷积脉冲响应文件。"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:51
-msgid "Failed to import the Convolver impulse file."
-msgstr "无法导入卷积脉冲响应文件。"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:65
-#: src/contents/ui/MenuAddPlugins.qml:186
-#: src/contents/ui/PresetsCommunityPage.qml:64
-#: src/contents/ui/PresetsLocalPage.qml:164
-msgid "Search"
-msgstr "搜索"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:108
-msgid "Remove Impulse Response"
-msgstr "移除脉冲响应"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:109
-msgid "Are you sure you want to remove this impulse response from the list?"
-msgstr "确定要将此脉冲响应移出列表吗？"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:113
-msgid "Removed the %1 Convolver impulse."
-msgstr "已移除卷积脉冲响应 %1。"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:115
-msgid "Failed to remove the %1 Convolver impulse."
-msgstr "无法移除卷积脉冲响应 %1。"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:123
-msgid "Rename Impulse"
-msgstr "重命名脉冲响应"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:128
-#: src/contents/ui/PresetsLocalPage.qml:253
-msgid "Rename"
-msgstr "重命名"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:136
-msgid "Renamed the %1 impulse to %2"
-msgstr "已将脉冲响应 %1 重命名为 %2"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:139
-msgid "Failed to rename the %1 impulse to %2"
-msgstr "无法将脉冲响应 %1 重命名为 %2"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:147
-#: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:273
-msgid "Cancel"
-msgstr "取消"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:186
-msgid "Rename this impulse"
-msgstr "重命名此脉冲响应"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:194
-msgid "Delete this impulse"
-msgstr "删除此脉冲响应"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:233
-msgid "Import impulse"
-msgstr "导入脉冲响应"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:243
-#: src/contents/ui/HearingTestDialog.qml:47
-#: src/contents/ui/MenuAddPlugins.qml:202 src/contents/ui/PresetsDialog.qml:126
-msgctxt "@action:button"
-msgid "Close"
-msgstr "关闭"
-
 #: src/contents/ui/ConvolverSofaDialog.qml:32
 msgid "Target Orientation"
 msgstr "指向"
@@ -1146,7 +1146,7 @@ msgid "Status"
 msgstr "状态"
 
 #: src/contents/ui/ConvolverSofaDialog.qml:106
-#: src/contents/ui/PreferencesSheet.qml:71
+#: src/contents/ui/PreferencesSheet.qml:73
 msgid "Database"
 msgstr "数据库"
 
@@ -1180,8 +1180,8 @@ msgstr "交叉反馈预设"
 msgid "Default"
 msgstr "默认"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:727
-#: src/contents/ui/PreferencesSheet.qml:65 src/contents/ui/Reverb.qml:335
+#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:728
+#: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "预设"
 
@@ -1195,7 +1195,7 @@ msgid "Delay"
 msgstr "延迟"
 
 #: src/contents/ui/CrosstalkCanceller.qml:91
-#: src/contents/ui/PreferencesSheet.qml:794
+#: src/contents/ui/PreferencesSheet.qml:796
 msgid "Decay"
 msgstr "衰减"
 
@@ -1203,7 +1203,7 @@ msgstr "衰减"
 msgid "Bit reduction"
 msgstr "位衰减"
 
-#: src/contents/ui/Crusher.qml:91 src/contents/ui/PreferencesSheet.qml:554
+#: src/contents/ui/Crusher.qml:91 src/contents/ui/PreferencesSheet.qml:556
 msgid "Shape"
 msgstr "形状"
 
@@ -1223,7 +1223,7 @@ msgstr "DC 偏移"
 msgid "Anti-aliasing"
 msgstr "抗混叠"
 
-#: src/contents/ui/Crusher.qml:142 src/contents/ui/PreferencesSheet.qml:939
+#: src/contents/ui/Crusher.qml:142 src/contents/ui/PreferencesSheet.qml:941
 msgid "Mix"
 msgstr "混合"
 
@@ -1240,6 +1240,20 @@ msgstr "衰减"
 #: src/contents/ui/Crusher.qml:181
 msgid "Low frequency oscillator"
 msgstr "低频振荡器"
+
+#: src/contents/ui/CrystalizerBand.qml:58
+#: src/contents/ui/EqualizerBandMenu.qml:187
+#: src/contents/ui/MultibandCompressor.qml:90
+#: src/contents/ui/MultibandGate.qml:90 src/contents/ui/StereoTools.qml:210
+#: src/contents/ui/StereoTools.qml:242
+msgid "Mute"
+msgstr "静音"
+
+#: src/contents/ui/CrystalizerBand.qml:69
+#: src/contents/ui/MultibandCompressor.qml:108
+#: src/contents/ui/MultibandGate.qml:108
+msgid "Bypass"
+msgstr "旁通"
 
 #: src/contents/ui/Crystalizer.qml:110
 msgid "Oversampling quality"
@@ -1260,20 +1274,6 @@ msgstr "自适应强度"
 #: src/contents/ui/Crystalizer.qml:192
 msgid "Fixed quantum"
 msgstr "固定音频帧 (Quantum)"
-
-#: src/contents/ui/CrystalizerBand.qml:58
-#: src/contents/ui/EqualizerBandMenu.qml:187
-#: src/contents/ui/MultibandCompressor.qml:90
-#: src/contents/ui/MultibandGate.qml:90 src/contents/ui/StereoTools.qml:210
-#: src/contents/ui/StereoTools.qml:242
-msgid "Mute"
-msgstr "静音"
-
-#: src/contents/ui/CrystalizerBand.qml:69
-#: src/contents/ui/MultibandCompressor.qml:108
-#: src/contents/ui/MultibandGate.qml:108
-msgid "Bypass"
-msgstr "旁通"
 
 #: src/contents/ui/DeepFilterNet.qml:67
 msgid "%1 model is not installed. Audio passes through unprocessed."
@@ -1440,15 +1440,15 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "未设置描述"
 
-#: src/contents/ui/DelegatePluginsList.qml:123
+#: src/contents/ui/DelegatePluginsList.qml:124
 msgid "Toggle this effect"
 msgstr "切换此音效"
 
-#: src/contents/ui/DelegatePluginsList.qml:131
+#: src/contents/ui/DelegatePluginsList.qml:132
 msgid "Rename this effect"
 msgstr "重命名此音效"
 
-#: src/contents/ui/DelegatePluginsList.qml:137
+#: src/contents/ui/DelegatePluginsList.qml:138
 msgid "Remove this effect"
 msgstr "移除此音效"
 
@@ -1533,9 +1533,123 @@ msgid "Input and output gain controls with level meters"
 msgstr "带电平表的输入输出增益控制"
 
 #: src/contents/ui/EeInputOutputGain.qml:134 src/contents/ui/Loudness.qml:186
-#: src/contents/ui/Main.qml:386 src/contents/ui/StereoTools.qml:59
+#: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "输入"
+
+#: src/contents/ui/EqualizerBandMenu.qml:34
+#: src/contents/ui/MultibandCompressor.qml:708
+#: src/contents/ui/MultibandCompressor.qml:973
+#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:948
+msgctxt "Number of the band"
+msgid "Band %1"
+msgstr "频带 %1"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Bell"
+msgstr "钟形"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "High-shelf"
+msgstr "高架"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Low-shelf"
+msgstr "低架"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Notch"
+msgstr "陷波"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Resonance"
+msgstr "共鸣"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Allpass"
+msgstr "全通"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Bandpass"
+msgstr "带通"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Ladder-pass"
+msgstr "梯式带通"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Ladder-rejection"
+msgstr "梯式带阻"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "RLC (BT)"
+msgstr "RLC (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "RLC (MT)"
+msgstr "RLC (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "BWC (BT)"
+msgstr "BWC (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "BWC (MT)"
+msgstr "BWC (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "LRX (BT)"
+msgstr "LRX (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "LRX (MT)"
+msgstr "LRX (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "APO (DR)"
+msgstr "APO (DR)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:75 src/contents/ui/Filter.qml:121
+#: src/contents/ui/PreferencesSheet.qml:724
+msgctxt "Filter parameter"
+msgid "Slope"
+msgstr "斜率"
+
+#: src/contents/ui/EqualizerBandMenu.qml:96 src/contents/ui/Filter.qml:142
+#: src/contents/ui/PipeWirePage.qml:429
+msgid "Frequency"
+msgstr "频率"
+
+#: src/contents/ui/EqualizerBandMenu.qml:142 src/contents/ui/Filter.qml:189
+msgid "Quality"
+msgstr "品质因数 (Q)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:165 src/contents/ui/Filter.qml:158
+msgid "Width"
+msgstr "宽度"
+
+#: src/contents/ui/EqualizerBandMenu.qml:199
+#: src/contents/ui/MultibandCompressor.qml:99
+#: src/contents/ui/MultibandGate.qml:99
+msgctxt "Audio isolation"
+msgid "Solo"
+msgstr "独奏"
 
 #: src/contents/ui/Equalizer.qml:72 src/contents/ui/Equalizer.qml:112
 #: src/contents/ui/MidSideEqualizer.qml:66
@@ -1714,120 +1828,6 @@ msgstr "导入 APO (GraphicEQ) 预设"
 #: src/contents/ui/Equalizer.qml:403 src/contents/ui/MidSideEqualizer.qml:391
 msgid "Export APO"
 msgstr "导出 APO 预设"
-
-#: src/contents/ui/EqualizerBandMenu.qml:34
-#: src/contents/ui/MultibandCompressor.qml:708
-#: src/contents/ui/MultibandCompressor.qml:973
-#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:948
-msgctxt "Number of the band"
-msgid "Band %1"
-msgstr "频带 %1"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Bell"
-msgstr "钟形"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "High-shelf"
-msgstr "高架"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Low-shelf"
-msgstr "低架"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Notch"
-msgstr "陷波"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Resonance"
-msgstr "共鸣"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Allpass"
-msgstr "全通"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Bandpass"
-msgstr "带通"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Ladder-pass"
-msgstr "梯式带通"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Ladder-rejection"
-msgstr "梯式带阻"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "RLC (BT)"
-msgstr "RLC (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "RLC (MT)"
-msgstr "RLC (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "BWC (BT)"
-msgstr "BWC (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "BWC (MT)"
-msgstr "BWC (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "LRX (BT)"
-msgstr "LRX (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "LRX (MT)"
-msgstr "LRX (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "APO (DR)"
-msgstr "APO (DR)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:75 src/contents/ui/Filter.qml:121
-#: src/contents/ui/PreferencesSheet.qml:722
-msgctxt "Filter parameter"
-msgid "Slope"
-msgstr "斜率"
-
-#: src/contents/ui/EqualizerBandMenu.qml:96 src/contents/ui/Filter.qml:142
-#: src/contents/ui/PipeWirePage.qml:429
-msgid "Frequency"
-msgstr "频率"
-
-#: src/contents/ui/EqualizerBandMenu.qml:142 src/contents/ui/Filter.qml:189
-msgid "Quality"
-msgstr "品质因数 (Q)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:165 src/contents/ui/Filter.qml:158
-msgid "Width"
-msgstr "宽度"
-
-#: src/contents/ui/EqualizerBandMenu.qml:199
-#: src/contents/ui/MultibandCompressor.qml:99
-#: src/contents/ui/MultibandGate.qml:99
-msgctxt "Audio isolation"
-msgid "Solo"
-msgstr "独奏"
 
 #: src/contents/ui/Exciter.qml:161
 msgid "Ceil active"
@@ -2410,7 +2410,7 @@ msgctxt "Loudness contour"
 msgid "ISO226-2023"
 msgstr "ISO 226:2003"
 
-#: src/contents/ui/Loudness.qml:104 src/contents/ui/PreferencesSheet.qml:743
+#: src/contents/ui/Loudness.qml:104 src/contents/ui/PreferencesSheet.qml:745
 msgid "FFT size"
 msgstr "FFT 点数"
 
@@ -2460,64 +2460,64 @@ msgctxt "Loudness control"
 msgid "Compensate"
 msgstr "补偿"
 
-#: src/contents/ui/Main.qml:305
+#: src/contents/ui/Main.qml:307
 msgid "Reset Settings?"
 msgstr "重置设置？"
 
-#: src/contents/ui/Main.qml:306
+#: src/contents/ui/Main.qml:308
 msgid "Are you sure you want to reset all Easy Effects settings?"
 msgstr "确定要重置所有 Easy Effects 设置吗？"
 
-#: src/contents/ui/Main.qml:328 src/contents/ui/Main.qml:459
+#: src/contents/ui/Main.qml:330 src/contents/ui/Main.qml:461
 #: src/contents/ui/PipeWirePage.qml:34
 msgid "PipeWire"
 msgstr "PipeWire"
 
-#: src/contents/ui/Main.qml:336
+#: src/contents/ui/Main.qml:338
 msgid "Effects"
 msgstr "音效"
 
-#: src/contents/ui/Main.qml:337
+#: src/contents/ui/Main.qml:339
 msgid "Turn effects on/off"
 msgstr "开关音效"
 
-#: src/contents/ui/Main.qml:349
+#: src/contents/ui/Main.qml:351
 msgid "Audio effects are enabled."
 msgstr "已启用音效。"
 
-#: src/contents/ui/Main.qml:349
+#: src/contents/ui/Main.qml:351
 msgid "Audio effects are disabled."
 msgstr "已禁用音效。"
 
-#: src/contents/ui/Main.qml:403 src/contents/ui/PageStreamsEffects.qml:553
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:553
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "播放器"
 
-#: src/contents/ui/Main.qml:419 src/contents/ui/PageStreamsEffects.qml:562
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:562
 msgctxt "Devices recording audio"
 msgid "Recorders"
 msgstr "录音器"
 
-#: src/contents/ui/Main.qml:439
+#: src/contents/ui/Main.qml:441
 msgid "Preferences"
 msgstr "首选项"
 
-#: src/contents/ui/Main.qml:451 src/contents/ui/ShortcutsSheet.qml:458
-#: src/contents/ui/TrayIcon.qml:212
+#: src/contents/ui/Main.qml:453 src/contents/ui/ShortcutsSheet.qml:458
+#: src/contents/ui/TrayIcon.qml:215
 msgid "Shortcuts"
 msgstr "快捷键"
 
-#: src/contents/ui/Main.qml:467 src/contents/ui/TrayIcon.qml:221
+#: src/contents/ui/Main.qml:469 src/contents/ui/TrayIcon.qml:224
 msgctxt "Usage guide"
 msgid "Manual"
 msgstr "使用手册"
 
-#: src/contents/ui/Main.qml:491
+#: src/contents/ui/Main.qml:493
 msgid "About Easy Effects"
 msgstr "关于 Easy Effects"
 
-#: src/contents/ui/Main.qml:499 src/contents/ui/TrayIcon.qml:231
+#: src/contents/ui/Main.qml:501 src/contents/ui/TrayIcon.qml:234
 msgid "Quit"
 msgstr "退出"
 
@@ -2597,7 +2597,7 @@ msgstr "压缩模式"
 
 #: src/contents/ui/MultibandCompressor.qml:195
 #: src/contents/ui/MultibandGate.qml:135
-#: src/contents/ui/PreferencesSheet.qml:625
+#: src/contents/ui/PreferencesSheet.qml:627
 msgid "Frequency Range"
 msgstr "频率范围"
 
@@ -2727,32 +2727,32 @@ msgstr "收起音效管线列表"
 msgid "Output device"
 msgstr "输出设备"
 
-#: src/contents/ui/PageStreamsEffects.qml:740
+#: src/contents/ui/PageStreamsEffects.qml:741
 msgid "Excluded apps"
 msgstr "已排除的应用程序"
 
-#: src/contents/ui/PageStreamsEffects.qml:753
-#: src/contents/ui/PageStreamsEffects.qml:771
+#: src/contents/ui/PageStreamsEffects.qml:754
+#: src/contents/ui/PageStreamsEffects.qml:772
 msgid "Input monitoring"
 msgstr "输入监听"
 
-#: src/contents/ui/PageStreamsEffects.qml:780
+#: src/contents/ui/PageStreamsEffects.qml:781
 msgid "Toggle input monitoring"
 msgstr "切换输入监听"
 
-#: src/contents/ui/PageStreamsEffects.qml:800
+#: src/contents/ui/PageStreamsEffects.qml:801
 msgid "Set input monitoring volume"
 msgstr "设置输入监听音量"
 
-#: src/contents/ui/PageStreamsEffects.qml:819
+#: src/contents/ui/PageStreamsEffects.qml:820
 msgid "Monitoring volume"
 msgstr "监听音量"
 
-#: src/contents/ui/PageStreamsEffects.qml:852
+#: src/contents/ui/PageStreamsEffects.qml:853
 msgid "Share audio"
 msgstr "共享音频"
 
-#: src/contents/ui/PageStreamsEffects.qml:853
+#: src/contents/ui/PageStreamsEffects.qml:854
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "发送处理后音频至虚拟源"
 
@@ -2837,12 +2837,12 @@ msgid "No Clients"
 msgstr "无客户端"
 
 #: src/contents/ui/PipeWirePage.qml:318
-#: src/contents/ui/PreferencesSheet.qml:513
+#: src/contents/ui/PreferencesSheet.qml:515
 msgid "State"
 msgstr "状态"
 
 #: src/contents/ui/PipeWirePage.qml:325
-#: src/contents/ui/PreferencesSheet.qml:520
+#: src/contents/ui/PreferencesSheet.qml:522
 msgid "Enabled"
 msgstr "启用"
 
@@ -2918,51 +2918,51 @@ msgstr "音效不可用"
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "%1 不可用，因为系统未安装 %2。"
 
-#: src/contents/ui/PreferencesSheet.qml:41
+#: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
 msgstr "后台服务"
 
-#: src/contents/ui/PreferencesSheet.qml:47
+#: src/contents/ui/PreferencesSheet.qml:49
 msgid "Audio"
 msgstr "音频"
 
-#: src/contents/ui/PreferencesSheet.qml:53
+#: src/contents/ui/PreferencesSheet.qml:55
 msgid "Spectrum Analyzer"
 msgstr "频谱分析器"
 
-#: src/contents/ui/PreferencesSheet.qml:59
+#: src/contents/ui/PreferencesSheet.qml:61
 msgid "Style"
 msgstr "样式"
 
-#: src/contents/ui/PreferencesSheet.qml:77
+#: src/contents/ui/PreferencesSheet.qml:79
 msgid "Experimental Features"
 msgstr "实验性功能"
 
-#: src/contents/ui/PreferencesSheet.qml:90
+#: src/contents/ui/PreferencesSheet.qml:92
 msgid "Enable service mode"
 msgstr "启用后台服务模式"
 
-#: src/contents/ui/PreferencesSheet.qml:91
+#: src/contents/ui/PreferencesSheet.qml:93
 msgid "Easy Effects is active in background when the window is closed."
 msgstr "Easy Effects 将在窗口关闭后持续后台运行。"
 
-#: src/contents/ui/PreferencesSheet.qml:103
+#: src/contents/ui/PreferencesSheet.qml:105
 msgid "Autostart on login"
 msgstr "用户登录时自动启动"
 
-#: src/contents/ui/PreferencesSheet.qml:104
+#: src/contents/ui/PreferencesSheet.qml:106
 msgid "Easy Effects is launched at user session startup."
 msgstr "与用户会话一同启动 Easy Effects。"
 
-#: src/contents/ui/PreferencesSheet.qml:117
+#: src/contents/ui/PreferencesSheet.qml:119
 msgid "Show the tray icon"
 msgstr "显示状态栏图标"
 
-#: src/contents/ui/PreferencesSheet.qml:130
+#: src/contents/ui/PreferencesSheet.qml:132
 msgid "Do not show the application window"
 msgstr "不显示应用窗口"
 
-#: src/contents/ui/PreferencesSheet.qml:131
+#: src/contents/ui/PreferencesSheet.qml:133
 msgid ""
 "Do not show the window when the application starts. In general this option "
 "should not be enabled. It is intended only as a workaround for systems that "
@@ -2971,43 +2971,43 @@ msgstr ""
 "启动应用时不显示窗口。此选项仅用于解决 Easy Effects 自动启动在部分系统上的问"
 "题，否则不必启用。"
 
-#: src/contents/ui/PreferencesSheet.qml:151
+#: src/contents/ui/PreferencesSheet.qml:153
 msgid "Process all output streams"
 msgstr "处理所有输出流"
 
-#: src/contents/ui/PreferencesSheet.qml:161
+#: src/contents/ui/PreferencesSheet.qml:163
 msgid "Excluded output sinks"
 msgstr "已排除的输出槽"
 
-#: src/contents/ui/PreferencesSheet.qml:162
+#: src/contents/ui/PreferencesSheet.qml:164
 msgid ""
 "Do not automatically process streams when one of these sinks is selected as "
 "the output device."
 msgstr "指定这些槽中任一为输出设备时，不自动处理音频流。"
 
-#: src/contents/ui/PreferencesSheet.qml:207
+#: src/contents/ui/PreferencesSheet.qml:209
 msgid "Process all input streams"
 msgstr "处理所有输入流"
 
-#: src/contents/ui/PreferencesSheet.qml:217
+#: src/contents/ui/PreferencesSheet.qml:219
 msgid "Excluded input sources"
 msgstr "已排除的输入源"
 
-#: src/contents/ui/PreferencesSheet.qml:218
+#: src/contents/ui/PreferencesSheet.qml:220
 msgid ""
 "Do not automatically process streams when one of these sources is selected "
 "as the input device."
 msgstr "指定这些源中任一为输入设备时，不自动处理音频流。"
 
-#: src/contents/ui/PreferencesSheet.qml:263
+#: src/contents/ui/PreferencesSheet.qml:265
 msgid "Ignore streams from monitor of devices"
 msgstr "忽略来自设备监听器的音频流"
 
-#: src/contents/ui/PreferencesSheet.qml:275
+#: src/contents/ui/PreferencesSheet.qml:277
 msgid "Use cubic volume"
 msgstr "使用非线性 (立方) 音量调节"
 
-#: src/contents/ui/PreferencesSheet.qml:276
+#: src/contents/ui/PreferencesSheet.qml:278
 msgid ""
 "Use cubic scale for stream volume rather than the linear one. Low "
 "percentages results in a lower perceived volume while the loudness appears "
@@ -3016,22 +3016,22 @@ msgstr ""
 "改用立方刻度调节音量。比起线性刻度，低数值下的感知音量更低，响度随滑条的变化"
 "也更均匀。"
 
-#: src/contents/ui/PreferencesSheet.qml:288
+#: src/contents/ui/PreferencesSheet.qml:290
 msgid "Activate monitor channel volumes"
 msgstr "激活监听频道音量"
 
-#: src/contents/ui/PreferencesSheet.qml:289
+#: src/contents/ui/PreferencesSheet.qml:291
 msgid ""
 "Activate if controlling Easy Effects virtual devices volume and mute state "
 "by third party applications is required."
 msgstr ""
 "若需让第三方应用程序控制 Easy Effects 虚拟设备音量与静音状态，激活此选项。"
 
-#: src/contents/ui/PreferencesSheet.qml:301
+#: src/contents/ui/PreferencesSheet.qml:303
 msgid "Ignore system notifications"
 msgstr "忽略系统通知"
 
-#: src/contents/ui/PreferencesSheet.qml:302
+#: src/contents/ui/PreferencesSheet.qml:304
 msgid ""
 "Processing system notifications may cause crackling sound, so it would be "
 "better to ignore them, but for some presets it may be recommended since they "
@@ -3040,19 +3040,19 @@ msgstr ""
 "处理系统通知可能造成噼啪杂声，因此建议忽略，但一些预设可能导致通知音量过大，"
 "此时建议开启。"
 
-#: src/contents/ui/PreferencesSheet.qml:314
+#: src/contents/ui/PreferencesSheet.qml:316
 msgid "Enable/disable input monitoring"
 msgstr "启用/禁用输入监听"
 
-#: src/contents/ui/PreferencesSheet.qml:326
+#: src/contents/ui/PreferencesSheet.qml:328
 msgid "Mic monitor plays to output effects pipeline"
 msgstr "麦克风监听导向输出音效管线"
 
-#: src/contents/ui/PreferencesSheet.qml:338
+#: src/contents/ui/PreferencesSheet.qml:340
 msgid "Copy the input audio buffer"
 msgstr "复制输入音频缓冲"
 
-#: src/contents/ui/PreferencesSheet.qml:339
+#: src/contents/ui/PreferencesSheet.qml:341
 msgid ""
 "Use a copy of the input audio buffer given by the sound server when "
 "processing audio inside Easy Effects plugins. This fixes audio glitches that "
@@ -3062,255 +3062,255 @@ msgstr ""
 "在Easy Effects插件内使用音频服务器提供的输入音频缓冲复制。外部应用从Easy "
 "Effects虚拟设备监视器录制时将不再产生音频故障。"
 
-#: src/contents/ui/PreferencesSheet.qml:351
+#: src/contents/ui/PreferencesSheet.qml:353
 msgid "Reset Global Bypass on device change"
 msgstr "设备变更时，重置全局旁通状态"
 
-#: src/contents/ui/PreferencesSheet.qml:352
+#: src/contents/ui/PreferencesSheet.qml:354
 msgid "Automatically enable effects when the audio device changes."
 msgstr "音频设备变更时，自动启用音效。"
 
-#: src/contents/ui/PreferencesSheet.qml:364
+#: src/contents/ui/PreferencesSheet.qml:366
 msgid "Enable the link delay"
 msgstr "启用链接延迟"
 
-#: src/contents/ui/PreferencesSheet.qml:365
+#: src/contents/ui/PreferencesSheet.qml:367
 msgid "When enabled, a delay is applied before linking the audio filters."
 msgstr "启用后，一道延迟会施加在链接音频滤波器之前。"
 
-#: src/contents/ui/PreferencesSheet.qml:377
+#: src/contents/ui/PreferencesSheet.qml:379
 msgid "Link delay"
 msgstr "链接延迟"
 
-#: src/contents/ui/PreferencesSheet.qml:394
+#: src/contents/ui/PreferencesSheet.qml:396
 msgid "Enable the output inactivity timeout"
 msgstr "启用输出空闲超时"
 
-#: src/contents/ui/PreferencesSheet.qml:395
+#: src/contents/ui/PreferencesSheet.qml:397
 msgid ""
 "When all output streams are inactive, the Easy Effects output pipeline "
 "remains loaded for an extra amount of time."
 msgstr "当没有活跃音频流时，Easy Effects 输出管线仍将保持一段时间。"
 
-#: src/contents/ui/PreferencesSheet.qml:407
+#: src/contents/ui/PreferencesSheet.qml:409
 msgid "Output inactivity timeout"
 msgstr "输出空闲超时"
 
-#: src/contents/ui/PreferencesSheet.qml:424
+#: src/contents/ui/PreferencesSheet.qml:426
 msgid "Enable the input inactivity timeout"
 msgstr "启用输入空闲超时"
 
-#: src/contents/ui/PreferencesSheet.qml:425
+#: src/contents/ui/PreferencesSheet.qml:427
 msgid ""
 "When all input streams are inactive, the Easy Effects input pipeline remains "
 "loaded for an extra amount of time."
 msgstr "当没有活跃音频流时，Easy Effects 输入管线仍将保持一段时间。"
 
-#: src/contents/ui/PreferencesSheet.qml:437
+#: src/contents/ui/PreferencesSheet.qml:439
 msgid "Input inactivity timeout"
 msgstr "输入空闲超时"
 
-#: src/contents/ui/PreferencesSheet.qml:452
+#: src/contents/ui/PreferencesSheet.qml:454
 msgid "Level meters frame rate cap"
 msgstr "电平表帧率上限"
 
-#: src/contents/ui/PreferencesSheet.qml:453
+#: src/contents/ui/PreferencesSheet.qml:455
 msgid "Maximum level meter update rate."
 msgstr "电平表最高刷新率。"
 
-#: src/contents/ui/PreferencesSheet.qml:467
+#: src/contents/ui/PreferencesSheet.qml:469
 msgid "Level meters label"
 msgstr "电平表标签"
 
-#: src/contents/ui/PreferencesSheet.qml:468
+#: src/contents/ui/PreferencesSheet.qml:470
 msgid ""
 "The time it takes for the level meter labels to be updated when the current "
 "level is below the last highest one."
 msgstr "当前音量低于历史峰值时，电平表标签更新耗时。"
 
-#: src/contents/ui/PreferencesSheet.qml:485
+#: src/contents/ui/PreferencesSheet.qml:487
 msgid "Enable level meters animation"
 msgstr "启用电平表动画"
 
-#: src/contents/ui/PreferencesSheet.qml:494
+#: src/contents/ui/PreferencesSheet.qml:496
 msgid "Level meters animation duration"
 msgstr "电平表动画持续时间"
 
-#: src/contents/ui/PreferencesSheet.qml:532
+#: src/contents/ui/PreferencesSheet.qml:534
 msgid "Audio delay compensation"
 msgstr "音频延迟补偿"
 
-#: src/contents/ui/PreferencesSheet.qml:547
+#: src/contents/ui/PreferencesSheet.qml:549
 msgid "Graph"
 msgstr "图像"
 
-#: src/contents/ui/PreferencesSheet.qml:558
+#: src/contents/ui/PreferencesSheet.qml:560
 msgctxt "Spectrum shape"
 msgid "Bars"
 msgstr "柱型"
 
-#: src/contents/ui/PreferencesSheet.qml:558
+#: src/contents/ui/PreferencesSheet.qml:560
 msgctxt "Spectrum shape"
 msgid "Lines"
 msgstr "线型"
 
-#: src/contents/ui/PreferencesSheet.qml:558
+#: src/contents/ui/PreferencesSheet.qml:560
 msgctxt "Spectrum shape"
 msgid "Dots"
 msgstr "点阵"
 
-#: src/contents/ui/PreferencesSheet.qml:558
+#: src/contents/ui/PreferencesSheet.qml:560
 msgctxt "Spectrum shape"
 msgid "Area"
 msgstr "填色"
 
-#: src/contents/ui/PreferencesSheet.qml:568
+#: src/contents/ui/PreferencesSheet.qml:570
 msgid "Logarithmic frequency axis"
 msgstr "对数频率轴"
 
-#: src/contents/ui/PreferencesSheet.qml:580
+#: src/contents/ui/PreferencesSheet.qml:582
 msgctxt "Spectrum control"
 msgid "Points"
 msgstr "点数"
 
-#: src/contents/ui/PreferencesSheet.qml:595
+#: src/contents/ui/PreferencesSheet.qml:597
 msgid "Height"
 msgstr "高度"
 
-#: src/contents/ui/PreferencesSheet.qml:609
+#: src/contents/ui/PreferencesSheet.qml:611
 msgid "Spectrum frame rate cap"
 msgstr "频谱帧率上限"
 
-#: src/contents/ui/PreferencesSheet.qml:610
+#: src/contents/ui/PreferencesSheet.qml:612
 msgid "Maximum spectrum update rate."
 msgstr "频谱动画最高刷新率。"
 
-#: src/contents/ui/PreferencesSheet.qml:632
-#: src/contents/ui/PreferencesSheet.qml:694
+#: src/contents/ui/PreferencesSheet.qml:634
+#: src/contents/ui/PreferencesSheet.qml:696
 msgid "Minimum"
 msgstr "最低"
 
-#: src/contents/ui/PreferencesSheet.qml:648
-#: src/contents/ui/PreferencesSheet.qml:708
+#: src/contents/ui/PreferencesSheet.qml:650
+#: src/contents/ui/PreferencesSheet.qml:710
 msgid "Maximum"
 msgstr "最高"
 
-#: src/contents/ui/PreferencesSheet.qml:663
+#: src/contents/ui/PreferencesSheet.qml:665
 msgid "Level Range"
 msgstr "电平范围"
 
-#: src/contents/ui/PreferencesSheet.qml:668
+#: src/contents/ui/PreferencesSheet.qml:670
 msgid "Automatic"
 msgstr "自动"
 
-#: src/contents/ui/PreferencesSheet.qml:669
+#: src/contents/ui/PreferencesSheet.qml:671
 msgid ""
 "Follows the loudest and the quieter bands within the minimum and maximum."
 msgstr "将音量最高和最低的频带纳入范围内。"
 
-#: src/contents/ui/PreferencesSheet.qml:679
+#: src/contents/ui/PreferencesSheet.qml:681
 msgid "Minimum span"
 msgstr "最小跨度"
 
-#: src/contents/ui/PreferencesSheet.qml:723
+#: src/contents/ui/PreferencesSheet.qml:725
 msgid ""
 "Tilts the display around 1 kHz. The shown levels are no longer absolute."
 msgstr "在 1 kHz 附近倾斜图像。显示电平不再绝对。"
 
-#: src/contents/ui/PreferencesSheet.qml:738
+#: src/contents/ui/PreferencesSheet.qml:740
 msgid "Analysis"
 msgstr "分析"
 
-#: src/contents/ui/PreferencesSheet.qml:755
+#: src/contents/ui/PreferencesSheet.qml:757
 msgid "Zero padding"
 msgstr "零填充"
 
-#: src/contents/ui/PreferencesSheet.qml:756
+#: src/contents/ui/PreferencesSheet.qml:758
 msgid ""
 "Interpolates the spectrum. It does not increase the frequency resolution."
 msgstr "对频谱插值。不提高频率分辨率。"
 
-#: src/contents/ui/PreferencesSheet.qml:768
+#: src/contents/ui/PreferencesSheet.qml:770
 msgid "Window function"
 msgstr "窗函数"
 
-#: src/contents/ui/PreferencesSheet.qml:772
+#: src/contents/ui/PreferencesSheet.qml:774
 msgctxt "Spectrum function"
 msgid "Rectangular"
 msgstr "矩形窗"
 
-#: src/contents/ui/PreferencesSheet.qml:772
+#: src/contents/ui/PreferencesSheet.qml:774
 msgctxt "Spectrum function"
 msgid "Hann"
 msgstr "Hann 窗"
 
-#: src/contents/ui/PreferencesSheet.qml:772
+#: src/contents/ui/PreferencesSheet.qml:774
 msgctxt "Spectrum function"
 msgid "Hamming"
 msgstr "Hamming 窗"
 
-#: src/contents/ui/PreferencesSheet.qml:772
+#: src/contents/ui/PreferencesSheet.qml:774
 msgctxt "Spectrum function"
 msgid "Blackman"
 msgstr "Blackman 窗"
 
-#: src/contents/ui/PreferencesSheet.qml:772
+#: src/contents/ui/PreferencesSheet.qml:774
 msgctxt "Spectrum function"
 msgid "Blackman-Harris"
 msgstr "Blackman-Harris 窗"
 
-#: src/contents/ui/PreferencesSheet.qml:772
+#: src/contents/ui/PreferencesSheet.qml:774
 msgctxt "Spectrum function"
 msgid "Flat top"
 msgstr "平顶窗"
 
-#: src/contents/ui/PreferencesSheet.qml:780
+#: src/contents/ui/PreferencesSheet.qml:782
 msgctxt "Spectrum control"
 msgid "Attack"
 msgstr "启动"
 
-#: src/contents/ui/PreferencesSheet.qml:816
+#: src/contents/ui/PreferencesSheet.qml:818
 msgid "Database autosave interval"
 msgstr "数据库自动保存间隔"
 
-#: src/contents/ui/PreferencesSheet.qml:830
+#: src/contents/ui/PreferencesSheet.qml:832
 msgid "Most used presets"
 msgstr "最常用的预设"
 
-#: src/contents/ui/PreferencesSheet.qml:848
+#: src/contents/ui/PreferencesSheet.qml:850
 msgid "Window"
 msgstr "窗口"
 
-#: src/contents/ui/PreferencesSheet.qml:857
+#: src/contents/ui/PreferencesSheet.qml:859
 msgid "Force KDE's Breeze theme when Easy Effects starts"
 msgstr "在 Easy Effects 启动时强制应用 KDE Breeze 微风主题"
 
-#: src/contents/ui/PreferencesSheet.qml:858
+#: src/contents/ui/PreferencesSheet.qml:860
 msgid ""
 "It is necessary to restart the service for changes in this setting to take "
 "effect."
 msgstr "此设置需重启服务生效。"
 
-#: src/contents/ui/PreferencesSheet.qml:871
+#: src/contents/ui/PreferencesSheet.qml:873
 msgid "Reduce effects list controls"
 msgstr "收起音效列表控制项"
 
-#: src/contents/ui/PreferencesSheet.qml:872
+#: src/contents/ui/PreferencesSheet.qml:874
 msgid ""
 "Action buttons in the effects list are moved inside a context menu for a "
 "more compact view."
 msgstr "将音效列表的操控按钮移入上下文菜单，使视图更紧凑。"
 
-#: src/contents/ui/PreferencesSheet.qml:883
-#: src/contents/ui/PreferencesSheet.qml:920
+#: src/contents/ui/PreferencesSheet.qml:885
+#: src/contents/ui/PreferencesSheet.qml:922
 msgid "Color scheme"
 msgstr "颜色方案"
 
-#: src/contents/ui/PreferencesSheet.qml:897
+#: src/contents/ui/PreferencesSheet.qml:899
 msgid "Force English language"
 msgstr "强制使用英文"
 
-#: src/contents/ui/PreferencesSheet.qml:898
+#: src/contents/ui/PreferencesSheet.qml:900
 msgid ""
 "Do not translate the user interface and show text in English language. "
 "Useful if the translation in the local language is incomplete or "
@@ -3319,141 +3319,141 @@ msgstr ""
 "不翻译用户界面，以英文显示文本。用于本地翻译不完整或不好理解时。重启服务以应"
 "用此选项。"
 
-#: src/contents/ui/PreferencesSheet.qml:909
+#: src/contents/ui/PreferencesSheet.qml:911
 msgid "Graphs"
 msgstr "图像"
 
-#: src/contents/ui/PreferencesSheet.qml:924
+#: src/contents/ui/PreferencesSheet.qml:926
 msgctxt "Color scheme"
 msgid "Automatic"
 msgstr "自动"
 
-#: src/contents/ui/PreferencesSheet.qml:924
+#: src/contents/ui/PreferencesSheet.qml:926
 msgctxt "Color scheme"
 msgid "Light"
 msgstr "亮色"
 
-#: src/contents/ui/PreferencesSheet.qml:924
+#: src/contents/ui/PreferencesSheet.qml:926
 msgctxt "Color scheme"
 msgid "Dark"
 msgstr "暗色"
 
-#: src/contents/ui/PreferencesSheet.qml:935
+#: src/contents/ui/PreferencesSheet.qml:937
 msgid "Color theme"
 msgstr "颜色主题"
 
-#: src/contents/ui/PreferencesSheet.qml:939
+#: src/contents/ui/PreferencesSheet.qml:941
 msgid "Green"
 msgstr "绿色"
 
-#: src/contents/ui/PreferencesSheet.qml:939
+#: src/contents/ui/PreferencesSheet.qml:941
 msgid "Green neon"
 msgstr "霓虹绿色"
 
-#: src/contents/ui/PreferencesSheet.qml:939
+#: src/contents/ui/PreferencesSheet.qml:941
 msgid "Orange"
 msgstr "橙色"
 
-#: src/contents/ui/PreferencesSheet.qml:939
+#: src/contents/ui/PreferencesSheet.qml:941
 msgid "Yellow"
 msgstr "黄色"
 
-#: src/contents/ui/PreferencesSheet.qml:939
+#: src/contents/ui/PreferencesSheet.qml:941
 msgid "Blue"
 msgstr "蓝色"
 
-#: src/contents/ui/PreferencesSheet.qml:939
+#: src/contents/ui/PreferencesSheet.qml:941
 msgid "Purple"
 msgstr "紫色"
 
-#: src/contents/ui/PreferencesSheet.qml:939
+#: src/contents/ui/PreferencesSheet.qml:941
 msgid "Grey"
 msgstr "灰色"
 
-#: src/contents/ui/PreferencesSheet.qml:939
+#: src/contents/ui/PreferencesSheet.qml:941
 msgctxt "Color theme"
 msgid "User"
 msgstr "自定义"
 
-#: src/contents/ui/PreferencesSheet.qml:947
+#: src/contents/ui/PreferencesSheet.qml:949
 msgctxt "@label"
 msgid "Background"
 msgstr "背景"
 
-#: src/contents/ui/PreferencesSheet.qml:956
+#: src/contents/ui/PreferencesSheet.qml:958
 msgctxt "@label"
 msgid "Plot area background"
 msgstr "线图背景"
 
-#: src/contents/ui/PreferencesSheet.qml:965
+#: src/contents/ui/PreferencesSheet.qml:967
 msgctxt "@label"
 msgid "Series colors"
 msgstr "主颜色"
 
-#: src/contents/ui/PreferencesSheet.qml:974
+#: src/contents/ui/PreferencesSheet.qml:976
 msgctxt "@label"
 msgid "Axis labels text color"
 msgstr "坐标轴文本颜色"
 
-#: src/contents/ui/PreferencesSheet.qml:983
+#: src/contents/ui/PreferencesSheet.qml:985
 msgctxt "@label"
 msgid "Axis labels background color"
 msgstr "坐标轴背景颜色"
 
-#: src/contents/ui/PreferencesSheet.qml:992
+#: src/contents/ui/PreferencesSheet.qml:994
 msgctxt "@label"
 msgid "Border color"
 msgstr "边框颜色"
 
-#: src/contents/ui/PreferencesSheet.qml:1001
+#: src/contents/ui/PreferencesSheet.qml:1003
 msgid "Line width"
 msgstr "线宽"
 
-#: src/contents/ui/PreferencesSheet.qml:1015
+#: src/contents/ui/PreferencesSheet.qml:1017
 msgid "Show grid lines"
 msgstr "显示网格线"
 
-#: src/contents/ui/PreferencesSheet.qml:1033
+#: src/contents/ui/PreferencesSheet.qml:1035
 msgid "Autoload delay"
 msgstr "自动加载延迟"
 
-#: src/contents/ui/PreferencesSheet.qml:1034
+#: src/contents/ui/PreferencesSheet.qml:1036
 msgid ""
 "Delay between receiving a new device route and the call to autoload a preset."
 msgstr "在接收新设备路由与自动加载预设之间的延迟。"
 
-#: src/contents/ui/PreferencesSheet.qml:1050
+#: src/contents/ui/PreferencesSheet.qml:1052
 msgid "Ignore the blocklist from presets"
 msgstr "忽略预设中的排除列表"
 
-#: src/contents/ui/PreferencesSheet.qml:1051
+#: src/contents/ui/PreferencesSheet.qml:1053
 msgid ""
 "If enabled, the list of excluded apps set in the loaded preset is ignored "
 "and does not replace the one set by the user."
 msgstr ""
 "启用后，Easy Effects 将忽略从预设中读取的排除列表，也不会替换用户设定。"
 
-#: src/contents/ui/PreferencesSheet.qml:1072
+#: src/contents/ui/PreferencesSheet.qml:1074
 msgid "Global shortcuts"
 msgstr "全局快捷键"
 
-#: src/contents/ui/PreferencesSheet.qml:1073
+#: src/contents/ui/PreferencesSheet.qml:1075
 msgid "Enables support for XDG global shortcuts."
 msgstr "启用对 XDG 全局快捷键的支持。"
 
-#: src/contents/ui/PreferencesSheet.qml:1085
+#: src/contents/ui/PreferencesSheet.qml:1087
 msgid "Native window of effects"
 msgstr "原生插件窗口"
 
-#: src/contents/ui/PreferencesSheet.qml:1086
+#: src/contents/ui/PreferencesSheet.qml:1088
 msgid "Allows the native user interface of effects to be shown/hidden."
 msgstr "允许显示或隐藏原生插件窗口。"
 
-#: src/contents/ui/PreferencesSheet.qml:1098
+#: src/contents/ui/PreferencesSheet.qml:1100
 msgid "Update frequency"
 msgstr "更新频率"
 
-#: src/contents/ui/PreferencesSheet.qml:1099
+#: src/contents/ui/PreferencesSheet.qml:1101
 msgid "Related to LV2 plugins."
 msgstr "影响 LV2 插件。"
 
@@ -3494,7 +3494,7 @@ msgid "Refresh"
 msgstr "刷新"
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:312
+#: src/contents/ui/PresetsLocalPage.qml:314
 msgid "Load this preset"
 msgstr "加载此预设"
 
@@ -3613,97 +3613,25 @@ msgstr "无法移除本地预设 %1。"
 msgid "Rename Preset"
 msgstr "重命名预设"
 
-#: src/contents/ui/PresetsLocalPage.qml:262
+#: src/contents/ui/PresetsLocalPage.qml:264
 msgid "Renamed the %1 local preset to %2"
 msgstr "已将本地预设 %1 重命名为 %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:265
+#: src/contents/ui/PresetsLocalPage.qml:267
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "无法将本地预设 %1 重命名为 %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:320
+#: src/contents/ui/PresetsLocalPage.qml:322
 msgid "Save settings to this preset"
 msgstr "将设置保存到此预设"
 
-#: src/contents/ui/PresetsLocalPage.qml:328
+#: src/contents/ui/PresetsLocalPage.qml:330
 msgid "Rename this preset"
 msgstr "重命名此预设"
 
-#: src/contents/ui/PresetsLocalPage.qml:336
+#: src/contents/ui/PresetsLocalPage.qml:338
 msgid "Delete this preset"
 msgstr "删除此预设"
-
-#: src/contents/ui/RNNoise.qml:60
-msgid "Imported a new RNNoise model file."
-msgstr "已导入新 RNNoise 模型文件。"
-
-#: src/contents/ui/RNNoise.qml:62
-msgid "Failed to import the RNNoise model file."
-msgstr "无法导入新 RNNoise 模型文件。"
-
-#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
-#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
-msgid "Standard RNNoise model"
-msgstr "标准 RNNoise 模型"
-
-#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
-#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
-msgctxt "RNNoise model in use"
-msgid "Using %1"
-msgstr "正在使用 %1"
-
-#: src/contents/ui/RNNoise.qml:75
-msgid "Standard RNNoise model loaded."
-msgstr "已加载标准 RNNoise 模型。"
-
-#: src/contents/ui/RNNoise.qml:80 src/contents/ui/RNNoise.qml:302
-msgid "Using %1 Model"
-msgstr "正在使用模型 %1"
-
-#: src/contents/ui/RNNoise.qml:82
-msgid "Loaded the %1 RNNoise model."
-msgstr "已加载 RNNoise 模型 %1。"
-
-#: src/contents/ui/RNNoise.qml:86
-msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
-msgstr "无法加载 RNNoise 模型 %1。回退到标准 RNNoise 模型。"
-
-#: src/contents/ui/RNNoise.qml:105 src/contents/ui/Speex.qml:118
-msgid "Voice detection"
-msgstr "人声检测"
-
-#: src/contents/ui/RNNoise.qml:142
-msgid "Wet level"
-msgstr "湿信号电平"
-
-#: src/contents/ui/RNNoise.qml:158
-msgctxt "Noise reduction control"
-msgid "Release"
-msgstr "释放"
-
-#: src/contents/ui/RNNoise.qml:182
-msgid "Use the Standard model"
-msgstr "使用标准模型"
-
-#: src/contents/ui/RNNoise.qml:193
-msgid "User Models"
-msgstr "用户模型"
-
-#: src/contents/ui/RNNoise.qml:259
-msgid "Delete this model"
-msgstr "删除此模型"
-
-#: src/contents/ui/RNNoise.qml:264
-msgid "Removed the %1 RNNoise model."
-msgstr "已移除 RNNoise 模型 %1。"
-
-#: src/contents/ui/RNNoise.qml:266
-msgid "Failed to remove the %1 RNNoise model."
-msgstr "无法移除 RNNoise 模型 %1。"
-
-#: src/contents/ui/RNNoise.qml:337
-msgid "Import model"
-msgstr "导入模型"
 
 #: src/contents/ui/Reverb.qml:66
 msgid "Room size"
@@ -3797,6 +3725,78 @@ msgctxt "Reverb preset"
 msgid "Large occupied hall"
 msgstr "拥挤的大厅"
 
+#: src/contents/ui/RNNoise.qml:60
+msgid "Imported a new RNNoise model file."
+msgstr "已导入新 RNNoise 模型文件。"
+
+#: src/contents/ui/RNNoise.qml:62
+msgid "Failed to import the RNNoise model file."
+msgstr "无法导入新 RNNoise 模型文件。"
+
+#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
+#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
+msgid "Standard RNNoise model"
+msgstr "标准 RNNoise 模型"
+
+#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
+#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
+msgctxt "RNNoise model in use"
+msgid "Using %1"
+msgstr "正在使用 %1"
+
+#: src/contents/ui/RNNoise.qml:75
+msgid "Standard RNNoise model loaded."
+msgstr "已加载标准 RNNoise 模型。"
+
+#: src/contents/ui/RNNoise.qml:80 src/contents/ui/RNNoise.qml:302
+msgid "Using %1 Model"
+msgstr "正在使用模型 %1"
+
+#: src/contents/ui/RNNoise.qml:82
+msgid "Loaded the %1 RNNoise model."
+msgstr "已加载 RNNoise 模型 %1。"
+
+#: src/contents/ui/RNNoise.qml:86
+msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
+msgstr "无法加载 RNNoise 模型 %1。回退到标准 RNNoise 模型。"
+
+#: src/contents/ui/RNNoise.qml:105 src/contents/ui/Speex.qml:118
+msgid "Voice detection"
+msgstr "人声检测"
+
+#: src/contents/ui/RNNoise.qml:142
+msgid "Wet level"
+msgstr "湿信号电平"
+
+#: src/contents/ui/RNNoise.qml:158
+msgctxt "Noise reduction control"
+msgid "Release"
+msgstr "释放"
+
+#: src/contents/ui/RNNoise.qml:182
+msgid "Use the Standard model"
+msgstr "使用标准模型"
+
+#: src/contents/ui/RNNoise.qml:193
+msgid "User Models"
+msgstr "用户模型"
+
+#: src/contents/ui/RNNoise.qml:259
+msgid "Delete this model"
+msgstr "删除此模型"
+
+#: src/contents/ui/RNNoise.qml:264
+msgid "Removed the %1 RNNoise model."
+msgstr "已移除 RNNoise 模型 %1。"
+
+#: src/contents/ui/RNNoise.qml:266
+msgid "Failed to remove the %1 RNNoise model."
+msgstr "无法移除 RNNoise 模型 %1。"
+
+#: src/contents/ui/RNNoise.qml:337
+msgid "Import model"
+msgstr "导入模型"
+
 #: src/contents/ui/ShortcutsSheet.qml:67
 msgid "Show help"
 msgstr "显示帮助"
@@ -3806,7 +3806,7 @@ msgid "Toggle fullscreen"
 msgstr "切换全屏"
 
 #: src/contents/ui/ShortcutsSheet.qml:108
-#: src/contents/ui/ShortcutsSheet.qml:359 src/global_shortcuts.hpp:85
+#: src/contents/ui/ShortcutsSheet.qml:359 src/global_shortcuts.hpp:87
 msgid "Toggle global bypass"
 msgstr "切换全局旁通"
 
@@ -3840,11 +3840,11 @@ msgstr "鼠标滚轮"
 msgid "Global Shortcuts"
 msgstr "全局快捷键"
 
-#: src/contents/ui/ShortcutsSheet.qml:399 src/global_shortcuts.hpp:90
+#: src/contents/ui/ShortcutsSheet.qml:399 src/global_shortcuts.hpp:92
 msgid "Toggle microphone monitoring"
 msgstr "切换麦克风监听"
 
-#: src/contents/ui/ShortcutsSheet.qml:439 src/global_shortcuts.hpp:95
+#: src/contents/ui/ShortcutsSheet.qml:439 src/global_shortcuts.hpp:97
 msgid "Toggle audio sharing"
 msgstr "切换音频共享"
 
@@ -3944,27 +3944,27 @@ msgstr "已禁用音效"
 msgid "Effects enabled"
 msgstr "已启用音效"
 
-#: src/contents/ui/TrayIcon.qml:102 src/contents/ui/TrayIcon.qml:122
+#: src/contents/ui/TrayIcon.qml:105 src/contents/ui/TrayIcon.qml:125
 msgid "Preset Loaded"
 msgstr "已加载预设"
 
-#: src/contents/ui/TrayIcon.qml:133 src/contents/ui/TrayIcon.qml:145
+#: src/contents/ui/TrayIcon.qml:136 src/contents/ui/TrayIcon.qml:148
 msgid "Clear List"
 msgstr "清空列表"
 
-#: src/contents/ui/TrayIcon.qml:134 src/contents/ui/TrayIcon.qml:146
+#: src/contents/ui/TrayIcon.qml:137 src/contents/ui/TrayIcon.qml:149
 msgid "Are you sure you want to clear this list?"
 msgstr "确定要清空列表吗？"
 
-#: src/contents/ui/TrayIcon.qml:155
+#: src/contents/ui/TrayIcon.qml:158
 msgid "Input Presets"
 msgstr "输入预设"
 
-#: src/contents/ui/TrayIcon.qml:170
+#: src/contents/ui/TrayIcon.qml:173
 msgid "Output Presets"
 msgstr "输出预设"
 
-#: src/contents/ui/TrayIcon.qml:201
+#: src/contents/ui/TrayIcon.qml:204
 msgid "Active"
 msgstr "激活"
 
@@ -3988,29 +3988,29 @@ msgstr "最长瞬态频率"
 msgid "Inverted mode"
 msgstr "反转模式"
 
-#: src/main.cpp:418
+#: src/main.cpp:419
 msgid "Global audio effects"
 msgstr "全局音频效果"
 
-#: src/main.cpp:419
+#: src/main.cpp:420
 msgid "© 2017-2026 Easy Effects Team"
 msgstr "© 2017–2026 Easy Effects 开发团队"
 
-#: src/main.cpp:421
+#: src/main.cpp:422
 msgid "Wellington Wallace"
 msgstr "Wellington Wallace"
 
-#: src/main.cpp:421
+#: src/main.cpp:422
 msgctxt "@info:credit"
 msgid "Developer"
 msgstr "开发者"
 
-#: src/main.cpp:424
+#: src/main.cpp:425
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
 msgstr "Gerald Chen"
 
-#: src/main.cpp:424
+#: src/main.cpp:425
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "z9r55jue3@mozmail.com"
@@ -4027,33 +4027,33 @@ msgstr "(扬声器)"
 msgid "Output Level Meter"
 msgstr "输出电平表"
 
-#: src/presets_manager.cpp:812 src/presets_manager.cpp:819
-#: src/presets_manager.cpp:829 src/presets_manager.cpp:836
-#: src/presets_manager.cpp:846 src/presets_manager.cpp:855
+#: src/presets_manager.cpp:813 src/presets_manager.cpp:820
+#: src/presets_manager.cpp:830 src/presets_manager.cpp:837
+#: src/presets_manager.cpp:847 src/presets_manager.cpp:856
 msgid "Preset not loaded correctly"
 msgstr "未正确加载预设"
 
-#: src/presets_manager.cpp:812
+#: src/presets_manager.cpp:813
 msgid "Wrong format in excluded apps list"
 msgstr "已排除应用程序列表存在格式错误"
 
-#: src/presets_manager.cpp:820
+#: src/presets_manager.cpp:821
 msgid "Generic error while loading excluded apps list"
 msgstr "加载已排除应用程序列表时发生常规错误"
 
-#: src/presets_manager.cpp:829
+#: src/presets_manager.cpp:830
 msgid "Wrong format in effects list"
 msgstr "音效列表存在格式错误"
 
-#: src/presets_manager.cpp:836
+#: src/presets_manager.cpp:837
 msgid "Generic error while loading effects list"
 msgstr "加载音效列表时发生常规错误"
 
-#: src/presets_manager.cpp:847
+#: src/presets_manager.cpp:848
 msgid "One or more parameters have a wrong format"
 msgstr "一个或多个参数存在格式错误"
 
-#: src/presets_manager.cpp:856
+#: src/presets_manager.cpp:857
 msgid "Generic error while loading the effect"
 msgstr "加载音效时发生常规错误"
 
