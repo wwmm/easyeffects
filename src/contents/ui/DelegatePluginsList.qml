@@ -24,11 +24,8 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.delegates as Delegates
 
-/**
- * The ItemDelegate must be inside an Item for Kirigami.ListItemDragHandle
- * to work.
- * The item being dragged cannot be the direct child.
- */
+// The ItemDelegate must be inside an Item for Kirigami.ListItemDragHandle
+// to work. The item being dragged cannot be the direct child.
 Item {
     id: delegateItem
 
@@ -144,6 +141,14 @@ Item {
             }
 
             Kirigami.ListItemDragHandle {
+                /**
+                 * From Kirigami 6.33 the ListItemDragHandle widget has a
+                 * default "Reorder" text label on Gnome. See issue #5566.
+                 * To workaround this issue which shows en allipsized label
+                 * below the default drag handle icon, we need to specify an
+                 * empty string for text property.
+                 */
+                text: ""
                 listItem: listItemDelegate
                 listView: delegateItem.listView
                 visible: !DbMain.collapsePluginsList
