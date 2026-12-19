@@ -151,13 +151,17 @@ Kirigami.Dialog {
 
             Controls.Label {
                 Layout.alignment: Qt.AlignHCenter
-                text: Common.toLocaleLabel(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaAzimuth : 0, 0, Units.degrees)
+                // We do not want to separate degree unit from the value, so
+                // prefer toLocaleString().
+                text: (sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaAzimuth.toLocaleString(Qt.locale(), 'f', 0) : 0) + Units.degrees
                 enabled: false
             }
 
             Controls.Label {
                 Layout.alignment: Qt.AlignHCenter
-                text: Common.toLocaleLabel(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaElevation : 0, 0, Units.degrees)
+                // We do not want to separate degree unit from the value, so
+                // prefer toLocaleString().
+                text: (sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaElevation.toLocaleString(Qt.locale(), 'f', 0) : 0) + Units.degrees
                 enabled: false
             }
 
