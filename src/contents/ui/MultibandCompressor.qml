@@ -968,11 +968,6 @@ Kirigami.ScrollablePage {
                         }
 
                         contentItem: RowLayout {
-                            Controls.Label {
-                                Layout.fillWidth: true
-                                text: i18nc("Number of the band", "Band %1", listItemDelegate.index + 1) // qmllint disable
-                            }
-
                             Controls.CheckBox {
                                 readonly property string bandName: "band" + listItemDelegate.index + "Enable"
                                 Layout.alignment: Qt.AlignHCenter
@@ -983,6 +978,10 @@ Kirigami.ScrollablePage {
                                         multibandCompressorPage.pluginDB[bandName] = checked;
                                     }
                                 }
+                            }
+
+                            Controls.Label {
+                                text: i18nc("Number of the band", "Band %1", listItemDelegate.index + 1) // qmllint disable
                             }
                         }
                     }

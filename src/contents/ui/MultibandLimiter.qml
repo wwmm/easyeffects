@@ -857,7 +857,6 @@ Kirigami.ScrollablePage {
                             }
 
                             Controls.Label {
-                                Layout.alignment: Qt.AlignHCenter
                                 text: i18nc("Number of the band", "Band %1", listItemDelegate.index + 1) // qmllint disable
                             }
                         }
