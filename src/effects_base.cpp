@@ -67,6 +67,7 @@
 #include "midside_equalizer.hpp"
 #include "multiband_compressor.hpp"
 #include "multiband_gate.hpp"
+#include "multiband_limiter.hpp"
 #include "output_level.hpp"
 #include "pipeline_type.hpp"
 #include "pitch.hpp"
@@ -234,6 +235,9 @@ void EffectsBase::create_filters_if_necessary() {
 
     } else if (name.startsWith(tags::plugin_name::BaseName::multibandGate)) {
       filter = std::make_unique<MultibandGate>(log_tag, pm, pipeline_type, instance_id);
+
+    } else if (name.startsWith(tags::plugin_name::BaseName::multibandLimiter)) {
+      filter = std::make_unique<MultibandLimiter>(log_tag, pm, pipeline_type, instance_id);
 
     } else if (name.startsWith(tags::plugin_name::BaseName::pitch)) {
       filter = std::make_unique<Pitch>(log_tag, pm, pipeline_type, instance_id);
@@ -405,6 +409,9 @@ QVariant EffectsBase::getPluginInstance(const QString& pluginName) {
 
   } else if (pluginName.startsWith(tags::plugin_name::BaseName::multibandGate)) {
     return QVariant::fromValue(dynamic_cast<MultibandGate*>(p.get()));
+
+  } else if (pluginName.startsWith(tags::plugin_name::BaseName::multibandLimiter)) {
+    return QVariant::fromValue(dynamic_cast<MultibandLimiter*>(p.get()));
 
   } else if (pluginName.startsWith(tags::plugin_name::BaseName::pitch)) {
     return QVariant::fromValue(dynamic_cast<Pitch*>(p.get()));

@@ -56,6 +56,7 @@ qt_add_qml_module(easyeffects
         maximizer.hpp
         multiband_compressor.hpp
         multiband_gate.hpp
+        multiband_limiter.hpp
         pitch.hpp
         presets_manager.hpp
         pw_manager.hpp
@@ -118,6 +119,7 @@ qt_add_qml_module(easyeffects
         contents/ui/Maximizer.qml
         contents/ui/MultibandCompressor.qml
         contents/ui/MultibandGate.qml
+        contents/ui/MultibandLimiter.qml
         contents/ui/Main.qml
         contents/ui/MenuAddPlugins.qml
         contents/ui/PageStreamsEffects.qml
@@ -216,6 +218,8 @@ target_sources(easyeffects PRIVATE
     multiband_compressor_preset.cpp
     multiband_gate.cpp
     multiband_gate_preset.cpp
+    multiband_limiter.cpp
+    multiband_limiter_preset.cpp
     output_level.cpp
     pitch.cpp
     pitch_preset.cpp
