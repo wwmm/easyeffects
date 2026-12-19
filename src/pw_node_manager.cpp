@@ -372,8 +372,7 @@ void NodeManager::onNodeInfo(void* object, const pw_node_info* info) {
     // Just in case the previous tests returned false in the first callback iteration
     const auto serial = nd->nd_info->serial;
 
-    QMetaObject::invokeMethod(
-        QCoreApplication::instance(), [nm, serial] { nm->model_nodes.remove_by_serial(serial); }, Qt::QueuedConnection);
+    nm->model_nodes.remove_by_serial(serial);
 
     if (nd->proxy != nullptr) {
       pw_proxy_destroy(nd->proxy);
@@ -538,9 +537,7 @@ void NodeManager::onNodeInfo(void* object, const pw_node_info* info) {
   if (!nm->model_nodes.has_serial(nd->nd_info->serial)) {
     auto nd_info_copy = *nd->nd_info;
 
-    QMetaObject::invokeMethod(
-        QCoreApplication::instance(), [nm, nd_info_copy] { nm->model_nodes.append(nd_info_copy); },
-        Qt::QueuedConnection);
+    nm->model_nodes.append(nd_info_copy);
 
     if ((nd_info_copy.media_class == tags::pipewire::media_class::source ||
          nd_info_copy.media_class == tags::pipewire::media_class::virtual_source) &&
@@ -564,13 +561,7 @@ void NodeManager::onNodeInfo(void* object, const pw_node_info* info) {
     nd->nd_info->device_route_name = nm->model_nodes.get_node_by_id(nd->nd_info->id).device_route_name;
     nd->nd_info->device_route_description = nm->model_nodes.get_node_by_id(nd->nd_info->id).device_route_description;
 
-    // nm->model_nodes.update_info(*nd->nd_info);
-
-    auto nd_info_copy = *nd->nd_info;
-
-    QMetaObject::invokeMethod(
-        QCoreApplication::instance(), [nm, nd_info_copy] { nm->model_nodes.update_info(nd_info_copy); },
-        Qt::QueuedConnection);
+    nm->model_nodes.update_info(*nd->nd_info);
 
     if (nd->nd_info->media_class == tags::pipewire::media_class::output_stream) {
       connect_to_ee_sink();
@@ -644,12 +635,7 @@ void NodeManager::onNodeParam(void* data,
         if (format_str != nd->nd_info->format) {
           nd->nd_info->format = format_str;
 
-          QMetaObject::invokeMethod(
-              QCoreApplication::instance(),
-              [nm, rowIndex, format_str] {
-                nm->model_nodes.update_field(rowIndex, pw::models::Nodes::Roles::Format, format_str);
-              },
-              Qt::QueuedConnection);
+          nm->model_nodes.update_field(rowIndex, pw::models::Nodes::Roles::Format, format_str);
         }
 
         break;
@@ -667,10 +653,7 @@ void NodeManager::onNodeParam(void* data,
 
         nd->nd_info->rate = rate;
 
-        QMetaObject::invokeMethod(
-            QCoreApplication::instance(),
-            [nm, rowIndex, rate] { nm->model_nodes.update_field(rowIndex, pw::models::Nodes::Roles::Rate, rate); },
-            Qt::QueuedConnection);
+        nm->model_nodes.update_field(rowIndex, pw::models::Nodes::Roles::Rate, rate);
 
         break;
       }
@@ -687,10 +670,7 @@ void NodeManager::onNodeParam(void* data,
 
         nd->nd_info->mute = v;
 
-        QMetaObject::invokeMethod(
-            QCoreApplication::instance(),
-            [nm, rowIndex, v] { nm->model_nodes.update_field(rowIndex, pw::models::Nodes::Roles::Mute, v); },
-            Qt::QueuedConnection);
+        nm->model_nodes.update_field(rowIndex, pw::models::Nodes::Roles::Mute, v);
 
         break;
       }
@@ -712,13 +692,8 @@ void NodeManager::onNodeParam(void* data,
           nd->nd_info->n_volume_channels = n_volumes;
           nd->nd_info->volume = max;
 
-          QMetaObject::invokeMethod(
-              QCoreApplication::instance(),
-              [nm, rowIndex, n_volumes, max] {
-                nm->model_nodes.update_field(rowIndex, pw::models::Nodes::Roles::NvolumeChannels, n_volumes);
-                nm->model_nodes.update_field(rowIndex, pw::models::Nodes::Roles::Volume, max);
-              },
-              Qt::QueuedConnection);
+          nm->model_nodes.update_field(rowIndex, pw::models::Nodes::Roles::NvolumeChannels, n_volumes);
+          nm->model_nodes.update_field(rowIndex, pw::models::Nodes::Roles::Volume, max);
         }
 
         break;
@@ -748,8 +723,7 @@ void NodeManager::onDestroyNodeProxy(void* data) {
 
   const auto serial = nd->nd_info->serial;
 
-  QMetaObject::invokeMethod(
-      QCoreApplication::instance(), [nm, serial] { nm->model_nodes.remove_by_serial(serial); }, Qt::QueuedConnection);
+  nm->model_nodes.remove_by_serial(serial);
 
   util::debug(std::format("{} {} {} has been removed", nd->nd_info->media_class.toStdString(), nd->nd_info->id,
                           nd->nd_info->name.toStdString()));
