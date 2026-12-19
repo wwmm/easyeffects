@@ -137,7 +137,7 @@ Kirigami.Dialog {
                          * has the "limiter-enable" control (as all the bands)
                          * that can bypass the limiting stage. In addition to
                          * the internal bands, it also has an output limiter
-                         * that be disabled altogether.
+                         * that can be disabled altogether.
                          */
 
                         const limiters_and_meters = [PluginsBaseName.limiter, PluginsBaseName.maximizer, PluginsBaseName.level_meter];
