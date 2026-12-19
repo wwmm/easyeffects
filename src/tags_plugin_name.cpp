@@ -71,6 +71,7 @@ Model::Model(QObject* parent)
           {BaseName::maximizer, i18n("Maximizer")},
           {BaseName::multibandCompressor, i18n("Multiband Compressor")},
           {BaseName::multibandGate, i18n("Multiband Gate")},
+          {BaseName::multibandLimiter, i18n("Multiband Limiter")},
           {BaseName::pitch, i18nc("Effect title", "Pitch")},
           {BaseName::reverb, i18n("Reverberation")},
           {BaseName::rnnoise, i18n("Noise Reduction")},
