@@ -59,14 +59,14 @@ Kirigami.ScrollablePage {
         bandCurveLevelLeft = pluginBackend.getCurveLevelLeft();
         bandCurveLevelRight = pluginBackend.getCurveLevelRight();
 
-        reductionLevelLeft.setValue(Common.toLocaleLabel(bandReductionLevelLeft[bandsListview.currentIndex] ?? 0, 0, ""));
-        reductionLevelRight.setValue(Common.toLocaleLabel(bandReductionLevelRight[bandsListview.currentIndex] ?? 0, 0, ""));
+        reductionLevelLeft.setValue(bandReductionLevelLeft[bandsListview.currentIndex] ?? 0);
+        reductionLevelRight.setValue(bandReductionLevelRight[bandsListview.currentIndex] ?? 0);
 
-        envelopeLevelLeft.setValue(Common.toLocaleLabel(bandEnvelopeLevelLeft[bandsListview.currentIndex] ?? 0, 0, ""));
-        envelopeLevelRight.setValue(Common.toLocaleLabel(bandEnvelopeLevelRight[bandsListview.currentIndex] ?? 0, 0, ""));
+        envelopeLevelLeft.setValue(bandEnvelopeLevelLeft[bandsListview.currentIndex] ?? 0);
+        envelopeLevelRight.setValue(bandEnvelopeLevelRight[bandsListview.currentIndex] ?? 0);
 
-        curveLevelLeft.setValue(Common.toLocaleLabel(bandCurveLevelLeft[bandsListview.currentIndex] ?? 0, 0, ""));
-        curveLevelRight.setValue(Common.toLocaleLabel(bandCurveLevelRight[bandsListview.currentIndex] ?? 0, 0, ""));
+        curveLevelLeft.setValue(bandCurveLevelLeft[bandsListview.currentIndex] ?? 0);
+        curveLevelRight.setValue(bandCurveLevelRight[bandsListview.currentIndex] ?? 0);
     }
 
     Component.onCompleted: {
