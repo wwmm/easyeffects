@@ -61,9 +61,9 @@ class Convolver : public PluginBase {
   Q_PROPERTY(bool kernelIsSofa MEMBER kernelIsSofa NOTIFY kernelIsSofaChanged)
 
   Q_PROPERTY(int kernelChannels MEMBER kernelChannels NOTIFY kernelChannelsChanged)
-  Q_PROPERTY(QString kernelRate MEMBER kernelRate NOTIFY kernelRateChanged)
-  Q_PROPERTY(QString kernelSamples MEMBER kernelSamples NOTIFY kernelSamplesChanged)
-  Q_PROPERTY(QString kernelDuration MEMBER kernelDuration NOTIFY kernelDurationChanged)
+  Q_PROPERTY(uint kernelRate MEMBER kernelRate NOTIFY kernelRateChanged)
+  Q_PROPERTY(uint kernelSamples MEMBER kernelSamples NOTIFY kernelSamplesChanged)
+  Q_PROPERTY(double kernelDuration MEMBER kernelDuration NOTIFY kernelDurationChanged)
 
   Q_PROPERTY(QString sofaDatabase MEMBER sofaDatabase NOTIFY sofaDatabaseChanged)
   Q_PROPERTY(float sofaMeasurements MEMBER sofaMeasurements NOTIFY sofaMeasurementsChanged)
@@ -186,9 +186,9 @@ class Convolver : public PluginBase {
   float sofaMaxRadius = 0.0F;
 
   int kernelChannels = 2;
-  QString kernelRate;
-  QString kernelSamples;
-  QString kernelDuration;
+  uint kernelRate;
+  uint kernelSamples;
+  double kernelDuration;
 
   std::vector<float> data_L, data_R;
   std::vector<float> buf_in_L, buf_in_R;

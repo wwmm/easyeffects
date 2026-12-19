@@ -107,9 +107,9 @@ Convolver::Convolver(const std::string& tag, pw::Manager* pipe_manager, Pipeline
         }
 
         kernelIsSofa = data.is_sofa;
-        kernelRate = QString::fromStdString(util::to_string(data.original_rate));
-        kernelSamples = QString::fromStdString(util::to_string(data.sampleCount()));
-        kernelDuration = QString::fromStdString(util::to_string(data.duration()));
+        kernelRate = data.original_rate;
+        kernelSamples = data.sampleCount();
+        kernelDuration = data.duration();
         kernelChannels = data.channels;
 
         Q_EMIT kernelIsSofaChanged();

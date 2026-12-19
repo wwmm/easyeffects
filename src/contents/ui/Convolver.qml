@@ -403,7 +403,7 @@ Kirigami.ScrollablePage {
                         id: irRate
 
                         Layout.alignment: Qt.AlignHCenter
-                        text: (convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelRate : "") + ` ${Units.hz}`
+                        text: Common.toLocaleLabel(convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelRate : 0, 0, Units.hz)
                         enabled: false
                     }
 
@@ -411,7 +411,7 @@ Kirigami.ScrollablePage {
                         id: irSamples
 
                         Layout.alignment: Qt.AlignHCenter
-                        text: convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelSamples : "0"
+                        text: Common.toLocaleLabel(convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelSamples : 0, 0, "")
                         enabled: false
                     }
 
@@ -419,7 +419,7 @@ Kirigami.ScrollablePage {
                         id: irDuration
 
                         Layout.alignment: Qt.AlignHCenter
-                        text: Number(convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelDuration : 0).toLocaleString(Qt.locale(), 'f', 3) + ` ${Units.s}`
+                        text: Common.toLocaleLabel(convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelDuration : 0, 3, Units.s)
                         enabled: false
                     }
 
