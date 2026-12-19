@@ -146,6 +146,7 @@ class BaseName : public QObject {
   CREATE_PROPERTY(QString, maximizer, QStringLiteral("maximizer"));
   CREATE_PROPERTY(QString, multibandCompressor, QStringLiteral("multiband_compressor"));
   CREATE_PROPERTY(QString, multibandGate, QStringLiteral("multiband_gate"));
+  CREATE_PROPERTY(QString, multibandLimiter, QStringLiteral("multiband_limiter"));
   CREATE_PROPERTY(QString, outputLevel, QStringLiteral("output_level"));
   CREATE_PROPERTY(QString, pitch, QStringLiteral("pitch"));
   CREATE_PROPERTY(QString, speex, QStringLiteral("speex"));

@@ -247,6 +247,7 @@ Kirigami.Page {
                     [PluginsBaseName.maximizer]: Qt.resolvedUrl("Maximizer.qml"),
                     [PluginsBaseName.multibandCompressor]: Qt.resolvedUrl("MultibandCompressor.qml"),
                     [PluginsBaseName.multibandGate]: Qt.resolvedUrl("MultibandGate.qml"),
+                    [PluginsBaseName.multibandLimiter]: Qt.resolvedUrl("MultibandLimiter.qml"),
                     [PluginsBaseName.pitch]: Qt.resolvedUrl("Pitch.qml"),
                     [PluginsBaseName.reverb]: Qt.resolvedUrl("Reverb.qml"),
                     [PluginsBaseName.rnnoise]: Qt.resolvedUrl("RNNoise.qml"),
