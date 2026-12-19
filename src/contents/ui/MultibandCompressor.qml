@@ -717,8 +717,8 @@ Kirigami.ScrollablePage {
                         actions: [
                             Kirigami.Action {
                                 id: viewLeft
-                                checkable: true
-                                checked: !multibandCompressorPage.pluginDB.viewSidechain
+                                enabled: multibandCompressorPage.pluginDB.viewSidechain
+                                checkable: false
                                 icon.name: "arrow-left-symbolic"
                                 onTriggered: {
                                     if (multibandCompressorPage.pluginDB.viewSidechain === false) {
@@ -731,8 +731,8 @@ Kirigami.ScrollablePage {
                             },
                             Kirigami.Action {
                                 id: viewRight
-                                checkable: true
-                                checked: multibandCompressorPage.pluginDB.viewSidechain
+                                enabled: !multibandCompressorPage.pluginDB.viewSidechain
+                                checkable: false
                                 icon.name: "arrow-right-symbolic"
                                 onTriggered: {
                                     if (multibandCompressorPage.pluginDB.viewSidechain === true) {

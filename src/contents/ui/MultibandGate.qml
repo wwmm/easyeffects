@@ -692,8 +692,8 @@ Kirigami.ScrollablePage {
                         actions: [
                             Kirigami.Action {
                                 id: viewLeft
-                                checkable: true
-                                checked: !multibandGatePage.pluginDB.viewSidechain
+                                enabled: multibandGatePage.pluginDB.viewSidechain
+                                checkable: false
                                 icon.name: "arrow-left-symbolic"
                                 onTriggered: {
                                     if (multibandGatePage.pluginDB.viewSidechain === false) {
@@ -706,8 +706,8 @@ Kirigami.ScrollablePage {
                             },
                             Kirigami.Action {
                                 id: viewRight
-                                checkable: true
-                                checked: multibandGatePage.pluginDB.viewSidechain
+                                enabled: !multibandGatePage.pluginDB.viewSidechain
+                                checkable: false
                                 icon.name: "arrow-right-symbolic"
                                 onTriggered: {
                                     if (multibandGatePage.pluginDB.viewSidechain === true) {
