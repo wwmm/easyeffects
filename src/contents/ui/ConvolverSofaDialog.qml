@@ -124,13 +124,13 @@ Kirigami.Dialog {
 
             Controls.Label {
                 Layout.alignment: Qt.AlignHCenter
-                text: Number(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaMeasurements : 0).toLocaleString(Qt.locale(), 'f', 0)
+                text: Common.toLocaleLabel(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaMeasurements : 0, 0, "")
                 enabled: false
             }
 
             Controls.Label {
                 Layout.alignment: Qt.AlignHCenter
-                text: Number(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaIndex : 0).toLocaleString(Qt.locale(), 'f', 0)
+                text: Common.toLocaleLabel(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaIndex : 0, 0, "")
                 enabled: false
             }
 
@@ -151,19 +151,19 @@ Kirigami.Dialog {
 
             Controls.Label {
                 Layout.alignment: Qt.AlignHCenter
-                text: Number(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaAzimuth : 0).toLocaleString(Qt.locale(), 'f', 0) + Units.degrees
+                text: Common.toLocaleLabel(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaAzimuth : 0, 0, Units.degrees)
                 enabled: false
             }
 
             Controls.Label {
                 Layout.alignment: Qt.AlignHCenter
-                text: Number(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaElevation : 0).toLocaleString(Qt.locale(), 'f', 0) + Units.degrees
+                text: Common.toLocaleLabel(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaElevation : 0, 0, Units.degrees)
                 enabled: false
             }
 
             Controls.Label {
                 Layout.alignment: Qt.AlignHCenter
-                text: Number(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaRadius : 0).toLocaleString(Qt.locale(), 'f', 1) + ` ${Units.m}`
+                text: Common.toLocaleLabel(sofaDialog.pluginBackend ? sofaDialog.pluginBackend.sofaRadius : 0, 1, Units.m)
                 enabled: false
             }
         }
