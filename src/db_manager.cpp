@@ -58,6 +58,7 @@
 #include "easyeffects_db_midside_equalizer.h"
 #include "easyeffects_db_multiband_compressor.h"
 #include "easyeffects_db_multiband_gate.h"
+#include "easyeffects_db_multiband_limiter.h"
 #include "easyeffects_db_pitch.h"
 #include "easyeffects_db_reverb.h"
 #include "easyeffects_db_rnnoise.h"
@@ -327,6 +328,10 @@ void Manager::create_plugin_db(const QString& parentGroup,
     } else if (name.startsWith(tags::plugin_name::BaseName::multibandGate)) {
       ensureExists(makeKey(tags::plugin_name::BaseName::multibandGate, id),
                    [&] { return new DbMultibandGate(parentGroup, id); });
+
+    } else if (name.startsWith(tags::plugin_name::BaseName::multibandLimiter)) {
+      ensureExists(makeKey(tags::plugin_name::BaseName::multibandLimiter, id),
+                   [&] { return new DbMultibandLimiter(parentGroup, id); });
 
     } else if (name.startsWith(tags::plugin_name::BaseName::pitch)) {
       ensureExists(makeKey(tags::plugin_name::BaseName::pitch, id), [&] { return new DbPitch(parentGroup, id); });
