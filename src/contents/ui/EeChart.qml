@@ -488,7 +488,7 @@ Item {
                         width: widgetRoot.width / widgetRoot.targetTicks
                         padding: 0
                         color: chart.theme.labelTextColor
-                        text: value < 1000 ? Number(value).toLocaleString(Qt.locale(), 'f', widgetRoot.xAxisDecimals) : `${Number(value / 1000).toLocaleString(Qt.locale(), 'f', 1)}${Units.k}`
+                        text: value < 1000 ? value.toLocaleString(Qt.locale(), 'f', widgetRoot.xAxisDecimals) : `${(value / 1000).toLocaleString(Qt.locale(), 'f', 1)}${Units.k}`
                         horizontalAlignment: Qt.AlignLeft
                         visible: index < (axisRepeater.tickValues.length - 1)
                     }
@@ -553,7 +553,7 @@ Item {
             const dataY = widgetRoot.mapToValueY(mouse.y) - widgetRoot.yDataOffset;
 
             // const newText = `${Number(dataX).toLocaleString(Qt.locale(), 'f', widgetRoot.xAxisDecimals)} ${widgetRoot.xUnit}`;
-            const newText = `x: ${Number(dataX).toLocaleString(Qt.locale(), 'f', widgetRoot.xAxisDecimals)} ${widgetRoot.xUnit}, y: ${Number(dataY).toLocaleString(locale, 'f', widgetRoot.yAxisDecimals)} ${widgetRoot.yUnit}`;
+            const newText = `x: ${dataX.toLocaleString(Qt.locale(), 'f', widgetRoot.xAxisDecimals)} ${widgetRoot.xUnit}, y: ${dataY.toLocaleString(locale, 'f', widgetRoot.yAxisDecimals)} ${widgetRoot.yUnit}`;
 
             if (coordinateLabel.text !== newText) {
                 coordinateLabel.text = newText;

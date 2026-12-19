@@ -177,7 +177,7 @@ Rectangle {
         id: valueLabel
 
         property real value: 0
-        property string localeValue: Number(value).toLocaleString(Qt.locale(), 'f', root.decimals)
+        property string localeValue: value.toLocaleString(Qt.locale(), 'f', root.decimals)
         property bool showUnit: root.unit.length !== 0
 
         // Fill horizontal space and center vertically.

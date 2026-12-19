@@ -117,7 +117,7 @@ Controls.ItemDelegate {
 
         Controls.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: Number(gainSlider.value).toLocaleString(Qt.locale(), 'f', 2)
+            text: gainSlider.value.toLocaleString(Qt.locale(), 'f', 2)
             enabled: false
         }
     }

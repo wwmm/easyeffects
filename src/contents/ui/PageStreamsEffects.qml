@@ -996,11 +996,11 @@ Kirigami.Page {
                         const styledLocaleLeft = left > -10 ? `<span ${cssFontWeight}>${localeLeft}</span>` : localeLeft;
                         const styledLocaleRight = right > -10 ? `<span ${cssFontWeight}>${localeRight}</span>` : localeRight;
 
-                        const pipelineLatency = Number(pageStreamsEffects.pipelineInstance.getPipeLineLatency());
+                        const pipelineLatency = pageStreamsEffects.pipelineInstance.getPipeLineLatency();
                         const latency = pipelineLatency.toLocaleString(Qt.locale(), 'f', 1);
                         const styledLatency = pipelineLatency > 0 ? `<span ${cssFontWeight}>${latency}</span>` : latency;
 
-                        const rate = Number(pageStreamsEffects.pipelineInstance.getPipeLineRate()).toLocaleString(Qt.locale(), 'f', 1);
+                        const rate = pageStreamsEffects.pipelineInstance.getPipeLineRate().toLocaleString(Qt.locale(), 'f', 1);
 
                         const cssFontColor = `style="color:${Kirigami.Theme.textColor}"`;
 

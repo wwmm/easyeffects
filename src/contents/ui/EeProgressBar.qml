@@ -235,7 +235,7 @@ Rectangle {
 
             horizontalAlignment: Qt.AlignRight
             verticalAlignment: Qt.AlignVCenter
-            text: Number(value).toLocaleString(Qt.locale(), 'f', control.decimals) + control.unitSuffix
+            text: value.toLocaleString(Qt.locale(), 'f', control.decimals) + control.unitSuffix
             elide: control.elide
             color: control.enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
             wrapMode: control.wrapMode
