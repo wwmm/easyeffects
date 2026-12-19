@@ -74,8 +74,20 @@ Rectangle {
         }
     }
 
-    function setValue(value: real) {
+    function normalizedValue(value: real): real {
+        return (value - control.from) * control.invRange;
+    }
+    function normalizedValueLinear(value: real): real {
+        return (Common.dbToLinear(value) - control.liFrom) * control.invLiRange;
+    }
+    function rlNormalizedValue(value: real): real {
+        return (value - control.to) * control.invReverseRange;
+    }
+    function rlNormalizedValueLinear(value: real): real {
+        return (Common.dbToLinear(value) - control.liTo) * control.invLiReverseRange;
+    }
 
+    function setValue(value: real) {
         // Only update if meaningfully different
 
         if (Math.abs(value - control.value) >= decimalFactor) {
@@ -95,15 +107,15 @@ Rectangle {
 
         valueLabel.value = valueLabel.value !== newDisplayValue ? newDisplayValue : valueLabel.value;
 
-        const normalizedClampedValue = (control.clampedValue - control.from) * control.invRange;
-        const normalizedClampedValueLinear = (Common.dbToLinear(control.clampedValue) - control.liFrom) * control.invLiRange;
-
-        const rlNormalizedClampedValue = (control.clampedValue - control.to) * control.invReverseRange;
-        const rlNormalizedClampedValueLinear = (Common.dbToLinear(control.clampedValue) - control.liTo) * control.invLiReverseRange;
-
         // level rect
 
-        const newXScale = control.convertDecibelToLinear ? (control.rightToLeft === false ? normalizedClampedValueLinear : rlNormalizedClampedValueLinear) : (control.rightToLeft === false ? normalizedClampedValue : rlNormalizedClampedValue);
+        let newXScale;
+
+        if (control.convertDecibelToLinear) {
+            newXScale = control.rightToLeft === false ? normalizedValueLinear(control.clampedValue) : rlNormalizedValueLinear(control.clampedValue);
+        } else {
+            newXScale = control.rightToLeft === false ? normalizedValue(control.clampedValue) : rlNormalizedValue(control.clampedValue);
+        }
 
         if (Math.abs(levelScale.xScale - newXScale) >= 1.0e-3) {
             levelScale.xScale = newXScale;
@@ -111,20 +123,30 @@ Rectangle {
 
         const clampedNewDisplayValue = Common.clamp(newDisplayValue, control.from, control.to);
 
-        const normalizedDisplayValue = (clampedNewDisplayValue - control.from) * invRange;
-        const normalizedDisplayValueLinear = (Common.dbToLinear(clampedNewDisplayValue) - control.liFrom) * invLiRange;
-
-        const rlNormalizedDisplayValue = (clampedNewDisplayValue - control.to) * invReverseRange;
-        const rlNormalizedDisplayValueLinear = (Common.dbToLinear(clampedNewDisplayValue) - control.liTo) * invLiReverseRange;
-
         // hist rect
 
         let newHistPosition;
 
         if (control.convertDecibelToLinear) {
-            newHistPosition = control.rightToLeft === false ? normalizedDisplayValueLinear * control.width : control.width - rlNormalizedDisplayValueLinear * control.width;
+            if (control.rightToLeft === false) {
+                const normalizedDisplayValueLinear = (Common.dbToLinear(clampedNewDisplayValue) - control.liFrom) * control.invLiRange;
+
+                newHistPosition = normalizedDisplayValueLinear * control.width;
+            } else {
+                const rlNormalizedDisplayValueLinear = (Common.dbToLinear(clampedNewDisplayValue) - control.liTo) * control.invLiReverseRange;
+
+                newHistPosition = control.width - rlNormalizedDisplayValueLinear * control.width;
+            }
         } else {
-            newHistPosition = control.rightToLeft === false ? normalizedDisplayValue * control.width : control.width - rlNormalizedDisplayValue * control.width;
+            if (control.rightToLeft === false) {
+                const normalizedDisplayValue = (clampedNewDisplayValue - control.from) * control.invRange;
+
+                newHistPosition = normalizedDisplayValue * control.width;
+            } else {
+                const rlNormalizedDisplayValue = (clampedNewDisplayValue - control.to) * control.invReverseRange;
+
+                newHistPosition = control.width - rlNormalizedDisplayValue * control.width;
+            }
         }
 
         if (newHistPosition >= control.width) {

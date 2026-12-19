@@ -62,6 +62,19 @@ Rectangle {
         }
     }
 
+    function normalizedValue(value: real): real {
+        return (value - root.from) * root.invRange;
+    }
+    function normalizedValueLinear(value: real): real {
+        return (Common.dbToLinear(value) - root.liFrom) * root.invLiRange;
+    }
+    function reversedNormalizedValue(value: real): real {
+        return (value - root.to) * root.invReverseRange;
+    }
+    function reversedNormalizedValueLinear(value: real): real {
+        return (Common.dbToLinear(value) - root.liTo) * root.invLiReverseRange;
+    }
+
     function setValue(value: real) {
         // Only update if meaningfully different
 
@@ -84,13 +97,13 @@ Rectangle {
 
         // level rect
 
-        const normalizedClampedValue = (root.clampedValue - root.from) * root.invRange;
-        const normalizedClampedValueLinear = (Common.dbToLinear(root.clampedValue) - root.liFrom) * root.invLiRange;
+        let newYScale;
 
-        const reversedNormalizedClampedValue = (root.clampedValue - root.to) * root.invReverseRange;
-        const reversedNormalizedClampedValueLinear = (Common.dbToLinear(root.clampedValue) - root.liTo) * root.invLiReverseRange;
-
-        const newYScale = root.convertDecibelToLinear ? (root.topToBottom === false ? normalizedClampedValueLinear : reversedNormalizedClampedValueLinear) : (root.topToBottom === false ? normalizedClampedValue : reversedNormalizedClampedValue);
+        if (root.convertDecibelToLinear) {
+            newYScale = root.topToBottom === false ? normalizedValueLinear(root.clampedValue) : reversedNormalizedValueLinear(root.clampedValue);
+        } else {
+            newYScale = root.topToBottom === false ? normalizedValue(root.clampedValue) : reversedNormalizedValue(root.clampedValue);
+        }
 
         if (Math.abs(levelScale.yScale - newYScale) >= 1.0e-3) {
             levelScale.yScale = newYScale;
@@ -100,12 +113,11 @@ Rectangle {
 
         const clampedNewDisplayValue = Common.clamp(newDisplayValue, root.from, root.to);
 
-        const liFrac = (Common.dbToLinear(clampedNewDisplayValue) - root.liFrom) * root.invLiRange;
-        const frac = (clampedNewDisplayValue - root.from) * root.invRange;
-
         if (root.convertDecibelToLinear) {
+            const liFrac = (Common.dbToLinear(clampedNewDisplayValue) - root.liFrom) * root.invLiRange;
             histScale.y = root.height * (1.0 - liFrac);
         } else {
+            const frac = (clampedNewDisplayValue - root.from) * root.invRange;
             histScale.y = root.height * (1.0 - frac);
         }
     }
