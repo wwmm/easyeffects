@@ -968,8 +968,8 @@ Kirigami.Page {
 
                         footerFrameAnimation.timeDiff = 0;
 
-                        leftValue = Number(pageStreamsEffects.pipelineInstance.getOutputLevelLeft());
-                        rightValue = Number(pageStreamsEffects.pipelineInstance.getOutputLevelRight());
+                        leftValue = pageStreamsEffects.pipelineInstance.getOutputLevelLeft();
+                        rightValue = pageStreamsEffects.pipelineInstance.getOutputLevelRight();
 
                         if (leftValue <= sampleTimer.leftValue || rightValue <= sampleTimer.rightValue) {
                             return;
