@@ -38,20 +38,16 @@ QtObject {
     }
 
     function linearTodb(value: real): real {
-        let n = value;
-
-        if (n >= minimumLinearLevel) {
-            return 20.0 * Math.log10(n);
+        if (value >= minimumLinearLevel) {
+            return 20.0 * Math.log10(value);
         }
 
         return minimumDecibelLevel;
     }
 
     function dbToLinear(dbValue: real): real {
-        let n = dbValue;
-
-        if (n >= minimumDecibelLevel) {
-            return Math.exp((n / 20.0) * Math.LN10);
+        if (dbValue >= minimumDecibelLevel) {
+            return Math.exp((dbValue / 20.0) * Math.LN10);
         }
 
         return minimumLinearLevel;

@@ -840,7 +840,9 @@ Kirigami.Page {
                                         wheelEnabled: false
                                         onMoved: {
                                             let v = value / 100;
-                                            v = DbMain.useCubicVolumes === false ? v : v * v * v;
+                                            if (DbMain.useCubicVolumes === true) {
+                                                v = v * v * v;
+                                            }
                                             if (v !== DbStreamInputs.listenToMicVolume) {
                                                 DbStreamInputs.listenToMicVolume = v;
                                             }
