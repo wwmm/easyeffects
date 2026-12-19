@@ -64,7 +64,7 @@ Kirigami.ScrollablePage {
         }
 
         if (!modelInstalled) {
-            let description = i18n("%1 model is not installed. Audio passes through unprocessed.", modelName);
+            const description = i18n("%1 model is not installed. Audio passes through unprocessed.", modelName);
 
             appWindow.showStatus(`<strong>${translatedName}</strong>: ${description}`, Kirigami.MessageType.Warning, false); // qmllint disable
         }

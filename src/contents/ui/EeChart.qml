@@ -120,8 +120,8 @@ Item {
         let processedData = [];
 
         for (let n = 0; n < inputData.length; n++) {
-            let y = inputData[n].y + yDataOffset;
-            let x = inputData[n].x;
+            const y = inputData[n].y + yDataOffset;
+            const x = inputData[n].x;
 
             if (!Number.isFinite(x) || !Number.isFinite(y)) {
                 continue;
@@ -552,7 +552,7 @@ Item {
             const dataX = widgetRoot.mapToValueX(mouse.x);
             const dataY = widgetRoot.mapToValueY(mouse.y) - widgetRoot.yDataOffset;
 
-            // const newText = `${Number(dataX).toLocaleString(Qt.locale(), 'f', widgetRoot.xAxisDecimals)} ${widgetRoot.xUnit}`;
+            // const newText = `${dataX.toLocaleString(Qt.locale(), 'f', widgetRoot.xAxisDecimals)} ${widgetRoot.xUnit}`;
             const newText = `x: ${dataX.toLocaleString(Qt.locale(), 'f', widgetRoot.xAxisDecimals)} ${widgetRoot.xUnit}, y: ${dataY.toLocaleString(locale, 'f', widgetRoot.yAxisDecimals)} ${widgetRoot.yUnit}`;
 
             if (coordinateLabel.text !== newText) {
