@@ -280,71 +280,69 @@ bool Nodes::setData(const QModelIndex& index, const QVariant& value, int role) {
 
   auto it = std::next(qml_list.begin(), index.row());
 
-  if (static_cast<Roles>(role) == Roles::IsBlocklisted) {
-    if (value.canConvert<bool>()) {
-      it->is_blocklisted = value.toBool();
+  if (static_cast<Roles>(role) == Roles::IsBlocklisted && value.canConvert<bool>()) {
+    it->is_blocklisted = value.toBool();
 
-      if (it->is_blocklisted) {
-        if (it->media_class == tags::pipewire::media_class::output_stream) {
-          auto blocklist = DbStreamOutputs::blocklist();
+    if (it->is_blocklisted) {
+      if (it->media_class == tags::pipewire::media_class::output_stream) {
+        auto blocklist = DbStreamOutputs::blocklist();
 
-          if (blocklist.indexOf(it->name) == -1) {
-            if (DbStreamOutputs::blocklistUsesMediaName()) {
-              blocklist.append(it->name + ":" + it->media_name);
-            } else {
-              blocklist.append(it->name);
-            }
-
-            DbStreamOutputs::setBlocklist(blocklist);
+        if (blocklist.indexOf(it->name) == -1) {
+          if (DbStreamOutputs::blocklistUsesMediaName()) {
+            blocklist.append(it->name + ":" + it->media_name);
+          } else {
+            blocklist.append(it->name);
           }
 
-        } else if (it->media_class == tags::pipewire::media_class::input_stream) {
-          auto blocklist = DbStreamInputs::blocklist();
-
-          if (blocklist.indexOf(it->name) == -1) {
-            if (DbStreamInputs::blocklistUsesMediaName()) {
-              blocklist.append(it->name + ":" + it->media_name);
-            } else {
-              blocklist.append(it->name);
-            }
-
-            DbStreamInputs::setBlocklist(blocklist);
-          }
+          DbStreamOutputs::setBlocklist(blocklist);
         }
-      } else {
-        if (it->media_class == tags::pipewire::media_class::output_stream) {
-          auto blocklist = DbStreamOutputs::blocklist();
 
-          auto idx = blocklist.indexOf(it->name);
+      } else if (it->media_class == tags::pipewire::media_class::input_stream) {
+        auto blocklist = DbStreamInputs::blocklist();
 
-          idx = (idx == -1) ? blocklist.indexOf(it->application_id) : idx;
-
-          idx = (idx == -1) ? blocklist.indexOf(it->name + ":" + it->media_name) : idx;
-
-          if (idx != -1) {
-            blocklist.removeAt(idx);
-
-            DbStreamOutputs::setBlocklist(blocklist);
+        if (blocklist.indexOf(it->name) == -1) {
+          if (DbStreamInputs::blocklistUsesMediaName()) {
+            blocklist.append(it->name + ":" + it->media_name);
+          } else {
+            blocklist.append(it->name);
           }
-        } else if (it->media_class == tags::pipewire::media_class::input_stream) {
-          auto blocklist = DbStreamInputs::blocklist();
 
-          auto idx = blocklist.indexOf(it->name);
-
-          idx = (idx == -1) ? blocklist.indexOf(it->application_id) : idx;
-
-          idx = (idx == -1) ? blocklist.indexOf(it->name + ":" + it->media_name) : idx;
-
-          if (idx != -1) {
-            blocklist.removeAt(idx);
-
-            DbStreamInputs::setBlocklist(blocklist);
-          }
+          DbStreamInputs::setBlocklist(blocklist);
         }
       }
+    } else {
+      if (it->media_class == tags::pipewire::media_class::output_stream) {
+        auto blocklist = DbStreamOutputs::blocklist();
 
-      Q_EMIT dataChanged(index, index, {static_cast<int>(Roles::IsBlocklisted)});
+        auto idx = blocklist.indexOf(it->name);
+
+        idx = (idx == -1) ? blocklist.indexOf(it->application_id) : idx;
+
+        idx = (idx == -1) ? blocklist.indexOf(it->name + ":" + it->media_name) : idx;
+
+        if (idx != -1) {
+          blocklist.removeAt(idx);
+
+          DbStreamOutputs::setBlocklist(blocklist);
+        }
+      } else if (it->media_class == tags::pipewire::media_class::input_stream) {
+        auto blocklist = DbStreamInputs::blocklist();
+
+        auto idx = blocklist.indexOf(it->name);
+
+        idx = (idx == -1) ? blocklist.indexOf(it->application_id) : idx;
+
+        idx = (idx == -1) ? blocklist.indexOf(it->name + ":" + it->media_name) : idx;
+
+        if (idx != -1) {
+          blocklist.removeAt(idx);
+
+          DbStreamInputs::setBlocklist(blocklist);
+        }
+      }
     }
+
+    Q_EMIT dataChanged(index, index, {static_cast<int>(Roles::IsBlocklisted)});
   }
 
   return true;
