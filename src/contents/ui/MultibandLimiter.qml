@@ -742,7 +742,7 @@ Kirigami.ScrollablePage {
                                 Layout.rightMargin: Kirigami.Units.gridUnit
                                 topPadding: Kirigami.Units.smallSpacing
                                 horizontalAlignment: Text.AlignHCenter
-                                text: i18n("Input Gain") // qmllint disable
+                                text: i18n("Input gain") // qmllint disable
                             }
 
                             Controls.Label {

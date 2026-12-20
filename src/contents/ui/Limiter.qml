@@ -175,7 +175,7 @@ Kirigami.ScrollablePage {
                         id: stereoLink
 
                         Layout.alignment: Qt.AlignTop
-                        label: i18n("Stereo Link") // qmllint disable
+                        label: i18n("Stereo link") // qmllint disable
                         spinboxMaximumWidth: Kirigami.Units.gridUnit * 6
                         from: limiterPage.pluginDB.getMinValue("stereoLink")
                         to: limiterPage.pluginDB.getMaxValue("stereoLink")

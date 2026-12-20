@@ -100,8 +100,9 @@ Kirigami.ScrollablePage {
             id: monoProcessing
 
             Layout.alignment: Qt.AlignHCenter
+            Layout.bottomMargin: Kirigami.Units.largeSpacing
             visible: deepfilternetPage.pluginDB.model === 1
-            text: i18n("Process as Mono") // qmllint disable
+            text: i18n("Process as mono") // qmllint disable
             checked: deepfilternetPage.pluginDB.monoProcessing
             onToggled: deepfilternetPage.pluginDB.monoProcessing = checked
 
