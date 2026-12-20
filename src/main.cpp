@@ -149,14 +149,7 @@ struct CoreServices {
       const auto session = qEnvironmentVariable("XDG_SESSION_DESKTOP");
       const auto desktop = qEnvironmentVariable("XDG_CURRENT_DESKTOP");
 
-      if (session == "KDE" || desktop == "KDE") {
-        if (!DbMain::xdgGlobalShortcutsBound()) {
-          shortcuts->bind_shortcuts();
-        }
-      } else {
-        // Some desktops (gnome, hyprland) need binding always
-        shortcuts->bind_shortcuts();
-      }
+      shortcuts->bind_shortcuts();
     };
 
     QObject::connect(shortcuts, &GlobalShortcuts::bindShortcuts, [bind] {
