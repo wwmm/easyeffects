@@ -76,6 +76,7 @@
 #include "midside_equalizer_preset.hpp"
 #include "multiband_compressor_preset.hpp"
 #include "multiband_gate_preset.hpp"
+#include "multiband_limiter_preset.hpp"
 #include "pipeline_type.hpp"
 #include "pitch_preset.hpp"
 #include "plugin_labels.hpp"
@@ -944,6 +945,9 @@ auto Manager::create_wrapper(const PipelineType& pipeline_type, const QString& f
 
   } else if (filter_name.startsWith(tags::plugin_name::BaseName::multibandGate)) {
     return std::make_unique<MultibandGatePreset>(pipeline_type, filter_name.toStdString());
+
+  } else if (filter_name.startsWith(tags::plugin_name::BaseName::multibandLimiter)) {
+    return std::make_unique<MultibandLimiterPreset>(pipeline_type, filter_name.toStdString());
 
   } else if (filter_name.startsWith(tags::plugin_name::BaseName::pitch)) {
     return std::make_unique<PitchPreset>(pipeline_type, filter_name.toStdString());

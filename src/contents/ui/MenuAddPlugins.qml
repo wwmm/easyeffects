@@ -130,6 +130,14 @@ Kirigami.Dialog {
                          * position. The reason is that we still want to
                          * preserve the "limiter protection" in case the last
                          * plugins are a limiter followed by a meter.
+                         *
+                         * NOTE: The Multiband Limiter is NOT included in the
+                         * limiters array (even if it acts as a limiter)
+                         * because even if the first band can't be disabled, it
+                         * has the "limiter-enable" control (as all the bands)
+                         * that can bypass the limiting stage. In addition to
+                         * the internal bands, it also has an output limiter
+                         * that be disabled altogether.
                          */
 
                         const limiters_and_meters = [PluginsBaseName.limiter, PluginsBaseName.maximizer, PluginsBaseName.level_meter];
