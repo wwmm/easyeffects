@@ -144,7 +144,7 @@ Kirigami.ScrollablePage {
 
             Controls.Label {
                 Layout.alignment: Qt.AlignHCenter
-                text: `${attenuationLimit.value} ${Units.dB}`
+                text: Common.toLocaleLabel(attenuationLimit.value, 0, Units.dB)
             }
         }
 
