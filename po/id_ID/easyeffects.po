@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-17 21:02-0300\n"
+"POT-Creation-Date: 2026-12-20 15:26+0000\n"
 "PO-Revision-Date: 2026-10-20 15:34+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/easyeffects/"
@@ -264,8 +264,9 @@ msgstr "Penguatan keluaran"
 #: src/contents/ui/Limiter.qml:611 src/contents/ui/Loudness.qml:252
 #: src/contents/ui/Maximizer.qml:122 src/contents/ui/MidSideEqualizer.qml:315
 #: src/contents/ui/MultibandCompressor.qml:1010
-#: src/contents/ui/MultibandGate.qml:985 src/contents/ui/Pitch.qml:268
-#: src/contents/ui/Reverb.qml:318 src/contents/ui/RNNoise.qml:320
+#: src/contents/ui/MultibandGate.qml:985
+#: src/contents/ui/MultibandLimiter.qml:953 src/contents/ui/Pitch.qml:268
+#: src/contents/ui/RNNoise.qml:320 src/contents/ui/Reverb.qml:318
 #: src/contents/ui/Speex.qml:177 src/contents/ui/StereoTools.qml:392
 #, fuzzy
 msgctxt "Library in use (plugin credit)"
@@ -298,8 +299,8 @@ msgstr "Penyetelan"
 #: src/contents/ui/Autotune.qml:108 src/contents/ui/Compressor.qml:79
 #: src/contents/ui/Compressor.qml:318 src/contents/ui/Crusher.qml:97
 #: src/contents/ui/Deesser.qml:89 src/contents/ui/Delay.qml:71
-#: src/contents/ui/Delay.qml:224 src/contents/ui/EqualizerBandMenu.qml:61
-#: src/contents/ui/Equalizer.qml:144 src/contents/ui/Expander.qml:79
+#: src/contents/ui/Delay.qml:224 src/contents/ui/Equalizer.qml:144
+#: src/contents/ui/EqualizerBandMenu.qml:61 src/contents/ui/Expander.qml:79
 #: src/contents/ui/Expander.qml:278 src/contents/ui/Gate.qml:295
 #: src/contents/ui/Limiter.qml:72 src/contents/ui/Loudness.qml:74
 #: src/contents/ui/MidSideEqualizer.qml:138
@@ -444,6 +445,7 @@ msgstr ""
 #: src/contents/ui/Autotune.qml:378 src/contents/ui/Deesser.qml:276
 #: src/contents/ui/MultibandCompressor.qml:368
 #: src/contents/ui/MultibandGate.qml:258
+#: src/contents/ui/MultibandLimiter.qml:587
 msgid "Level"
 msgstr "Level"
 
@@ -506,7 +508,8 @@ msgstr "Lantai"
 #: src/contents/ui/Limiter.qml:629 src/contents/ui/Loudness.qml:270
 #: src/contents/ui/Maximizer.qml:140 src/contents/ui/MidSideEqualizer.qml:333
 #: src/contents/ui/MultibandCompressor.qml:1028
-#: src/contents/ui/MultibandGate.qml:1003 src/contents/ui/Reverb.qml:343
+#: src/contents/ui/MultibandGate.qml:1003
+#: src/contents/ui/MultibandLimiter.qml:971 src/contents/ui/Reverb.qml:343
 #: src/contents/ui/StereoTools.qml:410
 msgid "Show native window"
 msgstr "Tampilkan jendela asli"
@@ -529,8 +532,9 @@ msgstr "Dengarkan"
 #: src/contents/ui/Loudness.qml:304 src/contents/ui/Main.qml:481
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1059
-#: src/contents/ui/MultibandGate.qml:1034 src/contents/ui/Reverb.qml:357
-#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Speex.qml:195
+#: src/contents/ui/MultibandGate.qml:1034
+#: src/contents/ui/MultibandLimiter.qml:1022 src/contents/ui/RNNoise.qml:345
+#: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
 #: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:185
 msgid "Reset"
 msgstr "Atur ulang"
@@ -648,12 +652,15 @@ msgstr "Rasio"
 
 #: src/contents/ui/Compressor.qml:148 src/contents/ui/Expander.qml:108
 #: src/contents/ui/Limiter.qml:451 src/contents/ui/MultibandCompressor.qml:387
+#: src/contents/ui/MultibandLimiter.qml:266
+#: src/contents/ui/MultibandLimiter.qml:689
 #, fuzzy
 msgctxt "Compressor control"
 msgid "Knee"
 msgstr "Lutut"
 
 #: src/contents/ui/Compressor.qml:169 src/contents/ui/Expander.qml:129
+#: src/contents/ui/MultibandLimiter.qml:523
 #, fuzzy
 msgid "Time and Threshold"
 msgstr "Ambang Batas"
@@ -663,6 +670,10 @@ msgstr "Ambang Batas"
 #: src/contents/ui/Limiter.qml:144 src/contents/ui/Limiter.qml:417
 #: src/contents/ui/MultibandCompressor.qml:256
 #: src/contents/ui/MultibandGate.qml:200
+#: src/contents/ui/MultibandLimiter.qml:157
+#: src/contents/ui/MultibandLimiter.qml:234
+#: src/contents/ui/MultibandLimiter.qml:527
+#: src/contents/ui/MultibandLimiter.qml:659
 #, fuzzy
 msgctxt "Compressor control"
 msgid "Attack"
@@ -673,6 +684,10 @@ msgstr "Serangan"
 #: src/contents/ui/Limiter.qml:161 src/contents/ui/Limiter.qml:434
 #: src/contents/ui/Maximizer.qml:68 src/contents/ui/MultibandCompressor.qml:303
 #: src/contents/ui/MultibandGate.qml:215
+#: src/contents/ui/MultibandLimiter.qml:173
+#: src/contents/ui/MultibandLimiter.qml:250
+#: src/contents/ui/MultibandLimiter.qml:542
+#: src/contents/ui/MultibandLimiter.qml:674
 #, fuzzy
 msgctxt "Compressor control"
 msgid "Release"
@@ -692,6 +707,7 @@ msgstr ""
 #: src/contents/ui/Gate.qml:695 src/contents/ui/Limiter.qml:197
 #: src/contents/ui/Limiter.qml:515 src/contents/ui/MultibandCompressor.qml:707
 #: src/contents/ui/MultibandGate.qml:682
+#: src/contents/ui/MultibandLimiter.qml:300
 msgid "Sidechain"
 msgstr "Sidechain"
 
@@ -700,6 +716,7 @@ msgstr "Sidechain"
 #: src/contents/ui/Gate.qml:256 src/contents/ui/Limiter.qml:213
 #: src/contents/ui/MultibandCompressor.qml:432
 #: src/contents/ui/MultibandGate.qml:407
+#: src/contents/ui/MultibandLimiter.qml:309
 msgid "Type"
 msgstr "Jenis"
 
@@ -729,7 +746,8 @@ msgstr "Tautan"
 
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
-#: src/contents/ui/PageStreamsEffects.qml:553
+#: src/contents/ui/MultibandLimiter.qml:320
+#: src/contents/ui/PageStreamsEffects.qml:554
 msgid "Input device"
 msgstr "Perangkat masukan"
 
@@ -876,6 +894,7 @@ msgstr "Maks"
 #: src/contents/ui/Gate.qml:349 src/contents/ui/Limiter.qml:250
 #: src/contents/ui/MultibandCompressor.qml:478
 #: src/contents/ui/MultibandGate.qml:453
+#: src/contents/ui/MultibandLimiter.qml:591
 msgid "Preamp"
 msgstr "Prapenguat"
 
@@ -889,6 +908,7 @@ msgstr "Reaktivitas"
 #: src/contents/ui/Gate.qml:385 src/contents/ui/Limiter.qml:268
 #: src/contents/ui/MultibandCompressor.qml:509
 #: src/contents/ui/MultibandGate.qml:484
+#: src/contents/ui/MultibandLimiter.qml:141
 #, fuzzy
 msgctxt "Compressor control"
 msgid "Lookahead"
@@ -903,7 +923,7 @@ msgid "High-pass"
 msgstr "Lewat-tinggi"
 
 #: src/contents/ui/Compressor.qml:433 src/contents/ui/Compressor.qml:447
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Equalizer.qml:162
+#: src/contents/ui/Equalizer.qml:162 src/contents/ui/EqualizerBandMenu.qml:51
 #: src/contents/ui/Expander.qml:389 src/contents/ui/Expander.qml:403
 #: src/contents/ui/Filter.qml:111 src/contents/ui/Gate.qml:407
 #: src/contents/ui/Gate.qml:421 src/contents/ui/MidSideEqualizer.qml:156
@@ -951,6 +971,7 @@ msgstr "Keseimbangan sisi"
 #: src/contents/ui/Expander.qml:520 src/contents/ui/Gate.qml:534
 #: src/contents/ui/MultibandCompressor.qml:404
 #: src/contents/ui/MultibandGate.qml:278
+#: src/contents/ui/MultibandLimiter.qml:624
 #, fuzzy
 msgctxt "Gain level"
 msgid "Makeup"
@@ -961,6 +982,7 @@ msgstr "Makeup"
 #: src/contents/ui/LspPreMixDialog.qml:30
 #: src/contents/ui/MultibandCompressor.qml:1051
 #: src/contents/ui/MultibandGate.qml:1026
+#: src/contents/ui/MultibandLimiter.qml:1014
 msgid "Pre-Mix"
 msgstr "Pra-Campuran"
 
@@ -1004,6 +1026,7 @@ msgstr "Tautan ke masukan"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
+#: src/contents/ui/MultibandLimiter.qml:891
 msgid "Gain"
 msgstr "Penguatan"
 
@@ -1028,79 +1051,6 @@ msgstr "Selubung"
 #: src/contents/ui/MultibandGate.qml:1016
 msgid "Stereo split"
 msgstr "Pemisahan stereo"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:49
-msgid "Imported a new Convolver impulse file."
-msgstr "Mengimpor file impuls Convolver baru."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:51
-msgid "Failed to import the Convolver impulse file."
-msgstr "Gagal mengimpor file impuls Convolver."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:65
-#: src/contents/ui/MenuAddPlugins.qml:186
-#: src/contents/ui/PresetsCommunityPage.qml:64
-#: src/contents/ui/PresetsLocalPage.qml:164
-msgid "Search"
-msgstr "Cari"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:108
-msgid "Remove Impulse Response"
-msgstr "Hapus Respons Impuls"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:109
-msgid "Are you sure you want to remove this impulse response from the list?"
-msgstr "Apakah Anda yakin ingin menghapus respons impuls ini dari daftar?"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:113
-msgid "Removed the %1 Convolver impulse."
-msgstr "Menghapus impuls Convolver %1."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:115
-msgid "Failed to remove the %1 Convolver impulse."
-msgstr "Gagal menghapus impuls Convolver %1."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:123
-msgid "Rename Impulse"
-msgstr "Ganti nama impuls"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:128
-#: src/contents/ui/PresetsLocalPage.qml:253
-msgid "Rename"
-msgstr "Ubah nama"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:137
-msgid "Renamed the %1 impulse to %2"
-msgstr "Mengganti nama impuls %1 menjadi %2"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:140
-msgid "Failed to rename the %1 impulse to %2"
-msgstr "Gagal mengganti nama impuls %1 menjadi %2"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:148
-#: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:275
-msgid "Cancel"
-msgstr "Batal"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:187
-msgid "Rename this impulse"
-msgstr "Ganti nama impuls ini"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:195
-msgid "Delete this impulse"
-msgstr "Hapus impuls ini"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:234
-msgid "Import impulse"
-msgstr "Impor impuls"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:244
-#: src/contents/ui/HearingTestDialog.qml:47
-#: src/contents/ui/MenuAddPlugins.qml:202 src/contents/ui/PresetsDialog.qml:126
-msgctxt "@action:button"
-msgid "Close"
-msgstr "Tutup"
 
 #: src/contents/ui/Convolver.qml:65
 msgid "Loaded the %1 Convolver impulse."
@@ -1200,6 +1150,79 @@ msgstr "Lebar stereo"
 msgid "Autogain"
 msgstr "Penguatan otomatis"
 
+#: src/contents/ui/ConvolverImpulseDialog.qml:49
+msgid "Imported a new Convolver impulse file."
+msgstr "Mengimpor file impuls Convolver baru."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:51
+msgid "Failed to import the Convolver impulse file."
+msgstr "Gagal mengimpor file impuls Convolver."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:65
+#: src/contents/ui/MenuAddPlugins.qml:194
+#: src/contents/ui/PresetsCommunityPage.qml:64
+#: src/contents/ui/PresetsLocalPage.qml:164
+msgid "Search"
+msgstr "Cari"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:108
+msgid "Remove Impulse Response"
+msgstr "Hapus Respons Impuls"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:109
+msgid "Are you sure you want to remove this impulse response from the list?"
+msgstr "Apakah Anda yakin ingin menghapus respons impuls ini dari daftar?"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:113
+msgid "Removed the %1 Convolver impulse."
+msgstr "Menghapus impuls Convolver %1."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:115
+msgid "Failed to remove the %1 Convolver impulse."
+msgstr "Gagal menghapus impuls Convolver %1."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:123
+msgid "Rename Impulse"
+msgstr "Ganti nama impuls"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:128
+#: src/contents/ui/PresetsLocalPage.qml:253
+msgid "Rename"
+msgstr "Ubah nama"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:137
+msgid "Renamed the %1 impulse to %2"
+msgstr "Mengganti nama impuls %1 menjadi %2"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:140
+msgid "Failed to rename the %1 impulse to %2"
+msgstr "Gagal mengganti nama impuls %1 menjadi %2"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:148
+#: src/contents/ui/HearingTestDialog.qml:224
+#: src/contents/ui/PresetsLocalPage.qml:275
+msgid "Cancel"
+msgstr "Batal"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:187
+msgid "Rename this impulse"
+msgstr "Ganti nama impuls ini"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:195
+msgid "Delete this impulse"
+msgstr "Hapus impuls ini"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:234
+msgid "Import impulse"
+msgstr "Impor impuls"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:244
+#: src/contents/ui/HearingTestDialog.qml:47
+#: src/contents/ui/MenuAddPlugins.qml:210 src/contents/ui/PresetsDialog.qml:126
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Tutup"
+
 #: src/contents/ui/ConvolverSofaDialog.qml:32
 msgid "Target Orientation"
 msgstr "Orientasi Target"
@@ -1260,7 +1283,7 @@ msgstr "Preset Crossfeed"
 msgid "Default"
 msgstr "Bawaan"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:728
+#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:729
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Preset"
@@ -1314,26 +1337,13 @@ msgstr "Laju Sampel"
 #: src/contents/ui/Crusher.qml:166 src/contents/ui/Gate.qml:117
 #: src/contents/ui/Gate.qml:686 src/contents/ui/Maximizer.qml:101
 #: src/contents/ui/MultibandGate.qml:262 src/contents/ui/MultibandGate.qml:759
+#: src/contents/ui/MultibandLimiter.qml:753
 msgid "Reduction"
 msgstr "Reduksi"
 
 #: src/contents/ui/Crusher.qml:181
 msgid "Low frequency oscillator"
 msgstr "Osilator frekuensi rendah"
-
-#: src/contents/ui/CrystalizerBand.qml:58
-#: src/contents/ui/EqualizerBandMenu.qml:187
-#: src/contents/ui/MultibandCompressor.qml:90
-#: src/contents/ui/MultibandGate.qml:90 src/contents/ui/StereoTools.qml:210
-#: src/contents/ui/StereoTools.qml:242
-msgid "Mute"
-msgstr "Bisukan"
-
-#: src/contents/ui/CrystalizerBand.qml:69
-#: src/contents/ui/MultibandCompressor.qml:108
-#: src/contents/ui/MultibandGate.qml:108
-msgid "Bypass"
-msgstr "Bypass"
 
 #: src/contents/ui/Crystalizer.qml:110
 msgid "Oversampling quality"
@@ -1344,6 +1354,7 @@ msgid "Transition band"
 msgstr "Pita transisi"
 
 #: src/contents/ui/Crystalizer.qml:172 src/contents/ui/Limiter.qml:86
+#: src/contents/ui/MultibandLimiter.qml:106
 msgid "Oversampling"
 msgstr "Oversampling"
 
@@ -1354,6 +1365,22 @@ msgstr "Intensitas adaptif"
 #: src/contents/ui/Crystalizer.qml:192
 msgid "Fixed quantum"
 msgstr "Kuantum tetap"
+
+#: src/contents/ui/CrystalizerBand.qml:58
+#: src/contents/ui/EqualizerBandMenu.qml:187
+#: src/contents/ui/MultibandCompressor.qml:90
+#: src/contents/ui/MultibandGate.qml:90
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/StereoTools.qml:210
+#: src/contents/ui/StereoTools.qml:242
+msgid "Mute"
+msgstr "Bisukan"
+
+#: src/contents/ui/CrystalizerBand.qml:69
+#: src/contents/ui/MultibandCompressor.qml:108
+#: src/contents/ui/MultibandGate.qml:108
+#: src/contents/ui/MultibandLimiter.qml:430
+msgid "Bypass"
+msgstr "Bypass"
 
 #: src/contents/ui/DeepFilterNet.qml:67
 msgid "%1 model is not installed. Audio passes through unprocessed."
@@ -1429,7 +1456,8 @@ msgstr "Pisah"
 #: src/contents/ui/Maximizer.qml:84 src/contents/ui/MultibandCompressor.qml:275
 #: src/contents/ui/MultibandCompressor.qml:322
 #: src/contents/ui/MultibandGate.qml:310 src/contents/ui/MultibandGate.qml:363
-#: src/contents/ui/RNNoise.qml:126
+#: src/contents/ui/MultibandLimiter.qml:189
+#: src/contents/ui/MultibandLimiter.qml:557 src/contents/ui/RNNoise.qml:126
 msgid "Threshold"
 msgstr "Ambang batas"
 
@@ -1524,16 +1552,16 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "Tidak ada deskripsi yang diatur"
 
-#: src/contents/ui/DelegatePluginsList.qml:124
+#: src/contents/ui/DelegatePluginsList.qml:121
 msgid "Toggle this effect"
 msgstr "Alihkan efek ini"
 
-#: src/contents/ui/DelegatePluginsList.qml:132
+#: src/contents/ui/DelegatePluginsList.qml:129
 #, fuzzy
 msgid "Rename this effect"
 msgstr "Hapus efek ini"
 
-#: src/contents/ui/DelegatePluginsList.qml:138
+#: src/contents/ui/DelegatePluginsList.qml:135
 msgid "Remove this effect"
 msgstr "Hapus efek ini"
 
@@ -1626,139 +1654,6 @@ msgstr "Kontrol penguatan masukan dan keluaran dengan pengukur level"
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "Masukan"
-
-#: src/contents/ui/EqualizerBandMenu.qml:34
-#: src/contents/ui/MultibandCompressor.qml:708
-#: src/contents/ui/MultibandCompressor.qml:973
-#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:948
-#, fuzzy
-msgctxt "Number of the band"
-msgid "Band %1"
-msgstr "Band 1"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Bell"
-msgstr "Lonceng"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "High-shelf"
-msgstr "Rak-tinggi"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Low-shelf"
-msgstr "Rak-rendah"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Notch"
-msgstr "Takik"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Resonance"
-msgstr "Resonansi"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Allpass"
-msgstr "Semua lewat"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Bandpass"
-msgstr "Lewat-pita"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Ladder-pass"
-msgstr "Lewat-tangga"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Ladder-rejection"
-msgstr "Tolak-tangga"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "RLC (BT)"
-msgstr "RLC (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "RLC (MT)"
-msgstr "RLC (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "BWC (BT)"
-msgstr "BWC (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "BWC (MT)"
-msgstr "BWC (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "LRX (BT)"
-msgstr "LRX (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "LRX (MT)"
-msgstr "LRX (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "APO (DR)"
-msgstr "APO (DR)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:75 src/contents/ui/Filter.qml:121
-#: src/contents/ui/PreferencesSheet.qml:724
-#, fuzzy
-msgctxt "Filter parameter"
-msgid "Slope"
-msgstr "Kemiringan"
-
-#: src/contents/ui/EqualizerBandMenu.qml:96 src/contents/ui/Filter.qml:142
-#: src/contents/ui/PipeWirePage.qml:429
-msgid "Frequency"
-msgstr "Frekuensi"
-
-#: src/contents/ui/EqualizerBandMenu.qml:142 src/contents/ui/Filter.qml:189
-msgid "Quality"
-msgstr "Kualitas"
-
-#: src/contents/ui/EqualizerBandMenu.qml:165 src/contents/ui/Filter.qml:158
-msgid "Width"
-msgstr "Lebar"
-
-#: src/contents/ui/EqualizerBandMenu.qml:199
-#: src/contents/ui/MultibandCompressor.qml:99
-#: src/contents/ui/MultibandGate.qml:99
-#, fuzzy
-msgctxt "Audio isolation"
-msgid "Solo"
-msgstr "Solo"
 
 #: src/contents/ui/Equalizer.qml:72 src/contents/ui/Equalizer.qml:112
 #: src/contents/ui/MidSideEqualizer.qml:66
@@ -1951,6 +1846,142 @@ msgstr "Impor APO (GraphicEQ)"
 msgid "Export APO"
 msgstr "Ekspor APO"
 
+#: src/contents/ui/EqualizerBandMenu.qml:34
+#: src/contents/ui/MultibandCompressor.qml:708
+#: src/contents/ui/MultibandCompressor.qml:973
+#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:948
+#: src/contents/ui/MultibandLimiter.qml:800
+#: src/contents/ui/MultibandLimiter.qml:861
+#, fuzzy
+msgctxt "Number of the band"
+msgid "Band %1"
+msgstr "Band 1"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Bell"
+msgstr "Lonceng"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "High-shelf"
+msgstr "Rak-tinggi"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Low-shelf"
+msgstr "Rak-rendah"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Notch"
+msgstr "Takik"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Resonance"
+msgstr "Resonansi"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Allpass"
+msgstr "Semua lewat"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Bandpass"
+msgstr "Lewat-pita"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Ladder-pass"
+msgstr "Lewat-tangga"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Ladder-rejection"
+msgstr "Tolak-tangga"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "RLC (BT)"
+msgstr "RLC (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "RLC (MT)"
+msgstr "RLC (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "BWC (BT)"
+msgstr "BWC (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "BWC (MT)"
+msgstr "BWC (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "LRX (BT)"
+msgstr "LRX (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "LRX (MT)"
+msgstr "LRX (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "APO (DR)"
+msgstr "APO (DR)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:75 src/contents/ui/Filter.qml:121
+#: src/contents/ui/PreferencesSheet.qml:724
+#, fuzzy
+msgctxt "Filter parameter"
+msgid "Slope"
+msgstr "Kemiringan"
+
+#: src/contents/ui/EqualizerBandMenu.qml:96 src/contents/ui/Filter.qml:142
+#: src/contents/ui/PipeWirePage.qml:429
+msgid "Frequency"
+msgstr "Frekuensi"
+
+#: src/contents/ui/EqualizerBandMenu.qml:142 src/contents/ui/Filter.qml:189
+msgid "Quality"
+msgstr "Kualitas"
+
+#: src/contents/ui/EqualizerBandMenu.qml:165 src/contents/ui/Filter.qml:158
+msgid "Width"
+msgstr "Lebar"
+
+#: src/contents/ui/EqualizerBandMenu.qml:199
+#: src/contents/ui/MultibandCompressor.qml:99
+#: src/contents/ui/MultibandGate.qml:99
+#: src/contents/ui/MultibandLimiter.qml:421
+#, fuzzy
+msgctxt "Audio isolation"
+msgid "Solo"
+msgstr "Solo"
+
 #: src/contents/ui/Exciter.qml:161
 msgid "Ceil active"
 msgstr "Plafon aktif"
@@ -1968,6 +1999,7 @@ msgstr "Ekspander"
 #: src/contents/ui/Expander.qml:243 src/contents/ui/Gate.qml:260
 #: src/contents/ui/Limiter.qml:217 src/contents/ui/MultibandCompressor.qml:436
 #: src/contents/ui/MultibandGate.qml:411
+#: src/contents/ui/MultibandLimiter.qml:313
 #, fuzzy
 msgctxt "Sidchain type"
 msgid "Internal"
@@ -1976,6 +2008,7 @@ msgstr "Internal"
 #: src/contents/ui/Expander.qml:243 src/contents/ui/Gate.qml:260
 #: src/contents/ui/Limiter.qml:217 src/contents/ui/MultibandCompressor.qml:436
 #: src/contents/ui/MultibandGate.qml:411
+#: src/contents/ui/MultibandLimiter.qml:313
 #, fuzzy
 msgctxt "Sidchain type"
 msgid "External"
@@ -1984,6 +2017,7 @@ msgstr "Eksternal"
 #: src/contents/ui/Expander.qml:243 src/contents/ui/Gate.qml:260
 #: src/contents/ui/Limiter.qml:217 src/contents/ui/MultibandCompressor.qml:436
 #: src/contents/ui/MultibandGate.qml:411
+#: src/contents/ui/MultibandLimiter.qml:313
 #, fuzzy
 msgctxt "Sidchain type"
 msgid "Link"
@@ -2012,7 +2046,8 @@ msgstr "Histeresis"
 
 #: src/contents/ui/Gate.qml:962 src/contents/ui/Gate.qml:975
 #: src/contents/ui/MultibandCompressor.qml:210
-#: src/contents/ui/MultibandGate.qml:150 src/contents/ui/Speex.qml:130
+#: src/contents/ui/MultibandGate.qml:150
+#: src/contents/ui/MultibandLimiter.qml:477 src/contents/ui/Speex.qml:130
 #: src/contents/ui/VoiceSuppressor.qml:63
 msgid "Start"
 msgstr "Mulai"
@@ -2381,171 +2416,185 @@ msgstr "Puncak Sejati"
 msgid "Sample Peak"
 msgstr "Laju Sampel"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Herm thin"
 msgstr "Herm tipis"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Herm wide"
 msgstr "Herm lebar"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Herm tail"
 msgstr "Herm ekor"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Herm duck"
 msgstr "Herm bebek"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Exp thin"
 msgstr "Exp tipis"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Exp wide"
 msgstr "Exp lebar"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Exp tail"
 msgstr "Exp ekor"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Exp duck"
 msgstr "Exp bebek"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Line thin"
 msgstr "Garis tipis"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Line wide"
 msgstr "Garis lebar"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Line tail"
 msgstr "Garis ekor"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Line duck"
 msgstr "Garis bebek"
 
 #: src/contents/ui/Limiter.qml:90 src/contents/ui/Limiter.qml:104
+#: src/contents/ui/MultibandLimiter.qml:110
+#: src/contents/ui/MultibandLimiter.qml:121
 msgid "None"
 msgstr "Tidak ada"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x2/16 bits"
 msgstr "Setengah x2/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x2/24 bits"
 msgstr "Setengah x2/24 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x3/16 bits"
 msgstr "Setengah x3/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x3/24 bits"
 msgstr "Setengah x3/24 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x4/16 bits"
 msgstr "Setengah x4/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x4/24 bits"
 msgstr "Setengah x4/24 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x6/16 bits"
 msgstr "Setengah x6/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x6/24 bits"
 msgstr "Setengah x6/24 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x8/16 bits"
 msgstr "Setengah x8/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x8/24 bits"
 msgstr "Setengah x8/24 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x2/16 bits"
 msgstr "Penuh x2/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x2/24 bits"
 msgstr "Penuh x2/24 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x3/16 bits"
 msgstr "Penuh x3/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x3/24 bits"
 msgstr "Penuh x3/24 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x4/16 bits"
 msgstr "Penuh x4/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x4/24 bits"
 msgstr "Penuh x4/24 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x6/16 bits"
 msgstr "Penuh x6/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x6/24 bits"
 msgstr "Penuh x6/24 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x8/16 bits"
 msgstr "Penuh x8/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x8/24 bits"
 msgstr "Penuh x8/24 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "True peak/16 bits"
 msgstr "Puncak sejati/16 bit"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "True peak/24 bits"
 msgstr "Puncak sejati/24 bit"
 
-#: src/contents/ui/Limiter.qml:100
+#: src/contents/ui/Limiter.qml:100 src/contents/ui/MultibandLimiter.qml:117
 msgid "Dithering"
 msgstr "Dithering"
 
@@ -2553,19 +2602,25 @@ msgstr "Dithering"
 msgid "Limiter"
 msgstr "Pembatas"
 
-#: src/contents/ui/Limiter.qml:178
+#: src/contents/ui/Limiter.qml:178 src/contents/ui/MultibandLimiter.qml:205
+#: src/contents/ui/MultibandLimiter.qml:608
 msgid "Stereo Link"
 msgstr "Tautan Stereo"
 
 #: src/contents/ui/Limiter.qml:406 src/contents/ui/Limiter.qml:652
+#: src/contents/ui/MultibandLimiter.qml:403
+#: src/contents/ui/MultibandLimiter.qml:655
+#: src/contents/ui/MultibandLimiter.qml:1004
 msgid "Automatic level"
 msgstr "Level otomatis"
 
-#: src/contents/ui/Limiter.qml:468
+#: src/contents/ui/Limiter.qml:468 src/contents/ui/MultibandLimiter.qml:282
+#: src/contents/ui/MultibandLimiter.qml:705
 msgid "Smooth"
 msgstr "Halus"
 
-#: src/contents/ui/Limiter.qml:642
+#: src/contents/ui/Limiter.qml:642 src/contents/ui/MultibandLimiter.qml:394
+#: src/contents/ui/MultibandLimiter.qml:994
 msgid "Threshold boost"
 msgstr "Dorongan ambang batas"
 
@@ -2694,13 +2749,13 @@ msgstr "Efek audio diaktifkan."
 msgid "Audio effects are disabled."
 msgstr "Efek audio dinonaktifkan."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:553
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:554
 #, fuzzy
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Pemutar"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:562
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:563
 #, fuzzy
 msgctxt "Devices recording audio"
 msgid "Recorders"
@@ -2733,7 +2788,7 @@ msgstr "Keluar"
 msgid "Add %1"
 msgstr "Tambahkan %1"
 
-#: src/contents/ui/MenuAddPlugins.qml:165
+#: src/contents/ui/MenuAddPlugins.qml:173
 msgid "Added a new effect to the pipeline: %1"
 msgstr "Efek baru ditambahkan ke pipeline: %1"
 
@@ -2815,12 +2870,15 @@ msgstr "Mode kompresi"
 
 #: src/contents/ui/MultibandCompressor.qml:195
 #: src/contents/ui/MultibandGate.qml:135
+#: src/contents/ui/MultibandLimiter.qml:459
 #: src/contents/ui/PreferencesSheet.qml:627
 msgid "Frequency Range"
 msgstr "Rentang Frekuensi"
 
 #: src/contents/ui/MultibandCompressor.qml:232
-#: src/contents/ui/MultibandGate.qml:172 src/contents/ui/VoiceSuppressor.qml:79
+#: src/contents/ui/MultibandGate.qml:172
+#: src/contents/ui/MultibandLimiter.qml:499
+#: src/contents/ui/VoiceSuppressor.qml:79
 msgid "End"
 msgstr "Akhir"
 
@@ -2840,11 +2898,13 @@ msgstr "Potong-tinggi"
 
 #: src/contents/ui/MultibandCompressor.qml:583
 #: src/contents/ui/MultibandGate.qml:558
+#: src/contents/ui/MultibandLimiter.qml:84
 msgid "Operating mode"
 msgstr "Mode operasi"
 
 #: src/contents/ui/MultibandCompressor.qml:587
 #: src/contents/ui/MultibandGate.qml:562
+#: src/contents/ui/MultibandLimiter.qml:88
 #, fuzzy
 msgctxt "Compressor mode"
 msgid "Classic"
@@ -2859,6 +2919,7 @@ msgstr "Modern"
 
 #: src/contents/ui/MultibandCompressor.qml:587
 #: src/contents/ui/MultibandGate.qml:562
+#: src/contents/ui/MultibandLimiter.qml:88
 #, fuzzy
 msgctxt "Compressor mode"
 msgid "Linear phase"
@@ -2872,11 +2933,13 @@ msgstr ""
 
 #: src/contents/ui/MultibandCompressor.qml:609
 #: src/contents/ui/MultibandGate.qml:584
+#: src/contents/ui/MultibandLimiter.qml:341
 msgid "Sidechain boost"
 msgstr "Dorongan sidechain"
 
 #: src/contents/ui/MultibandCompressor.qml:613
 #: src/contents/ui/MultibandGate.qml:588
+#: src/contents/ui/MultibandLimiter.qml:345
 #, fuzzy
 msgctxt "Sidechain boost"
 msgid "None"
@@ -2884,6 +2947,7 @@ msgstr "Tidak ada"
 
 #: src/contents/ui/MultibandCompressor.qml:613
 #: src/contents/ui/MultibandGate.qml:588
+#: src/contents/ui/MultibandLimiter.qml:345
 #, fuzzy
 msgctxt "Sidechain boost"
 msgid "Pink BT"
@@ -2891,6 +2955,7 @@ msgstr "Pink BT"
 
 #: src/contents/ui/MultibandCompressor.qml:613
 #: src/contents/ui/MultibandGate.qml:588
+#: src/contents/ui/MultibandLimiter.qml:345
 #, fuzzy
 msgctxt "Sidechain boost"
 msgid "Pink MT"
@@ -2898,6 +2963,7 @@ msgstr "Pink MT"
 
 #: src/contents/ui/MultibandCompressor.qml:613
 #: src/contents/ui/MultibandGate.qml:588
+#: src/contents/ui/MultibandLimiter.qml:345
 #, fuzzy
 msgctxt "Sidechain boost"
 msgid "Brown BT"
@@ -2905,6 +2971,7 @@ msgstr "Brown BT"
 
 #: src/contents/ui/MultibandCompressor.qml:613
 #: src/contents/ui/MultibandGate.qml:588
+#: src/contents/ui/MultibandLimiter.qml:345
 #, fuzzy
 msgctxt "Sidechain boost"
 msgid "Brown MT"
@@ -2918,6 +2985,42 @@ msgstr "Perangkat masukan sidechain"
 #: src/contents/ui/MultibandGate.qml:196
 msgid "Reaction"
 msgstr "Reaksi"
+
+#: src/contents/ui/MultibandLimiter.qml:77
+#, fuzzy
+msgid "Limiter Modes"
+msgstr "Pembatas"
+
+#: src/contents/ui/MultibandLimiter.qml:95
+#: src/contents/ui/MultibandLimiter.qml:375
+#, fuzzy
+msgid "Limiter mode"
+msgstr "Mode filter"
+
+#: src/contents/ui/MultibandLimiter.qml:133
+#, fuzzy
+msgid "Output Limiter"
+msgstr "Pembatas Masukan"
+
+#: src/contents/ui/MultibandLimiter.qml:225
+#, fuzzy
+msgid "Automatic Level"
+msgstr "Gain Otomatis"
+
+#: src/contents/ui/MultibandLimiter.qml:361
+#, fuzzy
+msgid "Band Limiter"
+msgstr "Pembatas"
+
+#: src/contents/ui/MultibandLimiter.qml:745
+#, fuzzy
+msgid "Input Gain"
+msgstr "Gain Input"
+
+#: src/contents/ui/MultibandLimiter.qml:984
+#, fuzzy
+msgid "Output limiter"
+msgstr "Volume Keluaran"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
 #, fuzzy
@@ -2936,52 +3039,52 @@ msgstr "Tidak Ada Efek"
 msgid "Audio stream not modified"
 msgstr "Aliran audio tidak dimodifikasi"
 
-#: src/contents/ui/PageStreamsEffects.qml:470
+#: src/contents/ui/PageStreamsEffects.qml:471
 msgid "Add effect"
 msgstr "Tambah efek"
 
-#: src/contents/ui/PageStreamsEffects.qml:484
+#: src/contents/ui/PageStreamsEffects.qml:485
 msgid "Close"
 msgstr "Tutup"
 
-#: src/contents/ui/PageStreamsEffects.qml:488
+#: src/contents/ui/PageStreamsEffects.qml:489
 msgid "Expand the list of effects pipeline"
 msgstr "Perluas daftar pipeline efek"
 
-#: src/contents/ui/PageStreamsEffects.qml:488
+#: src/contents/ui/PageStreamsEffects.qml:489
 msgid "Reduce the list of effects pipeline"
 msgstr "Perkecil daftar pipeline efek"
 
-#: src/contents/ui/PageStreamsEffects.qml:562
+#: src/contents/ui/PageStreamsEffects.qml:563
 msgid "Output device"
 msgstr "Perangkat keluaran"
 
-#: src/contents/ui/PageStreamsEffects.qml:741
+#: src/contents/ui/PageStreamsEffects.qml:742
 msgid "Excluded apps"
 msgstr "Aplikasi yang dikecualikan"
 
-#: src/contents/ui/PageStreamsEffects.qml:754
-#: src/contents/ui/PageStreamsEffects.qml:772
+#: src/contents/ui/PageStreamsEffects.qml:755
+#: src/contents/ui/PageStreamsEffects.qml:773
 msgid "Input monitoring"
 msgstr "Pemantauan masukan"
 
-#: src/contents/ui/PageStreamsEffects.qml:781
+#: src/contents/ui/PageStreamsEffects.qml:782
 msgid "Toggle input monitoring"
 msgstr "Alihkan pemantauan input"
 
-#: src/contents/ui/PageStreamsEffects.qml:801
+#: src/contents/ui/PageStreamsEffects.qml:802
 msgid "Set input monitoring volume"
 msgstr "Atur volume pemantauan input"
 
-#: src/contents/ui/PageStreamsEffects.qml:820
+#: src/contents/ui/PageStreamsEffects.qml:821
 msgid "Monitoring volume"
 msgstr "Volume pemantauan"
 
-#: src/contents/ui/PageStreamsEffects.qml:853
+#: src/contents/ui/PageStreamsEffects.qml:854
 msgid "Share audio"
 msgstr "Bagikan audio"
 
-#: src/contents/ui/PageStreamsEffects.qml:854
+#: src/contents/ui/PageStreamsEffects.qml:855
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "Kirim audio desktop yang telah diproses ke sumber virtual"
 
@@ -3923,6 +4026,80 @@ msgstr "Ubah nama preset ini"
 msgid "Delete this preset"
 msgstr "Hapus preset ini"
 
+#: src/contents/ui/RNNoise.qml:60
+msgid "Imported a new RNNoise model file."
+msgstr "Mengimpor file model RNNoise baru."
+
+#: src/contents/ui/RNNoise.qml:62
+msgid "Failed to import the RNNoise model file."
+msgstr "Gagal mengimpor file model RNNoise."
+
+#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
+#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
+msgid "Standard RNNoise model"
+msgstr "Model RNNoise standar"
+
+#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
+#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
+#, fuzzy
+msgctxt "RNNoise model in use"
+msgid "Using %1"
+msgstr "Menggunakan %1"
+
+#: src/contents/ui/RNNoise.qml:75
+msgid "Standard RNNoise model loaded."
+msgstr "Model RNNoise standar dimuat."
+
+#: src/contents/ui/RNNoise.qml:80 src/contents/ui/RNNoise.qml:302
+msgid "Using %1 Model"
+msgstr "Menggunakan Model %1"
+
+#: src/contents/ui/RNNoise.qml:82
+msgid "Loaded the %1 RNNoise model."
+msgstr "Memuat model RNNoise %1."
+
+#: src/contents/ui/RNNoise.qml:86
+msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
+msgstr "Gagal memuat model %1. Kembali ke model RNNoise standar."
+
+#: src/contents/ui/RNNoise.qml:105 src/contents/ui/Speex.qml:118
+msgid "Voice detection"
+msgstr "Deteksi suara"
+
+#: src/contents/ui/RNNoise.qml:142
+msgid "Wet level"
+msgstr "Level basah"
+
+#: src/contents/ui/RNNoise.qml:158
+#, fuzzy
+msgctxt "Noise reduction control"
+msgid "Release"
+msgstr "Pelepasan"
+
+#: src/contents/ui/RNNoise.qml:182
+msgid "Use the Standard model"
+msgstr "Gunakan model Standar"
+
+#: src/contents/ui/RNNoise.qml:193
+msgid "User Models"
+msgstr "Model Pengguna"
+
+#: src/contents/ui/RNNoise.qml:259
+msgid "Delete this model"
+msgstr "Hapus model ini"
+
+#: src/contents/ui/RNNoise.qml:264
+msgid "Removed the %1 RNNoise model."
+msgstr "Menghapus model RNNoise %1."
+
+#: src/contents/ui/RNNoise.qml:266
+msgid "Failed to remove the %1 RNNoise model."
+msgstr "Gagal menghapus model RNNoise %1."
+
+#: src/contents/ui/RNNoise.qml:337
+msgid "Import model"
+msgstr "Impor model"
+
 #: src/contents/ui/Reverb.qml:66
 msgid "Room size"
 msgstr "Ukuran ruangan"
@@ -4026,80 +4203,6 @@ msgstr "Disko"
 msgctxt "Reverb preset"
 msgid "Large occupied hall"
 msgstr "Aula berisi besar"
-
-#: src/contents/ui/RNNoise.qml:60
-msgid "Imported a new RNNoise model file."
-msgstr "Mengimpor file model RNNoise baru."
-
-#: src/contents/ui/RNNoise.qml:62
-msgid "Failed to import the RNNoise model file."
-msgstr "Gagal mengimpor file model RNNoise."
-
-#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
-#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
-msgid "Standard RNNoise model"
-msgstr "Model RNNoise standar"
-
-#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
-#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
-#, fuzzy
-msgctxt "RNNoise model in use"
-msgid "Using %1"
-msgstr "Menggunakan %1"
-
-#: src/contents/ui/RNNoise.qml:75
-msgid "Standard RNNoise model loaded."
-msgstr "Model RNNoise standar dimuat."
-
-#: src/contents/ui/RNNoise.qml:80 src/contents/ui/RNNoise.qml:302
-msgid "Using %1 Model"
-msgstr "Menggunakan Model %1"
-
-#: src/contents/ui/RNNoise.qml:82
-msgid "Loaded the %1 RNNoise model."
-msgstr "Memuat model RNNoise %1."
-
-#: src/contents/ui/RNNoise.qml:86
-msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
-msgstr "Gagal memuat model %1. Kembali ke model RNNoise standar."
-
-#: src/contents/ui/RNNoise.qml:105 src/contents/ui/Speex.qml:118
-msgid "Voice detection"
-msgstr "Deteksi suara"
-
-#: src/contents/ui/RNNoise.qml:142
-msgid "Wet level"
-msgstr "Level basah"
-
-#: src/contents/ui/RNNoise.qml:158
-#, fuzzy
-msgctxt "Noise reduction control"
-msgid "Release"
-msgstr "Pelepasan"
-
-#: src/contents/ui/RNNoise.qml:182
-msgid "Use the Standard model"
-msgstr "Gunakan model Standar"
-
-#: src/contents/ui/RNNoise.qml:193
-msgid "User Models"
-msgstr "Model Pengguna"
-
-#: src/contents/ui/RNNoise.qml:259
-msgid "Delete this model"
-msgstr "Hapus model ini"
-
-#: src/contents/ui/RNNoise.qml:264
-msgid "Removed the %1 RNNoise model."
-msgstr "Menghapus model RNNoise %1."
-
-#: src/contents/ui/RNNoise.qml:266
-msgid "Failed to remove the %1 RNNoise model."
-msgstr "Gagal menghapus model RNNoise %1."
-
-#: src/contents/ui/RNNoise.qml:337
-msgid "Import model"
-msgstr "Impor model"
 
 #: src/contents/ui/ShortcutsSheet.qml:67
 msgid "Show help"
@@ -4331,67 +4434,67 @@ msgstr "(Speaker)"
 msgid "Output Level Meter"
 msgstr "Pengukur Level Keluaran"
 
-#: src/presets_manager.cpp:813 src/presets_manager.cpp:820
-#: src/presets_manager.cpp:830 src/presets_manager.cpp:837
-#: src/presets_manager.cpp:847 src/presets_manager.cpp:856
+#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
+#: src/presets_manager.cpp:831 src/presets_manager.cpp:838
+#: src/presets_manager.cpp:848 src/presets_manager.cpp:857
 msgid "Preset not loaded correctly"
 msgstr "Preset tidak dimuat dengan benar"
 
-#: src/presets_manager.cpp:813
+#: src/presets_manager.cpp:814
 msgid "Wrong format in excluded apps list"
 msgstr "Format salah dalam daftar aplikasi yang dikecualikan"
 
-#: src/presets_manager.cpp:821
+#: src/presets_manager.cpp:822
 msgid "Generic error while loading excluded apps list"
 msgstr "Kesalahan umum saat memuat daftar aplikasi yang dikecualikan"
 
-#: src/presets_manager.cpp:830
+#: src/presets_manager.cpp:831
 msgid "Wrong format in effects list"
 msgstr "Format salah dalam daftar efek"
 
-#: src/presets_manager.cpp:837
+#: src/presets_manager.cpp:838
 msgid "Generic error while loading effects list"
 msgstr "Kesalahan umum saat memuat daftar efek"
 
-#: src/presets_manager.cpp:848
+#: src/presets_manager.cpp:849
 msgid "One or more parameters have a wrong format"
 msgstr "Satu atau lebih parameter memiliki format yang salah"
 
-#: src/presets_manager.cpp:857
+#: src/presets_manager.cpp:858
 msgid "Generic error while loading the effect"
 msgstr "Kesalahan umum saat memuat efek"
 
-#: src/pw_model_nodes.cpp:506
+#: src/pw_model_nodes.cpp:527
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Running"
 msgstr "Berjalan"
 
-#: src/pw_model_nodes.cpp:508
+#: src/pw_model_nodes.cpp:529
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Suspended"
 msgstr "Ditangguhkan"
 
-#: src/pw_model_nodes.cpp:510
+#: src/pw_model_nodes.cpp:531
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Idle"
 msgstr "Diam"
 
-#: src/pw_model_nodes.cpp:512
+#: src/pw_model_nodes.cpp:533
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Creating"
 msgstr "Membuat"
 
-#: src/pw_model_nodes.cpp:514
+#: src/pw_model_nodes.cpp:535
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Error"
 msgstr "Kesalahan"
 
-#: src/pw_model_nodes.cpp:516
+#: src/pw_model_nodes.cpp:537
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Unknown"
@@ -4499,27 +4602,32 @@ msgstr "Gerbang Multipita"
 
 #: src/tags_plugin_name.cpp:74
 #, fuzzy
+msgid "Multiband Limiter"
+msgstr "Gerbang Multipita"
+
+#: src/tags_plugin_name.cpp:75
+#, fuzzy
 msgctxt "Effect title"
 msgid "Pitch"
 msgstr "Nada"
 
-#: src/tags_plugin_name.cpp:75
+#: src/tags_plugin_name.cpp:76
 msgid "Reverberation"
 msgstr "Reverberasi"
 
-#: src/tags_plugin_name.cpp:76
+#: src/tags_plugin_name.cpp:77
 msgid "Noise Reduction"
 msgstr "Pengurangan Kebisingan"
 
-#: src/tags_plugin_name.cpp:77
+#: src/tags_plugin_name.cpp:78
 msgid "Speech Processor"
 msgstr "Pemroses Suara"
 
-#: src/tags_plugin_name.cpp:78
+#: src/tags_plugin_name.cpp:79
 msgid "Stereo Tools"
 msgstr "Alat Stereo"
 
-#: src/tags_plugin_name.cpp:79
+#: src/tags_plugin_name.cpp:80
 msgid "Voice Suppressor"
 msgstr "Penekan Suara"
 
@@ -4765,10 +4873,6 @@ msgstr "Efek audio sederhana"
 #~ msgstr "Pelacak Vokal"
 
 #, fuzzy
-#~ msgid "Automatic Level"
-#~ msgstr "Gain Otomatis"
-
-#, fuzzy
 #~ msgid "Gain boost"
 #~ msgstr "Sidechain"
 
@@ -4953,10 +5057,6 @@ msgstr "Efek audio sederhana"
 #~ msgstr "Atur Ulang Riwayat"
 
 #, fuzzy
-#~ msgid "Plugin Input Gain"
-#~ msgstr "Gain Input"
-
-#, fuzzy
 #~ msgid "Plugin Output Gain"
 #~ msgstr "Gain Input"
 
@@ -5129,9 +5229,6 @@ msgstr "Efek audio sederhana"
 
 #~ msgid "Standard"
 #~ msgstr "Standar"
-
-#~ msgid "Output Volume"
-#~ msgstr "Volume Keluaran"
 
 #~ msgid "Bands List"
 #~ msgstr "Daftar Band"
@@ -5839,9 +5936,6 @@ msgstr "Efek audio sederhana"
 
 #~ msgid "Includes an equalizer with built-in presets"
 #~ msgstr "Dilengkapi dengan Ekualiser dengan Preset Bawaan"
-
-#~ msgid "Input Limiter"
-#~ msgstr "Pembatas Masukan"
 
 #~ msgid "Calibration"
 #~ msgstr "Kalibrasi"
