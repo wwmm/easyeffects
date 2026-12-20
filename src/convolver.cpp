@@ -280,10 +280,10 @@ void Convolver::setup() {
 
         blocksize = n_samples;
 
-        n_samples_is_power_of_2 = (n_samples & (n_samples - 1U)) == 0U && n_samples != 0U;
+        n_samples_is_power_of_2 = std::has_single_bit(n_samples);
 
         if (!n_samples_is_power_of_2) {
-          while ((blocksize & (blocksize - 1)) != 0 && blocksize > 2) {
+          while (!std::has_single_bit(blocksize) && blocksize > 2) {
             blocksize--;
           }
         }

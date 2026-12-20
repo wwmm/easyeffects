@@ -230,10 +230,10 @@ void Crystalizer::setup() {
 
         blocksize = worker_fixed_quantum ? default_quantum : blocksize;
 
-        n_samples_is_power_of_2 = (blocksize & (blocksize - 1U)) == 0 && blocksize != 0U;
+        n_samples_is_power_of_2 = std::has_single_bit(n_samples);
 
         if (!n_samples_is_power_of_2) {
-          while ((blocksize & (blocksize - 1U)) != 0 && blocksize > 2U) {
+          while (!std::has_single_bit(blocksize) && blocksize > 2U) {
             blocksize--;
           }
         }
