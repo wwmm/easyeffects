@@ -288,7 +288,8 @@ void Convolver::setup() {
           }
         }
 
-        blocksize = std::max<uint>(blocksize, 64);  // zita does not work with less than 64
+        // zita does not work with less than 64
+        blocksize = std::max<uint>(blocksize, 64U);
 
         buf_in_L.clear();
         buf_in_R.clear();
