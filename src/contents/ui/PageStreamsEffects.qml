@@ -594,7 +594,7 @@ Kirigami.Page {
                     }
 
                     onPositionChanged: function (mouse: MouseEvent) {
-                        if (dragging && mouse.buttons & Qt.LeftButton) {
+                        if (dragging && (mouse.buttons & Qt.LeftButton) !== 0) {
                             const deltaX = mouse.x - dragStartX;
                             const newWidth = initialListWidth + deltaX;
 
