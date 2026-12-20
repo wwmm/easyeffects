@@ -403,7 +403,7 @@ Kirigami.ScrollablePage {
                 enabled: limiterPage.pluginDB.alr
 
                 header: Kirigami.Heading {
-                    text: i18n("Automatic level") // qmllint disable
+                    text: i18n("Automatic Level") // qmllint disable
                     level: 2
                 }
 

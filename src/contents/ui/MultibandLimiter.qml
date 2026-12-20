@@ -652,7 +652,7 @@ Kirigami.ScrollablePage {
                                 Controls.Label {
                                     Layout.alignment: Qt.AlignHCenter
                                     Layout.fillWidth: false
-                                    text: i18n("Automatic level") // qmllint disable
+                                    text: i18n("Automatic Level") // qmllint disable
                                 }
 
                                 EeSpinBox {
