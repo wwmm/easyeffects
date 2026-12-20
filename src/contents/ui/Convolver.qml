@@ -131,7 +131,7 @@ Kirigami.ScrollablePage {
     Kirigami.Dialog {
         id: combineDialog
 
-        title: "Combine Impulse Responses"
+        title: i18n("Combine Impulse Responses") // qmllint disable
         standardButtons: Kirigami.Dialog.NoButton
         focus: true
         modal: true
@@ -338,8 +338,11 @@ Kirigami.ScrollablePage {
             banner {
                 title: {
                     const name = convolverPage.pluginDB.kernelName;
-                    return (!convolverPage.pluginBackend?.kernelIsInitialized || name.length === 0 || name === '""') ? i18n("Convolver impulse is not set") : name; // qmllint disable
+                    const kernelIsNotSet = !convolverPage.pluginBackend?.kernelIsInitialized || name.length === 0 || name === '""';
+
+                    return kernelIsNotSet ? i18n("Convolver impulse is not set") : name;
                 }
+
                 titleAlignment: Qt.AlignHCenter | Qt.AlignBottom
                 titleLevel: 2
                 titleIcon: "waveform-symbolic"
