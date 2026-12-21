@@ -19,11 +19,13 @@
 
 #include "crossfeed.hpp"
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <format>
 #include <mutex>
 #include <span>
 #include <string>
+#include <vector>
 #include "db_manager.hpp"
 #include "easyeffects_db_crossfeed.h"
 #include "pipeline_type.hpp"
@@ -48,16 +50,25 @@ Crossfeed::Crossfeed(const std::string& tag, pw::Manager* pipe_manager, Pipeline
 
   // specific plugin controls
 
+  set_fcut(settings->fcut());
+  set_feed(settings->feed());
+
   connect(settings, &DbCrossfeed::fcutChanged, [&] {
     std::scoped_lock<std::mutex> lock(data_mutex);
 
-    bs2b.set_level_feed(settings->fcut());
+    set_fcut(settings->fcut());
   });
 
   connect(settings, &DbCrossfeed::feedChanged, [&] {
     std::scoped_lock<std::mutex> lock(data_mutex);
 
-    bs2b.set_level_feed(10 * static_cast<int>(settings->feed()));
+    set_feed(settings->feed());
+  });
+
+  connect(settings, &DbCrossfeed::delayChanged, [&] {
+    std::scoped_lock<std::mutex> lock(data_mutex);
+
+    update_delay_samples();
   });
 }
 
@@ -87,11 +98,76 @@ void Crossfeed::setup() {
 
   std::scoped_lock<std::mutex> lock(data_mutex);
 
-  data.resize(2U * static_cast<size_t>(n_samples));
+  data_left.resize(2U * static_cast<size_t>(n_samples));
+  data_right.resize(2U * static_cast<size_t>(n_samples));
 
-  if (rate != bs2b.get_srate()) {
-    bs2b.set_srate(rate);
+  if (rate != bs2b_left.get_srate()) {
+    bs2b_left.set_srate(rate);
+    bs2b_right.set_srate(rate);
   }
+
+  allocate_delay_buffers();
+
+  update_delay_samples();
+}
+
+void Crossfeed::set_fcut(const int value) {
+  bs2b_left.set_level_fcut(value);
+  bs2b_right.set_level_fcut(value);
+}
+
+void Crossfeed::set_feed(const double value) {
+  // bs2b expects the feed level in tenths of a decibel
+  const auto feed = static_cast<int>(std::lround(10.0 * value));
+
+  bs2b_left.set_level_feed(feed);
+  bs2b_right.set_level_feed(feed);
+}
+
+void Crossfeed::allocate_delay_buffers() {
+  /*
+   * The buffers are sized for the largest delay the database allows, so moving
+   * the delay control never has to reallocate in the audio thread. Two extra
+   * slots leave room for the current sample and the linear interpolation.
+   */
+
+  const auto max_delay = settings->getMaxValue("delay") * 1.0e-6 * static_cast<double>(rate);
+
+  const auto size = static_cast<size_t>(std::ceil(max_delay)) + 2U;
+
+  delay_buffer_left.assign(size, 0.0F);
+  delay_buffer_right.assign(size, 0.0F);
+
+  delay_write_index = 0U;
+}
+
+void Crossfeed::update_delay_samples() {
+  if (delay_buffer_left.size() < 2U) {
+    delay_samples = 0.0F;
+
+    return;
+  }
+
+  const auto samples = settings->delay() * 1.0e-6 * static_cast<double>(rate);
+
+  const auto max_samples = static_cast<double>(delay_buffer_left.size() - 2U);
+
+  delay_samples = static_cast<float>(std::clamp(samples, 0.0, max_samples));
+}
+
+auto Crossfeed::read_delayed(const std::vector<float>& buffer) const -> float {
+  // Fractional delay through linear interpolation between neighbouring samples.
+
+  const auto size = buffer.size();
+
+  const auto whole = static_cast<size_t>(delay_samples);
+
+  const auto frac = delay_samples - static_cast<float>(whole);
+
+  const auto newer = (delay_write_index + size - whole) % size;
+  const auto older = (newer + size - 1U) % size;
+
+  return ((1.0F - frac) * buffer[newer]) + (frac * buffer[older]);
 }
 
 void Crossfeed::process(std::span<float>& left_in,
@@ -100,7 +176,7 @@ void Crossfeed::process(std::span<float>& left_in,
                         std::span<float>& right_out) {
   std::scoped_lock<std::mutex> lock(data_mutex);
 
-  if (bypass) {
+  if (bypass || delay_buffer_left.empty()) {
     std::ranges::copy(left_in, left_out.begin());
     std::ranges::copy(right_in, right_out.begin());
 
@@ -111,16 +187,29 @@ void Crossfeed::process(std::span<float>& left_in,
     apply_gain(left_in, right_in, input_gain);
   }
 
-  for (size_t n = 0U; n < left_in.size(); n++) {
-    data[n * 2U] = left_in[n];
-    data[(n * 2U) + 1U] = right_in[n];
+  const auto count = left_in.size();
+
+  for (size_t n = 0U; n < count; n++) {
+    data_left[n * 2U] = left_in[n];
+    data_left[(n * 2U) + 1U] = 0.0F;
+
+    data_right[n * 2U] = 0.0F;
+    data_right[(n * 2U) + 1U] = right_in[n];
   }
 
-  bs2b.cross_feed(data.data(), n_samples);
+  bs2b_left.cross_feed(data_left.data(), static_cast<int>(count));
+  bs2b_right.cross_feed(data_right.data(), static_cast<int>(count));
 
-  for (size_t n = 0U; n < left_out.size(); n++) {
-    left_out[n] = data[n * 2U];
-    right_out[n] = data[(n * 2U) + 1U];
+  const auto buffer_size = delay_buffer_left.size();
+
+  for (size_t n = 0U; n < count; n++) {
+    delay_buffer_left[delay_write_index] = data_left[(n * 2U) + 1U];  // left signal fed to the right ear
+    delay_buffer_right[delay_write_index] = data_right[n * 2U];       // right signal fed to the left ear
+
+    left_out[n] = data_left[n * 2U] + read_delayed(delay_buffer_right);
+    right_out[n] = data_right[(n * 2U) + 1U] + read_delayed(delay_buffer_left);
+
+    delay_write_index = (delay_write_index + 1U) % buffer_size;
   }
 
   if (output_gain != 1.0F) {

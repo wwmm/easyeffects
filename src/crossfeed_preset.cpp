@@ -40,6 +40,8 @@ void CrossfeedPreset::save(nlohmann::json& json) {
   json[section][instance_name]["fcut"] = settings->fcut();
 
   json[section][instance_name]["feed"] = settings->feed();
+
+  json[section][instance_name]["delay"] = settings->delay();
 }
 
 void CrossfeedPreset::load(const nlohmann::json& json) {
@@ -48,4 +50,5 @@ void CrossfeedPreset::load(const nlohmann::json& json) {
   UPDATE_PROPERTY("output-gain", OutputGain);
   UPDATE_PROPERTY("fcut", Fcut);
   UPDATE_PROPERTY("feed", Feed);
+  UPDATE_PROPERTY("delay", Delay);
 }

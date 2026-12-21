@@ -104,6 +104,22 @@ Kirigami.ScrollablePage {
                         crossfeedPage.pluginDB.feed = v;
                     }
                 }
+
+                EeSpinBox {
+                    id: delay
+
+                    label: i18nc("Crossfeed control", "Delay") // qmllint disable
+                    spinboxMaximumWidth: Kirigami.Units.gridUnit * 7
+                    from: crossfeedPage.pluginDB.getMinValue("delay")
+                    to: crossfeedPage.pluginDB.getMaxValue("delay")
+                    value: crossfeedPage.pluginDB.delay
+                    decimals: 0
+                    stepSize: 10
+                    unit: Units.us
+                    onValueModified: v => {
+                        crossfeedPage.pluginDB.delay = v;
+                    }
+                }
             }
         }
     }
