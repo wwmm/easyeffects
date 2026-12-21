@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EasyEffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-20 15:26+0000\n"
+"POT-Creation-Date: 2026-12-21 21:09+0000\n"
 "PO-Revision-Date: 2026-05-17 15:45+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/easyeffects/"
@@ -164,7 +164,7 @@ msgstr ""
 #: src/contents/ui/Autogain.qml:69 src/contents/ui/BassEnhancer.qml:105
 #: src/contents/ui/BassLoudness.qml:59 src/contents/ui/Crossfeed.qml:74
 #: src/contents/ui/CrosstalkCanceller.qml:59
-#: src/contents/ui/DeepFilterNet.qml:166 src/contents/ui/Exciter.qml:106
+#: src/contents/ui/DeepFilterNet.qml:167 src/contents/ui/Exciter.qml:106
 #: src/contents/ui/Filter.qml:59 src/contents/ui/Loudness.qml:62
 #: src/contents/ui/Maximizer.qml:60 src/contents/ui/MultibandCompressor.qml:707
 #: src/contents/ui/MultibandGate.qml:682 src/contents/ui/Pitch.qml:60
@@ -256,9 +256,9 @@ msgstr "Pojačanje izlaza"
 
 #: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
-#: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:519
+#: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
 #: src/contents/ui/Crossfeed.qml:150 src/contents/ui/Crusher.qml:236
-#: src/contents/ui/Crystalizer.qml:155 src/contents/ui/DeepFilterNet.qml:269
+#: src/contents/ui/Crystalizer.qml:155 src/contents/ui/DeepFilterNet.qml:270
 #: src/contents/ui/Deesser.qml:319 src/contents/ui/Delay.qml:376
 #: src/contents/ui/EchoCanceller.qml:158 src/contents/ui/Equalizer.qml:321
 #: src/contents/ui/Exciter.qml:210 src/contents/ui/Expander.qml:870
@@ -266,9 +266,9 @@ msgstr "Pojačanje izlaza"
 #: src/contents/ui/Harmonizer.qml:267 src/contents/ui/LevelMeter.qml:256
 #: src/contents/ui/Limiter.qml:611 src/contents/ui/Loudness.qml:252
 #: src/contents/ui/Maximizer.qml:122 src/contents/ui/MidSideEqualizer.qml:315
-#: src/contents/ui/MultibandCompressor.qml:1010
-#: src/contents/ui/MultibandGate.qml:985
-#: src/contents/ui/MultibandLimiter.qml:953 src/contents/ui/Pitch.qml:268
+#: src/contents/ui/MultibandCompressor.qml:1009
+#: src/contents/ui/MultibandGate.qml:984
+#: src/contents/ui/MultibandLimiter.qml:952 src/contents/ui/Pitch.qml:268
 #: src/contents/ui/RNNoise.qml:320 src/contents/ui/Reverb.qml:318
 #: src/contents/ui/Speex.qml:177 src/contents/ui/StereoTools.qml:392
 #, fuzzy
@@ -276,7 +276,7 @@ msgctxt "Library in use (plugin credit)"
 msgid "Using %1"
 msgstr "Koristi se {}"
 
-#: src/contents/ui/Autogain.qml:250 src/contents/ui/DeepFilterNet.qml:286
+#: src/contents/ui/Autogain.qml:250 src/contents/ui/DeepFilterNet.qml:287
 #: src/contents/ui/LevelMeter.qml:273 src/contents/ui/Pitch.qml:285
 #, fuzzy
 msgid "Reset history"
@@ -292,7 +292,7 @@ msgid "Force silence when the level is below the silence threshold"
 msgstr ""
 
 #: src/contents/ui/Autogain.qml:270 src/contents/ui/Autotune.qml:437
-#: src/contents/ui/DeepFilterNet.qml:294 src/contents/ui/LevelMeter.qml:281
+#: src/contents/ui/DeepFilterNet.qml:295 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 #, fuzzy
 msgid "Reset settings"
@@ -508,9 +508,9 @@ msgstr "Donja granica"
 #: src/contents/ui/Filter.qml:252 src/contents/ui/Gate.qml:1016
 #: src/contents/ui/Limiter.qml:629 src/contents/ui/Loudness.qml:270
 #: src/contents/ui/Maximizer.qml:140 src/contents/ui/MidSideEqualizer.qml:333
-#: src/contents/ui/MultibandCompressor.qml:1028
-#: src/contents/ui/MultibandGate.qml:1003
-#: src/contents/ui/MultibandLimiter.qml:971 src/contents/ui/Reverb.qml:343
+#: src/contents/ui/MultibandCompressor.qml:1027
+#: src/contents/ui/MultibandGate.qml:1002
+#: src/contents/ui/MultibandLimiter.qml:970 src/contents/ui/Reverb.qml:343
 #: src/contents/ui/StereoTools.qml:410
 #, fuzzy
 msgid "Show native window"
@@ -523,7 +523,7 @@ msgid "Listen"
 msgstr "Poslušaj"
 
 #: src/contents/ui/BassEnhancer.qml:247 src/contents/ui/BassLoudness.qml:144
-#: src/contents/ui/Compressor.qml:968 src/contents/ui/Convolver.qml:554
+#: src/contents/ui/Compressor.qml:968 src/contents/ui/Convolver.qml:557
 #: src/contents/ui/Crossfeed.qml:175 src/contents/ui/CrosstalkCanceller.qml:124
 #: src/contents/ui/Crusher.qml:268 src/contents/ui/Crystalizer.qml:203
 #: src/contents/ui/Deesser.qml:361 src/contents/ui/Delay.qml:428
@@ -533,11 +533,11 @@ msgstr "Poslušaj"
 #: src/contents/ui/Harmonizer.qml:285 src/contents/ui/Limiter.qml:663
 #: src/contents/ui/Loudness.qml:304 src/contents/ui/Main.qml:481
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
-#: src/contents/ui/MultibandCompressor.qml:1059
-#: src/contents/ui/MultibandGate.qml:1034
-#: src/contents/ui/MultibandLimiter.qml:1022 src/contents/ui/RNNoise.qml:345
+#: src/contents/ui/MultibandCompressor.qml:1058
+#: src/contents/ui/MultibandGate.qml:1033
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/RNNoise.qml:345
 #: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
-#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:185
+#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
 msgstr "Vrati na tvorničke postavke"
 
@@ -756,7 +756,7 @@ msgstr "Poveznica"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:554
+#: src/contents/ui/PageStreamsEffects.qml:550
 #, fuzzy
 msgid "Input device"
 msgstr "Ulazni uređaj"
@@ -948,7 +948,7 @@ msgctxt "Filter type"
 msgid "Low-pass"
 msgstr "Nizak prolaz"
 
-#: src/contents/ui/Compressor.qml:505 src/contents/ui/Convolver.qml:474
+#: src/contents/ui/Compressor.qml:505 src/contents/ui/Convolver.qml:477
 #: src/contents/ui/Delay.qml:176 src/contents/ui/Delay.qml:329
 #: src/contents/ui/Expander.qml:465 src/contents/ui/Gate.qml:479
 #: src/contents/ui/MultibandCompressor.qml:646
@@ -959,7 +959,7 @@ msgctxt "Signal type"
 msgid "Dry"
 msgstr "Isprobaj"
 
-#: src/contents/ui/Compressor.qml:523 src/contents/ui/Convolver.qml:492
+#: src/contents/ui/Compressor.qml:523 src/contents/ui/Convolver.qml:495
 #: src/contents/ui/Delay.qml:194 src/contents/ui/Delay.qml:347
 #: src/contents/ui/Expander.qml:483 src/contents/ui/Gate.qml:497
 #: src/contents/ui/MultibandCompressor.qml:664
@@ -990,9 +990,9 @@ msgstr "Dorada"
 #: src/contents/ui/Compressor.qml:577 src/contents/ui/Expander.qml:537
 #: src/contents/ui/Gate.qml:551 src/contents/ui/Limiter.qml:289
 #: src/contents/ui/LspPreMixDialog.qml:30
-#: src/contents/ui/MultibandCompressor.qml:1051
-#: src/contents/ui/MultibandGate.qml:1026
-#: src/contents/ui/MultibandLimiter.qml:1014
+#: src/contents/ui/MultibandCompressor.qml:1050
+#: src/contents/ui/MultibandGate.qml:1025
+#: src/contents/ui/MultibandLimiter.qml:1013
 msgid "Pre-Mix"
 msgstr ""
 
@@ -1042,7 +1042,7 @@ msgstr "Postranični ulaz"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:891
+#: src/contents/ui/MultibandLimiter.qml:890
 msgid "Gain"
 msgstr "Pojačanje"
 
@@ -1063,8 +1063,8 @@ msgid "Envelope"
 msgstr "Pojačanje ulaza"
 
 #: src/contents/ui/Compressor.qml:957 src/contents/ui/Expander.qml:911
-#: src/contents/ui/Gate.qml:1039 src/contents/ui/MultibandCompressor.qml:1041
-#: src/contents/ui/MultibandGate.qml:1016
+#: src/contents/ui/Gate.qml:1039 src/contents/ui/MultibandCompressor.qml:1040
+#: src/contents/ui/MultibandGate.qml:1015
 #, fuzzy
 msgid "Stereo split"
 msgstr "Stereo baza"
@@ -1074,7 +1074,7 @@ msgstr "Stereo baza"
 msgid "Loaded the %1 Convolver impulse."
 msgstr "Nije bilo moguće učitati impuls datoteku"
 
-#: src/contents/ui/Convolver.qml:67 src/contents/ui/Convolver.qml:341
+#: src/contents/ui/Convolver.qml:67 src/contents/ui/Convolver.qml:343
 #, fuzzy
 msgid "Convolver impulse is not set"
 msgstr "Reakcija impulsa"
@@ -1087,6 +1087,11 @@ msgstr ""
 #, fuzzy
 msgid "Failed to load the %1 impulse. The Convolver is in passthrough mode."
 msgstr "Nije bilo moguće učitati impuls datoteku"
+
+#: src/contents/ui/Convolver.qml:134
+#, fuzzy
+msgid "Combine Impulse Responses"
+msgstr "Reakcija impulsa"
 
 #: src/contents/ui/Convolver.qml:150
 #, fuzzy
@@ -1137,38 +1142,38 @@ msgctxt "Channel"
 msgid "Right"
 msgstr "Desno"
 
-#: src/contents/ui/Convolver.qml:379 src/contents/ui/Crusher.qml:208
+#: src/contents/ui/Convolver.qml:382 src/contents/ui/Crusher.qml:208
 #, fuzzy
 msgctxt "Audio sample rate"
 msgid "Rate"
 msgstr "Frekvencija"
 
-#: src/contents/ui/Convolver.qml:384 src/contents/ui/Delay.qml:75
+#: src/contents/ui/Convolver.qml:387 src/contents/ui/Delay.qml:75
 #: src/contents/ui/Delay.qml:86 src/contents/ui/Delay.qml:228
 #: src/contents/ui/Delay.qml:239
 msgid "Samples"
 msgstr "Uzorci"
 
-#: src/contents/ui/Convolver.qml:389
+#: src/contents/ui/Convolver.qml:392
 msgid "Duration"
 msgstr "Trajanje"
 
-#: src/contents/ui/Convolver.qml:394 src/contents/ui/PipeWirePage.qml:335
+#: src/contents/ui/Convolver.qml:397 src/contents/ui/PipeWirePage.qml:335
 msgid "Channels"
 msgstr "Kanali"
 
-#: src/contents/ui/Convolver.qml:399
+#: src/contents/ui/Convolver.qml:402
 #, fuzzy
 msgctxt "File format"
 msgid "Format"
 msgstr "Format"
 
-#: src/contents/ui/Convolver.qml:457
+#: src/contents/ui/Convolver.qml:460
 #, fuzzy
 msgid "Stereo width"
 msgstr "Stereo širina"
 
-#: src/contents/ui/Convolver.qml:536
+#: src/contents/ui/Convolver.qml:539
 msgid "Autogain"
 msgstr "Automatsko pojačanje"
 
@@ -1295,7 +1300,7 @@ msgstr "Izmjeri šum"
 msgid "Index"
 msgstr ""
 
-#: src/contents/ui/ConvolverSofaDialog.qml:174
+#: src/contents/ui/ConvolverSofaDialog.qml:178
 msgid "Apply"
 msgstr ""
 
@@ -1320,7 +1325,7 @@ msgstr "Križno spajanje"
 msgid "Default"
 msgstr "Tvorničke postavke"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:729
+#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:719
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Predlošci"
@@ -1434,11 +1439,11 @@ msgstr ""
 msgid "Model"
 msgstr "Modeli"
 
-#: src/contents/ui/DeepFilterNet.qml:104
-msgid "Process as Mono"
+#: src/contents/ui/DeepFilterNet.qml:105
+msgid "Process as mono"
 msgstr ""
 
-#: src/contents/ui/DeepFilterNet.qml:108
+#: src/contents/ui/DeepFilterNet.qml:109
 msgid ""
 "Average the left and right inputs and process them with one DPDFNet instance "
 "instead of two. This can significantly reduce CPU usage for mono "
@@ -1446,28 +1451,28 @@ msgid ""
 "is lost."
 msgstr ""
 
-#: src/contents/ui/DeepFilterNet.qml:121
+#: src/contents/ui/DeepFilterNet.qml:122
 #, fuzzy
 msgid "Attenuation limit"
 msgstr "Prigušenje"
 
-#: src/contents/ui/DeepFilterNet.qml:178
+#: src/contents/ui/DeepFilterNet.qml:179
 msgid "Minimum processing threshold"
 msgstr ""
 
-#: src/contents/ui/DeepFilterNet.qml:194
+#: src/contents/ui/DeepFilterNet.qml:195
 msgid "Maximum ERB processing threshold"
 msgstr ""
 
-#: src/contents/ui/DeepFilterNet.qml:210
+#: src/contents/ui/DeepFilterNet.qml:211
 msgid "Maximum DF processing threshold"
 msgstr ""
 
-#: src/contents/ui/DeepFilterNet.qml:226
+#: src/contents/ui/DeepFilterNet.qml:227
 msgid "Minimum processing buffer"
 msgstr ""
 
-#: src/contents/ui/DeepFilterNet.qml:242
+#: src/contents/ui/DeepFilterNet.qml:243
 #, fuzzy
 msgid "Post filter Beta"
 msgstr "Filter"
@@ -1909,10 +1914,10 @@ msgstr "Izvezi APO"
 
 #: src/contents/ui/EqualizerBandMenu.qml:34
 #: src/contents/ui/MultibandCompressor.qml:708
-#: src/contents/ui/MultibandCompressor.qml:973
-#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:948
+#: src/contents/ui/MultibandCompressor.qml:984
+#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:959
 #: src/contents/ui/MultibandLimiter.qml:800
-#: src/contents/ui/MultibandLimiter.qml:861
+#: src/contents/ui/MultibandLimiter.qml:860
 #, fuzzy
 msgctxt "Number of the band"
 msgid "Band %1"
@@ -2642,17 +2647,16 @@ msgstr ""
 msgid "Limiter"
 msgstr "Graničnik"
 
-#: src/contents/ui/Limiter.qml:178 src/contents/ui/MultibandLimiter.qml:205
-#: src/contents/ui/MultibandLimiter.qml:608
-msgid "Stereo Link"
+#: src/contents/ui/Limiter.qml:178
+#, fuzzy
+msgid "Stereo link"
 msgstr "Stereo veza"
 
-#: src/contents/ui/Limiter.qml:406 src/contents/ui/Limiter.qml:652
-#: src/contents/ui/MultibandLimiter.qml:403
+#: src/contents/ui/Limiter.qml:406 src/contents/ui/MultibandLimiter.qml:225
 #: src/contents/ui/MultibandLimiter.qml:655
-#: src/contents/ui/MultibandLimiter.qml:1004
-msgid "Automatic level"
-msgstr "Automatska razina"
+#, fuzzy
+msgid "Automatic Level"
+msgstr "Automatsko pojačavanje"
 
 #: src/contents/ui/Limiter.qml:468 src/contents/ui/MultibandLimiter.qml:282
 #: src/contents/ui/MultibandLimiter.qml:705
@@ -2660,10 +2664,15 @@ msgid "Smooth"
 msgstr ""
 
 #: src/contents/ui/Limiter.qml:642 src/contents/ui/MultibandLimiter.qml:394
-#: src/contents/ui/MultibandLimiter.qml:994
+#: src/contents/ui/MultibandLimiter.qml:993
 #, fuzzy
 msgid "Threshold boost"
 msgstr "Prag"
+
+#: src/contents/ui/Limiter.qml:652 src/contents/ui/MultibandLimiter.qml:403
+#: src/contents/ui/MultibandLimiter.qml:1003
+msgid "Automatic level"
+msgstr "Automatska razina"
 
 #: src/contents/ui/Loudness.qml:80
 #, fuzzy
@@ -2790,13 +2799,13 @@ msgstr "Audio efekti su aktivirani."
 msgid "Audio effects are disabled."
 msgstr "Audio efekti su deaktivirani."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:554
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:550
 #, fuzzy
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Playeri"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:563
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:559
 #, fuzzy
 msgctxt "Devices recording audio"
 msgid "Recorders"
@@ -3053,10 +3062,10 @@ msgstr "Modus filtra"
 msgid "Output Limiter"
 msgstr "Graničnik ulaza"
 
-#: src/contents/ui/MultibandLimiter.qml:225
-#, fuzzy
-msgid "Automatic Level"
-msgstr "Automatsko pojačavanje"
+#: src/contents/ui/MultibandLimiter.qml:205
+#: src/contents/ui/MultibandLimiter.qml:608
+msgid "Stereo Link"
+msgstr "Stereo veza"
 
 #: src/contents/ui/MultibandLimiter.qml:361
 #, fuzzy
@@ -3065,10 +3074,10 @@ msgstr "Graničnik"
 
 #: src/contents/ui/MultibandLimiter.qml:745
 #, fuzzy
-msgid "Input Gain"
+msgid "Input gain"
 msgstr "Pojačanje ulaza"
 
-#: src/contents/ui/MultibandLimiter.qml:984
+#: src/contents/ui/MultibandLimiter.qml:983
 #, fuzzy
 msgid "Output limiter"
 msgstr "Izlazna glasnoća"
@@ -3090,54 +3099,54 @@ msgstr "Bez efekata"
 msgid "Audio stream not modified"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:471
+#: src/contents/ui/PageStreamsEffects.qml:467
 msgid "Add effect"
 msgstr "Dodaj efekt"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:481
 msgid "Close"
 msgstr "Zatvori"
 
-#: src/contents/ui/PageStreamsEffects.qml:489
+#: src/contents/ui/PageStreamsEffects.qml:485
 msgid "Expand the list of effects pipeline"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:489
+#: src/contents/ui/PageStreamsEffects.qml:485
 msgid "Reduce the list of effects pipeline"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:563
+#: src/contents/ui/PageStreamsEffects.qml:559
 msgid "Output device"
 msgstr "Izlazni uređaj"
 
-#: src/contents/ui/PageStreamsEffects.qml:742
+#: src/contents/ui/PageStreamsEffects.qml:732
 msgid "Excluded apps"
 msgstr "Isključene aplikacije"
 
-#: src/contents/ui/PageStreamsEffects.qml:755
-#: src/contents/ui/PageStreamsEffects.qml:773
+#: src/contents/ui/PageStreamsEffects.qml:745
+#: src/contents/ui/PageStreamsEffects.qml:763
 msgid "Input monitoring"
 msgstr "Monitoring unosa"
 
-#: src/contents/ui/PageStreamsEffects.qml:782
+#: src/contents/ui/PageStreamsEffects.qml:772
 #, fuzzy
 msgid "Toggle input monitoring"
 msgstr "Monitoring unosa"
 
-#: src/contents/ui/PageStreamsEffects.qml:802
+#: src/contents/ui/PageStreamsEffects.qml:792
 #, fuzzy
 msgid "Set input monitoring volume"
 msgstr "Monitoring unosa"
 
-#: src/contents/ui/PageStreamsEffects.qml:821
+#: src/contents/ui/PageStreamsEffects.qml:811
 msgid "Monitoring volume"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:854
+#: src/contents/ui/PageStreamsEffects.qml:846
 msgid "Share audio"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:855
+#: src/contents/ui/PageStreamsEffects.qml:847
 msgid "Send the processed desktop audio to the virtual source"
 msgstr ""
 
@@ -4131,9 +4140,8 @@ msgstr "Učitan je %1 RNNoise model."
 msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
 msgstr "Neuspjelo učitavanje modela %1. Vraća se na standardni RNNoise model."
 
-#: src/contents/ui/RNNoise.qml:105 src/contents/ui/Speex.qml:118
-#, fuzzy
-msgid "Voice detection"
+#: src/contents/ui/RNNoise.qml:105
+msgid "Voice Detection"
 msgstr "Otkrivanje glasa"
 
 #: src/contents/ui/RNNoise.qml:142
@@ -4359,6 +4367,11 @@ msgstr "Suzbijanje šumova"
 msgid "Voice Activity Probability"
 msgstr "Vjerojatnost glasovne aktivnosti"
 
+#: src/contents/ui/Speex.qml:118
+#, fuzzy
+msgid "Voice detection"
+msgstr "Otkrivanje glasa"
+
 #: src/contents/ui/Speex.qml:149
 msgid "Continue"
 msgstr "Nastavi"
@@ -4484,17 +4497,17 @@ msgstr "Trajanje"
 msgid "Phase difference"
 msgstr "Razlika stope"
 
-#: src/contents/ui/VoiceSuppressor.qml:127
+#: src/contents/ui/VoiceSuppressor.qml:128
 #, fuzzy
 msgid "Minimum kurtosis"
 msgstr "Frekvencija"
 
-#: src/contents/ui/VoiceSuppressor.qml:142
+#: src/contents/ui/VoiceSuppressor.qml:143
 #, fuzzy
 msgid "Maximum instantaneous frequency"
 msgstr "Frekvencija"
 
-#: src/contents/ui/VoiceSuppressor.qml:174
+#: src/contents/ui/VoiceSuppressor.qml:175
 #, fuzzy
 msgid "Inverted mode"
 msgstr "Invertiraj lijevo"
@@ -4573,37 +4586,37 @@ msgstr ""
 msgid "Generic error while loading the effect"
 msgstr ""
 
-#: src/pw_model_nodes.cpp:527
+#: src/pw_model_nodes.cpp:525
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Running"
 msgstr "Pokreće se"
 
-#: src/pw_model_nodes.cpp:529
+#: src/pw_model_nodes.cpp:527
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Suspended"
 msgstr "Odgođeno"
 
-#: src/pw_model_nodes.cpp:531
+#: src/pw_model_nodes.cpp:529
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Idle"
 msgstr "Neaktivno"
 
-#: src/pw_model_nodes.cpp:533
+#: src/pw_model_nodes.cpp:531
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Creating"
 msgstr "Stvaranje"
 
-#: src/pw_model_nodes.cpp:535
+#: src/pw_model_nodes.cpp:533
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Error"
 msgstr "Greška"
 
-#: src/pw_model_nodes.cpp:537
+#: src/pw_model_nodes.cpp:535
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Unknown"
@@ -5008,9 +5021,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Local Preset"
 #~ msgstr "Popis lokalnih predložaka"
-
-#~ msgid "Voice Detection"
-#~ msgstr "Otkrivanje glasa"
 
 #, fuzzy
 #~ msgid "Gain boost"
