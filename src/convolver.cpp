@@ -107,9 +107,9 @@ Convolver::Convolver(const std::string& tag, pw::Manager* pipe_manager, Pipeline
         }
 
         kernelIsSofa = data.is_sofa;
-        kernelRate = QString::fromStdString(util::to_string(data.original_rate));
-        kernelSamples = QString::fromStdString(util::to_string(data.sampleCount()));
-        kernelDuration = QString::fromStdString(util::to_string(data.duration()));
+        kernelRate = data.original_rate;
+        kernelSamples = data.sampleCount();
+        kernelDuration = data.duration();
         kernelChannels = data.channels;
 
         Q_EMIT kernelIsSofaChanged();
@@ -280,15 +280,16 @@ void Convolver::setup() {
 
         blocksize = n_samples;
 
-        n_samples_is_power_of_2 = (n_samples & (n_samples - 1U)) == 0U && n_samples != 0U;
+        n_samples_is_power_of_2 = std::has_single_bit(n_samples);
 
         if (!n_samples_is_power_of_2) {
-          while ((blocksize & (blocksize - 1)) != 0 && blocksize > 2) {
+          while (!std::has_single_bit(blocksize) && blocksize > 2) {
             blocksize--;
           }
         }
 
-        blocksize = std::max<uint>(blocksize, 64);  // zita does not work with less than 64
+        // zita does not work with less than 64
+        blocksize = std::max<uint>(blocksize, 64U);
 
         buf_in_L.clear();
         buf_in_R.clear();

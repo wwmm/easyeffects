@@ -59,14 +59,14 @@ Kirigami.ScrollablePage {
         bandCurveLevelLeft = pluginBackend.getCurveLevelLeft();
         bandCurveLevelRight = pluginBackend.getCurveLevelRight();
 
-        reductionLevelLeft.setValue(Common.toLocaleLabel(bandReductionLevelLeft[bandsListview.currentIndex] ?? 0, 0, ""));
-        reductionLevelRight.setValue(Common.toLocaleLabel(bandReductionLevelRight[bandsListview.currentIndex] ?? 0, 0, ""));
+        reductionLevelLeft.setValue(bandReductionLevelLeft[bandsListview.currentIndex] ?? 0);
+        reductionLevelRight.setValue(bandReductionLevelRight[bandsListview.currentIndex] ?? 0);
 
-        envelopeLevelLeft.setValue(Common.toLocaleLabel(bandEnvelopeLevelLeft[bandsListview.currentIndex] ?? 0, 0, ""));
-        envelopeLevelRight.setValue(Common.toLocaleLabel(bandEnvelopeLevelRight[bandsListview.currentIndex] ?? 0, 0, ""));
+        envelopeLevelLeft.setValue(bandEnvelopeLevelLeft[bandsListview.currentIndex] ?? 0);
+        envelopeLevelRight.setValue(bandEnvelopeLevelRight[bandsListview.currentIndex] ?? 0);
 
-        curveLevelLeft.setValue(Common.toLocaleLabel(bandCurveLevelLeft[bandsListview.currentIndex] ?? 0, 0, ""));
-        curveLevelRight.setValue(Common.toLocaleLabel(bandCurveLevelRight[bandsListview.currentIndex] ?? 0, 0, ""));
+        curveLevelLeft.setValue(bandCurveLevelLeft[bandsListview.currentIndex] ?? 0);
+        curveLevelRight.setValue(bandCurveLevelRight[bandsListview.currentIndex] ?? 0);
     }
 
     Component.onCompleted: {
@@ -634,7 +634,7 @@ Kirigami.ScrollablePage {
                     return 0;
                 }
                 onActivated: idx => {
-                    let selectedName = ModelNodes.getNodeName(idx);
+                    const selectedName = ModelNodes.getNodeName(idx);
                     if (selectedName !== multibandCompressorPage.pluginDB.sidechainInputDevice)
                         multibandCompressorPage.pluginDB.sidechainInputDevice = selectedName;
                 }
@@ -717,8 +717,8 @@ Kirigami.ScrollablePage {
                         actions: [
                             Kirigami.Action {
                                 id: viewLeft
-                                checkable: true
-                                checked: !multibandCompressorPage.pluginDB.viewSidechain
+                                enabled: multibandCompressorPage.pluginDB.viewSidechain
+                                checkable: false
                                 icon.name: "arrow-left-symbolic"
                                 onTriggered: {
                                     if (multibandCompressorPage.pluginDB.viewSidechain === false) {
@@ -731,8 +731,8 @@ Kirigami.ScrollablePage {
                             },
                             Kirigami.Action {
                                 id: viewRight
-                                checkable: true
-                                checked: multibandCompressorPage.pluginDB.viewSidechain
+                                enabled: !multibandCompressorPage.pluginDB.viewSidechain
+                                checkable: false
                                 icon.name: "arrow-right-symbolic"
                                 onTriggered: {
                                     if (multibandCompressorPage.pluginDB.viewSidechain === true) {
@@ -968,11 +968,6 @@ Kirigami.ScrollablePage {
                         }
 
                         contentItem: RowLayout {
-                            Controls.Label {
-                                Layout.fillWidth: true
-                                text: i18nc("Number of the band", "Band %1", listItemDelegate.index + 1) // qmllint disable
-                            }
-
                             Controls.CheckBox {
                                 readonly property string bandName: "band" + listItemDelegate.index + "Enable"
                                 Layout.alignment: Qt.AlignHCenter
@@ -983,6 +978,10 @@ Kirigami.ScrollablePage {
                                         multibandCompressorPage.pluginDB[bandName] = checked;
                                     }
                                 }
+                            }
+
+                            Controls.Label {
+                                text: i18nc("Number of the band", "Band %1", listItemDelegate.index + 1) // qmllint disable
                             }
                         }
                     }

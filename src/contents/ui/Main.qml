@@ -173,19 +173,19 @@ Kirigami.ApplicationWindow {
     }
 
     Binding {
-        target: DbMain// qmllint disable
+        target: DbMain // qmllint disable
         property: "width"
         value: appWindow.width
     }
 
     Binding {
-        target: DbMain// qmllint disable
+        target: DbMain // qmllint disable
         property: "height"
         value: appWindow.height
     }
 
     Connections {
-        target: DbMain// qmllint disable
+        target: DbMain // qmllint disable
 
         function onVisiblePageChanged() {
             appWindow.openMappedPage(DbMain.visiblePage);

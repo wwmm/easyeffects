@@ -371,8 +371,11 @@ Kirigami.Page {
             rows: 1
             columnSpacing: 0
 
-            // Use a Timer instead of FrameAnimation so meter updates follow the
-            // configured FPS cap without keeping Qt's animation loop running.
+            /**
+             * Use a Timer instead of FrameAnimation so meter updates
+             * follow the configured FPS cap without keeping Qt's
+             * animation loop running.
+             */
             Timer {
                 id: levelMetersTimer
 
@@ -587,7 +590,7 @@ Kirigami.Page {
                     }
 
                     onPositionChanged: function (mouse: MouseEvent) {
-                        if (dragging && mouse.buttons & Qt.LeftButton) {
+                        if (dragging && (mouse.buttons & Qt.LeftButton) !== 0) {
                             const deltaX = mouse.x - dragStartX;
                             const newWidth = initialListWidth + deltaX;
 
@@ -655,8 +658,11 @@ Kirigami.Page {
                 spectrumTimer.stop();
             }
 
-            // Use a Timer instead of FrameAnimation so spectrum updates follow
-            // the configured FPS cap without keeping Qt's animation loop running.
+            /**
+             * Use a Timer instead of FrameAnimation so spectrum updates
+             * follow the configured FPS cap without keeping Qt's
+             * animation loop running.
+             */
             Timer {
                 id: spectrumTimer
 
@@ -824,7 +830,9 @@ Kirigami.Page {
                                         wheelEnabled: false
                                         onMoved: {
                                             let v = value / 100;
-                                            v = DbMain.useCubicVolumes === false ? v : v * v * v;
+                                            if (DbMain.useCubicVolumes === true) {
+                                                v = v * v * v;
+                                            }
                                             if (v !== DbStreamInputs.listenToMicVolume) {
                                                 DbStreamInputs.listenToMicVolume = v;
                                             }
@@ -929,8 +937,11 @@ Kirigami.Page {
                     }
                 }
 
-                // Use a Timer instead of FrameAnimation so footer updates follow
-                // the configured FPS cap without keeping Qt's animation loop running.
+                /**
+                 * Use a Timer instead of FrameAnimation so footer updates
+                 * follow the configured FPS cap without keeping Qt's
+                 * animation loop running.
+                 */
                 Timer {
                     id: footerLevelTimer
 
@@ -946,8 +957,8 @@ Kirigami.Page {
                     }
 
                     onTriggered: {
-                        leftValue = Number(pageStreamsEffects.pipelineInstance.getOutputLevelLeft());
-                        rightValue = Number(pageStreamsEffects.pipelineInstance.getOutputLevelRight());
+                        leftValue = pageStreamsEffects.pipelineInstance.getOutputLevelLeft();
+                        rightValue = pageStreamsEffects.pipelineInstance.getOutputLevelRight();
 
                         if (leftValue <= sampleTimer.leftValue || rightValue <= sampleTimer.rightValue) {
                             return;
@@ -974,11 +985,11 @@ Kirigami.Page {
                         const styledLocaleLeft = left > -10 ? `<span ${cssFontWeight}>${localeLeft}</span>` : localeLeft;
                         const styledLocaleRight = right > -10 ? `<span ${cssFontWeight}>${localeRight}</span>` : localeRight;
 
-                        const pipelineLatency = Number(pageStreamsEffects.pipelineInstance.getPipeLineLatency());
+                        const pipelineLatency = pageStreamsEffects.pipelineInstance.getPipeLineLatency();
                         const latency = pipelineLatency.toLocaleString(Qt.locale(), 'f', 1);
                         const styledLatency = pipelineLatency > 0 ? `<span ${cssFontWeight}>${latency}</span>` : latency;
 
-                        const rate = Number(pageStreamsEffects.pipelineInstance.getPipeLineRate()).toLocaleString(Qt.locale(), 'f', 1);
+                        const rate = pageStreamsEffects.pipelineInstance.getPipeLineRate().toLocaleString(Qt.locale(), 'f', 1);
 
                         const cssFontColor = `style="color:${Kirigami.Theme.textColor}"`;
 

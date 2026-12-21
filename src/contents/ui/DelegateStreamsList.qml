@@ -168,7 +168,9 @@ Kirigami.AbstractCard {
                     onMoved: {
                         if (value !== prepareVolumeValue(root.volume)) {
                             let v = value / 100;
-                            v = DbMain.useCubicVolumes === false ? v : v * v * v;
+                            if (DbMain.useCubicVolumes === true) {
+                                v = v * v * v;
+                            }
                             PwManager.setNodeVolume(root.serial, root.nVolumeChannels, v);
                         }
                     }

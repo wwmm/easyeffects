@@ -64,7 +64,7 @@ Kirigami.ScrollablePage {
         }
 
         if (!modelInstalled) {
-            let description = i18n("%1 model is not installed. Audio passes through unprocessed.", modelName);
+            const description = i18n("%1 model is not installed. Audio passes through unprocessed.", modelName);
 
             appWindow.showStatus(`<strong>${translatedName}</strong>: ${description}`, Kirigami.MessageType.Warning, false); // qmllint disable
         }
@@ -100,8 +100,9 @@ Kirigami.ScrollablePage {
             id: monoProcessing
 
             Layout.alignment: Qt.AlignHCenter
+            Layout.bottomMargin: Kirigami.Units.largeSpacing
             visible: deepfilternetPage.pluginDB.model === 1
-            text: i18n("Process as Mono") // qmllint disable
+            text: i18n("Process as mono") // qmllint disable
             checked: deepfilternetPage.pluginDB.monoProcessing
             onToggled: deepfilternetPage.pluginDB.monoProcessing = checked
 
@@ -144,7 +145,7 @@ Kirigami.ScrollablePage {
 
             Controls.Label {
                 Layout.alignment: Qt.AlignHCenter
-                text: `${attenuationLimit.value} ${Units.dB}`
+                text: Common.toLocaleLabel(attenuationLimit.value, 0, Units.dB)
             }
         }
 

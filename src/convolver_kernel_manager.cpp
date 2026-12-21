@@ -438,7 +438,7 @@ auto ConvolverKernelManager::validateKernel(const KernelData& kernel) -> bool {
     return false;
   }
 
-  if ((kernel.channels == 4) & (kernel.channel_LR.empty() || kernel.channel_RL.empty())) {
+  if ((kernel.channels == 4) && (kernel.channel_LR.empty() || kernel.channel_RL.empty())) {
     util::warning("Kernel channels are empty");
     return false;
   }
@@ -448,7 +448,7 @@ auto ConvolverKernelManager::validateKernel(const KernelData& kernel) -> bool {
     return false;
   }
 
-  if ((kernel.channels == 4) & (kernel.channel_L.size() != kernel.channel_R.size())) {
+  if ((kernel.channels == 4) && (kernel.channel_LR.size() != kernel.channel_RL.size())) {
     util::warning("Kernel LR and RL channels have different sizes");
     return false;
   }
@@ -462,7 +462,7 @@ auto ConvolverKernelManager::validateKernel(const KernelData& kernel) -> bool {
     return false;
   }
 
-  if ((kernel.channels == 4) & has_invalid_values(kernel.channel_LR) || has_invalid_values(kernel.channel_RL)) {
+  if ((kernel.channels == 4) && (has_invalid_values(kernel.channel_LR) || has_invalid_values(kernel.channel_RL))) {
     util::warning("Kernel contains NaN or infinite values");
     return false;
   }

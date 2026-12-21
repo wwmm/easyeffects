@@ -116,6 +116,7 @@ Kirigami.ScrollablePage {
                     decimals: 0
                     stepSize: 1
                     unit: Units.degrees
+                    separateUnit: false
                     onValueModified: v => {
                         voiceSuppressorPage.pluginDB.phaseDifference = v;
                     }

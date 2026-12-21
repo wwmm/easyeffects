@@ -282,7 +282,7 @@ Kirigami.ScrollablePage {
                             return 0;
                         }
                         onActivated: idx => {
-                            let selectedName = ModelNodes.getNodeName(idx);
+                            const selectedName = ModelNodes.getNodeName(idx);
                             if (selectedName !== gatePage.pluginDB.sidechainInputDevice)
                                 gatePage.pluginDB.sidechainInputDevice = selectedName;
                         }

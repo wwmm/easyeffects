@@ -331,7 +331,7 @@ Kirigami.ScrollablePage {
                             return 0;
                         }
                         onActivated: idx => {
-                            let selectedName = ModelNodes.getNodeName(idx);
+                            const selectedName = ModelNodes.getNodeName(idx);
                             if (selectedName !== multibandLimiterPage.pluginDB.sidechainInputDevice)
                                 multibandLimiterPage.pluginDB.sidechainInputDevice = selectedName;
                         }
@@ -652,7 +652,7 @@ Kirigami.ScrollablePage {
                                 Controls.Label {
                                     Layout.alignment: Qt.AlignHCenter
                                     Layout.fillWidth: false
-                                    text: i18n("Automatic level") // qmllint disable
+                                    text: i18n("Automatic Level") // qmllint disable
                                 }
 
                                 EeSpinBox {
@@ -742,7 +742,7 @@ Kirigami.ScrollablePage {
                                 Layout.rightMargin: Kirigami.Units.gridUnit
                                 topPadding: Kirigami.Units.smallSpacing
                                 horizontalAlignment: Text.AlignHCenter
-                                text: i18n("Input Gain") // qmllint disable
+                                text: i18n("Input gain") // qmllint disable
                             }
 
                             Controls.Label {
@@ -857,7 +857,6 @@ Kirigami.ScrollablePage {
                             }
 
                             Controls.Label {
-                                Layout.alignment: Qt.AlignHCenter
                                 text: i18nc("Number of the band", "Band %1", listItemDelegate.index + 1) // qmllint disable
                             }
                         }

@@ -175,7 +175,7 @@ Kirigami.ScrollablePage {
                         id: stereoLink
 
                         Layout.alignment: Qt.AlignTop
-                        label: i18n("Stereo Link") // qmllint disable
+                        label: i18n("Stereo link") // qmllint disable
                         spinboxMaximumWidth: Kirigami.Units.gridUnit * 6
                         from: limiterPage.pluginDB.getMinValue("stereoLink")
                         to: limiterPage.pluginDB.getMaxValue("stereoLink")
@@ -238,7 +238,7 @@ Kirigami.ScrollablePage {
                                 return 0;
                             }
                             onActivated: idx => {
-                                let selectedName = ModelNodes.getNodeName(idx);
+                                const selectedName = ModelNodes.getNodeName(idx);
                                 if (selectedName !== limiterPage.pluginDB.sidechainInputDevice)
                                     limiterPage.pluginDB.sidechainInputDevice = selectedName;
                             }
@@ -403,7 +403,7 @@ Kirigami.ScrollablePage {
                 enabled: limiterPage.pluginDB.alr
 
                 header: Kirigami.Heading {
-                    text: i18n("Automatic level") // qmllint disable
+                    text: i18n("Automatic Level") // qmllint disable
                     level: 2
                 }
 

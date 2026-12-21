@@ -131,7 +131,7 @@ Kirigami.ScrollablePage {
     Kirigami.Dialog {
         id: combineDialog
 
-        title: "Combine Impulse Responses"
+        title: i18n("Combine Impulse Responses") // qmllint disable
         standardButtons: Kirigami.Dialog.NoButton
         focus: true
         modal: true
@@ -338,8 +338,11 @@ Kirigami.ScrollablePage {
             banner {
                 title: {
                     const name = convolverPage.pluginDB.kernelName;
-                    return (!convolverPage.pluginBackend?.kernelIsInitialized || name.length === 0 || name === '""') ? i18n("Convolver impulse is not set") : name; // qmllint disable
+                    const kernelIsNotSet = !convolverPage.pluginBackend?.kernelIsInitialized || name.length === 0 || name === '""';
+
+                    return kernelIsNotSet ? i18n("Convolver impulse is not set") : name;
                 }
+
                 titleAlignment: Qt.AlignHCenter | Qt.AlignBottom
                 titleLevel: 2
                 titleIcon: "waveform-symbolic"
@@ -403,7 +406,7 @@ Kirigami.ScrollablePage {
                         id: irRate
 
                         Layout.alignment: Qt.AlignHCenter
-                        text: (convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelRate : "") + ` ${Units.hz}`
+                        text: Common.toLocaleLabel(convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelRate : 0, 0, Units.hz)
                         enabled: false
                     }
 
@@ -411,7 +414,7 @@ Kirigami.ScrollablePage {
                         id: irSamples
 
                         Layout.alignment: Qt.AlignHCenter
-                        text: convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelSamples : "0"
+                        text: Common.toLocaleLabel(convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelSamples : 0, 0, "")
                         enabled: false
                     }
 
@@ -419,7 +422,7 @@ Kirigami.ScrollablePage {
                         id: irDuration
 
                         Layout.alignment: Qt.AlignHCenter
-                        text: Number(convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelDuration : 0).toLocaleString(Qt.locale(), 'f', 3) + ` ${Units.s}`
+                        text: Common.toLocaleLabel(convolverPage.pluginBackend ? convolverPage.pluginBackend.kernelDuration : 0, 3, Units.s)
                         enabled: false
                     }
 

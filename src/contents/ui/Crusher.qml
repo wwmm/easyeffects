@@ -76,7 +76,7 @@ Kirigami.ScrollablePage {
 
         Controls.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: Number(bitReduction.value).toLocaleString(Qt.locale(), 'f', 1)
+            text: bitReduction.value.toLocaleString(Qt.locale(), 'f', 1)
         }
 
         Kirigami.CardsLayout {

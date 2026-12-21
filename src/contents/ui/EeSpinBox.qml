@@ -166,7 +166,7 @@ FormCard.AbstractFormDelegate {
                 // Locale text conversion.
                 try {
                     locale.numberOptions = Locale.OmitGroupSeparator;
-                    const t = Number(decimalValue).toLocaleString(locale, 'f', control.decimals) + unitSuffix;
+                    const t = decimalValue.toLocaleString(locale, 'f', control.decimals) + unitSuffix;
                     textInputSpinBox.text = t;
                     return t;
                 } catch (e) {

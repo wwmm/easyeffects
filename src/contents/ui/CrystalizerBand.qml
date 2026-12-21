@@ -138,7 +138,7 @@ Controls.ItemDelegate {
 
         Controls.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: Number(intensitySlider.value).toLocaleString(Qt.locale(), 'f', 0)
+            text: intensitySlider.value.toLocaleString(Qt.locale(), 'f', 0)
             enabled: false
         }
 
