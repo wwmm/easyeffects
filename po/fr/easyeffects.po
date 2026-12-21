@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-20 15:26+0000\n"
+"POT-Creation-Date: 2026-12-21 21:09+0000\n"
 "PO-Revision-Date: 2026-12-21 00:27+0000\n"
 "Last-Translator: Bundy01 <bundy01@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -164,7 +164,7 @@ msgstr "À propos"
 #: src/contents/ui/Autogain.qml:69 src/contents/ui/BassEnhancer.qml:105
 #: src/contents/ui/BassLoudness.qml:59 src/contents/ui/Crossfeed.qml:74
 #: src/contents/ui/CrosstalkCanceller.qml:59
-#: src/contents/ui/DeepFilterNet.qml:166 src/contents/ui/Exciter.qml:106
+#: src/contents/ui/DeepFilterNet.qml:167 src/contents/ui/Exciter.qml:106
 #: src/contents/ui/Filter.qml:59 src/contents/ui/Loudness.qml:62
 #: src/contents/ui/Maximizer.qml:60 src/contents/ui/MultibandCompressor.qml:707
 #: src/contents/ui/MultibandGate.qml:682 src/contents/ui/Pitch.qml:60
@@ -247,9 +247,9 @@ msgstr "Gain de sortie"
 
 #: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
-#: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:519
+#: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
 #: src/contents/ui/Crossfeed.qml:150 src/contents/ui/Crusher.qml:236
-#: src/contents/ui/Crystalizer.qml:155 src/contents/ui/DeepFilterNet.qml:269
+#: src/contents/ui/Crystalizer.qml:155 src/contents/ui/DeepFilterNet.qml:270
 #: src/contents/ui/Deesser.qml:319 src/contents/ui/Delay.qml:376
 #: src/contents/ui/EchoCanceller.qml:158 src/contents/ui/Equalizer.qml:321
 #: src/contents/ui/Exciter.qml:210 src/contents/ui/Expander.qml:870
@@ -257,16 +257,16 @@ msgstr "Gain de sortie"
 #: src/contents/ui/Harmonizer.qml:267 src/contents/ui/LevelMeter.qml:256
 #: src/contents/ui/Limiter.qml:611 src/contents/ui/Loudness.qml:252
 #: src/contents/ui/Maximizer.qml:122 src/contents/ui/MidSideEqualizer.qml:315
-#: src/contents/ui/MultibandCompressor.qml:1010
-#: src/contents/ui/MultibandGate.qml:985
-#: src/contents/ui/MultibandLimiter.qml:953 src/contents/ui/Pitch.qml:268
+#: src/contents/ui/MultibandCompressor.qml:1009
+#: src/contents/ui/MultibandGate.qml:984
+#: src/contents/ui/MultibandLimiter.qml:952 src/contents/ui/Pitch.qml:268
 #: src/contents/ui/RNNoise.qml:320 src/contents/ui/Reverb.qml:318
 #: src/contents/ui/Speex.qml:177 src/contents/ui/StereoTools.qml:392
 msgctxt "Library in use (plugin credit)"
 msgid "Using %1"
 msgstr "Utilise %1"
 
-#: src/contents/ui/Autogain.qml:250 src/contents/ui/DeepFilterNet.qml:286
+#: src/contents/ui/Autogain.qml:250 src/contents/ui/DeepFilterNet.qml:287
 #: src/contents/ui/LevelMeter.qml:273 src/contents/ui/Pitch.qml:285
 msgid "Reset history"
 msgstr "Réinitialiser l’historique"
@@ -280,7 +280,7 @@ msgid "Force silence when the level is below the silence threshold"
 msgstr "Force le silence lorsque le niveau est inférieur au seuil du silence"
 
 #: src/contents/ui/Autogain.qml:270 src/contents/ui/Autotune.qml:437
-#: src/contents/ui/DeepFilterNet.qml:294 src/contents/ui/LevelMeter.qml:281
+#: src/contents/ui/DeepFilterNet.qml:295 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 msgid "Reset settings"
 msgstr "Réinitialiser les paramètres"
@@ -481,9 +481,9 @@ msgstr "Plancher"
 #: src/contents/ui/Filter.qml:252 src/contents/ui/Gate.qml:1016
 #: src/contents/ui/Limiter.qml:629 src/contents/ui/Loudness.qml:270
 #: src/contents/ui/Maximizer.qml:140 src/contents/ui/MidSideEqualizer.qml:333
-#: src/contents/ui/MultibandCompressor.qml:1028
-#: src/contents/ui/MultibandGate.qml:1003
-#: src/contents/ui/MultibandLimiter.qml:971 src/contents/ui/Reverb.qml:343
+#: src/contents/ui/MultibandCompressor.qml:1027
+#: src/contents/ui/MultibandGate.qml:1002
+#: src/contents/ui/MultibandLimiter.qml:970 src/contents/ui/Reverb.qml:343
 #: src/contents/ui/StereoTools.qml:410
 msgid "Show native window"
 msgstr "Afficher la fenêtre native"
@@ -495,7 +495,7 @@ msgid "Listen"
 msgstr "Écouter"
 
 #: src/contents/ui/BassEnhancer.qml:247 src/contents/ui/BassLoudness.qml:144
-#: src/contents/ui/Compressor.qml:968 src/contents/ui/Convolver.qml:554
+#: src/contents/ui/Compressor.qml:968 src/contents/ui/Convolver.qml:557
 #: src/contents/ui/Crossfeed.qml:175 src/contents/ui/CrosstalkCanceller.qml:124
 #: src/contents/ui/Crusher.qml:268 src/contents/ui/Crystalizer.qml:203
 #: src/contents/ui/Deesser.qml:361 src/contents/ui/Delay.qml:428
@@ -505,11 +505,11 @@ msgstr "Écouter"
 #: src/contents/ui/Harmonizer.qml:285 src/contents/ui/Limiter.qml:663
 #: src/contents/ui/Loudness.qml:304 src/contents/ui/Main.qml:481
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
-#: src/contents/ui/MultibandCompressor.qml:1059
-#: src/contents/ui/MultibandGate.qml:1034
-#: src/contents/ui/MultibandLimiter.qml:1022 src/contents/ui/RNNoise.qml:345
+#: src/contents/ui/MultibandCompressor.qml:1058
+#: src/contents/ui/MultibandGate.qml:1033
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/RNNoise.qml:345
 #: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
-#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:185
+#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -710,7 +710,7 @@ msgstr "Liaison"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:554
+#: src/contents/ui/PageStreamsEffects.qml:550
 msgid "Input device"
 msgstr "Périphérique d’entrée"
 
@@ -882,7 +882,7 @@ msgctxt "Filter type"
 msgid "Low-pass"
 msgstr "Passe-bas"
 
-#: src/contents/ui/Compressor.qml:505 src/contents/ui/Convolver.qml:474
+#: src/contents/ui/Compressor.qml:505 src/contents/ui/Convolver.qml:477
 #: src/contents/ui/Delay.qml:176 src/contents/ui/Delay.qml:329
 #: src/contents/ui/Expander.qml:465 src/contents/ui/Gate.qml:479
 #: src/contents/ui/MultibandCompressor.qml:646
@@ -892,7 +892,7 @@ msgctxt "Signal type"
 msgid "Dry"
 msgstr "Sec"
 
-#: src/contents/ui/Compressor.qml:523 src/contents/ui/Convolver.qml:492
+#: src/contents/ui/Compressor.qml:523 src/contents/ui/Convolver.qml:495
 #: src/contents/ui/Delay.qml:194 src/contents/ui/Delay.qml:347
 #: src/contents/ui/Expander.qml:483 src/contents/ui/Gate.qml:497
 #: src/contents/ui/MultibandCompressor.qml:664
@@ -920,9 +920,9 @@ msgstr "Rattrapage"
 #: src/contents/ui/Compressor.qml:577 src/contents/ui/Expander.qml:537
 #: src/contents/ui/Gate.qml:551 src/contents/ui/Limiter.qml:289
 #: src/contents/ui/LspPreMixDialog.qml:30
-#: src/contents/ui/MultibandCompressor.qml:1051
-#: src/contents/ui/MultibandGate.qml:1026
-#: src/contents/ui/MultibandLimiter.qml:1014
+#: src/contents/ui/MultibandCompressor.qml:1050
+#: src/contents/ui/MultibandGate.qml:1025
+#: src/contents/ui/MultibandLimiter.qml:1013
 msgid "Pre-Mix"
 msgstr "Pré-Mix"
 
@@ -966,7 +966,7 @@ msgstr "Liaison vers l'entrée"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:891
+#: src/contents/ui/MultibandLimiter.qml:890
 msgid "Gain"
 msgstr "Gain"
 
@@ -985,8 +985,8 @@ msgid "Envelope"
 msgstr "Enveloppe"
 
 #: src/contents/ui/Compressor.qml:957 src/contents/ui/Expander.qml:911
-#: src/contents/ui/Gate.qml:1039 src/contents/ui/MultibandCompressor.qml:1041
-#: src/contents/ui/MultibandGate.qml:1016
+#: src/contents/ui/Gate.qml:1039 src/contents/ui/MultibandCompressor.qml:1040
+#: src/contents/ui/MultibandGate.qml:1015
 msgid "Stereo split"
 msgstr "Séparation stéréo"
 
@@ -994,7 +994,7 @@ msgstr "Séparation stéréo"
 msgid "Loaded the %1 Convolver impulse."
 msgstr "Chargement de l'impulsion %1 du Convolveur."
 
-#: src/contents/ui/Convolver.qml:67 src/contents/ui/Convolver.qml:341
+#: src/contents/ui/Convolver.qml:67 src/contents/ui/Convolver.qml:343
 msgid "Convolver impulse is not set"
 msgstr "L'impulsion du Convolveur n'est pas définie"
 
@@ -1006,6 +1006,11 @@ msgstr "Le Convolveur est en mode transparent."
 msgid "Failed to load the %1 impulse. The Convolver is in passthrough mode."
 msgstr ""
 "Échec du chargement de l'impulsion %1. Le Convolveur est en mode transparent."
+
+#: src/contents/ui/Convolver.qml:134
+#, fuzzy
+msgid "Combine Impulse Responses"
+msgstr "Supprimer la Réponse Impulsionnelle"
 
 #: src/contents/ui/Convolver.qml:150
 msgctxt "Convolver impulse selection"
@@ -1051,35 +1056,35 @@ msgctxt "Channel"
 msgid "Right"
 msgstr "Droite"
 
-#: src/contents/ui/Convolver.qml:379 src/contents/ui/Crusher.qml:208
+#: src/contents/ui/Convolver.qml:382 src/contents/ui/Crusher.qml:208
 msgctxt "Audio sample rate"
 msgid "Rate"
 msgstr "Taux"
 
-#: src/contents/ui/Convolver.qml:384 src/contents/ui/Delay.qml:75
+#: src/contents/ui/Convolver.qml:387 src/contents/ui/Delay.qml:75
 #: src/contents/ui/Delay.qml:86 src/contents/ui/Delay.qml:228
 #: src/contents/ui/Delay.qml:239
 msgid "Samples"
 msgstr "Échantillons"
 
-#: src/contents/ui/Convolver.qml:389
+#: src/contents/ui/Convolver.qml:392
 msgid "Duration"
 msgstr "Durée"
 
-#: src/contents/ui/Convolver.qml:394 src/contents/ui/PipeWirePage.qml:335
+#: src/contents/ui/Convolver.qml:397 src/contents/ui/PipeWirePage.qml:335
 msgid "Channels"
 msgstr "Canaux"
 
-#: src/contents/ui/Convolver.qml:399
+#: src/contents/ui/Convolver.qml:402
 msgctxt "File format"
 msgid "Format"
 msgstr "Format"
 
-#: src/contents/ui/Convolver.qml:457
+#: src/contents/ui/Convolver.qml:460
 msgid "Stereo width"
 msgstr "Largeur Stéréo"
 
-#: src/contents/ui/Convolver.qml:536
+#: src/contents/ui/Convolver.qml:539
 msgid "Autogain"
 msgstr "Gain Automatique"
 
@@ -1193,7 +1198,7 @@ msgstr "Mesures"
 msgid "Index"
 msgstr "Index"
 
-#: src/contents/ui/ConvolverSofaDialog.qml:174
+#: src/contents/ui/ConvolverSofaDialog.qml:178
 msgid "Apply"
 msgstr "Appliquer"
 
@@ -1215,7 +1220,7 @@ msgstr "Préréglages d'Alimentation Croisée"
 msgid "Default"
 msgstr "Par défaut"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:729
+#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:719
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Préréglages"
@@ -1323,11 +1328,12 @@ msgstr ""
 msgid "Model"
 msgstr "Modèle"
 
-#: src/contents/ui/DeepFilterNet.qml:104
-msgid "Process as Mono"
+#: src/contents/ui/DeepFilterNet.qml:105
+#, fuzzy
+msgid "Process as mono"
 msgstr "Traiter en Mono"
 
-#: src/contents/ui/DeepFilterNet.qml:108
+#: src/contents/ui/DeepFilterNet.qml:109
 msgid ""
 "Average the left and right inputs and process them with one DPDFNet instance "
 "instead of two. This can significantly reduce CPU usage for mono "
@@ -1339,27 +1345,27 @@ msgstr ""
 "la charge CPU pour les microphones mono. Les deux canaux de sortie reçoivent "
 "le même signal audio ; la séparation stéréo est perdue."
 
-#: src/contents/ui/DeepFilterNet.qml:121
+#: src/contents/ui/DeepFilterNet.qml:122
 msgid "Attenuation limit"
 msgstr "Limite d'atténuation"
 
-#: src/contents/ui/DeepFilterNet.qml:178
+#: src/contents/ui/DeepFilterNet.qml:179
 msgid "Minimum processing threshold"
 msgstr "Seuil de traitement minimal"
 
-#: src/contents/ui/DeepFilterNet.qml:194
+#: src/contents/ui/DeepFilterNet.qml:195
 msgid "Maximum ERB processing threshold"
 msgstr "Seuil maximal du traitement ERB"
 
-#: src/contents/ui/DeepFilterNet.qml:210
+#: src/contents/ui/DeepFilterNet.qml:211
 msgid "Maximum DF processing threshold"
 msgstr "Seuil maximal du traitement DF"
 
-#: src/contents/ui/DeepFilterNet.qml:226
+#: src/contents/ui/DeepFilterNet.qml:227
 msgid "Minimum processing buffer"
 msgstr "Tampon du traitement minimal"
 
-#: src/contents/ui/DeepFilterNet.qml:242
+#: src/contents/ui/DeepFilterNet.qml:243
 msgid "Post filter Beta"
 msgstr "Post-filtre Beta"
 
@@ -1773,10 +1779,10 @@ msgstr "Exporter APO"
 
 #: src/contents/ui/EqualizerBandMenu.qml:34
 #: src/contents/ui/MultibandCompressor.qml:708
-#: src/contents/ui/MultibandCompressor.qml:973
-#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:948
+#: src/contents/ui/MultibandCompressor.qml:984
+#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:959
 #: src/contents/ui/MultibandLimiter.qml:800
-#: src/contents/ui/MultibandLimiter.qml:861
+#: src/contents/ui/MultibandLimiter.qml:860
 msgctxt "Number of the band"
 msgid "Band %1"
 msgstr "Bande %1"
@@ -2446,17 +2452,15 @@ msgstr "Tramage"
 msgid "Limiter"
 msgstr "Limiteur"
 
-#: src/contents/ui/Limiter.qml:178 src/contents/ui/MultibandLimiter.qml:205
-#: src/contents/ui/MultibandLimiter.qml:608
-msgid "Stereo Link"
+#: src/contents/ui/Limiter.qml:178
+#, fuzzy
+msgid "Stereo link"
 msgstr "Lien Stéréo"
 
-#: src/contents/ui/Limiter.qml:406 src/contents/ui/Limiter.qml:652
-#: src/contents/ui/MultibandLimiter.qml:403
+#: src/contents/ui/Limiter.qml:406 src/contents/ui/MultibandLimiter.qml:225
 #: src/contents/ui/MultibandLimiter.qml:655
-#: src/contents/ui/MultibandLimiter.qml:1004
-msgid "Automatic level"
-msgstr "Niveau automatique"
+msgid "Automatic Level"
+msgstr "Niveau Automatique"
 
 #: src/contents/ui/Limiter.qml:468 src/contents/ui/MultibandLimiter.qml:282
 #: src/contents/ui/MultibandLimiter.qml:705
@@ -2464,9 +2468,14 @@ msgid "Smooth"
 msgstr "Fluidité"
 
 #: src/contents/ui/Limiter.qml:642 src/contents/ui/MultibandLimiter.qml:394
-#: src/contents/ui/MultibandLimiter.qml:994
+#: src/contents/ui/MultibandLimiter.qml:993
 msgid "Threshold boost"
 msgstr "Amplification du seuil"
+
+#: src/contents/ui/Limiter.qml:652 src/contents/ui/MultibandLimiter.qml:403
+#: src/contents/ui/MultibandLimiter.qml:1003
+msgid "Automatic level"
+msgstr "Niveau automatique"
 
 #: src/contents/ui/Loudness.qml:80
 msgctxt "Filter mode"
@@ -2583,12 +2592,12 @@ msgstr "Les effets audio sont activés."
 msgid "Audio effects are disabled."
 msgstr "Les effets audio sont désactivés."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:554
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:550
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Lecteurs"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:563
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:559
 msgctxt "Devices recording audio"
 msgid "Recorders"
 msgstr "Enregistreurs"
@@ -2823,19 +2832,21 @@ msgstr "Mode du limiteur"
 msgid "Output Limiter"
 msgstr "Limiteur de Sortie"
 
-#: src/contents/ui/MultibandLimiter.qml:225
-msgid "Automatic Level"
-msgstr "Niveau Automatique"
+#: src/contents/ui/MultibandLimiter.qml:205
+#: src/contents/ui/MultibandLimiter.qml:608
+msgid "Stereo Link"
+msgstr "Lien Stéréo"
 
 #: src/contents/ui/MultibandLimiter.qml:361
 msgid "Band Limiter"
 msgstr "Limiteur de Bande"
 
 #: src/contents/ui/MultibandLimiter.qml:745
-msgid "Input Gain"
+#, fuzzy
+msgid "Input gain"
 msgstr "Gain d’Entrée"
 
-#: src/contents/ui/MultibandLimiter.qml:984
+#: src/contents/ui/MultibandLimiter.qml:983
 msgid "Output limiter"
 msgstr "Limiteur de sortie"
 
@@ -2855,52 +2866,52 @@ msgstr "Aucun Effet"
 msgid "Audio stream not modified"
 msgstr "Flux audio non modifié"
 
-#: src/contents/ui/PageStreamsEffects.qml:471
+#: src/contents/ui/PageStreamsEffects.qml:467
 msgid "Add effect"
 msgstr "Ajouter un effet"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:481
 msgid "Close"
 msgstr "Fermer"
 
-#: src/contents/ui/PageStreamsEffects.qml:489
+#: src/contents/ui/PageStreamsEffects.qml:485
 msgid "Expand the list of effects pipeline"
 msgstr "Développer la liste des effets du pipeline"
 
-#: src/contents/ui/PageStreamsEffects.qml:489
+#: src/contents/ui/PageStreamsEffects.qml:485
 msgid "Reduce the list of effects pipeline"
 msgstr "Réduire la liste des effects du pipeline"
 
-#: src/contents/ui/PageStreamsEffects.qml:563
+#: src/contents/ui/PageStreamsEffects.qml:559
 msgid "Output device"
 msgstr "Périphérique de sortie"
 
-#: src/contents/ui/PageStreamsEffects.qml:742
+#: src/contents/ui/PageStreamsEffects.qml:732
 msgid "Excluded apps"
 msgstr "Applications exclues"
 
-#: src/contents/ui/PageStreamsEffects.qml:755
-#: src/contents/ui/PageStreamsEffects.qml:773
+#: src/contents/ui/PageStreamsEffects.qml:745
+#: src/contents/ui/PageStreamsEffects.qml:763
 msgid "Input monitoring"
 msgstr "Surveillance de l'entrée"
 
-#: src/contents/ui/PageStreamsEffects.qml:782
+#: src/contents/ui/PageStreamsEffects.qml:772
 msgid "Toggle input monitoring"
 msgstr "Basculer la surveillance de l'entrée"
 
-#: src/contents/ui/PageStreamsEffects.qml:802
+#: src/contents/ui/PageStreamsEffects.qml:792
 msgid "Set input monitoring volume"
 msgstr "Régler le volume de surveillance d'entrée"
 
-#: src/contents/ui/PageStreamsEffects.qml:821
+#: src/contents/ui/PageStreamsEffects.qml:811
 msgid "Monitoring volume"
 msgstr "Volume de surveillance"
 
-#: src/contents/ui/PageStreamsEffects.qml:854
+#: src/contents/ui/PageStreamsEffects.qml:846
 msgid "Share audio"
 msgstr "Partager l'audio"
 
-#: src/contents/ui/PageStreamsEffects.qml:855
+#: src/contents/ui/PageStreamsEffects.qml:847
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "Envoyer l'audio du bureau traité vers la source virtuelle"
 
@@ -3863,9 +3874,9 @@ msgstr "Chargement du modèle RNNoise %1."
 msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
 msgstr "Échec du chargement du modèle %1. Retour au modèle standard RNNoise."
 
-#: src/contents/ui/RNNoise.qml:105 src/contents/ui/Speex.qml:118
-msgid "Voice detection"
-msgstr "Détection de la voix"
+#: src/contents/ui/RNNoise.qml:105
+msgid "Voice Detection"
+msgstr "Détection de la Voix"
 
 #: src/contents/ui/RNNoise.qml:142
 msgid "Wet level"
@@ -4061,6 +4072,10 @@ msgstr "Suppression du bruit"
 msgid "Voice Activity Probability"
 msgstr "Probabilité d'Activité Vocale"
 
+#: src/contents/ui/Speex.qml:118
+msgid "Voice detection"
+msgstr "Détection de la voix"
+
 #: src/contents/ui/Speex.qml:149
 msgid "Continue"
 msgstr "Continuer"
@@ -4173,15 +4188,15 @@ msgstr "Corrélation"
 msgid "Phase difference"
 msgstr "Différence de phase"
 
-#: src/contents/ui/VoiceSuppressor.qml:127
+#: src/contents/ui/VoiceSuppressor.qml:128
 msgid "Minimum kurtosis"
 msgstr "Kurtosis minimal"
 
-#: src/contents/ui/VoiceSuppressor.qml:142
+#: src/contents/ui/VoiceSuppressor.qml:143
 msgid "Maximum instantaneous frequency"
 msgstr "Fréquence instantanée maximale"
 
-#: src/contents/ui/VoiceSuppressor.qml:174
+#: src/contents/ui/VoiceSuppressor.qml:175
 msgid "Inverted mode"
 msgstr "Mode inversé"
 
@@ -4255,32 +4270,32 @@ msgstr "Un ou plusieurs paramètres ont un format incorrect"
 msgid "Generic error while loading the effect"
 msgstr "Erreur générique lors du chargement de l'effet"
 
-#: src/pw_model_nodes.cpp:527
+#: src/pw_model_nodes.cpp:525
 msgctxt "Status of PipeWire stream"
 msgid "Running"
 msgstr "En cours"
 
-#: src/pw_model_nodes.cpp:529
+#: src/pw_model_nodes.cpp:527
 msgctxt "Status of PipeWire stream"
 msgid "Suspended"
 msgstr "Suspendu"
 
-#: src/pw_model_nodes.cpp:531
+#: src/pw_model_nodes.cpp:529
 msgctxt "Status of PipeWire stream"
 msgid "Idle"
 msgstr "Inactif"
 
-#: src/pw_model_nodes.cpp:533
+#: src/pw_model_nodes.cpp:531
 msgctxt "Status of PipeWire stream"
 msgid "Creating"
 msgstr "En cours de création"
 
-#: src/pw_model_nodes.cpp:535
+#: src/pw_model_nodes.cpp:533
 msgctxt "Status of PipeWire stream"
 msgid "Error"
 msgstr "Erreur"
 
-#: src/pw_model_nodes.cpp:537
+#: src/pw_model_nodes.cpp:535
 msgctxt "Status of PipeWire stream"
 msgid "Unknown"
 msgstr "Inconnu"
@@ -4716,9 +4731,6 @@ msgstr "Effets audio simples"
 
 #~ msgid "Local Preset"
 #~ msgstr "Préréglage Local"
-
-#~ msgid "Voice Detection"
-#~ msgstr "Détection de la Voix"
 
 #~ msgid "Audio Effects for PipeWire Applications"
 #~ msgstr "Effets Audio pour les Applications PipeWire"
