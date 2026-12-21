@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-20 15:26+0000\n"
-"PO-Revision-Date: 2026-11-28 11:54+0000\n"
-"Last-Translator: Jonatan Nyberg <nickwick@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-21 00:27+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/main/"
 "sv/>\n"
 "Language: sv\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: src/autostart.cpp:93
 msgid ""
@@ -1486,9 +1487,8 @@ msgid "Toggle this effect"
 msgstr "Slå på eller av effekten"
 
 #: src/contents/ui/DelegatePluginsList.qml:129
-#, fuzzy
 msgid "Rename this effect"
-msgstr "Ta bort effekten"
+msgstr "Byt namn på den här effekten"
 
 #: src/contents/ui/DelegatePluginsList.qml:135
 msgid "Remove this effect"
@@ -2802,45 +2802,37 @@ msgid "Reaction"
 msgstr "Reaktionstider"
 
 #: src/contents/ui/MultibandLimiter.qml:77
-#, fuzzy
 msgid "Limiter Modes"
-msgstr "Begränsare"
+msgstr "Begränsarlägen"
 
 #: src/contents/ui/MultibandLimiter.qml:95
 #: src/contents/ui/MultibandLimiter.qml:375
-#, fuzzy
 msgid "Limiter mode"
-msgstr "Filterläge"
+msgstr "Begränsarläge"
 
 #: src/contents/ui/MultibandLimiter.qml:133
-#, fuzzy
 msgid "Output Limiter"
-msgstr "Ingångs-begränsning"
+msgstr "Utgångsbegränsare"
 
 #: src/contents/ui/MultibandLimiter.qml:225
-#, fuzzy
 msgid "Automatic Level"
-msgstr "Automatisk utjämning"
+msgstr "Automatisk nivå"
 
 #: src/contents/ui/MultibandLimiter.qml:361
-#, fuzzy
 msgid "Band Limiter"
-msgstr "Begränsare"
+msgstr "Bandbegränsare"
 
 #: src/contents/ui/MultibandLimiter.qml:745
-#, fuzzy
 msgid "Input Gain"
-msgstr "Plugin ingångsförstärkning (dB)"
+msgstr "Ingångsförstärkning"
 
 #: src/contents/ui/MultibandLimiter.qml:984
-#, fuzzy
 msgid "Output limiter"
-msgstr "Utgångsvolym"
+msgstr "Utgångsbegränsare"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
-#, fuzzy
 msgid "Rename Effect"
-msgstr "Byt namn på förinställning"
+msgstr "Byt namn på effekt"
 
 #: src/contents/ui/PageStreamsEffects.qml:171
 msgid "No audio application available"
@@ -4364,9 +4356,8 @@ msgid "Multiband Gate"
 msgstr "Flerbandsgrind"
 
 #: src/tags_plugin_name.cpp:74
-#, fuzzy
 msgid "Multiband Limiter"
-msgstr "Flerbandsgrind"
+msgstr "Flerbandsbegränsare"
 
 #: src/tags_plugin_name.cpp:75
 msgctxt "Effect title"
@@ -4464,7 +4455,6 @@ msgid "LUFS"
 msgstr "LUFS"
 
 #: src/units.hpp:81
-#, fuzzy
 msgctxt "octave unit (music interval) abbreviation"
 msgid "oct"
 msgstr "okt"
@@ -4495,7 +4485,6 @@ msgid "bits"
 msgstr "bitar"
 
 #: src/units.hpp:87
-#, fuzzy
 msgctxt "pixel unit abbreviation"
 msgid "px"
 msgstr "px"
