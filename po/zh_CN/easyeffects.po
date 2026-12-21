@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-20 15:26+0000\n"
-"PO-Revision-Date: 2026-12-07 10:51+0000\n"
+"PO-Revision-Date: 2026-12-21 14:52+0000\n"
 "Last-Translator: Gerald Chen <ramdomptm@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/easyeffects/main/zh_Hans/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: src/autostart.cpp:93
 msgid ""
@@ -2759,40 +2759,33 @@ msgid "Reaction"
 msgstr "响应"
 
 #: src/contents/ui/MultibandLimiter.qml:77
-#, fuzzy
 msgid "Limiter Modes"
-msgstr "限幅器"
+msgstr "滤波器模式"
 
 #: src/contents/ui/MultibandLimiter.qml:95
 #: src/contents/ui/MultibandLimiter.qml:375
-#, fuzzy
 msgid "Limiter mode"
 msgstr "滤波器模式"
 
 #: src/contents/ui/MultibandLimiter.qml:133
-#, fuzzy
 msgid "Output Limiter"
-msgstr "输入限幅器"
+msgstr "输出限幅器"
 
 #: src/contents/ui/MultibandLimiter.qml:225
-#, fuzzy
 msgid "Automatic Level"
-msgstr "自动调平"
+msgstr "自动电平调节"
 
 #: src/contents/ui/MultibandLimiter.qml:361
-#, fuzzy
 msgid "Band Limiter"
-msgstr "限幅器"
+msgstr "频带限幅器"
 
 #: src/contents/ui/MultibandLimiter.qml:745
-#, fuzzy
 msgid "Input Gain"
-msgstr "插件输入增益"
+msgstr "输入增益"
 
 #: src/contents/ui/MultibandLimiter.qml:984
-#, fuzzy
 msgid "Output limiter"
-msgstr "输入限幅器"
+msgstr "输出限幅器"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
 msgid "Rename Effect"
@@ -4285,9 +4278,8 @@ msgid "Multiband Gate"
 msgstr "多频带门限"
 
 #: src/tags_plugin_name.cpp:74
-#, fuzzy
 msgid "Multiband Limiter"
-msgstr "多频带门限"
+msgstr "多频带限幅器"
 
 #: src/tags_plugin_name.cpp:75
 msgctxt "Effect title"
