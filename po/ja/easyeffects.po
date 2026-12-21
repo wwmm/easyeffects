@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-17 21:02-0300\n"
+"POT-Creation-Date: 2026-12-20 15:26+0000\n"
 "PO-Revision-Date: 2026-10-20 15:35+0000\n"
 "Last-Translator: Suu <suu@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/easyeffects/"
@@ -261,8 +261,9 @@ msgstr "出力ゲイン"
 #: src/contents/ui/Limiter.qml:611 src/contents/ui/Loudness.qml:252
 #: src/contents/ui/Maximizer.qml:122 src/contents/ui/MidSideEqualizer.qml:315
 #: src/contents/ui/MultibandCompressor.qml:1010
-#: src/contents/ui/MultibandGate.qml:985 src/contents/ui/Pitch.qml:268
-#: src/contents/ui/Reverb.qml:318 src/contents/ui/RNNoise.qml:320
+#: src/contents/ui/MultibandGate.qml:985
+#: src/contents/ui/MultibandLimiter.qml:953 src/contents/ui/Pitch.qml:268
+#: src/contents/ui/RNNoise.qml:320 src/contents/ui/Reverb.qml:318
 #: src/contents/ui/Speex.qml:177 src/contents/ui/StereoTools.qml:392
 #, fuzzy
 msgctxt "Library in use (plugin credit)"
@@ -295,8 +296,8 @@ msgstr "チューニング"
 #: src/contents/ui/Autotune.qml:108 src/contents/ui/Compressor.qml:79
 #: src/contents/ui/Compressor.qml:318 src/contents/ui/Crusher.qml:97
 #: src/contents/ui/Deesser.qml:89 src/contents/ui/Delay.qml:71
-#: src/contents/ui/Delay.qml:224 src/contents/ui/EqualizerBandMenu.qml:61
-#: src/contents/ui/Equalizer.qml:144 src/contents/ui/Expander.qml:79
+#: src/contents/ui/Delay.qml:224 src/contents/ui/Equalizer.qml:144
+#: src/contents/ui/EqualizerBandMenu.qml:61 src/contents/ui/Expander.qml:79
 #: src/contents/ui/Expander.qml:278 src/contents/ui/Gate.qml:295
 #: src/contents/ui/Limiter.qml:72 src/contents/ui/Loudness.qml:74
 #: src/contents/ui/MidSideEqualizer.qml:138
@@ -441,6 +442,7 @@ msgstr ""
 #: src/contents/ui/Autotune.qml:378 src/contents/ui/Deesser.qml:276
 #: src/contents/ui/MultibandCompressor.qml:368
 #: src/contents/ui/MultibandGate.qml:258
+#: src/contents/ui/MultibandLimiter.qml:587
 msgid "Level"
 msgstr "レベル"
 
@@ -503,7 +505,8 @@ msgstr "下限"
 #: src/contents/ui/Limiter.qml:629 src/contents/ui/Loudness.qml:270
 #: src/contents/ui/Maximizer.qml:140 src/contents/ui/MidSideEqualizer.qml:333
 #: src/contents/ui/MultibandCompressor.qml:1028
-#: src/contents/ui/MultibandGate.qml:1003 src/contents/ui/Reverb.qml:343
+#: src/contents/ui/MultibandGate.qml:1003
+#: src/contents/ui/MultibandLimiter.qml:971 src/contents/ui/Reverb.qml:343
 #: src/contents/ui/StereoTools.qml:410
 msgid "Show native window"
 msgstr "ネイティブウィンドウを表示"
@@ -526,8 +529,9 @@ msgstr "聞く"
 #: src/contents/ui/Loudness.qml:304 src/contents/ui/Main.qml:481
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1059
-#: src/contents/ui/MultibandGate.qml:1034 src/contents/ui/Reverb.qml:357
-#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Speex.qml:195
+#: src/contents/ui/MultibandGate.qml:1034
+#: src/contents/ui/MultibandLimiter.qml:1022 src/contents/ui/RNNoise.qml:345
+#: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
 #: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:185
 msgid "Reset"
 msgstr "リセット"
@@ -645,12 +649,15 @@ msgstr "比率"
 
 #: src/contents/ui/Compressor.qml:148 src/contents/ui/Expander.qml:108
 #: src/contents/ui/Limiter.qml:451 src/contents/ui/MultibandCompressor.qml:387
+#: src/contents/ui/MultibandLimiter.qml:266
+#: src/contents/ui/MultibandLimiter.qml:689
 #, fuzzy
 msgctxt "Compressor control"
 msgid "Knee"
 msgstr "ニー"
 
 #: src/contents/ui/Compressor.qml:169 src/contents/ui/Expander.qml:129
+#: src/contents/ui/MultibandLimiter.qml:523
 #, fuzzy
 msgid "Time and Threshold"
 msgstr "バンド 1 しきい値"
@@ -660,6 +667,10 @@ msgstr "バンド 1 しきい値"
 #: src/contents/ui/Limiter.qml:144 src/contents/ui/Limiter.qml:417
 #: src/contents/ui/MultibandCompressor.qml:256
 #: src/contents/ui/MultibandGate.qml:200
+#: src/contents/ui/MultibandLimiter.qml:157
+#: src/contents/ui/MultibandLimiter.qml:234
+#: src/contents/ui/MultibandLimiter.qml:527
+#: src/contents/ui/MultibandLimiter.qml:659
 #, fuzzy
 msgctxt "Compressor control"
 msgid "Attack"
@@ -670,6 +681,10 @@ msgstr "アタック"
 #: src/contents/ui/Limiter.qml:161 src/contents/ui/Limiter.qml:434
 #: src/contents/ui/Maximizer.qml:68 src/contents/ui/MultibandCompressor.qml:303
 #: src/contents/ui/MultibandGate.qml:215
+#: src/contents/ui/MultibandLimiter.qml:173
+#: src/contents/ui/MultibandLimiter.qml:250
+#: src/contents/ui/MultibandLimiter.qml:542
+#: src/contents/ui/MultibandLimiter.qml:674
 #, fuzzy
 msgctxt "Compressor control"
 msgid "Release"
@@ -689,6 +704,7 @@ msgstr ""
 #: src/contents/ui/Gate.qml:695 src/contents/ui/Limiter.qml:197
 #: src/contents/ui/Limiter.qml:515 src/contents/ui/MultibandCompressor.qml:707
 #: src/contents/ui/MultibandGate.qml:682
+#: src/contents/ui/MultibandLimiter.qml:300
 msgid "Sidechain"
 msgstr "サイドチェーン"
 
@@ -697,6 +713,7 @@ msgstr "サイドチェーン"
 #: src/contents/ui/Gate.qml:256 src/contents/ui/Limiter.qml:213
 #: src/contents/ui/MultibandCompressor.qml:432
 #: src/contents/ui/MultibandGate.qml:407
+#: src/contents/ui/MultibandLimiter.qml:309
 msgid "Type"
 msgstr "タイプ"
 
@@ -726,7 +743,8 @@ msgstr "リンク"
 
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
-#: src/contents/ui/PageStreamsEffects.qml:553
+#: src/contents/ui/MultibandLimiter.qml:320
+#: src/contents/ui/PageStreamsEffects.qml:554
 msgid "Input device"
 msgstr "入力デバイス"
 
@@ -873,6 +891,7 @@ msgstr "最大"
 #: src/contents/ui/Gate.qml:349 src/contents/ui/Limiter.qml:250
 #: src/contents/ui/MultibandCompressor.qml:478
 #: src/contents/ui/MultibandGate.qml:453
+#: src/contents/ui/MultibandLimiter.qml:591
 msgid "Preamp"
 msgstr "プリアンプ"
 
@@ -886,6 +905,7 @@ msgstr "リアクティビティ"
 #: src/contents/ui/Gate.qml:385 src/contents/ui/Limiter.qml:268
 #: src/contents/ui/MultibandCompressor.qml:509
 #: src/contents/ui/MultibandGate.qml:484
+#: src/contents/ui/MultibandLimiter.qml:141
 #, fuzzy
 msgctxt "Compressor control"
 msgid "Lookahead"
@@ -900,7 +920,7 @@ msgid "High-pass"
 msgstr "ハイパス"
 
 #: src/contents/ui/Compressor.qml:433 src/contents/ui/Compressor.qml:447
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Equalizer.qml:162
+#: src/contents/ui/Equalizer.qml:162 src/contents/ui/EqualizerBandMenu.qml:51
 #: src/contents/ui/Expander.qml:389 src/contents/ui/Expander.qml:403
 #: src/contents/ui/Filter.qml:111 src/contents/ui/Gate.qml:407
 #: src/contents/ui/Gate.qml:421 src/contents/ui/MidSideEqualizer.qml:156
@@ -948,6 +968,7 @@ msgstr "サイドバランス"
 #: src/contents/ui/Expander.qml:520 src/contents/ui/Gate.qml:534
 #: src/contents/ui/MultibandCompressor.qml:404
 #: src/contents/ui/MultibandGate.qml:278
+#: src/contents/ui/MultibandLimiter.qml:624
 #, fuzzy
 msgctxt "Gain level"
 msgid "Makeup"
@@ -958,6 +979,7 @@ msgstr "メイクアップ"
 #: src/contents/ui/LspPreMixDialog.qml:30
 #: src/contents/ui/MultibandCompressor.qml:1051
 #: src/contents/ui/MultibandGate.qml:1026
+#: src/contents/ui/MultibandLimiter.qml:1014
 msgid "Pre-Mix"
 msgstr "プリミックス"
 
@@ -1001,6 +1023,7 @@ msgstr "リンクを入力へ"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
+#: src/contents/ui/MultibandLimiter.qml:891
 msgid "Gain"
 msgstr "ゲイン"
 
@@ -1025,79 +1048,6 @@ msgstr "エンベロープ"
 #: src/contents/ui/MultibandGate.qml:1016
 msgid "Stereo split"
 msgstr "ステレオ分割"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:49
-msgid "Imported a new Convolver impulse file."
-msgstr "新しいコンボルバーインパルスファイルをインポートしました。"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:51
-msgid "Failed to import the Convolver impulse file."
-msgstr "コンボルバーインパルスファイルのインポートに失敗しました。"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:65
-#: src/contents/ui/MenuAddPlugins.qml:186
-#: src/contents/ui/PresetsCommunityPage.qml:64
-#: src/contents/ui/PresetsLocalPage.qml:164
-msgid "Search"
-msgstr "検索"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:108
-msgid "Remove Impulse Response"
-msgstr "インパルスレスポンスを削除"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:109
-msgid "Are you sure you want to remove this impulse response from the list?"
-msgstr "このインパルスレスポンスを一覧から削除してもよろしいですか？"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:113
-msgid "Removed the %1 Convolver impulse."
-msgstr "コンボルバーインパルス「%1」を削除しました。"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:115
-msgid "Failed to remove the %1 Convolver impulse."
-msgstr "コンボルバーインパルス「%1」の削除に失敗しました。"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:123
-msgid "Rename Impulse"
-msgstr "インパルスの名前を変更"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:128
-#: src/contents/ui/PresetsLocalPage.qml:253
-msgid "Rename"
-msgstr "名前を変更"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:137
-msgid "Renamed the %1 impulse to %2"
-msgstr "インパルス「%1」の名前を「%2」に変更しました"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:140
-msgid "Failed to rename the %1 impulse to %2"
-msgstr "インパルス「%1」の名前を「%2」に変更できませんでした"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:148
-#: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:275
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:187
-msgid "Rename this impulse"
-msgstr "このインパルスの名前を変更"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:195
-msgid "Delete this impulse"
-msgstr "このインパルスを削除"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:234
-msgid "Import impulse"
-msgstr "インパルスをインポート"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:244
-#: src/contents/ui/HearingTestDialog.qml:47
-#: src/contents/ui/MenuAddPlugins.qml:202 src/contents/ui/PresetsDialog.qml:126
-msgctxt "@action:button"
-msgid "Close"
-msgstr "閉じる"
 
 #: src/contents/ui/Convolver.qml:65
 msgid "Loaded the %1 Convolver impulse."
@@ -1199,6 +1149,79 @@ msgstr "ステレオ幅"
 msgid "Autogain"
 msgstr "オートゲイン"
 
+#: src/contents/ui/ConvolverImpulseDialog.qml:49
+msgid "Imported a new Convolver impulse file."
+msgstr "新しいコンボルバーインパルスファイルをインポートしました。"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:51
+msgid "Failed to import the Convolver impulse file."
+msgstr "コンボルバーインパルスファイルのインポートに失敗しました。"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:65
+#: src/contents/ui/MenuAddPlugins.qml:194
+#: src/contents/ui/PresetsCommunityPage.qml:64
+#: src/contents/ui/PresetsLocalPage.qml:164
+msgid "Search"
+msgstr "検索"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:108
+msgid "Remove Impulse Response"
+msgstr "インパルスレスポンスを削除"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:109
+msgid "Are you sure you want to remove this impulse response from the list?"
+msgstr "このインパルスレスポンスを一覧から削除してもよろしいですか？"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:113
+msgid "Removed the %1 Convolver impulse."
+msgstr "コンボルバーインパルス「%1」を削除しました。"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:115
+msgid "Failed to remove the %1 Convolver impulse."
+msgstr "コンボルバーインパルス「%1」の削除に失敗しました。"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:123
+msgid "Rename Impulse"
+msgstr "インパルスの名前を変更"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:128
+#: src/contents/ui/PresetsLocalPage.qml:253
+msgid "Rename"
+msgstr "名前を変更"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:137
+msgid "Renamed the %1 impulse to %2"
+msgstr "インパルス「%1」の名前を「%2」に変更しました"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:140
+msgid "Failed to rename the %1 impulse to %2"
+msgstr "インパルス「%1」の名前を「%2」に変更できませんでした"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:148
+#: src/contents/ui/HearingTestDialog.qml:224
+#: src/contents/ui/PresetsLocalPage.qml:275
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:187
+msgid "Rename this impulse"
+msgstr "このインパルスの名前を変更"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:195
+msgid "Delete this impulse"
+msgstr "このインパルスを削除"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:234
+msgid "Import impulse"
+msgstr "インパルスをインポート"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:244
+#: src/contents/ui/HearingTestDialog.qml:47
+#: src/contents/ui/MenuAddPlugins.qml:210 src/contents/ui/PresetsDialog.qml:126
+msgctxt "@action:button"
+msgid "Close"
+msgstr "閉じる"
+
 #: src/contents/ui/ConvolverSofaDialog.qml:32
 msgid "Target Orientation"
 msgstr "目標の向き"
@@ -1259,7 +1282,7 @@ msgstr "クロスフィードプリセット"
 msgid "Default"
 msgstr "デフォルト"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:728
+#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:729
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "プリセット"
@@ -1313,26 +1336,13 @@ msgstr "サンプルレート"
 #: src/contents/ui/Crusher.qml:166 src/contents/ui/Gate.qml:117
 #: src/contents/ui/Gate.qml:686 src/contents/ui/Maximizer.qml:101
 #: src/contents/ui/MultibandGate.qml:262 src/contents/ui/MultibandGate.qml:759
+#: src/contents/ui/MultibandLimiter.qml:753
 msgid "Reduction"
 msgstr "減少"
 
 #: src/contents/ui/Crusher.qml:181
 msgid "Low frequency oscillator"
 msgstr "低周波オシレーター"
-
-#: src/contents/ui/CrystalizerBand.qml:58
-#: src/contents/ui/EqualizerBandMenu.qml:187
-#: src/contents/ui/MultibandCompressor.qml:90
-#: src/contents/ui/MultibandGate.qml:90 src/contents/ui/StereoTools.qml:210
-#: src/contents/ui/StereoTools.qml:242
-msgid "Mute"
-msgstr "ミュート"
-
-#: src/contents/ui/CrystalizerBand.qml:69
-#: src/contents/ui/MultibandCompressor.qml:108
-#: src/contents/ui/MultibandGate.qml:108
-msgid "Bypass"
-msgstr "バイパス"
 
 #: src/contents/ui/Crystalizer.qml:110
 msgid "Oversampling quality"
@@ -1343,6 +1353,7 @@ msgid "Transition band"
 msgstr "遷移帯域"
 
 #: src/contents/ui/Crystalizer.qml:172 src/contents/ui/Limiter.qml:86
+#: src/contents/ui/MultibandLimiter.qml:106
 msgid "Oversampling"
 msgstr "オーバーサンプリング"
 
@@ -1353,6 +1364,22 @@ msgstr "アダプティブ強度"
 #: src/contents/ui/Crystalizer.qml:192
 msgid "Fixed quantum"
 msgstr "固定クォンタム"
+
+#: src/contents/ui/CrystalizerBand.qml:58
+#: src/contents/ui/EqualizerBandMenu.qml:187
+#: src/contents/ui/MultibandCompressor.qml:90
+#: src/contents/ui/MultibandGate.qml:90
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/StereoTools.qml:210
+#: src/contents/ui/StereoTools.qml:242
+msgid "Mute"
+msgstr "ミュート"
+
+#: src/contents/ui/CrystalizerBand.qml:69
+#: src/contents/ui/MultibandCompressor.qml:108
+#: src/contents/ui/MultibandGate.qml:108
+#: src/contents/ui/MultibandLimiter.qml:430
+msgid "Bypass"
+msgstr "バイパス"
 
 #: src/contents/ui/DeepFilterNet.qml:67
 msgid "%1 model is not installed. Audio passes through unprocessed."
@@ -1427,7 +1454,8 @@ msgstr "スプリット"
 #: src/contents/ui/Maximizer.qml:84 src/contents/ui/MultibandCompressor.qml:275
 #: src/contents/ui/MultibandCompressor.qml:322
 #: src/contents/ui/MultibandGate.qml:310 src/contents/ui/MultibandGate.qml:363
-#: src/contents/ui/RNNoise.qml:126
+#: src/contents/ui/MultibandLimiter.qml:189
+#: src/contents/ui/MultibandLimiter.qml:557 src/contents/ui/RNNoise.qml:126
 msgid "Threshold"
 msgstr "しきい値"
 
@@ -1522,16 +1550,16 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "説明が設定されていません"
 
-#: src/contents/ui/DelegatePluginsList.qml:124
+#: src/contents/ui/DelegatePluginsList.qml:121
 msgid "Toggle this effect"
 msgstr "このエフェクトの有効化/無効化"
 
-#: src/contents/ui/DelegatePluginsList.qml:132
+#: src/contents/ui/DelegatePluginsList.qml:129
 #, fuzzy
 msgid "Rename this effect"
 msgstr "このエフェクトを削除"
 
-#: src/contents/ui/DelegatePluginsList.qml:138
+#: src/contents/ui/DelegatePluginsList.qml:135
 msgid "Remove this effect"
 msgstr "このエフェクトを削除"
 
@@ -1624,139 +1652,6 @@ msgstr "レベルメーター付き入出力ゲイン制御"
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "入力"
-
-#: src/contents/ui/EqualizerBandMenu.qml:34
-#: src/contents/ui/MultibandCompressor.qml:708
-#: src/contents/ui/MultibandCompressor.qml:973
-#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:948
-#, fuzzy
-msgctxt "Number of the band"
-msgid "Band %1"
-msgstr "バンド 1"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Bell"
-msgstr "ベル"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "High-shelf"
-msgstr "ハイシェルフ"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Low-shelf"
-msgstr "ローシェルフ"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Notch"
-msgstr "ノッチ"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Resonance"
-msgstr "レゾナンス"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Allpass"
-msgstr "オールパス"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Bandpass"
-msgstr "バンドパス"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Ladder-pass"
-msgstr "ラダーパス"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-#, fuzzy
-msgctxt "Filter type"
-msgid "Ladder-rejection"
-msgstr "ラダーリジェクション"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "RLC (BT)"
-msgstr "RLC (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "RLC (MT)"
-msgstr "RLC (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "BWC (BT)"
-msgstr "BWC (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "BWC (MT)"
-msgstr "BWC (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "LRX (BT)"
-msgstr "LRX (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "LRX (MT)"
-msgstr "LRX (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-#, fuzzy
-msgctxt "Filter mode"
-msgid "APO (DR)"
-msgstr "APO (DR)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:75 src/contents/ui/Filter.qml:121
-#: src/contents/ui/PreferencesSheet.qml:724
-#, fuzzy
-msgctxt "Filter parameter"
-msgid "Slope"
-msgstr "スロープ"
-
-#: src/contents/ui/EqualizerBandMenu.qml:96 src/contents/ui/Filter.qml:142
-#: src/contents/ui/PipeWirePage.qml:429
-msgid "Frequency"
-msgstr "周波数"
-
-#: src/contents/ui/EqualizerBandMenu.qml:142 src/contents/ui/Filter.qml:189
-msgid "Quality"
-msgstr "Q値"
-
-#: src/contents/ui/EqualizerBandMenu.qml:165 src/contents/ui/Filter.qml:158
-msgid "Width"
-msgstr "帯域幅"
-
-#: src/contents/ui/EqualizerBandMenu.qml:199
-#: src/contents/ui/MultibandCompressor.qml:99
-#: src/contents/ui/MultibandGate.qml:99
-#, fuzzy
-msgctxt "Audio isolation"
-msgid "Solo"
-msgstr "ソロ"
 
 #: src/contents/ui/Equalizer.qml:72 src/contents/ui/Equalizer.qml:112
 #: src/contents/ui/MidSideEqualizer.qml:66
@@ -1951,6 +1846,142 @@ msgstr "APO (GraphicEQ) をインポート"
 msgid "Export APO"
 msgstr "APO をエクスポート"
 
+#: src/contents/ui/EqualizerBandMenu.qml:34
+#: src/contents/ui/MultibandCompressor.qml:708
+#: src/contents/ui/MultibandCompressor.qml:973
+#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:948
+#: src/contents/ui/MultibandLimiter.qml:800
+#: src/contents/ui/MultibandLimiter.qml:861
+#, fuzzy
+msgctxt "Number of the band"
+msgid "Band %1"
+msgstr "バンド 1"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Bell"
+msgstr "ベル"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "High-shelf"
+msgstr "ハイシェルフ"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Low-shelf"
+msgstr "ローシェルフ"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Notch"
+msgstr "ノッチ"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Resonance"
+msgstr "レゾナンス"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Allpass"
+msgstr "オールパス"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Bandpass"
+msgstr "バンドパス"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Ladder-pass"
+msgstr "ラダーパス"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+#, fuzzy
+msgctxt "Filter type"
+msgid "Ladder-rejection"
+msgstr "ラダーリジェクション"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "RLC (BT)"
+msgstr "RLC (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "RLC (MT)"
+msgstr "RLC (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "BWC (BT)"
+msgstr "BWC (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "BWC (MT)"
+msgstr "BWC (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "LRX (BT)"
+msgstr "LRX (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "LRX (MT)"
+msgstr "LRX (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+#, fuzzy
+msgctxt "Filter mode"
+msgid "APO (DR)"
+msgstr "APO (DR)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:75 src/contents/ui/Filter.qml:121
+#: src/contents/ui/PreferencesSheet.qml:724
+#, fuzzy
+msgctxt "Filter parameter"
+msgid "Slope"
+msgstr "スロープ"
+
+#: src/contents/ui/EqualizerBandMenu.qml:96 src/contents/ui/Filter.qml:142
+#: src/contents/ui/PipeWirePage.qml:429
+msgid "Frequency"
+msgstr "周波数"
+
+#: src/contents/ui/EqualizerBandMenu.qml:142 src/contents/ui/Filter.qml:189
+msgid "Quality"
+msgstr "Q値"
+
+#: src/contents/ui/EqualizerBandMenu.qml:165 src/contents/ui/Filter.qml:158
+msgid "Width"
+msgstr "帯域幅"
+
+#: src/contents/ui/EqualizerBandMenu.qml:199
+#: src/contents/ui/MultibandCompressor.qml:99
+#: src/contents/ui/MultibandGate.qml:99
+#: src/contents/ui/MultibandLimiter.qml:421
+#, fuzzy
+msgctxt "Audio isolation"
+msgid "Solo"
+msgstr "ソロ"
+
 #: src/contents/ui/Exciter.qml:161
 msgid "Ceil active"
 msgstr "上限を有効化"
@@ -1968,6 +1999,7 @@ msgstr "エキスパンダー"
 #: src/contents/ui/Expander.qml:243 src/contents/ui/Gate.qml:260
 #: src/contents/ui/Limiter.qml:217 src/contents/ui/MultibandCompressor.qml:436
 #: src/contents/ui/MultibandGate.qml:411
+#: src/contents/ui/MultibandLimiter.qml:313
 #, fuzzy
 msgctxt "Sidchain type"
 msgid "Internal"
@@ -1976,6 +2008,7 @@ msgstr "内部"
 #: src/contents/ui/Expander.qml:243 src/contents/ui/Gate.qml:260
 #: src/contents/ui/Limiter.qml:217 src/contents/ui/MultibandCompressor.qml:436
 #: src/contents/ui/MultibandGate.qml:411
+#: src/contents/ui/MultibandLimiter.qml:313
 #, fuzzy
 msgctxt "Sidchain type"
 msgid "External"
@@ -1984,6 +2017,7 @@ msgstr "外部"
 #: src/contents/ui/Expander.qml:243 src/contents/ui/Gate.qml:260
 #: src/contents/ui/Limiter.qml:217 src/contents/ui/MultibandCompressor.qml:436
 #: src/contents/ui/MultibandGate.qml:411
+#: src/contents/ui/MultibandLimiter.qml:313
 #, fuzzy
 msgctxt "Sidchain type"
 msgid "Link"
@@ -2012,7 +2046,8 @@ msgstr "ヒステリシス"
 
 #: src/contents/ui/Gate.qml:962 src/contents/ui/Gate.qml:975
 #: src/contents/ui/MultibandCompressor.qml:210
-#: src/contents/ui/MultibandGate.qml:150 src/contents/ui/Speex.qml:130
+#: src/contents/ui/MultibandGate.qml:150
+#: src/contents/ui/MultibandLimiter.qml:477 src/contents/ui/Speex.qml:130
 #: src/contents/ui/VoiceSuppressor.qml:63
 msgid "Start"
 msgstr "スタート"
@@ -2381,171 +2416,185 @@ msgstr "トゥルーピーク"
 msgid "Sample Peak"
 msgstr "最大リダクション"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Herm thin"
 msgstr "エルミート補間 (Thin)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Herm wide"
 msgstr "エルミート補間 (Wide)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Herm tail"
 msgstr "エルミート補間 (Tail)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Herm duck"
 msgstr "エルミート補間 (Duck)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Exp thin"
 msgstr "指数補間 (Thin)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Exp wide"
 msgstr "指数補間 (Wide)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Exp tail"
 msgstr "指数補間 (Tail)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Exp duck"
 msgstr "指数補間 (Duck)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Line thin"
 msgstr "線形補間 (Thin)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Line wide"
 msgstr "線形補間 (Wide)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Line tail"
 msgstr "線形補間 (Tail)"
 
-#: src/contents/ui/Limiter.qml:76
+#: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
+#: src/contents/ui/MultibandLimiter.qml:379
 #, fuzzy
 msgctxt "Limiter mode"
 msgid "Line duck"
 msgstr "線形補間 (Duck)"
 
 #: src/contents/ui/Limiter.qml:90 src/contents/ui/Limiter.qml:104
+#: src/contents/ui/MultibandLimiter.qml:110
+#: src/contents/ui/MultibandLimiter.qml:121
 msgid "None"
 msgstr "なし"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x2/16 bits"
 msgstr "ハーフ x2/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x2/24 bits"
 msgstr "ハーフ x2/24ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x3/16 bits"
 msgstr "ハーフ x3/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x3/24 bits"
 msgstr "ハーフ x3/24ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x4/16 bits"
 msgstr "ハーフ x4/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x4/24 bits"
 msgstr "ハーフ x4/24ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x6/16 bits"
 msgstr "ハーフ x6/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x6/24 bits"
 msgstr "ハーフ x6/24ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x8/16 bits"
 msgstr "ハーフ x8/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Half x8/24 bits"
 msgstr "ハーフ x8/24ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x2/16 bits"
 msgstr "フル x2/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x2/24 bits"
 msgstr "フル x2/24ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x3/16 bits"
 msgstr "フル x3/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x3/24 bits"
 msgstr "フル x3/24ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x4/16 bits"
 msgstr "フル x4/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x4/24 bits"
 msgstr "フル x4/24ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x6/16 bits"
 msgstr "フル x6/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x6/24 bits"
 msgstr "フル x6/24ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x8/16 bits"
 msgstr "フル x8/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "Full x8/24 bits"
 msgstr "フル x8/24ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "True peak/16 bits"
 msgstr "トゥルーピーク/16ビット"
 
-#: src/contents/ui/Limiter.qml:90
+#: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "True peak/24 bits"
 msgstr "トゥルーピーク/24ビット"
 
-#: src/contents/ui/Limiter.qml:100
+#: src/contents/ui/Limiter.qml:100 src/contents/ui/MultibandLimiter.qml:117
 msgid "Dithering"
 msgstr "ディザリング"
 
@@ -2553,19 +2602,25 @@ msgstr "ディザリング"
 msgid "Limiter"
 msgstr "リミッター"
 
-#: src/contents/ui/Limiter.qml:178
+#: src/contents/ui/Limiter.qml:178 src/contents/ui/MultibandLimiter.qml:205
+#: src/contents/ui/MultibandLimiter.qml:608
 msgid "Stereo Link"
 msgstr "ステレオリンク"
 
 #: src/contents/ui/Limiter.qml:406 src/contents/ui/Limiter.qml:652
+#: src/contents/ui/MultibandLimiter.qml:403
+#: src/contents/ui/MultibandLimiter.qml:655
+#: src/contents/ui/MultibandLimiter.qml:1004
 msgid "Automatic level"
 msgstr "自動レベル調整"
 
-#: src/contents/ui/Limiter.qml:468
+#: src/contents/ui/Limiter.qml:468 src/contents/ui/MultibandLimiter.qml:282
+#: src/contents/ui/MultibandLimiter.qml:705
 msgid "Smooth"
 msgstr "スムース"
 
-#: src/contents/ui/Limiter.qml:642
+#: src/contents/ui/Limiter.qml:642 src/contents/ui/MultibandLimiter.qml:394
+#: src/contents/ui/MultibandLimiter.qml:994
 msgid "Threshold boost"
 msgstr "しきい値ブースト"
 
@@ -2694,13 +2749,13 @@ msgstr "オーディオエフェクトが有効です。"
 msgid "Audio effects are disabled."
 msgstr "オーディオエフェクトが無効です。"
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:553
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:554
 #, fuzzy
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "プレーヤー"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:562
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:563
 #, fuzzy
 msgctxt "Devices recording audio"
 msgid "Recorders"
@@ -2733,7 +2788,7 @@ msgstr "終了"
 msgid "Add %1"
 msgstr "%1 を追加"
 
-#: src/contents/ui/MenuAddPlugins.qml:165
+#: src/contents/ui/MenuAddPlugins.qml:173
 msgid "Added a new effect to the pipeline: %1"
 msgstr "新しいエフェクトをパイプラインに追加しました: %1"
 
@@ -2820,12 +2875,15 @@ msgstr "圧縮モード"
 
 #: src/contents/ui/MultibandCompressor.qml:195
 #: src/contents/ui/MultibandGate.qml:135
+#: src/contents/ui/MultibandLimiter.qml:459
 #: src/contents/ui/PreferencesSheet.qml:627
 msgid "Frequency Range"
 msgstr "周波数範囲"
 
 #: src/contents/ui/MultibandCompressor.qml:232
-#: src/contents/ui/MultibandGate.qml:172 src/contents/ui/VoiceSuppressor.qml:79
+#: src/contents/ui/MultibandGate.qml:172
+#: src/contents/ui/MultibandLimiter.qml:499
+#: src/contents/ui/VoiceSuppressor.qml:79
 msgid "End"
 msgstr "エンド"
 
@@ -2845,11 +2903,13 @@ msgstr "ハイカット"
 
 #: src/contents/ui/MultibandCompressor.qml:583
 #: src/contents/ui/MultibandGate.qml:558
+#: src/contents/ui/MultibandLimiter.qml:84
 msgid "Operating mode"
 msgstr "動作モード"
 
 #: src/contents/ui/MultibandCompressor.qml:587
 #: src/contents/ui/MultibandGate.qml:562
+#: src/contents/ui/MultibandLimiter.qml:88
 #, fuzzy
 msgctxt "Compressor mode"
 msgid "Classic"
@@ -2864,6 +2924,7 @@ msgstr "モダン"
 
 #: src/contents/ui/MultibandCompressor.qml:587
 #: src/contents/ui/MultibandGate.qml:562
+#: src/contents/ui/MultibandLimiter.qml:88
 #, fuzzy
 msgctxt "Compressor mode"
 msgid "Linear phase"
@@ -2877,11 +2938,13 @@ msgstr ""
 
 #: src/contents/ui/MultibandCompressor.qml:609
 #: src/contents/ui/MultibandGate.qml:584
+#: src/contents/ui/MultibandLimiter.qml:341
 msgid "Sidechain boost"
 msgstr "サイドチェーンブースト"
 
 #: src/contents/ui/MultibandCompressor.qml:613
 #: src/contents/ui/MultibandGate.qml:588
+#: src/contents/ui/MultibandLimiter.qml:345
 #, fuzzy
 msgctxt "Sidechain boost"
 msgid "None"
@@ -2889,6 +2952,7 @@ msgstr "なし"
 
 #: src/contents/ui/MultibandCompressor.qml:613
 #: src/contents/ui/MultibandGate.qml:588
+#: src/contents/ui/MultibandLimiter.qml:345
 #, fuzzy
 msgctxt "Sidechain boost"
 msgid "Pink BT"
@@ -2896,6 +2960,7 @@ msgstr "ピンク BT"
 
 #: src/contents/ui/MultibandCompressor.qml:613
 #: src/contents/ui/MultibandGate.qml:588
+#: src/contents/ui/MultibandLimiter.qml:345
 #, fuzzy
 msgctxt "Sidechain boost"
 msgid "Pink MT"
@@ -2903,6 +2968,7 @@ msgstr "ピンク MT"
 
 #: src/contents/ui/MultibandCompressor.qml:613
 #: src/contents/ui/MultibandGate.qml:588
+#: src/contents/ui/MultibandLimiter.qml:345
 #, fuzzy
 msgctxt "Sidechain boost"
 msgid "Brown BT"
@@ -2910,6 +2976,7 @@ msgstr "ブラウン BT"
 
 #: src/contents/ui/MultibandCompressor.qml:613
 #: src/contents/ui/MultibandGate.qml:588
+#: src/contents/ui/MultibandLimiter.qml:345
 #, fuzzy
 msgctxt "Sidechain boost"
 msgid "Brown MT"
@@ -2923,6 +2990,42 @@ msgstr "サイドチェーン入力デバイス"
 #: src/contents/ui/MultibandGate.qml:196
 msgid "Reaction"
 msgstr "反応"
+
+#: src/contents/ui/MultibandLimiter.qml:77
+#, fuzzy
+msgid "Limiter Modes"
+msgstr "リミッター"
+
+#: src/contents/ui/MultibandLimiter.qml:95
+#: src/contents/ui/MultibandLimiter.qml:375
+#, fuzzy
+msgid "Limiter mode"
+msgstr "フィルターモード"
+
+#: src/contents/ui/MultibandLimiter.qml:133
+#, fuzzy
+msgid "Output Limiter"
+msgstr "出力レベルメーター"
+
+#: src/contents/ui/MultibandLimiter.qml:225
+#, fuzzy
+msgid "Automatic Level"
+msgstr "オートレベリング"
+
+#: src/contents/ui/MultibandLimiter.qml:361
+#, fuzzy
+msgid "Band Limiter"
+msgstr "リミッター"
+
+#: src/contents/ui/MultibandLimiter.qml:745
+#, fuzzy
+msgid "Input Gain"
+msgstr "プラグイン入力ゲイン"
+
+#: src/contents/ui/MultibandLimiter.qml:984
+#, fuzzy
+msgid "Output limiter"
+msgstr "出力レベルメーター"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
 #, fuzzy
@@ -2941,52 +3044,52 @@ msgstr "エフェクトなし"
 msgid "Audio stream not modified"
 msgstr "オーディオストリームは変更されていません"
 
-#: src/contents/ui/PageStreamsEffects.qml:470
+#: src/contents/ui/PageStreamsEffects.qml:471
 msgid "Add effect"
 msgstr "エフェクト追加"
 
-#: src/contents/ui/PageStreamsEffects.qml:484
+#: src/contents/ui/PageStreamsEffects.qml:485
 msgid "Close"
 msgstr "閉じる"
 
-#: src/contents/ui/PageStreamsEffects.qml:488
+#: src/contents/ui/PageStreamsEffects.qml:489
 msgid "Expand the list of effects pipeline"
 msgstr "エフェクトパイプラインのリストを展開"
 
-#: src/contents/ui/PageStreamsEffects.qml:488
+#: src/contents/ui/PageStreamsEffects.qml:489
 msgid "Reduce the list of effects pipeline"
 msgstr "エフェクトパイプラインのリストを折りたたむ"
 
-#: src/contents/ui/PageStreamsEffects.qml:562
+#: src/contents/ui/PageStreamsEffects.qml:563
 msgid "Output device"
 msgstr "出力デバイス"
 
-#: src/contents/ui/PageStreamsEffects.qml:741
+#: src/contents/ui/PageStreamsEffects.qml:742
 msgid "Excluded apps"
 msgstr "除外アプリ"
 
-#: src/contents/ui/PageStreamsEffects.qml:754
-#: src/contents/ui/PageStreamsEffects.qml:772
+#: src/contents/ui/PageStreamsEffects.qml:755
+#: src/contents/ui/PageStreamsEffects.qml:773
 msgid "Input monitoring"
 msgstr "入力モニター"
 
-#: src/contents/ui/PageStreamsEffects.qml:781
+#: src/contents/ui/PageStreamsEffects.qml:782
 msgid "Toggle input monitoring"
 msgstr "入力モニタリングを切り替え"
 
-#: src/contents/ui/PageStreamsEffects.qml:801
+#: src/contents/ui/PageStreamsEffects.qml:802
 msgid "Set input monitoring volume"
 msgstr "入力モニタリングの音量を設定"
 
-#: src/contents/ui/PageStreamsEffects.qml:820
+#: src/contents/ui/PageStreamsEffects.qml:821
 msgid "Monitoring volume"
 msgstr "モニタリング音量"
 
-#: src/contents/ui/PageStreamsEffects.qml:853
+#: src/contents/ui/PageStreamsEffects.qml:854
 msgid "Share audio"
 msgstr "音声を共有"
 
-#: src/contents/ui/PageStreamsEffects.qml:854
+#: src/contents/ui/PageStreamsEffects.qml:855
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "処理済みのデスクトップ音声を仮想ソースに送信します"
 
@@ -3922,6 +4025,82 @@ msgstr "このプリセットの名前を変更"
 msgid "Delete this preset"
 msgstr "このプリセットを削除"
 
+#: src/contents/ui/RNNoise.qml:60
+msgid "Imported a new RNNoise model file."
+msgstr "新しい RNNoise モデルファイルをインポートしました。"
+
+#: src/contents/ui/RNNoise.qml:62
+msgid "Failed to import the RNNoise model file."
+msgstr "RNNoise モデルファイルのインポートに失敗しました。"
+
+#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
+#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
+msgid "Standard RNNoise model"
+msgstr "標準 RNNoise モデル"
+
+#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
+#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
+#, fuzzy
+msgctxt "RNNoise model in use"
+msgid "Using %1"
+msgstr "%1 を使用中"
+
+#: src/contents/ui/RNNoise.qml:75
+msgid "Standard RNNoise model loaded."
+msgstr "標準 RNNoise モデルが読み込まれました。"
+
+#: src/contents/ui/RNNoise.qml:80 src/contents/ui/RNNoise.qml:302
+msgid "Using %1 Model"
+msgstr "%1 モデルを使用中"
+
+#: src/contents/ui/RNNoise.qml:82
+msgid "Loaded the %1 RNNoise model."
+msgstr "%1 RNNoise モデルを読み込みました。"
+
+#: src/contents/ui/RNNoise.qml:86
+msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
+msgstr ""
+"%1 モデルの読み込みに失敗しました。標準 RNNoise モデルにフォールバックしま"
+"す。"
+
+#: src/contents/ui/RNNoise.qml:105 src/contents/ui/Speex.qml:118
+msgid "Voice detection"
+msgstr "音声検出"
+
+#: src/contents/ui/RNNoise.qml:142
+msgid "Wet level"
+msgstr "ウェットレベル"
+
+#: src/contents/ui/RNNoise.qml:158
+#, fuzzy
+msgctxt "Noise reduction control"
+msgid "Release"
+msgstr "リリース"
+
+#: src/contents/ui/RNNoise.qml:182
+msgid "Use the Standard model"
+msgstr "標準モデルを使用"
+
+#: src/contents/ui/RNNoise.qml:193
+msgid "User Models"
+msgstr "ユーザーモデル"
+
+#: src/contents/ui/RNNoise.qml:259
+msgid "Delete this model"
+msgstr "このモデルを削除"
+
+#: src/contents/ui/RNNoise.qml:264
+msgid "Removed the %1 RNNoise model."
+msgstr "%1 RNNoise モデルを削除しました。"
+
+#: src/contents/ui/RNNoise.qml:266
+msgid "Failed to remove the %1 RNNoise model."
+msgstr "%1 RNNoise モデルの削除に失敗しました。"
+
+#: src/contents/ui/RNNoise.qml:337
+msgid "Import model"
+msgstr "モデルをインポート"
+
 #: src/contents/ui/Reverb.qml:66
 msgid "Room size"
 msgstr "部屋のサイズ"
@@ -4025,82 +4204,6 @@ msgstr "ディスコ"
 msgctxt "Reverb preset"
 msgid "Large occupied hall"
 msgstr "人のいる大きなホール"
-
-#: src/contents/ui/RNNoise.qml:60
-msgid "Imported a new RNNoise model file."
-msgstr "新しい RNNoise モデルファイルをインポートしました。"
-
-#: src/contents/ui/RNNoise.qml:62
-msgid "Failed to import the RNNoise model file."
-msgstr "RNNoise モデルファイルのインポートに失敗しました。"
-
-#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
-#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
-msgid "Standard RNNoise model"
-msgstr "標準 RNNoise モデル"
-
-#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
-#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
-#, fuzzy
-msgctxt "RNNoise model in use"
-msgid "Using %1"
-msgstr "%1 を使用中"
-
-#: src/contents/ui/RNNoise.qml:75
-msgid "Standard RNNoise model loaded."
-msgstr "標準 RNNoise モデルが読み込まれました。"
-
-#: src/contents/ui/RNNoise.qml:80 src/contents/ui/RNNoise.qml:302
-msgid "Using %1 Model"
-msgstr "%1 モデルを使用中"
-
-#: src/contents/ui/RNNoise.qml:82
-msgid "Loaded the %1 RNNoise model."
-msgstr "%1 RNNoise モデルを読み込みました。"
-
-#: src/contents/ui/RNNoise.qml:86
-msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
-msgstr ""
-"%1 モデルの読み込みに失敗しました。標準 RNNoise モデルにフォールバックしま"
-"す。"
-
-#: src/contents/ui/RNNoise.qml:105 src/contents/ui/Speex.qml:118
-msgid "Voice detection"
-msgstr "音声検出"
-
-#: src/contents/ui/RNNoise.qml:142
-msgid "Wet level"
-msgstr "ウェットレベル"
-
-#: src/contents/ui/RNNoise.qml:158
-#, fuzzy
-msgctxt "Noise reduction control"
-msgid "Release"
-msgstr "リリース"
-
-#: src/contents/ui/RNNoise.qml:182
-msgid "Use the Standard model"
-msgstr "標準モデルを使用"
-
-#: src/contents/ui/RNNoise.qml:193
-msgid "User Models"
-msgstr "ユーザーモデル"
-
-#: src/contents/ui/RNNoise.qml:259
-msgid "Delete this model"
-msgstr "このモデルを削除"
-
-#: src/contents/ui/RNNoise.qml:264
-msgid "Removed the %1 RNNoise model."
-msgstr "%1 RNNoise モデルを削除しました。"
-
-#: src/contents/ui/RNNoise.qml:266
-msgid "Failed to remove the %1 RNNoise model."
-msgstr "%1 RNNoise モデルの削除に失敗しました。"
-
-#: src/contents/ui/RNNoise.qml:337
-msgid "Import model"
-msgstr "モデルをインポート"
 
 #: src/contents/ui/ShortcutsSheet.qml:67
 msgid "Show help"
@@ -4332,67 +4435,67 @@ msgstr "(スピーカー)"
 msgid "Output Level Meter"
 msgstr "出力レベルメーター"
 
-#: src/presets_manager.cpp:813 src/presets_manager.cpp:820
-#: src/presets_manager.cpp:830 src/presets_manager.cpp:837
-#: src/presets_manager.cpp:847 src/presets_manager.cpp:856
+#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
+#: src/presets_manager.cpp:831 src/presets_manager.cpp:838
+#: src/presets_manager.cpp:848 src/presets_manager.cpp:857
 msgid "Preset not loaded correctly"
 msgstr "プリセットが正しく読み込まれていません"
 
-#: src/presets_manager.cpp:813
+#: src/presets_manager.cpp:814
 msgid "Wrong format in excluded apps list"
 msgstr "除外アプリ一覧の形式が正しくありません"
 
-#: src/presets_manager.cpp:821
+#: src/presets_manager.cpp:822
 msgid "Generic error while loading excluded apps list"
 msgstr "除外アプリ一覧の読み込み中に一般的なエラーが発生しました"
 
-#: src/presets_manager.cpp:830
+#: src/presets_manager.cpp:831
 msgid "Wrong format in effects list"
 msgstr "エフェクト一覧の形式が正しくありません"
 
-#: src/presets_manager.cpp:837
+#: src/presets_manager.cpp:838
 msgid "Generic error while loading effects list"
 msgstr "エフェクト一覧の読み込み中に一般的なエラーが発生しました"
 
-#: src/presets_manager.cpp:848
+#: src/presets_manager.cpp:849
 msgid "One or more parameters have a wrong format"
 msgstr "1つ以上のパラメータの形式が正しくありません"
 
-#: src/presets_manager.cpp:857
+#: src/presets_manager.cpp:858
 msgid "Generic error while loading the effect"
 msgstr "エフェクトの読み込み中に一般的なエラーが発生しました"
 
-#: src/pw_model_nodes.cpp:506
+#: src/pw_model_nodes.cpp:527
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Running"
 msgstr "実行中"
 
-#: src/pw_model_nodes.cpp:508
+#: src/pw_model_nodes.cpp:529
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Suspended"
 msgstr "一時停止"
 
-#: src/pw_model_nodes.cpp:510
+#: src/pw_model_nodes.cpp:531
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Idle"
 msgstr "アイドル"
 
-#: src/pw_model_nodes.cpp:512
+#: src/pw_model_nodes.cpp:533
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Creating"
 msgstr "作成中"
 
-#: src/pw_model_nodes.cpp:514
+#: src/pw_model_nodes.cpp:535
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Error"
 msgstr "エラー"
 
-#: src/pw_model_nodes.cpp:516
+#: src/pw_model_nodes.cpp:537
 #, fuzzy
 msgctxt "Status of PipeWire stream"
 msgid "Unknown"
@@ -4500,27 +4603,32 @@ msgstr "マルチバンドゲート"
 
 #: src/tags_plugin_name.cpp:74
 #, fuzzy
+msgid "Multiband Limiter"
+msgstr "マルチバンドゲート"
+
+#: src/tags_plugin_name.cpp:75
+#, fuzzy
 msgctxt "Effect title"
 msgid "Pitch"
 msgstr "ピッチ"
 
-#: src/tags_plugin_name.cpp:75
+#: src/tags_plugin_name.cpp:76
 msgid "Reverberation"
 msgstr "リバーブ"
 
-#: src/tags_plugin_name.cpp:76
+#: src/tags_plugin_name.cpp:77
 msgid "Noise Reduction"
 msgstr "ノイズリダクション"
 
-#: src/tags_plugin_name.cpp:77
+#: src/tags_plugin_name.cpp:78
 msgid "Speech Processor"
 msgstr "スピーチプロセッサー"
 
-#: src/tags_plugin_name.cpp:78
+#: src/tags_plugin_name.cpp:79
 msgid "Stereo Tools"
 msgstr "ステレオツール"
 
-#: src/tags_plugin_name.cpp:79
+#: src/tags_plugin_name.cpp:80
 msgid "Voice Suppressor"
 msgstr "ボイスサプレッサー"
 
@@ -4815,10 +4923,6 @@ msgstr "シンプルなオーディオエフェクト"
 #~ msgstr "音声検出"
 
 #, fuzzy
-#~ msgid "Automatic Level"
-#~ msgstr "オートレベリング"
-
-#, fuzzy
 #~ msgid "Gain boost"
 #~ msgstr "サイドチェーンブースト"
 
@@ -5004,9 +5108,6 @@ msgstr "シンプルなオーディオエフェクト"
 
 #~ msgid "History"
 #~ msgstr "履歴"
-
-#~ msgid "Plugin Input Gain"
-#~ msgstr "プラグイン入力ゲイン"
 
 #~ msgid "Plugin Output Gain"
 #~ msgstr "プラグイン出力ゲイン"

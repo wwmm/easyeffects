@@ -146,17 +146,17 @@ struct CoreServices {
     auto bind = [shortcuts] {
       util::debug("XDG Global Shortcuts experimental feature is enabled for this session.");
 
-      const auto session = qEnvironmentVariable("XDG_SESSION_DESKTOP");
-      const auto desktop = qEnvironmentVariable("XDG_CURRENT_DESKTOP");
+      /**
+       * const auto session = qEnvironmentVariable("XDG_SESSION_DESKTOP");
+       * const auto desktop = qEnvironmentVariable("XDG_CURRENT_DESKTOP");
+       * 
+       * We used session and desktop constants to enable global shortcuts
+       * on KDE only when xdgGlobalShortcutsBound = false, but in recent
+       * versions it seems the binding should always be made as on other
+       * desktop environments. See issue #3834.
+       */
 
-      if (session == "KDE" || desktop == "KDE") {
-        if (!DbMain::xdgGlobalShortcutsBound()) {
-          shortcuts->bind_shortcuts();
-        }
-      } else {
-        // Some desktops (gnome, hyprland) need binding always
-        shortcuts->bind_shortcuts();
-      }
+      shortcuts->bind_shortcuts();
     };
 
     QObject::connect(shortcuts, &GlobalShortcuts::bindShortcuts, [bind] {
