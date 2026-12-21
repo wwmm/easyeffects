@@ -362,7 +362,7 @@ Kirigami.Page {
                 populatePluginsStack();
             }
             Component.onDestruction: {
-                frameAnimation.stop();
+                levelMetersTimer.stop();
             }
 
             Layout.fillHeight: true
@@ -371,23 +371,14 @@ Kirigami.Page {
             rows: 1
             columnSpacing: 0
 
-            FrameAnimation {
-                id: frameAnimation
+            Timer {
+                id: levelMetersTimer
 
-                property var timeDiff: 0
-                readonly property real invFps: 1.0 / DbMain.levelMetersFpsCap
-
+                interval: Math.max(1, Math.round(1000 / Math.max(1, DbMain.levelMetersFpsCap)))
+                repeat: true
                 running: pageStreamsEffects.pageType !== 2 && appWindow.visible && pipelineInstance.filtersLinked // qmllint disable
 
                 onTriggered: {
-                    if (frameAnimation.timeDiff < invFps) {
-                        frameAnimation.timeDiff += frameAnimation.smoothFrameTime;
-
-                        return;
-                    }
-
-                    frameAnimation.timeDiff = 0;
-
                     if (pluginsStack.depth > 1 && pluginsStack.currentItem?.pluginBackend !== undefined)
                         pluginsStack.currentItem.updateMeters();
                 }
@@ -659,15 +650,14 @@ Kirigami.Page {
             visible: DbSpectrum.state
 
             Component.onDestruction: {
-                headerFrameAnimation.stop();
+                spectrumTimer.stop();
             }
 
-            FrameAnimation {
-                id: headerFrameAnimation
+            Timer {
+                id: spectrumTimer
 
-                property var timeDiff: 0
-                readonly property real invFps: 1.0 / DbSpectrum.spectrumFpsCap
-
+                interval: Math.max(1, Math.round(1000 / Math.max(1, DbSpectrum.spectrumFpsCap)))
+                repeat: true
                 running: DbSpectrum.state && appWindow.visible && pipelineInstance.filtersLinked // qmllint disable
 
                 onRunningChanged: {
@@ -675,16 +665,6 @@ Kirigami.Page {
                 }
 
                 onTriggered: {
-                    headerFrameAnimation.timeDiff += headerFrameAnimation.frameTime;
-
-                    // Rounding to the nearest frame keeps a cap equal to the
-                    // refresh rate from skipping frames
-                    if (headerFrameAnimation.timeDiff < invFps - 0.5 * headerFrameAnimation.frameTime) {
-                        return;
-                    }
-
-                    headerFrameAnimation.timeDiff = Math.min(headerFrameAnimation.timeDiff - invFps, invFps);
-
                     pageStreamsEffects.pipelineInstance.requestSpectrumData();
                 }
             }
@@ -926,7 +906,7 @@ Kirigami.Page {
                 Component.onDestruction: {
                     pageStreamsEffects.pipelineInstance.setUpdateLevelMeters(false);
 
-                    footerFrameAnimation.stop();
+                    footerLevelTimer.stop();
                 }
 
                 Timer {
@@ -937,22 +917,22 @@ Kirigami.Page {
 
                     interval: DbMain.levelMetersLabelTimer
                     repeat: true
-                    running: footerFrameAnimation.running
+                    running: footerLevelTimer.running
 
                     onTriggered: {
-                        leftValue = footerFrameAnimation.leftValue;
-                        rightValue = footerFrameAnimation.rightValue;
+                        leftValue = footerLevelTimer.leftValue;
+                        rightValue = footerLevelTimer.rightValue;
                     }
                 }
 
-                FrameAnimation {
-                    id: footerFrameAnimation
+                Timer {
+                    id: footerLevelTimer
 
-                    property real timeDiff: 0
                     property real leftValue: 0
                     property real rightValue: 0
-                    readonly property real invFps: 1.0 / DbMain.levelMetersFpsCap
 
+                    interval: Math.max(1, Math.round(1000 / Math.max(1, DbMain.levelMetersFpsCap)))
+                    repeat: true
                     running: pageStreamsEffects.pageType !== 2 && appWindow.visible && pipelineInstance.filtersLinked // qmllint disable
 
                     onRunningChanged: {
@@ -960,14 +940,6 @@ Kirigami.Page {
                     }
 
                     onTriggered: {
-                        if (footerFrameAnimation.timeDiff < invFps) {
-                            footerFrameAnimation.timeDiff += footerFrameAnimation.smoothFrameTime;
-
-                            return;
-                        }
-
-                        footerFrameAnimation.timeDiff = 0;
-
                         leftValue = Number(pageStreamsEffects.pipelineInstance.getOutputLevelLeft());
                         rightValue = Number(pageStreamsEffects.pipelineInstance.getOutputLevelRight());
 
