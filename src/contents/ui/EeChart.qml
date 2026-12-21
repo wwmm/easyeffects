@@ -98,9 +98,7 @@ Item {
     }
 
     Component.onDestruction: {
-        /*
-         * Workaround for what seems to be a QtGraphs 6.12 beta1 bug.
-         */
+        // Workaround for what seems to be a QtGraphs 6.12 beta1 bug.
 
         chart.removeSeries(barSeries);
         chart.removeSeries(splineSeries);
@@ -211,8 +209,11 @@ Item {
         if (areaSeries.visible === true) {
             areaLineSeries.replace(processedData);
 
-            // For some reason letting QtGraphs use a baseline over the x axis causes graphical artifacts
-            // Reuse baseline array, only regenerate when size or log mode changes
+            /**
+             * For some reason letting QtGraphs use a baseline over the x axis
+             * causes graphical artifacts. Reuse baseline array, only
+             * regenerate when size or log mode changes.
+             */
 
             if (!widgetRoot.baselineCache || widgetRoot.baselineCache.length !== processedData.length || widgetRoot.baselineLogMode !== widgetRoot.logarithmicVerticalAxis) {
                 let baseline = [];
@@ -311,9 +312,10 @@ Item {
         borderColors: [DbGraph.borderColors]
 
         Connections {
-            /*
-             * For some strange reason qt graphs properties are not updated when the corresponding database property
-             * changes. Probably a qt graph bug where the binding is broken internally.
+            /**
+             * For some strange reason qt graphs properties are not updated
+             * when the corresponding database property changes. Probably a
+             * Qt graph bug where the binding is broken internally.
              */
 
             target: DbGraph

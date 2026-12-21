@@ -30,8 +30,9 @@
 #include "pw_manager.hpp"
 
 /**
- * Some standard filters from "Cookbook formulae for audio EQ biquad filter coefficients"
- * by Robert Bristow-Johnson  <rbj@audioimagination.com>, adapted for EasyEffects.
+ * Some standard filters from "Cookbook formulae for audio EQ biquad filter
+ * coefficients" by Robert Bristow-Johnson <rbj@audioimagination.com>,
+ * adapted for EasyEffects.
  */
 class Biquad {
  private:
@@ -149,7 +150,7 @@ class FilterState {
   std::vector<float> data;
   size_t data_index = 0U;
 
-  /* Feedback correction filters*/
+  // Feedback correction filters
   Biquad f1;
   Biquad f2;
   Biquad f3;
@@ -158,26 +159,27 @@ class FilterState {
   Biquad f6;
 
  public:
-  /**
-   * Set up filtering line for specific delay and configure filters with sample rate.
-   */
+  // Set up filtering line for specific delay and configure filters with
+  // sample rate.
   void configure(const double delay_us, const double rate) {
-    /* Configure delay line for the appropriate length (full sample precision only) */
+    // Configure delay line for the appropriate length (full sample precision
+    // only)
     if (const auto samples = static_cast<size_t>(std::round(delay_us / 1.0e6 * rate)); data.size() != samples) {
       data.resize(samples);
       data_index = 0;
     }
 
-    /*
+    /**
      * Standard kemar head fixture, digitized
      * from picture at https://www.intechopen.com/chapters/45612
      *
-     * The contralateral HRTF is what is perceived of the sound traversing around the head,
-     * but the correction audio is received with sensitivity of the ipsilateral HRTF. Thus,
-     * the magnitudes required must be subtracted: contra - ipsi, and an equalization must
-     * reproduce that shape.
+     * The contralateral HRTF is what is perceived of the sound traversing
+     * around the head, but the correction audio is received with sensitivity
+     * of the ipsilateral HRTF. Thus, the magnitudes required must be
+     * subtracted: contra - ipsi, and an equalization must reproduce that shape.
      *
-     * This EQ was fitted in REW with -1 dB fixed offset between ipsi and contra.
+     * This EQ was fitted in REW with -1 dB fixed offset between ipsi and
+     * contra.
      *
      * Filter  1: ON  LP Q     Fc    3245 Hz  Q  0.710
      * Filter  2: ON  PK       Fc   688.0 Hz  Gain  -2.90 dB  Q  1.000

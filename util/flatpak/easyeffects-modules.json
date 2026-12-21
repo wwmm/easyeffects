@@ -2,28 +2,6 @@
     "name": "easyeffects-modules",
     "modules": [
         {
-            "name": "libsigc++",
-            "buildsystem": "meson",
-            "config-opts": [
-                "-Dbuild-examples=false"
-            ],
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://download.gnome.org/sources/libsigc++/3.6/libsigc++-3.6.0.tar.xz",
-                    "sha256": "c3d23b37dfd6e39f2e09f091b77b1541fbfa17c4f0b6bf5c89baef7229080e17",
-                    "x-checker-data": {
-                        "type": "gnome",
-                        "name": "libsigc++",
-                        "stable-only": true
-                    }
-                }
-            ],
-            "cleanup": [
-                "/lib/sigc++*"
-            ]
-        },
-        {
             "name": "libebur128",
             "buildsystem": "cmake-ninja",
             "config-opts": [

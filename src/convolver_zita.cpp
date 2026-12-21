@@ -28,6 +28,7 @@
 #include <mutex>
 #include <span>
 #include <thread>
+#include <utility>
 #include "convolver_kernel_manager.hpp"
 #include "util.hpp"
 
@@ -91,7 +92,7 @@ auto ConvolverZita::init(ConvolverKernelManager::KernelData data,
 
   conv->set_options(0);
 
-  kernel = data;
+  kernel = std::move(data);
   original_kernel = kernel;
 
   this->bufferSize = bufferSize;
@@ -249,10 +250,8 @@ void ConvolverZita::apply_kernel_autogain() {
   }
 }
 
-/**
- * Mid-Side based Stereo width effect
- * taken from https://github.com/tomszilagyi/ir.lv2/blob/automatable/ir.cc
- */
+// Mid-Side based Stereo width effect taken from
+// https://github.com/tomszilagyi/ir.lv2/blob/automatable/ir.cc
 void ConvolverZita::set_kernel_stereo_width(const int& ir_width) {
   if (!kernel.isValid()) {
     return;

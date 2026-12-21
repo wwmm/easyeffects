@@ -8,6 +8,10 @@
             <label>List of Plugins in the Effects Pipeline</label>
             <default></default>
         </entry>
+        <entry name="pluginLabels" type="String">
+            <label>Custom labels keyed by effect instance</label>
+            <default>{}</default>
+        </entry>
         <entry name="useDefaultInputDevice" type="Bool">
             <label>Use the System Default Output Device</label>
             <default>true</default>

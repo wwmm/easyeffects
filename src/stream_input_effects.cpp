@@ -137,8 +137,9 @@ StreamInputEffects::StreamInputEffects(pw::Manager* pipe_manager) : EffectsBase(
       Qt::QueuedConnection);
 
   /**
-   * We need to listen to output device changes because if the echo canceller is in the mic pipeline we have to change
-   * its probe links to the new output device.
+   * We need to listen to output device changes because if the echo canceller
+   * is in the mic pipeline we have to change its probe links to the new
+   * output device.
    */
 
   connect(
@@ -216,7 +217,8 @@ void StreamInputEffects::update_pipeline() {
       }
     } else {
       if (DbMain::inputInactivityTimerEnable()) {
-        // if the timer is enabled, wait for the timeout, then unlink plugin pipeline
+        // if the timer is enabled, wait for the timeout, then unlink plugin
+        // pipeline
 
         QTimer::singleShot(DbMain::inputInactivityTimeout() * 1000, this, [this] {
           if (!apps_want_to_play() && !list_proxies.empty()) {
@@ -388,9 +390,10 @@ void StreamInputEffects::connect_filters() {
 
   set_listen_to_mic(DbStreamInputs::listenToMic());
 
-  /*
-   * The correct thing to do would be to check if at least one pair of filters are actually linked. But filtersLinked
-   * is used only to enable or disable qml frame animation. So let's keep the approach simple.
+  /**
+   * The correct thing to do would be to check if at least one pair of filters
+   * are actually linked. But filtersLinked is used only to enable or disable
+   * QML frame animation. So let's keep the approach simple.
    */
 
   filtersLinked = true;
@@ -470,9 +473,12 @@ void StreamInputEffects::set_listen_to_mic(const bool& state) {
     return;
   }
 
-  // Monitoring must tap the processed microphone before desktop audio is mixed
-  // into ee_source. Listening to ee_source repeats desktop playback and can feed
-  // it back into the output pipeline when monitoring includes output effects.
+  /**
+   * Monitoring must tap the processed microphone before desktop audio is mixed
+   * into ee_source. Listening to ee_source repeats desktop playback and can
+   * feed it back into the output pipeline when monitoring includes output
+   * effects.
+   */
   if (!microphone_monitor->connected_to_pw && !microphone_monitor->connect_to_pw()) {
     return;
   }

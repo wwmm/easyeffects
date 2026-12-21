@@ -31,11 +31,54 @@ Kirigami.Page {
     required property var streamDB
     required property var pluginsDB
     required property EffectsBase pipelineInstance
+    readonly property var pluginLabels: readPluginLabels(streamDB.pluginLabels)
     property string logTag: "PageStreamsEffects"
     property int minLeftLevel: -99
     property int minRightLevel: -99
 
     padding: 0
+
+    function readPluginLabels(serialized: string): var {
+        try {
+            const labels = JSON.parse(serialized);
+            return labels && typeof labels === "object" && !Array.isArray(labels) ? labels : {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    Kirigami.PromptDialog {
+        id: renameEffectDialog
+
+        property string pluginName
+
+        title: i18n("Rename Effect") // qmllint disable
+        standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+
+        onOpened: {
+            effectNameField.forceActiveFocus();
+            effectNameField.selectAll();
+        }
+        onAccepted: {
+            if (!pageStreamsEffects.streamDB.plugins.includes(pluginName))
+                return;
+
+            const labels = pageStreamsEffects.readPluginLabels(pageStreamsEffects.streamDB.pluginLabels);
+            const name = effectNameField.text.trim();
+            if (name.length > 0)
+                labels[pluginName] = name;
+            else
+                delete labels[pluginName];
+            pageStreamsEffects.streamDB.pluginLabels = JSON.stringify(labels);
+        }
+
+        Controls.TextField {
+            id: effectNameField
+
+            Accessible.name: renameEffectDialog.title
+            onAccepted: renameEffectDialog.accept()
+        }
+    }
 
     Component.onCompleted: {
         updateStackPages();
@@ -204,6 +247,7 @@ Kirigami.Page {
                     [PluginsBaseName.maximizer]: Qt.resolvedUrl("Maximizer.qml"),
                     [PluginsBaseName.multibandCompressor]: Qt.resolvedUrl("MultibandCompressor.qml"),
                     [PluginsBaseName.multibandGate]: Qt.resolvedUrl("MultibandGate.qml"),
+                    [PluginsBaseName.multibandLimiter]: Qt.resolvedUrl("MultibandLimiter.qml"),
                     [PluginsBaseName.pitch]: Qt.resolvedUrl("Pitch.qml"),
                     [PluginsBaseName.reverb]: Qt.resolvedUrl("Reverb.qml"),
                     [PluginsBaseName.rnnoise]: Qt.resolvedUrl("RNNoise.qml"),
@@ -376,8 +420,15 @@ Kirigami.Page {
                         newList.push(pluginsListModel.get(n).name);
                     }
 
-                    if (!Common.equalStringArrays(pageStreamsEffects.streamDB.plugins, newList))
+                    if (!Common.equalStringArrays(pageStreamsEffects.streamDB.plugins, newList)) {
+                        const labels = pageStreamsEffects.readPluginLabels(pageStreamsEffects.streamDB.pluginLabels);
+                        for (const name of Object.keys(labels)) {
+                            if (!newList.includes(name))
+                                delete labels[name];
+                        }
+                        pageStreamsEffects.streamDB.pluginLabels = JSON.stringify(labels);
                         pageStreamsEffects.streamDB.plugins = newList;
+                    }
 
                     if (newList.length === 0) {
                         pageStreamsEffects.streamDB.visiblePlugin = "";
@@ -452,9 +503,21 @@ Kirigami.Page {
                     model: pluginsListModel
 
                     delegate: DelegatePluginsList {
+                        id: effectDelegate
+
                         listModel: pluginsListModel
                         listView: pluginsListView
                         streamDB: pageStreamsEffects.streamDB
+                        customName: {
+                            const label = pageStreamsEffects.pluginLabels[effectDelegate.name];
+                            return typeof label === "string" ? label : "";
+                        }
+                        onRenameRequested: {
+                            renameEffectDialog.pluginName = effectDelegate.name;
+                            effectNameField.text = effectDelegate.customName;
+                            effectNameField.placeholderText = effectDelegate.translatedName;
+                            renameEffectDialog.open();
+                        }
                         onSelectedChanged: name => {
                             if (pageStreamsEffects.streamDB.visiblePlugin !== name) {
                                 pageStreamsEffects.streamDB.visiblePlugin = name;
@@ -823,9 +886,12 @@ Kirigami.Page {
                     Kirigami.Action {
                         id: actionLevelSaturation
 
-                        // Reserve the space for the warning icon.
-                        // This is to stop the rest of the action bar on the right side from moving
-                        // crazy when the icon enables or disables.
+                        /**
+                         * Reserve the space for the warning icon.
+                         * This is to stop the rest of the action bar on the
+                         * right side from moving crazy when the icon enables
+                         * or disables.
+                         */
                         property bool active: false
 
                         displayComponent: Controls.ToolButton {

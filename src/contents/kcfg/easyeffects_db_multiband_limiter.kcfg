@@ -1,0 +1,940 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name="easyeffects/db/multibandlimiterrc">
+        <parameter name="masterGroup" />
+        <parameter name="instanceIndex" />
+    </kcfgfile>
+    <group parentGroupName="$(masterGroup)" name="MultibandLimiter#$(instanceIndex)">
+        <entry name="bypass" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="inputGain" type="Double">
+            <label></label>
+            <min>-36</min>
+            <max>36</max>
+            <default>0</default>
+        </entry>
+        <entry name="outputGain" type="Double">
+            <label></label>
+            <min>-36</min>
+            <max>36</max>
+            <default>0</default>
+        </entry>
+
+        <entry name="outputLimiter" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="operatingModeLabels" type="StringList">
+            <default>Classic,Linear Phase</default>
+        </entry>
+        <entry name="operatingMode" type="Int">
+            <label></label>
+            <default>0</default>
+        </entry>
+        <entry name="limiterModeLabels" type="StringList">
+            <default>Herm Thin,Herm Wide,Herm Tail,Herm Duck,Exp Thin,Exp Wide,Exp Tail,Exp Duck,Line Thin,Line Wide,Line Tail,Line Duck</default>
+        </entry>
+        <entry name="limiterMode" type="Int">
+            <label>Mode</label>
+            <default>0</default>
+        </entry>
+        <entry name="oversamplingLabels" type="StringList">
+            <default>None,Half x2/16 bit,Half x2/24 bit,Half x3/16 bit,Half x3/24 bit,Half x4/16 bit,Half x4/24 bit,Half x6/16 bit,Half x6/24 bit,Half x8/16 bit,Half x8/24 bit,Full x2/16 bit,Full x2/24 bit,Full x3/16 bit,Full x3/24 bit,Full x4/16 bit,Full x4/24 bit,Full x6/16 bit,Full x6/24 bit,Full x8/16 bit,Full x8/24 bit,True Peak/16 bit,True Peak/24 bit</default>
+        </entry>
+        <entry name="oversampling" type="Int">
+            <label>Oversampling</label>
+            <default>0</default>
+        </entry>
+        <entry name="ditheringLabels" type="StringList">
+            <default>None,7bit,8bit,11bit,12bit,15bit,16bit,23bit,24bit</default>
+        </entry>
+        <entry name="dithering" type="Int">
+            <label>Dithering</label>
+            <default>0</default>
+        </entry>
+        <entry name="envelopeBoostLabels" type="StringList">
+            <default>None,Pink BT,Pink MT,Brown BT,Brown MT</default>
+        </entry>
+        <entry name="envelopeBoost" type="Int">
+            <label></label>
+            <default>1</default>
+        </entry>
+
+        <entry name="sidechainInputDevice" type="String">
+            <label></label>
+            <default>""</default>
+        </entry>
+        <entry name="sidechainSourceLabels" type="StringList">
+            <default>Internal,External,Link</default>
+        </entry>
+        <entry name="sidechainSource" type="Int">
+            <label>Sidechain Source</label>
+            <default>0</default>
+        </entry>
+
+        <entry name="lookahead" type="Double">
+            <label></label>
+            <min>0.1</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="attack" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="release" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="threshold" type="Double">
+            <label></label>
+            <min>-60</min>
+            <max>0</max>
+            <default>0</default>
+        </entry>
+        <entry name="gainBoost" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="stereoLink" type="Double">
+            <label></label>
+            <min>0</min>
+            <max>100</max>
+            <default>100</default>
+        </entry>
+
+        <entry name="alr" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="alrAttack" type="Double">
+            <label></label>
+            <min>0.10</min>
+            <max>200</max>
+            <default>5</default>
+        </entry>
+        <entry name="alrRelease" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>1000</max>
+            <default>50</default>
+        </entry>
+        <entry name="alrKnee" type="Double">
+            <label></label>
+            <min>-12</min>
+            <max>12</max>
+            <default>0</default>
+        </entry>
+        <entry name="alrKneeSmooth" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>0</max>
+            <default>-5</default>
+        </entry>
+
+        <entry name="inputToSidechain" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>-80.01</default>
+        </entry>
+        <entry name="inputToLink" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>-80.01</default>
+        </entry>
+        <entry name="sidechainToInput" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>-80.01</default>
+        </entry>
+        <entry name="sidechainToLink" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>-80.01</default>
+        </entry>
+        <entry name="linkToSidechain" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>-80.01</default>
+        </entry>
+        <entry name="linkToInput" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>-80.01</default>
+        </entry>
+
+        <entry name="band1Enable" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band2Enable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band3Enable" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band4Enable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band5Enable" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band6Enable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band7Enable" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+
+        <entry name="band1SplitFrequency" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>20000</max>
+            <default>40</default>
+        </entry>
+        <entry name="band2SplitFrequency" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>20000</max>
+            <default>100</default>
+        </entry>
+        <entry name="band3SplitFrequency" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>20000</max>
+            <default>252</default>
+        </entry>
+        <entry name="band4SplitFrequency" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>20000</max>
+            <default>632</default>
+        </entry>
+        <entry name="band5SplitFrequency" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>20000</max>
+            <default>1587</default>
+        </entry>
+        <entry name="band6SplitFrequency" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>20000</max>
+            <default>3984</default>
+        </entry>
+        <entry name="band7SplitFrequency" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>20000</max>
+            <default>10000</default>
+        </entry>
+
+        <entry name="band0LimiterEnable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band1LimiterEnable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band2LimiterEnable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band3LimiterEnable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band4LimiterEnable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band5LimiterEnable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band6LimiterEnable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band7LimiterEnable" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+
+        <entry name="band0Solo" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band1Solo" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band2Solo" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band3Solo" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band4Solo" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band5Solo" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band6Solo" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band7Solo" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+
+        <entry name="band0Mute" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band1Mute" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band2Mute" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band3Mute" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band4Mute" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band5Mute" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band6Mute" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band7Mute" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+
+        <entry name="band0Preamp" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>0</default>
+        </entry>
+        <entry name="band1Preamp" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>0</default>
+        </entry>
+        <entry name="band2Preamp" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>0</default>
+        </entry>
+        <entry name="band3Preamp" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>0</default>
+        </entry>
+        <entry name="band4Preamp" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>0</default>
+        </entry>
+        <entry name="band5Preamp" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>0</default>
+        </entry>
+        <entry name="band6Preamp" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>0</default>
+        </entry>
+        <entry name="band7Preamp" type="Double">
+            <label></label>
+            <min>-80.01</min>
+            <max>40</max>
+            <default>0</default>
+        </entry>
+
+        <entry name="band0Makeup" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>48</max>
+            <default>0</default>
+        </entry>
+        <entry name="band1Makeup" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>48</max>
+            <default>0</default>
+        </entry>
+        <entry name="band2Makeup" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>48</max>
+            <default>0</default>
+        </entry>
+        <entry name="band3Makeup" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>48</max>
+            <default>0</default>
+        </entry>
+        <entry name="band4Makeup" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>48</max>
+            <default>0</default>
+        </entry>
+        <entry name="band5Makeup" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>48</max>
+            <default>0</default>
+        </entry>
+        <entry name="band6Makeup" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>48</max>
+            <default>0</default>
+        </entry>
+        <entry name="band7Makeup" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>48</max>
+            <default>0</default>
+        </entry>
+
+        <entry name="band0Alr" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band1Alr" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band2Alr" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band3Alr" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band4Alr" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band5Alr" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band6Alr" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+        <entry name="band7Alr" type="Bool">
+            <label></label>
+            <default>false</default>
+        </entry>
+
+        <entry name="band0AlrAttack" type="Double">
+            <label></label>
+            <min>0.10</min>
+            <max>200</max>
+            <default>5</default>
+        </entry>
+        <entry name="band1AlrAttack" type="Double">
+            <label></label>
+            <min>0.10</min>
+            <max>200</max>
+            <default>5</default>
+        </entry>
+        <entry name="band2AlrAttack" type="Double">
+            <label></label>
+            <min>0.10</min>
+            <max>200</max>
+            <default>5</default>
+        </entry>
+        <entry name="band3AlrAttack" type="Double">
+            <label></label>
+            <min>0.10</min>
+            <max>200</max>
+            <default>5</default>
+        </entry>
+        <entry name="band4AlrAttack" type="Double">
+            <label></label>
+            <min>0.10</min>
+            <max>200</max>
+            <default>5</default>
+        </entry>
+        <entry name="band5AlrAttack" type="Double">
+            <label></label>
+            <min>0.10</min>
+            <max>200</max>
+            <default>5</default>
+        </entry>
+        <entry name="band6AlrAttack" type="Double">
+            <label></label>
+            <min>0.10</min>
+            <max>200</max>
+            <default>5</default>
+        </entry>
+        <entry name="band7AlrAttack" type="Double">
+            <label></label>
+            <min>0.10</min>
+            <max>200</max>
+            <default>5</default>
+        </entry>
+
+        <entry name="band0AlrRelease" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>1000</max>
+            <default>50</default>
+        </entry>
+        <entry name="band1AlrRelease" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>1000</max>
+            <default>50</default>
+        </entry>
+        <entry name="band2AlrRelease" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>1000</max>
+            <default>50</default>
+        </entry>
+        <entry name="band3AlrRelease" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>1000</max>
+            <default>50</default>
+        </entry>
+        <entry name="band4AlrRelease" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>1000</max>
+            <default>50</default>
+        </entry>
+        <entry name="band5AlrRelease" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>1000</max>
+            <default>50</default>
+        </entry>
+        <entry name="band6AlrRelease" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>1000</max>
+            <default>50</default>
+        </entry>
+        <entry name="band7AlrRelease" type="Double">
+            <label></label>
+            <min>10</min>
+            <max>1000</max>
+            <default>50</default>
+        </entry>
+
+        <entry name="band0AlrKnee" type="Double">
+            <label></label>
+            <min>-12</min>
+            <max>12</max>
+            <default>0</default>
+        </entry>
+        <entry name="band1AlrKnee" type="Double">
+            <label></label>
+            <min>-12</min>
+            <max>12</max>
+            <default>0</default>
+        </entry>
+        <entry name="band2AlrKnee" type="Double">
+            <label></label>
+            <min>-12</min>
+            <max>12</max>
+            <default>0</default>
+        </entry>
+        <entry name="band3AlrKnee" type="Double">
+            <label></label>
+            <min>-12</min>
+            <max>12</max>
+            <default>0</default>
+        </entry>
+        <entry name="band4AlrKnee" type="Double">
+            <label></label>
+            <min>-12</min>
+            <max>12</max>
+            <default>0</default>
+        </entry>
+        <entry name="band5AlrKnee" type="Double">
+            <label></label>
+            <min>-12</min>
+            <max>12</max>
+            <default>0</default>
+        </entry>
+        <entry name="band6AlrKnee" type="Double">
+            <label></label>
+            <min>-12</min>
+            <max>12</max>
+            <default>0</default>
+        </entry>
+        <entry name="band7AlrKnee" type="Double">
+            <label></label>
+            <min>-12</min>
+            <max>12</max>
+            <default>0</default>
+        </entry>
+
+        <entry name="band0AlrKneeSmooth" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>0</max>
+            <default>-5</default>
+        </entry>
+        <entry name="band1AlrKneeSmooth" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>0</max>
+            <default>-5</default>
+        </entry>
+        <entry name="band2AlrKneeSmooth" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>0</max>
+            <default>-5</default>
+        </entry>
+        <entry name="band3AlrKneeSmooth" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>0</max>
+            <default>-5</default>
+        </entry>
+        <entry name="band4AlrKneeSmooth" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>0</max>
+            <default>-5</default>
+        </entry>
+        <entry name="band5AlrKneeSmooth" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>0</max>
+            <default>-5</default>
+        </entry>
+        <entry name="band6AlrKneeSmooth" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>0</max>
+            <default>-5</default>
+        </entry>
+        <entry name="band7AlrKneeSmooth" type="Double">
+            <label></label>
+            <min>-48</min>
+            <max>0</max>
+            <default>-5</default>
+        </entry>
+
+        <entry name="band0LimiterMode" type="Int">
+            <label>Band Mode</label>
+            <default>0</default>
+        </entry>
+        <entry name="band1LimiterMode" type="Int">
+            <label>Band Mode</label>
+            <default>0</default>
+        </entry>
+        <entry name="band2LimiterMode" type="Int">
+            <label>Band Mode</label>
+            <default>0</default>
+        </entry>
+        <entry name="band3LimiterMode" type="Int">
+            <label>Band Mode</label>
+            <default>0</default>
+        </entry>
+        <entry name="band4LimiterMode" type="Int">
+            <label>Band Mode</label>
+            <default>0</default>
+        </entry>
+        <entry name="band5LimiterMode" type="Int">
+            <label>Band Mode</label>
+            <default>0</default>
+        </entry>
+        <entry name="band6LimiterMode" type="Int">
+            <label>Band Mode</label>
+            <default>0</default>
+        </entry>
+        <entry name="band7LimiterMode" type="Int">
+            <label>Band Mode</label>
+            <default>0</default>
+        </entry>
+
+        <entry name="band0Threshold" type="Double">
+            <label></label>
+            <min>-60</min>
+            <max>0</max>
+            <default>0</default>
+        </entry>
+        <entry name="band1Threshold" type="Double">
+            <label></label>
+            <min>-60</min>
+            <max>0</max>
+            <default>0</default>
+        </entry>
+        <entry name="band2Threshold" type="Double">
+            <label></label>
+            <min>-60</min>
+            <max>0</max>
+            <default>0</default>
+        </entry>
+        <entry name="band3Threshold" type="Double">
+            <label></label>
+            <min>-60</min>
+            <max>0</max>
+            <default>0</default>
+        </entry>
+        <entry name="band4Threshold" type="Double">
+            <label></label>
+            <min>-60</min>
+            <max>0</max>
+            <default>0</default>
+        </entry>
+        <entry name="band5Threshold" type="Double">
+            <label></label>
+            <min>-60</min>
+            <max>0</max>
+            <default>0</default>
+        </entry>
+        <entry name="band6Threshold" type="Double">
+            <label></label>
+            <min>-60</min>
+            <max>0</max>
+            <default>0</default>
+        </entry>
+        <entry name="band7Threshold" type="Double">
+            <label></label>
+            <min>-60</min>
+            <max>0</max>
+            <default>0</default>
+        </entry>
+
+        <entry name="band0GainBoost" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band1GainBoost" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band2GainBoost" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band3GainBoost" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band4GainBoost" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band5GainBoost" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band6GainBoost" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+        <entry name="band7GainBoost" type="Bool">
+            <label></label>
+            <default>true</default>
+        </entry>
+
+        <entry name="band0Attack" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band1Attack" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band2Attack" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band3Attack" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band4Attack" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band5Attack" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band6Attack" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band7Attack" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+
+        <entry name="band0Release" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band1Release" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band2Release" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band3Release" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band4Release" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band5Release" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band6Release" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+        <entry name="band7Release" type="Double">
+            <label></label>
+            <min>0.25</min>
+            <max>20</max>
+            <default>5</default>
+        </entry>
+
+        <entry name="band0StereoLink" type="Double">
+            <label></label>
+            <min>0</min>
+            <max>100</max>
+            <default>100</default>
+        </entry>
+        <entry name="band1StereoLink" type="Double">
+            <label></label>
+            <min>0</min>
+            <max>100</max>
+            <default>100</default>
+        </entry>
+        <entry name="band2StereoLink" type="Double">
+            <label></label>
+            <min>0</min>
+            <max>100</max>
+            <default>100</default>
+        </entry>
+        <entry name="band3StereoLink" type="Double">
+            <label></label>
+            <min>0</min>
+            <max>100</max>
+            <default>100</default>
+        </entry>
+        <entry name="band4StereoLink" type="Double">
+            <label></label>
+            <min>0</min>
+            <max>100</max>
+            <default>100</default>
+        </entry>
+        <entry name="band5StereoLink" type="Double">
+            <label></label>
+            <min>0</min>
+            <max>100</max>
+            <default>100</default>
+        </entry>
+        <entry name="band6StereoLink" type="Double">
+            <label></label>
+            <min>0</min>
+            <max>100</max>
+            <default>100</default>
+        </entry>
+        <entry name="band7StereoLink" type="Double">
+            <label></label>
+            <min>0</min>
+            <max>100</max>
+            <default>100</default>
+        </entry>
+    </group>
+</kcfg>

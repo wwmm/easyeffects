@@ -99,7 +99,8 @@ QQC2.ItemDelegate {
             elide: Text.ElideRight
             visible: !listSection.compact
 
-            // we override the Primary type's font weight (DemiBold) for Bold for contrast with small text
+            // we override the Primary type's font weight (DemiBold) for
+            // Bold for contrast with small text
             font.weight: Font.Bold
 
             Accessible.ignored: true

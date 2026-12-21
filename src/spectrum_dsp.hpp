@@ -32,19 +32,24 @@ enum class WindowType { rectangular, hann, hamming, blackman, blackman_harris, f
 // Periodic variant, as needed for spectral analysis
 auto make_window(WindowType type, size_t size) -> std::vector<float>;
 
-// Returns centers.size() + 1 edges, placed at the geometric (log) or arithmetic (linear) means between the centers.
+// Returns centers.size() + 1 edges, placed at the geometric (log) or
+// arithmetic (linear) means between the centers.
 auto band_edges(std::span<const double> centers, bool logarithmic) -> std::vector<double>;
 
 /**
- * End of the analysis window inside a capture buffer whose last block_size samples arrived elapsed seconds ago.
- * PipeWire delivers a whole block at once, so sliding the window through it with time gives a new spectrum on every
- * displayed frame instead of only once per quantum.
+ * End of the analysis window inside a capture buffer whose last block_size
+ * samples arrived elapsed seconds ago.
+ * PipeWire delivers a whole block at once, so sliding the window through it
+ * with time gives a new spectrum on every displayed frame instead of only once
+ * per quantum.
  */
 auto window_end(size_t buffer_size, size_t block_size, double elapsed, double rate) -> size_t;
 
 /**
- * Band levels are in dBFS relative to a full scale sine, independent of FFT size, zero padding and window.
- * Not thread safe. The caller must serialize configure() and release() because FFTW planning is not thread safe.
+ * Band levels are in dBFS relative to a full scale sine, independent of FFT
+ * size, zero padding and window.
+ * Not thread safe. The caller must serialize configure() and release() because
+ * FFTW planning is not thread safe.
  */
 class Analyzer {
  public:
@@ -61,12 +66,15 @@ class Analyzer {
 
   void analyze(std::span<const float> samples);
 
-  // Times in seconds. Call it every displayed frame, also without new samples, so the decay keeps moving.
+  // Times in seconds. Call it every displayed frame, also without new samples,
+  // so the decay keeps moving.
   void smooth(double dt, double attack_time, double decay_time);
 
   /**
-   * Integrates the linearly interpolated power density over each band. Bands narrower than the resolution bandwidth
-   * are scaled up to it, otherwise tones would be shown too low at the bottom of a logarithmic axis.
+   * Integrates the linearly interpolated power density over each band. Bands
+   * narrower than the resolution bandwidth
+   * are scaled up to it, otherwise tones would be shown too low at the bottom
+   * of a logarithmic axis.
    */
   void band_levels(std::span<const double> edges, std::span<double> levels_db) const;
 
@@ -100,8 +108,9 @@ class Analyzer {
 };
 
 /**
- * Display range that follows the loudest band and a low percentile of the bands. The top jumps up instantly so peaks
- * are never cut off and falls slowly, the bottom moves slowly, so the range does not pump with every frame.
+ * Display range that follows the loudest band and a low percentile of the
+ * bands. The top jumps up instantly so peaks are never cut off and falls
+ * slowly, the bottom moves slowly, so the range does not pump with every frame.
  */
 class AutoRange {
  public:
@@ -113,7 +122,8 @@ class AutoRange {
 
   [[nodiscard]] auto high() const -> double { return range_high; }
 
-  // Percentile instead of the minimum, so bands above a codec lowpass do not drag the bottom down
+  // Percentile instead of the minimum, so bands above a codec lowpass do not
+  // drag the bottom down
   static constexpr double low_percentile = 0.1;
 
   static constexpr double top_headroom_db = 3.0;

@@ -96,7 +96,7 @@ Rectangle {
             levelScale.yScale = newYScale;
         }
 
-        //hist rect
+        // hist rect
 
         const clampedNewDisplayValue = Common.clamp(newDisplayValue, root.from, root.to);
 

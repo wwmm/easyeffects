@@ -99,7 +99,8 @@ class Spectrum : public PluginBase {
   };
 
   std::array<CaptureBuffer, 2> db_buffers;
-  int gui_buffer_index = -1;  // The buffer compute_band_levels() owns after the last swap
+  // The buffer compute_band_levels() owns after the last swap
+  int gui_buffer_index = -1;
   std::atomic<int> db_control = {0};
   static_assert(std::atomic<int>::is_always_lock_free);
 };

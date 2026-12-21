@@ -22,6 +22,7 @@
 #include <pipewire/node.h>
 #include <pipewire/proxy.h>
 #include <qabstractitemmodel.h>
+#include <qcoreapplication.h>
 #include <qhash.h>
 #include <qhashfunctions.h>
 #include <qlist.h>
@@ -56,7 +57,8 @@ class Nodes : public QAbstractListModel {
   explicit Nodes(QObject* parent = nullptr);
 
   /**
-   * Deleting the default constructor because we want Qt to call our custom create method.
+   * Deleting the default constructor because we want Qt to call our custom
+   * create method.
    * If this is not done qml will create its own class instance.
    */
   Nodes() = delete;
@@ -79,7 +81,8 @@ class Nodes : public QAbstractListModel {
 
     Q_ASSERT(qmlEngine->thread() == singletonInstance->thread());
 
-    // Explicitly specify C++ ownership so that the engine doesn't delete the instance.
+    // Explicitly specify C++ ownership so that the engine doesn't delete
+    // the instance.
 
     QJSEngine::setObjectOwnership(singletonInstance, QJSEngine::CppOwnership);
 
@@ -160,10 +163,8 @@ class Nodes : public QAbstractListModel {
   Q_INVOKABLE QModelIndex getModelIndexByName(QString nodeName);
 
   template <typename T>
-  void update_field(const int& row, const Roles& role, const T& value) {
-    auto model_index = this->index(row);
-
-    auto it = std::next(list.begin(), row);
+  void update_list_field(QList<NodeInfo>& target_list, const int& row, const Roles& role, const T& value) {
+    auto it = std::next(target_list.begin(), row);
 
     switch (role) {
       case Roles::Id: {
@@ -372,12 +373,26 @@ class Nodes : public QAbstractListModel {
       default:
         break;
     }
+  }
 
-    Q_EMIT dataChanged(model_index, model_index, {static_cast<int>(role)});
+  template <typename T>
+  void update_field(const int& row, const Roles& role, const T& value) {
+    update_list_field(this->list, row, role, value);
+
+    QMetaObject::invokeMethod(
+        QCoreApplication::instance(),
+        [this, row, role, value] {
+          update_list_field(this->qml_list, row, role, value);
+
+          auto model_index = this->index(row);
+
+          Q_EMIT dataChanged(model_index, model_index, {static_cast<int>(role)});
+        },
+        Qt::QueuedConnection);
   }
 
  private:
-  QList<NodeInfo> list;
+  QList<NodeInfo> list, qml_list;
 
   QSortFilterProxyModel* proxy_input_streams = nullptr;
   QSortFilterProxyModel* proxy_output_streams = nullptr;

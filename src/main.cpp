@@ -80,7 +80,7 @@ struct CoreServices {
   std::unique_ptr<StreamOutputEffects> soe;
   std::unique_ptr<GlobalShortcuts> global_shortcuts;
 
-  CoreServices(bool is_primary) {
+  explicit CoreServices(bool is_primary) {
     util::debug(std::format("easyffects version: {}.{}.{}", VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH));
 
     if (is_primary) {
@@ -149,14 +149,7 @@ struct CoreServices {
       const auto session = qEnvironmentVariable("XDG_SESSION_DESKTOP");
       const auto desktop = qEnvironmentVariable("XDG_CURRENT_DESKTOP");
 
-      if (session == "KDE" || desktop == "KDE") {
-        if (!DbMain::xdgGlobalShortcutsBound()) {
-          shortcuts->bind_shortcuts();
-        }
-      } else {
-        // Some desktops (gnome, hyprland) need binding always
-        shortcuts->bind_shortcuts();
-      }
+      shortcuts->bind_shortcuts();
     };
 
     QObject::connect(shortcuts, &GlobalShortcuts::bindShortcuts, [bind] {
@@ -241,14 +234,15 @@ static void initQml(QQmlApplicationEngine& engine,
             ui.window->releaseResources();
 
             /**
-             * Hiding the window triggers Main.qml's onVisibleChanged, which calls
-             * pageStack.clear(). StackView only schedules the items it owns for
-             * deletion (deleteLater), it does not destroy them synchronously. Forcing
-             * a GC pass here, before those deferred deletions are processed, can make
-             * the V4 garbage collector walk QML list properties (e.g. StackView's
-             * children) of objects still stuck mid-teardown, crashing inside
-             * QQmlVMEResolvedList. Defer the cache trim/GC by one event loop turn so
-             * pending deleteLater teardown finishes first.
+             * Hiding the window triggers Main.qml's onVisibleChanged, which
+             * calls pageStack.clear(). StackView only schedules the items it
+             * owns for deletion (deleteLater), it does not destroy them
+             * synchronously. Forcing a GC pass here, before those deferred
+             * deletions are processed, can make the V4 garbage collector walk
+             * QML list properties (e.g. StackView's children) of objects still
+             * stuck mid-teardown, crashing inside QQmlVMEResolvedList. Defer
+             * the cache trim/GC by one event loop turn so pending deleteLater
+             * teardown finishes first.
              */
             QTimer::singleShot(0, &engine, [&engine] {
               engine.trimComponentCache();

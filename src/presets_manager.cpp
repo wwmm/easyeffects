@@ -76,8 +76,10 @@
 #include "midside_equalizer_preset.hpp"
 #include "multiband_compressor_preset.hpp"
 #include "multiband_gate_preset.hpp"
+#include "multiband_limiter_preset.hpp"
 #include "pipeline_type.hpp"
 #include "pitch_preset.hpp"
+#include "plugin_labels.hpp"
 #include "plugin_preset_base.hpp"
 #include "presets_autoload_manager.hpp"
 #include "presets_directory_manager.hpp"
@@ -290,6 +292,7 @@ bool Manager::savePresetFile(const PipelineType& pipeline_type, const QString& n
       }
 
       json["output"]["plugins_order"] = list;
+      write_plugin_labels(json["output"], DbStreamOutputs::pluginLabels().toStdString(), list);
 
       write_plugins_preset(pipeline_type, plugins, json);
 
@@ -310,6 +313,7 @@ bool Manager::savePresetFile(const PipelineType& pipeline_type, const QString& n
       }
 
       json["input"]["plugins_order"] = list;
+      write_plugin_labels(json["input"], DbStreamInputs::pluginLabels().toStdString(), list);
 
       write_plugins_preset(pipeline_type, plugins, json);
 
@@ -518,6 +522,14 @@ auto Manager::load_preset_file(const PipelineType& pipeline_type, const std::fil
   // After the plugin order list, load the blocklist and then
   // apply the parameters of the loaded plugins.
   if (load_blocklist(pipeline_type, json) && read_plugins_preset(pipeline_type, plugins, json)) {
+    const auto& pipeline = json.at(pipeline_type == PipelineType::input ? "input" : "output");
+    const auto labels = read_plugin_labels(pipeline, plugins);
+    const auto serialized_labels = QString::fromStdString(labels.dump());
+    if (pipeline_type == PipelineType::input) {
+      DbStreamInputs::setPluginLabels(serialized_labels);
+    } else {
+      DbStreamOutputs::setPluginLabels(serialized_labels);
+    }
     util::debug(std::format("Successfully loaded the preset: {}", input_file.string()));
 
     return true;
@@ -728,7 +740,8 @@ void Manager::autoload(const PipelineType& pipeline_type, const QString& device_
 void Manager::set_last_preset_keys(const PipelineType& pipeline_type,
                                    const QString& preset_name,
                                    const QString& package_name) {
-  // In order to avoid race conditions, the community package key should be set before the preset name.
+  // In order to avoid race conditions, the community package key should be
+  // set before the preset name.
 
   if (package_name.isEmpty()) {
     switch (pipeline_type) {
@@ -932,6 +945,9 @@ auto Manager::create_wrapper(const PipelineType& pipeline_type, const QString& f
 
   } else if (filter_name.startsWith(tags::plugin_name::BaseName::multibandGate)) {
     return std::make_unique<MultibandGatePreset>(pipeline_type, filter_name.toStdString());
+
+  } else if (filter_name.startsWith(tags::plugin_name::BaseName::multibandLimiter)) {
+    return std::make_unique<MultibandLimiterPreset>(pipeline_type, filter_name.toStdString());
 
   } else if (filter_name.startsWith(tags::plugin_name::BaseName::pitch)) {
     return std::make_unique<PitchPreset>(pipeline_type, filter_name.toStdString());

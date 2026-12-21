@@ -205,9 +205,10 @@ class Crystalizer : public PluginBase {
        * This is done through the central difference method. In order to
        * calculate the derivative at the last elements of the array we have to
        * know the first element of the next buffer.
-       * As we do not have this information we will use for simplicity a linear extrapolation. With it the second
-       * of the last sample of the current buffer becomes zero. What removes noises that come from the discontinuity
-       * of the second derivative at the end of the buffer.
+       * As we do not have this information we will use for simplicity a linear
+       * extrapolation. With it the second of the last sample of the current
+       * buffer becomes zero. What removes noises that come from the
+       * discontinuity of the second derivative at the end of the buffer.
        */
 
       band_next_L.at(n) = extrapolate_next(bandn_L);

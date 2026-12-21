@@ -101,11 +101,13 @@ void print_type(T v) {
 
 template <typename T>
 auto str_to_num(const std::string& str, T& num) -> bool {
-  // This is a more robust implementation of `std::from_chars`
-  // so that we don't have to do every time with `std::from_chars_result` structure.
-  // We don't care of error types, so a simple bool is returned on success/fail.
-  // A left trim is performed on strings so that the conversion could success
-  // even if there are leading whitespaces and/or the plus sign.
+  /**
+   * This is a more robust implementation of `std::from_chars` so that we
+   * don't have to do every time with `std::from_chars_result` structure.
+   * We don't care of error types, so a simple bool is returned on success/fail.
+   * A left trim is performed on strings so that the conversion could success
+   * even if there are leading whitespaces and/or the plus sign.
+   */
 
   const auto first_char = str.find_first_not_of(" +\n\r\t\v\f");
 

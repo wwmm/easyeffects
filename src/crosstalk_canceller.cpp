@@ -120,7 +120,7 @@ void CrosstalkCanceller::process(std::span<float>& left_in,
       left_out[n] = (mo + so) * .5f;
       right_out[n] = (mo - so) * .5f;
       a.put_sample(mo);
-      /* No delay line input from b */
+      // No delay line input from b
     }
   } else {
     for (size_t n = 0U; n < left_in.size(); n++) {

@@ -210,11 +210,11 @@ void Spectrum::process(std::span<float>& left_in,
   }
 
   /**
-   * OK, we have the latest_samples_mono array that contains capture_size samples. We
-   * want to export it to the GUI thread. We don't wakeup the GUI thread from
-   * realtime, we only want to update the buffer and let the GUI thread follow
-   * its scheduling and have access to our new buffer. We accept losing old
-   * data.
+   * OK, we have the latest_samples_mono array that contains capture_size
+   * samples. We want to export it to the GUI thread. We don't wakeup the GUI
+   * thread from realtime, we only want to update the buffer and let the GUI
+   * thread follow its scheduling and have access to our new buffer. We accept
+   * losing old data.
    *
    * For that, we want to synchronise both threads. Realtime shouldn't have to
    * wait (ie loop or syscall). It is fine if GUI waits a little.
@@ -290,7 +290,8 @@ auto Spectrum::compute_band_levels(std::span<const double> band_edges, std::span
   int curr_control = db_control.load();
 
   if ((curr_control & static_cast<int>(DB_BIT::NEWDATA)) != 0) {
-    // CAS loop to toggle the buffer used and remove NEWDATA flag, waiting for !BUSY.
+    // CAS loop to toggle the buffer used and remove NEWDATA flag, waiting
+    // for !BUSY.
     int next_control = 0;
     do {
       curr_control &= ~static_cast<int>(DB_BIT::BUSY);

@@ -24,8 +24,8 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.delegates as Delegates
 
-//The ItemDelegate must be inside an Item for Kirigami.ListItemDragHandle to work.
-//The item being dragged cannot be the direct child.
+// The ItemDelegate must be inside an Item for Kirigami.ListItemDragHandle
+// to work. The item being dragged cannot be the direct child.
 Item {
     id: delegateItem
 
@@ -34,12 +34,15 @@ Item {
     required property int index
     required property string name
     required property string translatedName
+    required property string customName
     required property var pluginDB
     required property var streamDB
 
     readonly property bool bypass: delegateItem.pluginDB?.bypass ?? false
+    readonly property string displayName: customName || translatedName
 
     signal selectedChanged(string name)
+    signal renameRequested
 
     width: ListView.view.width
 
@@ -77,10 +80,8 @@ Item {
             }
 
             function removedEffect() {
-                /**
-                 * If the selected item is removed we set the one before
-                 * it as the visible plugin.
-                 */
+                // If the selected item is removed we set the one before
+                // it as the visible plugin.
 
                 if (delegateItem.listModel.count > 1 && delegateItem.index > 0 && delegateItem.ListView.view.currentIndex === delegateItem.index) {
                     delegateItem.streamDB.visiblePlugin = delegateItem.listModel.get(delegateItem.index - 1).name;
@@ -103,7 +104,8 @@ Item {
 
             Controls.Label {
                 Layout.fillWidth: true
-                text: DbMain.collapsePluginsList === false ? delegateItem.translatedName : delegateItem.translatedName.charAt(0)
+                text: DbMain.collapsePluginsList === false ? delegateItem.displayName : delegateItem.displayName.charAt(0)
+                textFormat: Text.PlainText
                 color: bypass ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor
                 elide: Text.ElideRight
             }
@@ -124,6 +126,12 @@ Item {
                         onTriggered: pluginRowItem.toggledEffect(checked)
                     },
                     Kirigami.Action {
+                        text: i18n("Rename this effect") // qmllint disable
+                        icon.name: "edit-rename"
+                        displayHint: Kirigami.DisplayHint.AlwaysHide
+                        onTriggered: delegateItem.renameRequested()
+                    },
+                    Kirigami.Action {
                         text: i18n("Remove this effect") // qmllint disable
                         icon.name: "delete"
                         displayHint: DbMain.reducePluginsListControls ? Kirigami.DisplayHint.AlwaysHide : (Kirigami.DisplayHint.IconOnly | Kirigami.DisplayHint.KeepVisible)
@@ -133,6 +141,14 @@ Item {
             }
 
             Kirigami.ListItemDragHandle {
+                /**
+                 * From Kirigami 6.33 the ListItemDragHandle widget has a
+                 * default "Reorder" text label on Gnome. See issue #5566.
+                 * To workaround this issue which shows en allipsized label
+                 * below the default drag handle icon, we need to specify an
+                 * empty string for text property.
+                 */
+                text: ""
                 listItem: listItemDelegate
                 listView: delegateItem.listView
                 visible: !DbMain.collapsePluginsList

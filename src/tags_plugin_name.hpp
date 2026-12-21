@@ -60,7 +60,8 @@ class Package : public QObject {
 
     Q_ASSERT(qmlEngine->thread() == self().thread());
 
-    // Explicitly specify C++ ownership so that the engine doesn't delete the instance.
+    // Explicitly specify C++ ownership so that the engine doesn't delete
+    // the instance.
 
     QJSEngine::setObjectOwnership(&self(), QJSEngine::CppOwnership);
 
@@ -108,7 +109,8 @@ class BaseName : public QObject {
 
     Q_ASSERT(qmlEngine->thread() == self().thread());
 
-    // Explicitly specify C++ ownership so that the engine doesn't delete the instance.
+    // Explicitly specify C++ ownership so that the engine doesn't delete
+    // the instance.
 
     QJSEngine::setObjectOwnership(&self(), QJSEngine::CppOwnership);
 
@@ -144,6 +146,7 @@ class BaseName : public QObject {
   CREATE_PROPERTY(QString, maximizer, QStringLiteral("maximizer"));
   CREATE_PROPERTY(QString, multibandCompressor, QStringLiteral("multiband_compressor"));
   CREATE_PROPERTY(QString, multibandGate, QStringLiteral("multiband_gate"));
+  CREATE_PROPERTY(QString, multibandLimiter, QStringLiteral("multiband_limiter"));
   CREATE_PROPERTY(QString, outputLevel, QStringLiteral("output_level"));
   CREATE_PROPERTY(QString, pitch, QStringLiteral("pitch"));
   CREATE_PROPERTY(QString, speex, QStringLiteral("speex"));
@@ -165,9 +168,10 @@ class Model : public QAbstractListModel {
   explicit Model(QObject* parent = nullptr);
 
   /**
-   * Deleting the default constructor because we want Qt to call our custom create method.
-   * If this is not done qml will create its own class instance. For this class it is not a big deal. But it is for
-   * others.
+   * Deleting the default constructor because we want Qt to call our custom
+   * create method.
+   * If this is not done qml will create its own class instance. For this class
+   * it is not a big deal. But it is for others.
    */
   Model() = delete;
 
@@ -189,7 +193,8 @@ class Model : public QAbstractListModel {
 
     Q_ASSERT(qmlEngine->thread() == self().thread());
 
-    // Explicitly specify C++ ownership so that the engine doesn't delete the instance.
+    // Explicitly specify C++ ownership so that the engine doesn't delete
+    // the instance.
 
     QJSEngine::setObjectOwnership(&self(), QJSEngine::CppOwnership);
 

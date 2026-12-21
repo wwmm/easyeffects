@@ -89,7 +89,8 @@ class MultibandCompressor : public PluginBase {
 
   DbMultibandCompressor* settings = nullptr;
 
-  // Using double instead of float helps qml replace JS by c++ calls in the plugin updateMeters() function
+  // Using double instead of float helps QML replace JS by C++ calls in the
+  // plugin updateMeters() function
   QList<double> frequency_range_end, envelope_left, envelope_right, curve_left, curve_right, reduction_left,
       reduction_right;
 

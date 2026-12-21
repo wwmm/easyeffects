@@ -51,7 +51,8 @@ class StreamInputEffects : public EffectsBase {
 
     Q_ASSERT(qmlEngine->thread() == singletonInstance->thread());
 
-    // Explicitly specify C++ ownership so that the engine doesn't delete the instance.
+    // Explicitly specify C++ ownership so that the engine doesn't delete
+    // the instance.
 
     QJSEngine::setObjectOwnership(singletonInstance, QJSEngine::CppOwnership);
 

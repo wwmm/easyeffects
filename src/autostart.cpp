@@ -63,7 +63,8 @@ void on_request_background_called([[maybe_unused]] GObject* source,
       error_message = error->message;
 
       if (error->code == 19) {
-        // 19 seemingly corresponds to the "cancelled" error which actually means the permission is in a revoked state.
+        // 19 seemingly corresponds to the "cancelled" error which actually
+        // means the permission is in a revoked state.
 
         reason = "Background access has been denied";
 
@@ -162,21 +163,15 @@ void Autostart::fallback_enable_autostart(const bool& state) {
   std::filesystem::path autostart_file = autostart_dir / std::format("{}.desktop", APPLICATION_ID);
 
   if (state) {
+    const auto service_option = DbMain::enableServiceMode() ? " --service-mode" : "";
+    
     std::ofstream ofs{autostart_file};
 
     ofs << "[Desktop Entry]\n";
     ofs << "Name=" << APPLICATION_NAME << "\n";
     ofs << "Comment=" << APPLICATION_NAME << " Service\n";
-    ofs << "Exec=easyeffects --hide-window";
-
-    if (DbMain::enableServiceMode()) {
-      ofs << " --service-mode\n";
-    } else {
-      ofs << "\n";
-    }
-
+    ofs << "Exec=easyeffects --hide-window" << service_option << "\n";
     ofs << "Icon=" << APPLICATION_ID << "\n";
-    ofs << "StartupNotify=false\n";
     ofs << "Terminal=false\n";
     ofs << "Type=Application\n";
     ofs << "X-GNOME-Autostart-Phase=Application\n";
@@ -184,13 +179,13 @@ void Autostart::fallback_enable_autostart(const bool& state) {
 
     ofs.close();
 
-    util::debug("autostart file created");
+    util::debug("autostart desktop file created");
 
   } else {
     if (std::filesystem::exists(autostart_file)) {
       std::filesystem::remove(autostart_file);
 
-      util::debug("autostart file removed");
+      util::debug("autostart desktop file removed");
     }
   }
 }
