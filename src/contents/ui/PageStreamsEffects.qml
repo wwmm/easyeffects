@@ -371,8 +371,11 @@ Kirigami.Page {
             rows: 1
             columnSpacing: 0
 
-            // Use a Timer instead of FrameAnimation so meter updates follow the
-            // configured FPS cap without keeping Qt's animation loop running.
+            /**
+             * Use a Timer instead of FrameAnimation so meter updates
+             * follow the configured FPS cap without keeping Qt's
+             * animation loop running.
+             */
             Timer {
                 id: levelMetersTimer
 
@@ -655,8 +658,11 @@ Kirigami.Page {
                 spectrumTimer.stop();
             }
 
-            // Use a Timer instead of FrameAnimation so spectrum updates follow
-            // the configured FPS cap without keeping Qt's animation loop running.
+            /**
+             * Use a Timer instead of FrameAnimation so spectrum updates
+             * follow the configured FPS cap without keeping Qt's
+             * animation loop running.
+             */
             Timer {
                 id: spectrumTimer
 
@@ -931,8 +937,11 @@ Kirigami.Page {
                     }
                 }
 
-                // Use a Timer instead of FrameAnimation so footer updates follow
-                // the configured FPS cap without keeping Qt's animation loop running.
+                /**
+                 * Use a Timer instead of FrameAnimation so footer updates
+                 * follow the configured FPS cap without keeping Qt's
+                 * animation loop running.
+                 */
                 Timer {
                     id: footerLevelTimer
 
