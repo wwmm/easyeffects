@@ -9,9 +9,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-20 15:26+0000\n"
-"PO-Revision-Date: 2026-12-15 06:51+0000\n"
-"Last-Translator: Giusy Digital "
-"<digitalone1@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-21 14:52+0000\n"
+"Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
 "it/>\n"
 "Language: it_IT\n"
@@ -2806,39 +2806,33 @@ msgid "Reaction"
 msgstr "Reazione"
 
 #: src/contents/ui/MultibandLimiter.qml:77
-#, fuzzy
 msgid "Limiter Modes"
-msgstr "Limiter"
+msgstr "Modalità Limiter"
 
 #: src/contents/ui/MultibandLimiter.qml:95
 #: src/contents/ui/MultibandLimiter.qml:375
-#, fuzzy
 msgid "Limiter mode"
-msgstr "Modalità filtro"
+msgstr "Modalità del limiter"
 
 #: src/contents/ui/MultibandLimiter.qml:133
-#, fuzzy
 msgid "Output Limiter"
-msgstr "Misuratore Livello Uscita"
+msgstr "Limiter in Uscita"
 
 #: src/contents/ui/MultibandLimiter.qml:225
 msgid "Automatic Level"
 msgstr "Livello Automatico"
 
 #: src/contents/ui/MultibandLimiter.qml:361
-#, fuzzy
 msgid "Band Limiter"
-msgstr "Limiter"
+msgstr "Limiter della Banda"
 
 #: src/contents/ui/MultibandLimiter.qml:745
-#, fuzzy
 msgid "Input Gain"
-msgstr "Guadagno in Ingresso del Plugin"
+msgstr "Guadagno in Ingresso"
 
 #: src/contents/ui/MultibandLimiter.qml:984
-#, fuzzy
 msgid "Output limiter"
-msgstr "Misuratore Livello Uscita"
+msgstr "Limiter in uscita"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
 msgid "Rename Effect"
@@ -4373,9 +4367,8 @@ msgid "Multiband Gate"
 msgstr "Gate Multibanda"
 
 #: src/tags_plugin_name.cpp:74
-#, fuzzy
 msgid "Multiband Limiter"
-msgstr "Gate Multibanda"
+msgstr "Limiter Multibanda"
 
 #: src/tags_plugin_name.cpp:75
 msgctxt "Effect title"
