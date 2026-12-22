@@ -960,7 +960,7 @@ Kirigami.Page {
                         leftValue = pageStreamsEffects.pipelineInstance.getOutputLevelLeft();
                         rightValue = pageStreamsEffects.pipelineInstance.getOutputLevelRight();
 
-                        if (leftValue <= sampleTimer.leftValue || rightValue <= sampleTimer.rightValue) {
+                        if (leftValue <= sampleTimer.leftValue && rightValue <= sampleTimer.rightValue) {
                             return;
                         }
 
