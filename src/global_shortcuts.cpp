@@ -61,9 +61,19 @@ GlobalShortcuts::GlobalShortcuts(QObject* parent) : QObject(parent) {
 
   create_session.setArguments(args_create_session);
 
-  auto message = QDBusConnection::sessionBus().call(create_session);
+  // The reply is invalid on errors and also when it does not contain an object path.
+  const QDBusReply<QDBusObjectPath> reply = QDBusConnection::sessionBus().call(create_session);
 
-  response_handle = message.arguments().first().value<QDBusObjectPath>();
+  if (!reply.isValid()) {
+    util::warning(std::format("D-Bus CreateSession failed, GlobalShortcuts are unavailable: {}: {}",
+                              reply.error().name().toStdString(), reply.error().message().toStdString()));
+
+    DbMain::setXdgGlobalShortcutsBound(false);
+
+    return;
+  }
+
+  response_handle = reply.value();
 
   QDBusConnection::sessionBus().connect("org.freedesktop.portal.Desktop", response_handle.path(),
                                         "org.freedesktop.portal.Request", "Response", this,
