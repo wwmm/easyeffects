@@ -23,6 +23,7 @@
 #include <qobjectdefs.h>
 #include <qtypes.h>
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstddef>
 #include <format>
@@ -54,10 +55,32 @@ Autogain::Autogain(const std::string& tag, pw::Manager* pipe_manager, PipelineTy
 
   // specific plugin controls
 
+  guard.sync_minimum(static_cast<double>(settings->minimumHistory()));
+
   connect(settings, &DbAutogain::maximumHistoryChanged, [&] {
     std::scoped_lock<std::mutex> lock(data_mutex);
 
     set_maximum_history(settings->maximumHistory());
+  });
+
+  connect(settings, &DbAutogain::minimumHistoryChanged, [&] {
+    std::scoped_lock<std::mutex> lock(data_mutex);
+
+    apply_guard_limits();
+  });
+
+  connect(settings, &DbAutogain::maximumGainChanged, [&] {
+    std::scoped_lock<std::mutex> lock(data_mutex);
+
+    apply_guard_limits();
+  });
+
+  connect(settings, &DbAutogain::resetAfterSilenceChanged, [&] {
+    std::scoped_lock<std::mutex> lock(data_mutex);
+
+    if (settings->resetAfterSilence() <= 0) {
+      last_process_time.reset();
+    }
   });
 }
 
@@ -110,6 +133,45 @@ auto Autogain::init_ebur128() -> bool {
   return ebur_state != nullptr;
 }
 
+void Autogain::schedule_ebur128_reinit() {
+  ebur128_ready = false;
+
+  // NOLINTBEGIN(clang-analyzer-cplusplus.NewDeleteLeaks)
+  QMetaObject::invokeMethod(
+      baseWorker,
+      [this] {
+        if (ebur128_ready) {
+          return;
+        }
+
+        auto status = true;
+
+        old_rate = rate;
+
+        status = init_ebur128();
+
+        std::scoped_lock<std::mutex> lock(data_mutex);
+
+        ebur128_ready = status;
+      },
+      Qt::QueuedConnection);
+  // NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
+}
+
+void Autogain::apply_guard_limits() {
+  guard.sync_minimum(static_cast<double>(settings->minimumHistory()));
+
+  const double max_gain_db = settings->maximumGain();
+
+  internal_output_gain = guard.limit(internal_output_gain, max_gain_db);
+  prev_gain = guard.limit(prev_gain, max_gain_db);
+}
+
+void Autogain::clear_positive_gain() {
+  prev_gain = std::min(prev_gain, 1.0);
+  internal_output_gain = std::min(internal_output_gain, 1.0);
+}
+
 void Autogain::set_maximum_history(const int& seconds) {
   if (ebur_state == nullptr) {
     return;
@@ -144,28 +206,11 @@ void Autogain::setup() {
     return;
   }
 
-  ebur128_ready = false;
+  guard.reset();
+  apply_guard_limits();
+  last_process_time.reset();
 
-  // NOLINTBEGIN(clang-analyzer-cplusplus.NewDeleteLeaks)
-  QMetaObject::invokeMethod(
-      baseWorker,
-      [this] {
-        if (ebur128_ready) {
-          return;
-        }
-
-        auto status = true;
-
-        old_rate = rate;
-
-        status = init_ebur128();
-
-        std::scoped_lock<std::mutex> lock(data_mutex);
-
-        ebur128_ready = status;
-      },
-      Qt::QueuedConnection);
-  // NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
+  schedule_ebur128_reinit();
 }
 
 void Autogain::process(std::span<float>& left_in,
@@ -185,11 +230,34 @@ void Autogain::process(std::span<float>& left_in,
     apply_gain(left_in, right_in, input_gain);
   }
 
+  const double min_history = static_cast<double>(settings->minimumHistory());
+  const double max_gain_db = settings->maximumGain();
+  const double reset_after_silence = static_cast<double>(settings->resetAfterSilence());
+
+  const auto now = std::chrono::steady_clock::now();
+  double gap_seconds = 0.0;
+
+  if (last_process_time.has_value()) {
+    const double elapsed = std::chrono::duration<double>(now - *last_process_time).count();
+
+    if (elapsed > 2.0 * block_time) {
+      gap_seconds = std::max(0.0, elapsed - block_time);
+    }
+  }
+
+  last_process_time = now;
+
   if (!ebur128_ready) {
+    guard.sync_minimum(min_history);
+
+    const double limited_gain = guard.limit(internal_output_gain, max_gain_db);
+    internal_output_gain = limited_gain;
+    prev_gain = guard.limit(prev_gain, max_gain_db);
+
     std::ranges::copy(left_in, left_out.begin());
     std::ranges::copy(right_in, right_out.begin());
 
-    const float final_gain = static_cast<float>(internal_output_gain) * output_gain;
+    const float final_gain = static_cast<float>(limited_gain) * output_gain;
 
     if (final_gain != 1.0F) {
       apply_gain(left_out, right_out, final_gain);
@@ -197,6 +265,8 @@ void Autogain::process(std::span<float>& left_in,
 
     return;
   }
+
+  float block_peak = 0.0F;
 
   {
     const float* __restrict__ l = left_in.data();
@@ -208,6 +278,8 @@ void Autogain::process(std::span<float>& left_in,
 
       d[idx] = l[i];
       d[idx + 1] = r[i];
+
+      block_peak = std::max(block_peak, std::max(std::fabs(l[i]), std::fabs(r[i])));
     }
   }
 
@@ -220,6 +292,12 @@ void Autogain::process(std::span<float>& left_in,
            (EBUR128_SUCCESS != ebur128_loudness_global(ebur_state, &global)) ||
            (EBUR128_SUCCESS != ebur128_relative_threshold(ebur_state, &relative)) ||
            (EBUR128_SUCCESS != ebur128_loudness_range(ebur_state, &range));
+
+  const bool momentary_audible =
+      !failed && std::isfinite(momentary) && (block_peak > 0.0F) && (momentary > settings->silenceThreshold());
+
+  const bool history_reset =
+      guard.advance(block_time, gap_seconds, momentary_audible, min_history, reset_after_silence);
 
   if (std::isinf(momentary) || std::isnan(momentary)) {
     /**
@@ -255,7 +333,14 @@ void Autogain::process(std::span<float>& left_in,
     global = momentary;
   }
 
-  if (momentary > settings->silenceThreshold() && !failed) {
+  if (history_reset) {
+    clear_positive_gain();
+    schedule_ebur128_reinit();
+
+    if (!momentary_audible && settings->forceSilence()) {
+      internal_output_gain = util::minimum_linear_d_level;
+    }
+  } else if (momentary > settings->silenceThreshold() && !failed) {
     double peak_L = 0.0;
     double peak_R = 0.0;
 
@@ -332,6 +417,7 @@ void Autogain::process(std::span<float>& left_in,
         double alpha = (target_gain < prev_gain) ? attack_coeff : release_coeff;
 
         internal_output_gain = (alpha * prev_gain) + ((1.0 - alpha) * target_gain);
+        internal_output_gain = guard.limit(internal_output_gain, max_gain_db);
 
         prev_gain = internal_output_gain;
       }
@@ -340,10 +426,13 @@ void Autogain::process(std::span<float>& left_in,
     internal_output_gain = util::minimum_linear_d_level;
   }
 
+  const double limited_gain = guard.limit(internal_output_gain, max_gain_db);
+  internal_output_gain = limited_gain;
+
   std::ranges::copy(left_in, left_out.begin());
   std::ranges::copy(right_in, right_out.begin());
 
-  const float final_gain = static_cast<float>(internal_output_gain) * output_gain;
+  const float final_gain = static_cast<float>(limited_gain) * output_gain;
 
   if (final_gain != 1.0F) {
     apply_gain(left_out, right_out, final_gain);
@@ -394,13 +483,16 @@ float Autogain::getOutputGainLevel() const {
 }
 
 void Autogain::resetHistory() {
-  internal_output_gain = 1.0;
+  {
+    std::scoped_lock<std::mutex> lock(data_mutex);
 
-  data_mutex.lock();
-
-  ebur128_ready = false;
-
-  data_mutex.unlock();
+    internal_output_gain = 1.0;
+    prev_gain = 1.0;
+    last_process_time.reset();
+    guard.reset();
+    guard.sync_minimum(static_cast<double>(settings->minimumHistory()));
+    ebur128_ready = false;
+  }
 
   setup();
 }

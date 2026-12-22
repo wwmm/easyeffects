@@ -24,9 +24,12 @@
 #include <qtmetamacros.h>
 #include <sys/types.h>
 #include <QString>
+#include <chrono>
+#include <optional>
 #include <span>
 #include <string>
 #include <vector>
+#include "autogain_guard.hpp"
 #include "easyeffects_db_autogain.h"
 #include "pipeline_type.hpp"
 #include "plugin_base.hpp"
@@ -104,9 +107,18 @@ class Autogain : public PluginBase {
 
   ebur128_state* ebur_state = nullptr;
 
+  AutogainGuard guard;
+  std::optional<std::chrono::steady_clock::time_point> last_process_time;
+
   DbAutogain* settings = nullptr;
 
   auto init_ebur128() -> bool;
+
+  void schedule_ebur128_reinit();
+
+  void apply_guard_limits();
+
+  void clear_positive_gain();
 
   void set_maximum_history(const int& seconds);
 };
