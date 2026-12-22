@@ -19,18 +19,19 @@
 
 #include "autogain.hpp"
 #include <ebur128.h>
-#include <qnamespace.h>
-#include <qobjectdefs.h>
 #include <qtypes.h>
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <format>
 #include <mutex>
 #include <numbers>
 #include <span>
 #include <string>
+#include <thread>
 #include "db_manager.hpp"
 #include "easyeffects_db_autogain.h"
 #include "pipeline_type.hpp"
@@ -55,30 +56,40 @@ Autogain::Autogain(const std::string& tag, pw::Manager* pipe_manager, PipelineTy
 
   // specific plugin controls
 
-  guard.sync_minimum(static_cast<double>(settings->minimumHistory()));
+  sync_guard_settings();
+  guard.sync_minimum(min_history_seconds.load(std::memory_order_relaxed));
+
+  reinit_worker = std::thread(&Autogain::reinit_worker_loop, this);
 
   connect(settings, &DbAutogain::maximumHistoryChanged, [&] {
     std::scoped_lock<std::mutex> lock(data_mutex);
 
-    set_maximum_history(settings->maximumHistory());
+    const int seconds = settings->maximumHistory();
+    max_history_seconds.store(seconds, std::memory_order_release);
+    set_maximum_history(seconds);
   });
 
   connect(settings, &DbAutogain::minimumHistoryChanged, [&] {
     std::scoped_lock<std::mutex> lock(data_mutex);
 
+    min_history_seconds.store(static_cast<double>(settings->minimumHistory()), std::memory_order_release);
     apply_guard_limits();
   });
 
   connect(settings, &DbAutogain::maximumGainChanged, [&] {
     std::scoped_lock<std::mutex> lock(data_mutex);
 
+    max_gain_db_limit.store(settings->maximumGain(), std::memory_order_release);
     apply_guard_limits();
   });
 
   connect(settings, &DbAutogain::resetAfterSilenceChanged, [&] {
     std::scoped_lock<std::mutex> lock(data_mutex);
 
-    if (settings->resetAfterSilence() <= 0) {
+    const double reset_seconds = static_cast<double>(settings->resetAfterSilence());
+    reset_after_silence_seconds.store(reset_seconds, std::memory_order_release);
+
+    if (reset_seconds <= 0.0) {
       last_process_time.reset();
     }
   });
@@ -86,6 +97,13 @@ Autogain::Autogain(const std::string& tag, pw::Manager* pipe_manager, PipelineTy
 
 Autogain::~Autogain() {
   stop_worker();
+
+  reinit_state.fetch_or(k_reinit_stop_bit, std::memory_order_release);
+  reinit_state.notify_one();
+
+  if (reinit_worker.joinable()) {
+    reinit_worker.join();
+  }
 
   std::scoped_lock<std::mutex> lock(data_mutex);
 
@@ -106,62 +124,104 @@ Autogain::~Autogain() {
 
 void Autogain::reset() {
   settings->setDefaults();
+
+  std::scoped_lock<std::mutex> lock(data_mutex);
+
+  sync_guard_settings();
+  apply_guard_limits();
+
+  if (reset_after_silence_seconds.load(std::memory_order_relaxed) <= 0.0) {
+    last_process_time.reset();
+  }
 }
 
 void Autogain::clear_data() {
   setup();
 }
 
-auto Autogain::init_ebur128() -> bool {
-  if (n_samples == 0U || rate == 0U) {
-    return false;
+auto Autogain::create_ebur128(uint target_rate, uint target_n_samples, int max_history) -> ebur128_state* {
+  if (target_n_samples == 0U || target_rate == 0U) {
+    return nullptr;
   }
 
-  if (ebur_state != nullptr) {
-    ebur128_destroy(&ebur_state);
+  auto* state =
+      ebur128_init(2U, target_rate, EBUR128_MODE_S | EBUR128_MODE_I | EBUR128_MODE_LRA | EBUR128_MODE_SAMPLE_PEAK);
 
-    ebur_state = nullptr;
+  if (state == nullptr) {
+    return nullptr;
   }
 
-  ebur_state = ebur128_init(2U, rate, EBUR128_MODE_S | EBUR128_MODE_I | EBUR128_MODE_LRA | EBUR128_MODE_SAMPLE_PEAK);
+  ebur128_set_channel(state, 0U, EBUR128_LEFT);
+  ebur128_set_channel(state, 1U, EBUR128_RIGHT);
+  ebur128_set_max_history(state, static_cast<ulong>(max_history) * 1000UL);
 
-  ebur128_set_channel(ebur_state, 0U, EBUR128_LEFT);
-  ebur128_set_channel(ebur_state, 1U, EBUR128_RIGHT);
-
-  set_maximum_history(settings->maximumHistory());
-
-  return ebur_state != nullptr;
+  return state;
 }
 
-void Autogain::schedule_ebur128_reinit() {
+void Autogain::reinit_worker_loop() {
+  uint64_t observed_state = 0U;
+
+  while (true) {
+    reinit_state.wait(observed_state, std::memory_order_acquire);
+
+    const uint64_t current_state = reinit_state.load(std::memory_order_acquire);
+
+    if ((current_state & k_reinit_stop_bit) != 0U) {
+      return;
+    }
+
+    const uint req_rate = pending_rate.load(std::memory_order_acquire);
+    const uint req_n_samples = pending_n_samples.load(std::memory_order_acquire);
+    const int req_max_history = max_history_seconds.load(std::memory_order_acquire);
+
+    ebur128_state* new_state = create_ebur128(req_rate, req_n_samples, req_max_history);
+    ebur128_state* old_state = nullptr;
+
+    {
+      std::scoped_lock<std::mutex> lock(data_mutex);
+
+      if (reinit_state.load(std::memory_order_acquire) == current_state && new_state != nullptr) {
+        old_state = ebur_state;
+        ebur_state = new_state;
+        new_state = nullptr;
+        old_rate = req_rate;
+        set_maximum_history(max_history_seconds.load(std::memory_order_relaxed));
+        ebur128_ready = true;
+      }
+    }
+
+    if (old_state != nullptr) {
+      ebur128_destroy(&old_state);
+    }
+
+    if (new_state != nullptr) {
+      ebur128_destroy(&new_state);
+    }
+
+    observed_state = current_state;
+  }
+}
+
+void Autogain::request_ebur128_reinit() {
   ebur128_ready = false;
 
-  // NOLINTBEGIN(clang-analyzer-cplusplus.NewDeleteLeaks)
-  QMetaObject::invokeMethod(
-      baseWorker,
-      [this] {
-        if (ebur128_ready) {
-          return;
-        }
+  pending_rate.store(rate, std::memory_order_relaxed);
+  pending_n_samples.store(n_samples, std::memory_order_relaxed);
+  reinit_state.fetch_add(k_reinit_epoch_step, std::memory_order_release);
+  reinit_state.notify_one();
+}
 
-        auto status = true;
-
-        old_rate = rate;
-
-        status = init_ebur128();
-
-        std::scoped_lock<std::mutex> lock(data_mutex);
-
-        ebur128_ready = status;
-      },
-      Qt::QueuedConnection);
-  // NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
+void Autogain::sync_guard_settings() {
+  max_history_seconds.store(settings->maximumHistory(), std::memory_order_release);
+  min_history_seconds.store(static_cast<double>(settings->minimumHistory()), std::memory_order_release);
+  max_gain_db_limit.store(settings->maximumGain(), std::memory_order_release);
+  reset_after_silence_seconds.store(static_cast<double>(settings->resetAfterSilence()), std::memory_order_release);
 }
 
 void Autogain::apply_guard_limits() {
-  guard.sync_minimum(static_cast<double>(settings->minimumHistory()));
+  guard.sync_minimum(min_history_seconds.load(std::memory_order_relaxed));
 
-  const double max_gain_db = settings->maximumGain();
+  const double max_gain_db = max_gain_db_limit.load(std::memory_order_relaxed);
 
   internal_output_gain = guard.limit(internal_output_gain, max_gain_db);
   prev_gain = guard.limit(prev_gain, max_gain_db);
@@ -210,7 +270,7 @@ void Autogain::setup() {
   apply_guard_limits();
   last_process_time.reset();
 
-  schedule_ebur128_reinit();
+  request_ebur128_reinit();
 }
 
 void Autogain::process(std::span<float>& left_in,
@@ -230,9 +290,9 @@ void Autogain::process(std::span<float>& left_in,
     apply_gain(left_in, right_in, input_gain);
   }
 
-  const double min_history = static_cast<double>(settings->minimumHistory());
-  const double max_gain_db = settings->maximumGain();
-  const double reset_after_silence = static_cast<double>(settings->resetAfterSilence());
+  const double min_history = min_history_seconds.load(std::memory_order_relaxed);
+  const double max_gain_db = max_gain_db_limit.load(std::memory_order_relaxed);
+  const double reset_after_silence = reset_after_silence_seconds.load(std::memory_order_relaxed);
 
   const auto now = std::chrono::steady_clock::now();
   double gap_seconds = 0.0;
@@ -335,7 +395,7 @@ void Autogain::process(std::span<float>& left_in,
 
   if (history_reset) {
     clear_positive_gain();
-    schedule_ebur128_reinit();
+    request_ebur128_reinit();
 
     if (!momentary_audible && settings->forceSilence()) {
       internal_output_gain = util::minimum_linear_d_level;
@@ -483,16 +543,17 @@ float Autogain::getOutputGainLevel() const {
 }
 
 void Autogain::resetHistory() {
-  {
-    std::scoped_lock<std::mutex> lock(data_mutex);
+  std::scoped_lock<std::mutex> lock(data_mutex);
 
-    internal_output_gain = 1.0;
-    prev_gain = 1.0;
-    last_process_time.reset();
-    guard.reset();
-    guard.sync_minimum(static_cast<double>(settings->minimumHistory()));
+  internal_output_gain = 1.0;
+  prev_gain = 1.0;
+  last_process_time.reset();
+  guard.reset();
+  guard.sync_minimum(min_history_seconds.load(std::memory_order_relaxed));
+
+  if (rate != 0U && n_samples != 0U) {
+    request_ebur128_reinit();
+  } else {
     ebur128_ready = false;
   }
-
-  setup();
 }

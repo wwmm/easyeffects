@@ -47,6 +47,8 @@ class AutogainGuard {
       }
     }
 
+    const double audible_before_block = audible_seconds;
+
     if (audible) {
       silent_seconds = 0.0;
       audible_seconds += block;
@@ -60,7 +62,7 @@ class AutogainGuard {
       }
     }
 
-    sync_minimum(min_sec);
+    boost_allowed = (min_sec <= 0.0) || (!reset_triggered && (audible_before_block + k_time_epsilon >= min_sec));
 
     return reset_triggered;
   }

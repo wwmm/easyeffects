@@ -24,10 +24,13 @@
 #include <qtmetamacros.h>
 #include <sys/types.h>
 #include <QString>
+#include <atomic>
 #include <chrono>
+#include <cstdint>
 #include <optional>
 #include <span>
 #include <string>
+#include <thread>
 #include <vector>
 #include "autogain_guard.hpp"
 #include "easyeffects_db_autogain.h"
@@ -110,11 +113,27 @@ class Autogain : public PluginBase {
   AutogainGuard guard;
   std::optional<std::chrono::steady_clock::time_point> last_process_time;
 
+  static constexpr uint64_t k_reinit_stop_bit = 1ULL;
+  static constexpr uint64_t k_reinit_epoch_step = 2ULL;
+
+  std::atomic<uint64_t> reinit_state{0U};
+  std::atomic<uint> pending_rate{0U};
+  std::atomic<uint> pending_n_samples{0U};
+  std::atomic<int> max_history_seconds{15};
+  std::atomic<double> min_history_seconds{0.0};
+  std::atomic<double> max_gain_db_limit{0.0};
+  std::atomic<double> reset_after_silence_seconds{0.0};
+  std::thread reinit_worker;
+
   DbAutogain* settings = nullptr;
 
-  auto init_ebur128() -> bool;
+  static auto create_ebur128(uint target_rate, uint target_n_samples, int max_history) -> ebur128_state*;
 
-  void schedule_ebur128_reinit();
+  void reinit_worker_loop();
+
+  void request_ebur128_reinit();
+
+  void sync_guard_settings();
 
   void apply_guard_limits();
 
