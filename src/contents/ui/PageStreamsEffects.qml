@@ -948,12 +948,29 @@ Kirigami.Page {
                     property real leftValue: 0
                     property real rightValue: 0
 
+                    // Since we found the standard bold too heavy for the
+                    // bottom bar, we used the font-weight style.
+                    readonly property string cssFontWeight: `style="font-weight:600"`
+                    readonly property string cssFontColor: `style="color:${Kirigami.Theme.textColor}"`
+                    readonly property var cachedLocale: Qt.locale()
+
+                    property string lastRateKey: ""
+                    property string lastLatencyKey: ""
+                    property string lastLevelKey: ""
+                    property bool lastSaturation: false
+
                     interval: Math.max(1, Math.round(1000 / Math.max(1, DbMain.levelMetersFpsCap)))
                     repeat: true
                     running: pageStreamsEffects.pageType !== 2 && appWindow.visible && pipelineInstance.filtersLinked // qmllint disable
 
                     onRunningChanged: {
                         pageStreamsEffects.pipelineInstance.setUpdateLevelMeters(running);
+                    }
+
+                    onCssFontColorChanged: {
+                        lastRateKey = "";
+                        lastLatencyKey = "";
+                        lastLevelKey = "";
                     }
 
                     onTriggered: {
@@ -973,29 +990,43 @@ Kirigami.Page {
                         if (Number.isNaN(right) || right < pageStreamsEffects.minRightLevel)
                             right = pageStreamsEffects.minRightLevel;
 
-                        actionLevelSaturation.active = (left > 0 || right > 0);
+                        const sat = (left > 0 || right > 0);
 
-                        const localeLeft = left.toLocaleString(Qt.locale(), 'f', 0).padStart(3, ' ');
-                        const localeRight = right.toLocaleString(Qt.locale(), 'f', 0).padStart(3, ' ');
+                        if (sat !== lastSaturation) {
+                            lastSaturation = sat;
+                            actionLevelSaturation.active = sat;
+                        }
 
-                        // Since we found the standard bold too heavy for the
-                        // bottom bar, we used the font-weight style.
-                        const cssFontWeight = `style="font-weight:600"`;
+                        const localeLeft = left.toLocaleString(cachedLocale, 'f', 0).padStart(3, ' ');
+                        const localeRight = right.toLocaleString(cachedLocale, 'f', 0).padStart(3, ' ');
+                        const leftBold = left > -10;
+                        const rightBold = right > -10;
+                        const levelKey = `${localeLeft}|${leftBold}|${localeRight}|${rightBold}`;
 
-                        const styledLocaleLeft = left > -10 ? `<span ${cssFontWeight}>${localeLeft}</span>` : localeLeft;
-                        const styledLocaleRight = right > -10 ? `<span ${cssFontWeight}>${localeRight}</span>` : localeRight;
+                        if (levelKey !== lastLevelKey) {
+                            lastLevelKey = levelKey;
+                            const styledLocaleLeft = leftBold ? `<span ${cssFontWeight}>${localeLeft}</span>` : localeLeft;
+                            const styledLocaleRight = rightBold ? `<span ${cssFontWeight}>${localeRight}</span>` : localeRight;
+                            actionLevelValue.text = `<pre ${cssFontColor}> ${styledLocaleLeft} ${styledLocaleRight} ${Units.dB}</pre>`;
+                        }
 
                         const pipelineLatency = pageStreamsEffects.pipelineInstance.getPipeLineLatency();
-                        const latency = pipelineLatency.toLocaleString(Qt.locale(), 'f', 1);
-                        const styledLatency = pipelineLatency > 0 ? `<span ${cssFontWeight}>${latency}</span>` : latency;
+                        const latency = pipelineLatency.toLocaleString(cachedLocale, 'f', 1);
+                        const latencyBold = pipelineLatency > 0;
+                        const latencyKey = `${latency}|${latencyBold}`;
 
-                        const rate = pageStreamsEffects.pipelineInstance.getPipeLineRate().toLocaleString(Qt.locale(), 'f', 1);
+                        if (latencyKey !== lastLatencyKey) {
+                            lastLatencyKey = latencyKey;
+                            const styledLatency = latencyBold ? `<span ${cssFontWeight}>${latency}</span>` : latency;
+                            actionLatencyValue.text = `<pre ${cssFontColor}> ${styledLatency} ${Units.ms} </pre>`;
+                        }
 
-                        const cssFontColor = `style="color:${Kirigami.Theme.textColor}"`;
+                        const rate = pageStreamsEffects.pipelineInstance.getPipeLineRate().toLocaleString(cachedLocale, 'f', 1);
 
-                        actionRateValue.text = `<pre ${cssFontColor}> <span ${cssFontWeight}>${rate}</span> ${Units.kHz} </pre>`;
-                        actionLatencyValue.text = `<pre ${cssFontColor}> ${styledLatency} ${Units.ms} </pre>`;
-                        actionLevelValue.text = `<pre ${cssFontColor}> ${styledLocaleLeft} ${styledLocaleRight} ${Units.dB}</pre>`;
+                        if (rate !== lastRateKey) {
+                            lastRateKey = rate;
+                            actionRateValue.text = `<pre ${cssFontColor}> <span ${cssFontWeight}>${rate}</span> ${Units.kHz} </pre>`;
+                        }
                     }
                 }
             }
