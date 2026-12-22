@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-21 21:09+0000\n"
-"PO-Revision-Date: 2026-12-13 02:51+0000\n"
+"PO-Revision-Date: 2026-12-22 01:30+0000\n"
 "Last-Translator: Andrei Stepanov <adem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/easyeffects/main/"
 "ru/>\n"
@@ -1026,9 +1026,8 @@ msgstr ""
 "Не удалось загрузить импульс %1. Конвольвер находится в сквозном режиме."
 
 #: src/contents/ui/Convolver.qml:134
-#, fuzzy
 msgid "Combine Impulse Responses"
-msgstr "Убрать реакцию импульса"
+msgstr "Объединить импульсные отклики"
 
 #: src/contents/ui/Convolver.qml:150
 msgctxt "Convolver impulse selection"
@@ -1346,7 +1345,6 @@ msgid "Model"
 msgstr "Модель"
 
 #: src/contents/ui/DeepFilterNet.qml:105
-#, fuzzy
 msgid "Process as mono"
 msgstr "Обрабатывать как моно"
 
@@ -2482,15 +2480,13 @@ msgstr "Ограничитель (лимитер)"
 
 # В данном режиме «Компрессор» обрабатывает сигналы сразу двух каналов (стерео), уравнивая их уровни.
 #: src/contents/ui/Limiter.qml:178
-#, fuzzy
 msgid "Stereo link"
 msgstr "Стереосвязка"
 
 #: src/contents/ui/Limiter.qml:406 src/contents/ui/MultibandLimiter.qml:225
 #: src/contents/ui/MultibandLimiter.qml:655
-#, fuzzy
 msgid "Automatic Level"
-msgstr "Автовыравнивание"
+msgstr "Автоматический уровень"
 
 #: src/contents/ui/Limiter.qml:468 src/contents/ui/MultibandLimiter.qml:282
 #: src/contents/ui/MultibandLimiter.qml:705
@@ -2850,20 +2846,17 @@ msgid "Reaction"
 msgstr "Реакция"
 
 #: src/contents/ui/MultibandLimiter.qml:77
-#, fuzzy
 msgid "Limiter Modes"
-msgstr "Ограничитель (лимитер)"
+msgstr "Режимы ограничителя"
 
 #: src/contents/ui/MultibandLimiter.qml:95
 #: src/contents/ui/MultibandLimiter.qml:375
-#, fuzzy
 msgid "Limiter mode"
-msgstr "Режим фильтра"
+msgstr "Режим ограничителя"
 
 #: src/contents/ui/MultibandLimiter.qml:133
-#, fuzzy
 msgid "Output Limiter"
-msgstr "Ограничитель ввода"
+msgstr "Выходной ограничитель"
 
 # В данном режиме «Компрессор» обрабатывает сигналы сразу двух каналов (стерео), уравнивая их уровни.
 #: src/contents/ui/MultibandLimiter.qml:205
@@ -2872,19 +2865,16 @@ msgid "Stereo Link"
 msgstr "Стереосвязка"
 
 #: src/contents/ui/MultibandLimiter.qml:361
-#, fuzzy
 msgid "Band Limiter"
-msgstr "Ограничитель (лимитер)"
+msgstr "Ограничитель полосы"
 
 #: src/contents/ui/MultibandLimiter.qml:745
-#, fuzzy
 msgid "Input gain"
-msgstr "Плагин усиления входа"
+msgstr "Усиление входа"
 
 #: src/contents/ui/MultibandLimiter.qml:983
-#, fuzzy
 msgid "Output limiter"
-msgstr "Громкость на выходе"
+msgstr "Выходной ограничитель"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
 msgid "Rename Effect"
@@ -4420,9 +4410,8 @@ msgid "Multiband Gate"
 msgstr "Многополосный шлюз (гейт)"
 
 #: src/tags_plugin_name.cpp:74
-#, fuzzy
 msgid "Multiband Limiter"
-msgstr "Многополосный шлюз (гейт)"
+msgstr "Многополосный ограничитель"
 
 #: src/tags_plugin_name.cpp:75
 msgctxt "Effect title"

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-21 21:09+0000\n"
-"PO-Revision-Date: 2026-12-21 00:27+0000\n"
+"PO-Revision-Date: 2026-12-22 01:30+0000\n"
 "Last-Translator: Bundy01 <bundy01@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/easyeffects/main/"
 "fr/>\n"
@@ -1008,9 +1008,8 @@ msgstr ""
 "Échec du chargement de l'impulsion %1. Le Convolveur est en mode transparent."
 
 #: src/contents/ui/Convolver.qml:134
-#, fuzzy
 msgid "Combine Impulse Responses"
-msgstr "Supprimer la Réponse Impulsionnelle"
+msgstr "Combiner les Réponse Impulsionnelle"
 
 #: src/contents/ui/Convolver.qml:150
 msgctxt "Convolver impulse selection"
@@ -1329,9 +1328,8 @@ msgid "Model"
 msgstr "Modèle"
 
 #: src/contents/ui/DeepFilterNet.qml:105
-#, fuzzy
 msgid "Process as mono"
-msgstr "Traiter en Mono"
+msgstr "Traiter en mono"
 
 #: src/contents/ui/DeepFilterNet.qml:109
 msgid ""
@@ -2453,9 +2451,8 @@ msgid "Limiter"
 msgstr "Limiteur"
 
 #: src/contents/ui/Limiter.qml:178
-#, fuzzy
 msgid "Stereo link"
-msgstr "Lien Stéréo"
+msgstr "Liaison stéréo"
 
 #: src/contents/ui/Limiter.qml:406 src/contents/ui/MultibandLimiter.qml:225
 #: src/contents/ui/MultibandLimiter.qml:655
@@ -2842,9 +2839,8 @@ msgid "Band Limiter"
 msgstr "Limiteur de Bande"
 
 #: src/contents/ui/MultibandLimiter.qml:745
-#, fuzzy
 msgid "Input gain"
-msgstr "Gain d’Entrée"
+msgstr "Gain d’entrée"
 
 #: src/contents/ui/MultibandLimiter.qml:983
 msgid "Output limiter"
