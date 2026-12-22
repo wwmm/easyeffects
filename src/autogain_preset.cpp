@@ -43,6 +43,12 @@ void AutoGainPreset::save(nlohmann::json& json) {
 
   json[section][instance_name]["maximum-history"] = settings->maximumHistory();
 
+  json[section][instance_name]["minimum-history"] = settings->minimumHistory();
+
+  json[section][instance_name]["maximum-gain"] = settings->maximumGain();
+
+  json[section][instance_name]["reset-after-silence"] = settings->resetAfterSilence();
+
   json[section][instance_name]["reference"] =
       settings->defaultReferenceLabelsValue()[settings->reference()].toStdString();
 
@@ -56,6 +62,9 @@ void AutoGainPreset::load(const nlohmann::json& json) {
   UPDATE_PROPERTY("target", Target);
   UPDATE_PROPERTY("silence-threshold", SilenceThreshold);
   UPDATE_PROPERTY("maximum-history", MaximumHistory);
+  UPDATE_PROPERTY("minimum-history", MinimumHistory);
+  UPDATE_PROPERTY("maximum-gain", MaximumGain);
+  UPDATE_PROPERTY("reset-after-silence", ResetAfterSilence);
   UPDATE_PROPERTY("force-silence", ForceSilence);
 
   UPDATE_ENUM_LIKE_PROPERTY("reference", Reference);
