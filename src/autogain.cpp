@@ -209,11 +209,10 @@ void Autogain::clear_data() {
   }
 
   apply_guard_limits();
-  last_process_time.reset();
-  last_block_time = 0.0;
-  has_audible_history = false;
-  silence_elapsed_seconds = 0.0;
-  partial_window_correction_armed = false;
+
+  if (ebur_measured_frames > 0U) {
+    partial_window_correction_armed = false;
+  }
 
   request_ebur128_reinit_locked(configured_rate, configured_n_samples);
 }
@@ -405,9 +404,13 @@ void Autogain::process(std::span<float>& left_in,
 
     if (last_process_time.has_value() && last_block_time > 0.0) {
       const double elapsed = std::chrono::duration<double>(now - *last_process_time).count();
+      const double raw_gap = std::max(0.0, elapsed - last_block_time);
+      const bool meets_remaining_deadline =
+          has_audible_history && (raw_gap > 0.0) &&
+          (silence_elapsed_seconds + raw_gap + k_gap_epsilon >= reset_after_silence);
 
-      if (elapsed + k_gap_epsilon >= 2.0 * last_block_time) {
-        gap_seconds = std::max(0.0, elapsed - last_block_time);
+      if (meets_remaining_deadline || (elapsed + k_gap_epsilon >= 2.0 * last_block_time)) {
+        gap_seconds = raw_gap;
       }
     }
 
@@ -436,7 +439,39 @@ void Autogain::process(std::span<float>& left_in,
   }
 
   if (!ebur128_ready) {
-    if (qualifying_gap_reset) {
+    bool qualifying_pending_silence_reset = false;
+
+    if (reset_after_silence > 0.0 && has_audible_history) {
+      const size_t sample_count =
+          std::min<size_t>(static_cast<size_t>(n_samples), std::min(left_in.size(), right_in.size()));
+      bool definite_stereo_zero = (block_time > 0.0) && (sample_count > 0U);
+
+      if (definite_stereo_zero) {
+        const float* __restrict__ l = left_in.data();
+        const float* __restrict__ r = right_in.data();
+
+        for (size_t i = 0; i < sample_count; ++i) {
+          if (l[i] != 0.0F || r[i] != 0.0F) {
+            definite_stereo_zero = false;
+            break;
+          }
+        }
+      }
+
+      if (definite_stereo_zero) {
+        silence_elapsed_seconds += block_time;
+
+        if (silence_elapsed_seconds + k_gap_epsilon >= reset_after_silence) {
+          qualifying_pending_silence_reset = true;
+          has_audible_history = false;
+          silence_elapsed_seconds = 0.0;
+        }
+      } else if (sample_count > 0U) {
+        silence_elapsed_seconds = 0.0;
+      }
+    }
+
+    if (qualifying_gap_reset || qualifying_pending_silence_reset) {
       guard.reset();
       clear_positive_gain();
       partial_window_correction_armed = true;

@@ -7,10 +7,13 @@
 #include <condition_variable>
 #include <cstdint>
 #include <cstdlib>
+#include <iomanip>
 #include <iostream>
 #include <mutex>
 #include <numbers>
 #include <span>
+#include <sstream>
+#include <string>
 #include <thread>
 #include <vector>
 #include "db_manager.hpp"
@@ -143,6 +146,10 @@ struct StereoSine {
 struct BlockMetrics {
   double max_ratio_l = 0.0;
   double max_ratio_r = 0.0;
+  double peak_in_l = 0.0;
+  double peak_in_r = 0.0;
+  double peak_out_l = 0.0;
+  double peak_out_r = 0.0;
   bool any_boost = false;
   bool all_finite = true;
 };
@@ -167,6 +174,10 @@ auto run_block(Autogain& ag,
     const double ir = std::fabs(static_cast<double>(in_r[i]));
     const double ol = std::fabs(static_cast<double>(out_l[i]));
     const double or_ = std::fabs(static_cast<double>(out_r[i]));
+    m.peak_in_l = std::max(m.peak_in_l, il);
+    m.peak_in_r = std::max(m.peak_in_r, ir);
+    m.peak_out_l = std::max(m.peak_out_l, ol);
+    m.peak_out_r = std::max(m.peak_out_r, or_);
     if (il > 1e-4) {
       m.max_ratio_l = std::max(m.max_ratio_l, ol / il);
     }
@@ -1162,6 +1173,738 @@ void test_concurrent_reset_format_clear_and_shutdown_windows() {
   }
 }
 
+#ifdef AUTOGAIN_DSP_WRAP_STEADY_CLOCK
+void record_qa2_check(int& failures, const char* name, bool cond, const std::string& detail) {
+  std::cout << (cond ? "[QA2 PASS] " : "[QA2 FAIL] ") << name << " :: " << detail << '\n';
+  if (!cond) {
+    ++failures;
+  }
+}
+
+void test_qa2_case_a_mixed_quantum_residual_gap(int& failures) {
+  constexpr int64_t kBlock10msNs = 10'000'000LL;
+  const double max_six_db = std::pow(10.0, 6.0 / 20.0);
+
+  for (const int spacing_ms : {29, 30, 31}) {
+    FakeClockScope clk;
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setMinimumHistory(3);
+    settings.setMaximumGain(6.0);
+    settings.setResetAfterSilence(3);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published_for_rate(ag, 480U, 48000UL, pub0);
+
+    std::vector<float> in480_l(480), in480_r(480), out480_l(480), out480_r(480);
+    std::vector<float> z480_l(480, 0.0F), z480_r(480, 0.0F);
+    std::vector<float> z960_l(960, 0.0F), z960_r(960, 0.0F), out960_l(960), out960_r(960);
+    StereoSine quiet{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+
+    BlockMetrics warmed{};
+    for (int i = 0; i < 450; ++i) {
+      quiet.fill(in480_l, in480_r);
+      warmed = run_block_at(clk, kBlock10msNs, ag, in480_l, in480_r, out480_l, out480_r);
+    }
+
+    const uint64_t init_before_sil = current_init_entered();
+    const uint64_t pub_before_sil = current_published_count();
+
+    // 297 silent 480-frame callbacks (2970 ms) + 1 silent 960-frame callback (20 ms) => 2990 ms silence.
+    for (int i = 0; i < 297; ++i) {
+      run_block_at(clk, kBlock10msNs, ag, z480_l, z480_r, out480_l, out480_r);
+    }
+    ag.n_samples = 960U;
+    ag.setup();
+    run_block_at(clk, kBlock10msNs, ag, z960_l, z960_r, out960_l, out960_r);
+
+    const uint64_t init_after_sil = current_init_entered();
+    const uint64_t pub_after_sil = current_published_count();
+
+    const float mom_before = ag.getMomentaryLevel();
+    const float st_before = ag.getShorttermLevel();
+    const float int_before = ag.getIntegratedLevel();
+
+    // Switch back to 480 frames; audible return starts 29/30/31 ms after last start (9/10/11 ms missing).
+    ag.n_samples = 480U;
+    ag.setup();
+    const uint64_t init_before_ret = current_init_entered();
+    const uint64_t pub_before_ret = current_published_count();
+    quiet.fill(in480_l, in480_r);
+    const auto ret = run_block_at(
+        clk, static_cast<int64_t>(spacing_ms) * 1'000'000LL, ag, in480_l, in480_r, out480_l, out480_r);
+    const float ret_db = ag.getOutputGainLevel();
+    const float mom_after = ag.getMomentaryLevel();
+    const float st_after = ag.getShorttermLevel();
+    const float int_after = ag.getIntegratedLevel();
+
+    const bool expect_reset = (spacing_ms >= 30);
+    const bool ret_unity =
+        !ret.any_boost && ret.max_ratio_l <= 1.0001 && ret.max_ratio_r <= 1.0001 && ret_db <= 0.001F;
+    const bool ebu_unchanged = (mom_after == mom_before) && (st_after == st_before) && (int_after == int_before);
+
+    uint64_t ret_init_delta = current_init_entered() - init_before_ret;
+    uint64_t ret_pub_delta = current_published_count() - pub_before_ret;
+    uint64_t second_inits = 0;
+    uint64_t second_pubs = 0;
+    int hold_checked = 0;
+    bool any_hold_boost = false;
+    double hold_max_l = 0.0;
+    double hold_max_r = 0.0;
+    BlockMetrics b301{};
+    BlockMetrics final_b{};
+
+    if (expect_reset && ret_unity && ebu_unchanged) {
+      wait_reinit_published_for_rate(ag, 480U, 48000UL, pub_before_ret);
+      ret_init_delta = current_init_entered() - init_before_ret;
+      ret_pub_delta = current_published_count() - pub_before_ret;
+
+      // Once-only check: 350 continuous silent callbacks after reset must not trigger another reset.
+      const uint64_t init_before_once = current_init_entered();
+      const uint64_t pub_before_once = current_published_count();
+      for (int i = 0; i < 350; ++i) {
+        run_block_at(clk, kBlock10msNs, ag, z480_l, z480_r, out480_l, out480_r);
+      }
+      second_inits = current_init_entered() - init_before_once;
+      second_pubs = current_published_count() - pub_before_once;
+
+      // Renewed 300-block hold, then block 301 boosts and ramps up to <= +6 dB.
+      for (int i = 0; i < 300; ++i) {
+        quiet.fill(in480_l, in480_r);
+        const auto m = run_block_at(clk, kBlock10msNs, ag, in480_l, in480_r, out480_l, out480_r);
+        ++hold_checked;
+        hold_max_l = std::max(hold_max_l, m.max_ratio_l);
+        hold_max_r = std::max(hold_max_r, m.max_ratio_r);
+        if (m.any_boost || m.max_ratio_l > 1.0001 || m.max_ratio_r > 1.0001) {
+          any_hold_boost = true;
+        }
+      }
+      quiet.fill(in480_l, in480_r);
+      b301 = run_block_at(clk, kBlock10msNs, ag, in480_l, in480_r, out480_l, out480_r);
+      final_b = b301;
+      for (int i = 0; i < 150; ++i) {
+        quiet.fill(in480_l, in480_r);
+        final_b = run_block_at(clk, kBlock10msNs, ag, in480_l, in480_r, out480_l, out480_r);
+      }
+    }
+
+    std::ostringstream detail;
+    detail << std::fixed << std::setprecision(6) << "spacing_ms=" << spacing_ms << " missing_ms=" << (spacing_ms - 20)
+           << " warmed(L=" << warmed.max_ratio_l << ",R=" << warmed.max_ratio_r << ")"
+           << " sil_inits=" << (init_after_sil - init_before_sil) << " sil_pubs=" << (pub_after_sil - pub_before_sil)
+           << " ret(inL=" << ret.peak_in_l << ",inR=" << ret.peak_in_r << ",L=" << ret.max_ratio_l
+           << ",R=" << ret.max_ratio_r << ",db=" << ret_db << ")"
+           << " ebu_before(M=" << mom_before << ",S=" << st_before << ",I=" << int_before << ")"
+           << " ebu_after(M=" << mom_after << ",S=" << st_after << ",I=" << int_after << ")"
+           << " ret_init_delta=" << ret_init_delta << " ret_pub_delta=" << ret_pub_delta
+           << " second_resets(init=" << second_inits << ",pub=" << second_pubs << ")"
+           << " hold300(checked=" << hold_checked << ",any_boost=" << any_hold_boost << ",maxL=" << hold_max_l
+           << ",maxR=" << hold_max_r << ",b301L=" << b301.max_ratio_l << ",b301R=" << b301.max_ratio_r
+           << ",finalL=" << final_b.max_ratio_l << ",finalR=" << final_b.max_ratio_r << ")";
+
+    bool ok = false;
+    if (!expect_reset) {
+      ok = (warmed.max_ratio_l > 1.9 && warmed.max_ratio_r > 1.9) && (init_after_sil == init_before_sil) &&
+           (pub_after_sil == pub_before_sil) && (ret_init_delta == 0) && (ret_pub_delta == 0) &&
+           (ret.max_ratio_l > 1.9 && ret.max_ratio_r > 1.9) &&
+           (ret.max_ratio_l <= max_six_db + 0.001 && ret.max_ratio_r <= max_six_db + 0.001) && (ret_db > 5.5F) &&
+           (mom_after < -10.0F);
+    } else {
+      ok = (warmed.max_ratio_l > 1.9 && warmed.max_ratio_r > 1.9) && (init_after_sil == init_before_sil) &&
+           (pub_after_sil == pub_before_sil) && ret_unity && ebu_unchanged && (ret_init_delta == 1) &&
+           (ret_pub_delta == 1) && (second_inits == 0) && (second_pubs == 0) && (hold_checked == 300) &&
+           !any_hold_boost && (b301.max_ratio_l > 1.01 && b301.max_ratio_r > 1.01) &&
+           (final_b.max_ratio_l > 1.9 && final_b.max_ratio_r > 1.9) &&
+           (final_b.max_ratio_l <= max_six_db + 0.001 && final_b.max_ratio_r <= max_six_db + 0.001);
+    }
+
+    const std::string label = "qa2_case_a_mixed_quantum_spacing_" + std::to_string(spacing_ms) + "ms";
+    record_qa2_check(failures, label.c_str(), ok, detail.str());
+  }
+
+  // Jitter control on mixed 480/960 silence: +0.5 ms positive jitter on every silent callback
+  // (total 2990 ms silence + 0.5 ms residual < 3000 ms) must not accumulate or trigger false reset.
+  {
+    FakeClockScope clk;
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setMinimumHistory(3);
+    settings.setMaximumGain(6.0);
+    settings.setResetAfterSilence(3);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published_for_rate(ag, 480U, 48000UL, pub0);
+
+    std::vector<float> in480_l(480), in480_r(480), out480_l(480), out480_r(480);
+    std::vector<float> z480_l(480, 0.0F), z480_r(480, 0.0F);
+    std::vector<float> z960_l(960, 0.0F), z960_r(960, 0.0F), out960_l(960), out960_r(960);
+    StereoSine quiet{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+
+    for (int i = 0; i < 450; ++i) {
+      quiet.fill(in480_l, in480_r);
+      run_block_at(clk, kBlock10msNs, ag, in480_l, in480_r, out480_l, out480_r);
+    }
+
+    const uint64_t init_before = current_init_entered();
+    const uint64_t pub_before = current_published_count();
+    for (int i = 0; i < 297; ++i) {
+      run_block_at(clk, 10'500'000LL, ag, z480_l, z480_r, out480_l, out480_r);
+    }
+    ag.n_samples = 960U;
+    ag.setup();
+    run_block_at(clk, 10'500'000LL, ag, z960_l, z960_r, out960_l, out960_r);
+
+    ag.n_samples = 480U;
+    ag.setup();
+    quiet.fill(in480_l, in480_r);
+    const auto ret = run_block_at(clk, 20'500'000LL, ag, in480_l, in480_r, out480_l, out480_r);
+    const uint64_t init_delta = current_init_entered() - init_before;
+    const uint64_t pub_delta = current_published_count() - pub_before;
+
+    std::ostringstream detail;
+    detail << std::fixed << std::setprecision(6) << "ret(L=" << ret.max_ratio_l << ",R=" << ret.max_ratio_r
+           << ",db=" << ag.getOutputGainLevel() << ",M=" << ag.getMomentaryLevel() << ")"
+           << " init_delta=" << init_delta << " pub_delta=" << pub_delta;
+    record_qa2_check(failures,
+                     "qa2_case_a_mixed_quantum_jitter_control",
+                     init_delta == 0 && pub_delta == 0 && ret.max_ratio_l > 1.9 && ret.max_ratio_r > 1.9 &&
+                         ret.max_ratio_l <= max_six_db + 0.001 && ret.max_ratio_r <= max_six_db + 0.001,
+                     detail.str());
+  }
+}
+
+void test_qa2_case_b_rebuild_silence_and_clear_data(int& failures) {
+  constexpr int64_t kBlock10msNs = 10'000'000LL;
+  const double max_six_db = std::pow(10.0, 6.0 / 20.0);
+
+  // Capture exact cold-meter baseline at 44.1 kHz / 441 samples (phase 0 quiet sine)
+  double cold_b0_l = 0.0;
+  double cold_b0_r = 0.0;
+  double cold_in_l = 0.0;
+  double cold_in_r = 0.0;
+  float cold_db = 0.0F;
+  float cold_mom = 0.0F;
+  float cold_st = 0.0F;
+  float cold_loud = 0.0F;
+  {
+    FakeClockScope clk;
+    DbAutogain settings;
+    settings.setDefaults();
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 44100U;
+    ag.n_samples = 441U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published_for_rate(ag, 441U, 44100UL, pub0);
+
+    std::vector<float> in44_l(441), in44_r(441), out44_l(441), out44_r(441);
+    StereoSine quiet44{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+    quiet44.fill(in44_l, in44_r);
+    const auto m = run_block_at(clk, kBlock10msNs, ag, in44_l, in44_r, out44_l, out44_r);
+    cold_b0_l = m.max_ratio_l;
+    cold_b0_r = m.max_ratio_r;
+    cold_in_l = m.peak_in_l;
+    cold_in_r = m.peak_in_r;
+    cold_db = ag.getOutputGainLevel();
+    cold_mom = ag.getMomentaryLevel();
+    cold_st = ag.getShorttermLevel();
+    cold_loud = ag.getLoudnessLevel();
+
+    std::ostringstream detail;
+    detail << std::fixed << std::setprecision(6) << "in(L=" << cold_in_l << ",R=" << cold_in_r << ")"
+           << " cold_b0(L=" << cold_b0_l << ",R=" << cold_b0_r << ",db=" << cold_db << ")"
+           << " ebu(M=" << cold_mom << ",S=" << cold_st << ",L=" << cold_loud << ")";
+    record_qa2_check(failures, "qa2_case_b_cold_baseline_44k", cold_b0_l > 1.5 && cold_b0_r > 1.5, detail.str());
+  }
+
+  struct CaseBObs {
+    double ret_l = 0.0;
+    double ret_r = 0.0;
+    double in_l = 0.0;
+    double in_r = 0.0;
+    double final_l = 0.0;
+    double final_r = 0.0;
+    float ret_db = 0.0F;
+    float mom = 0.0F;
+    float st = 0.0F;
+    float loud = 0.0F;
+    uint64_t init_delta = 0;
+    uint64_t pub_delta = 0;
+    bool ok = false;
+  };
+
+  auto run_rebuild_zero_variant = [&](int silent_48k_blocks, bool hold_during_final_zero) -> CaseBObs {
+    CaseBObs obs;
+    FakeClockScope clk;
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setMinimumHistory(0);
+    settings.setMaximumGain(0.0);
+    settings.setResetAfterSilence(3);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published_for_rate(ag, 480U, 48000UL, pub0);
+
+    std::vector<float> in48_l(480), in48_r(480), out48_l(480), out48_r(480);
+    std::vector<float> z48_l(480, 0.0F), z48_r(480, 0.0F);
+    std::vector<float> in44_l(441), in44_r(441), out44_l(441), out44_r(441);
+    std::vector<float> z44_l(441, 0.0F), z44_r(441, 0.0F);
+    StereoSine quiet48{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+    StereoSine quiet44{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+
+    BlockMetrics warmed{};
+    for (int i = 0; i < 200; ++i) {
+      quiet48.fill(in48_l, in48_r);
+      warmed = run_block_at(clk, kBlock10msNs, ag, in48_l, in48_r, out48_l, out48_r);
+    }
+
+    const uint64_t init_before_sil = current_init_entered();
+    const uint64_t pub_before_sil = current_published_count();
+    for (int i = 0; i < silent_48k_blocks; ++i) {
+      run_block_at(clk, kBlock10msNs, ag, z48_l, z48_r, out48_l, out48_r);
+    }
+    const bool no_early_reset =
+        (current_init_entered() == init_before_sil) && (current_published_count() == pub_before_sil);
+
+    const uint64_t init_before_rc = current_init_entered();
+    const uint64_t pub_before_rc = current_published_count();
+    bool pub_was_held = true;
+
+    if (hold_during_final_zero) {
+      set_hold_init(true);
+      ag.rate = 44100U;
+      ag.n_samples = 441U;
+      ag.setup();
+      wait_init_entered(init_before_rc);
+      pub_was_held = (current_published_count() == pub_before_rc);
+      run_block_at(clk, kBlock10msNs, ag, z44_l, z44_r, out44_l, out44_r);
+      set_hold_init(false);
+      wait_reinit_published_for_rate(ag, 441U, 44100UL, pub_before_rc);
+    } else {
+      ag.rate = 44100U;
+      ag.n_samples = 441U;
+      ag.setup();
+      wait_reinit_published_for_rate(ag, 441U, 44100UL, pub_before_rc);
+      run_block_at(clk, kBlock10msNs, ag, z44_l, z44_r, out44_l, out44_r);
+    }
+
+    // Identical quiet return at 44.1 kHz / 441 samples (phase 0) with no missing time
+    quiet44.fill(in44_l, in44_r);
+    const auto ret = run_block_at(clk, kBlock10msNs, ag, in44_l, in44_r, out44_l, out44_r);
+    obs.ret_l = ret.max_ratio_l;
+    obs.ret_r = ret.max_ratio_r;
+    obs.in_l = ret.peak_in_l;
+    obs.in_r = ret.peak_in_r;
+    obs.ret_db = ag.getOutputGainLevel();
+    obs.mom = ag.getMomentaryLevel();
+    obs.st = ag.getShorttermLevel();
+    obs.loud = ag.getLoudnessLevel();
+    obs.init_delta = current_init_entered() - init_before_rc;
+    obs.pub_delta = current_published_count() - pub_before_rc;
+
+    BlockMetrics fin = ret;
+    for (int i = 0; i < 200; ++i) {
+      quiet44.fill(in44_l, in44_r);
+      fin = run_block_at(clk, kBlock10msNs, ag, in44_l, in44_r, out44_l, out44_r);
+    }
+    obs.final_l = fin.max_ratio_l;
+    obs.final_r = fin.max_ratio_r;
+
+    const bool input_parity = (std::fabs(obs.in_l - cold_in_l) < 1e-6) && (std::fabs(obs.in_r - cold_in_r) < 1e-6);
+    const bool ebu_display_ok = (std::fabs(obs.mom - cold_mom) < 1e-3F) && (std::fabs(obs.st - cold_st) < 1e-3F) &&
+                                (std::fabs(obs.loud - cold_loud) < 1e-3F);
+    const bool expect_correction = (silent_48k_blocks == 299);
+    const bool first_gain_ok = expect_correction
+                                   ? (obs.ret_l > 1.01 && obs.ret_l < 1.3 && obs.ret_r > 1.01 && obs.ret_r < 1.3)
+                                   : (std::fabs(obs.ret_l - cold_b0_l) < 1e-4 &&
+                                      std::fabs(obs.ret_r - cold_b0_r) < 1e-4);
+
+    obs.ok = (warmed.max_ratio_l > 2.5 && warmed.max_ratio_r > 2.5) && no_early_reset && pub_was_held &&
+             input_parity && ebu_display_ok && (obs.init_delta == 1) && (obs.pub_delta == 1) && first_gain_ok &&
+             (obs.final_l > 2.5 && obs.final_r > 2.5);
+
+    std::ostringstream detail;
+    detail << std::fixed << std::setprecision(6) << "zeros48k=" << silent_48k_blocks
+           << " mode=" << (hold_during_final_zero ? "held_during_final_zero" : "published_before_final_zero")
+           << " in(L=" << obs.in_l << ",R=" << obs.in_r << ")"
+           << " ret(L=" << obs.ret_l << ",R=" << obs.ret_r << ",db=" << obs.ret_db << ")"
+           << " cold_b0(L=" << cold_b0_l << ",R=" << cold_b0_r << ")"
+           << " ebu(M=" << obs.mom << ",S=" << obs.st << ",L=" << obs.loud << ")"
+           << " init_delta=" << obs.init_delta << " pub_delta=" << obs.pub_delta << " final(L=" << obs.final_l
+           << ",R=" << obs.final_r << ")";
+
+    const std::string label = "qa2_case_b_" + std::to_string(silent_48k_blocks) + "z_" +
+                              (hold_during_final_zero ? "held" : "published");
+    record_qa2_check(failures, label.c_str(), obs.ok, detail.str());
+    return obs;
+  };
+
+  const auto obs_298_pub = run_rebuild_zero_variant(298, false);
+  const auto obs_298_held = run_rebuild_zero_variant(298, true);
+  const auto obs_299_pub = run_rebuild_zero_variant(299, false);
+  const auto obs_299_held = run_rebuild_zero_variant(299, true);
+
+  {
+    const double diff_298_l = std::fabs(obs_298_held.ret_l - obs_298_pub.ret_l);
+    const double diff_298_r = std::fabs(obs_298_held.ret_r - obs_298_pub.ret_r);
+    const double diff_299_l = std::fabs(obs_299_held.ret_l - obs_299_pub.ret_l);
+    const double diff_299_r = std::fabs(obs_299_held.ret_r - obs_299_pub.ret_r);
+    std::ostringstream detail;
+    detail << std::fixed << std::setprecision(6) << "298z_held_vs_pub(dL=" << diff_298_l << ",dR=" << diff_298_r
+           << ") 299z_held_vs_pub(dL=" << diff_299_l << ",dR=" << diff_299_r << ",pubL=" << obs_299_pub.ret_l
+           << ",heldL=" << obs_299_held.ret_l << ",pubR=" << obs_299_pub.ret_r << ",heldR=" << obs_299_held.ret_r
+           << ")";
+    record_qa2_check(failures,
+                     "qa2_case_b_held_vs_published_parity",
+                     diff_298_l < 1e-4 && diff_298_r < 1e-4 && diff_299_l < 1e-4 && diff_299_r < 1e-4 &&
+                         obs_299_held.ret_l < 1.3 && obs_299_held.ret_r < 1.3,
+                     detail.str());
+  }
+
+  // Pending clear_data() preserving qualifying events (3 positive cases)
+  // 1. After qualifying 300-zero reset at 44.1 kHz with worker held
+  {
+    FakeClockScope clk;
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setResetAfterSilence(3);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 44100U;
+    ag.n_samples = 441U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published_for_rate(ag, 441U, 44100UL, pub0);
+
+    std::vector<float> in44_l(441), in44_r(441), out44_l(441), out44_r(441);
+    std::vector<float> z44_l(441, 0.0F), z44_r(441, 0.0F);
+    StereoSine warm44{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+    for (int i = 0; i < 200; ++i) {
+      warm44.fill(in44_l, in44_r);
+      run_block_at(clk, kBlock10msNs, ag, in44_l, in44_r, out44_l, out44_r);
+    }
+    for (int i = 0; i < 299; ++i) {
+      run_block_at(clk, kBlock10msNs, ag, z44_l, z44_r, out44_l, out44_r);
+    }
+
+    const uint64_t init_before = current_init_entered();
+    const uint64_t pub_before = current_published_count();
+    set_hold_init(true);
+    run_block_at(clk, kBlock10msNs, ag, z44_l, z44_r, out44_l, out44_r);
+    wait_init_entered(init_before);
+    const bool held_before_clear = (current_published_count() == pub_before);
+    ag.clear_data();
+    set_hold_init(false);
+    wait_reinit_published_for_rate(ag, 441U, 44100UL, pub_before);
+
+    StereoSine quiet44{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+    quiet44.fill(in44_l, in44_r);
+    const auto ret = run_block_at(clk, kBlock10msNs, ag, in44_l, in44_r, out44_l, out44_r);
+    const uint64_t init_delta = current_init_entered() - init_before;
+    const uint64_t pub_delta = current_published_count() - pub_before;
+
+    std::ostringstream detail;
+    detail << std::fixed << std::setprecision(6) << "ret(inL=" << ret.peak_in_l << ",inR=" << ret.peak_in_r
+           << ",L=" << ret.max_ratio_l << ",R=" << ret.max_ratio_r << ",db=" << ag.getOutputGainLevel() << ")"
+           << " init_delta=" << init_delta << " pub_delta=" << pub_delta;
+    record_qa2_check(failures,
+                     "qa2_case_b_pending_clear_data_after_qualifying_300z",
+                     held_before_clear && pub_delta == 1 && std::fabs(ret.peak_in_l - cold_in_l) < 1e-6 &&
+                         std::fabs(ret.peak_in_r - cold_in_r) < 1e-6 && ret.max_ratio_l > 1.01 &&
+                         ret.max_ratio_l < 1.3 && ret.max_ratio_r > 1.01 && ret.max_ratio_r < 1.3,
+                     detail.str());
+  }
+
+  // 2 & 3. Pending clear_data() during 299z + rate switch 48k->44.1k (both after and before final 10ms zero)
+  for (const bool clear_before_final_zero : {false, true}) {
+    FakeClockScope clk;
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setResetAfterSilence(3);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published_for_rate(ag, 480U, 48000UL, pub0);
+
+    std::vector<float> in48_l(480), in48_r(480), out48_l(480), out48_r(480);
+    std::vector<float> z48_l(480, 0.0F), z48_r(480, 0.0F);
+    std::vector<float> in44_l(441), in44_r(441), out44_l(441), out44_r(441);
+    std::vector<float> z44_l(441, 0.0F), z44_r(441, 0.0F);
+    StereoSine quiet48{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+    StereoSine quiet44{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+
+    for (int i = 0; i < 200; ++i) {
+      quiet48.fill(in48_l, in48_r);
+      run_block_at(clk, kBlock10msNs, ag, in48_l, in48_r, out48_l, out48_r);
+    }
+    for (int i = 0; i < 299; ++i) {
+      run_block_at(clk, kBlock10msNs, ag, z48_l, z48_r, out48_l, out48_r);
+    }
+
+    const uint64_t init_before = current_init_entered();
+    const uint64_t pub_before = current_published_count();
+    set_hold_init(true);
+    ag.rate = 44100U;
+    ag.n_samples = 441U;
+    ag.setup();
+    wait_init_entered(init_before);
+    if (clear_before_final_zero) {
+      ag.clear_data();
+      run_block_at(clk, kBlock10msNs, ag, z44_l, z44_r, out44_l, out44_r);
+    } else {
+      run_block_at(clk, kBlock10msNs, ag, z44_l, z44_r, out44_l, out44_r);
+      ag.clear_data();
+    }
+    set_hold_init(false);
+    wait_reinit_published_for_rate(ag, 441U, 44100UL, pub_before);
+
+    quiet44.fill(in44_l, in44_r);
+    const auto ret = run_block_at(clk, kBlock10msNs, ag, in44_l, in44_r, out44_l, out44_r);
+    const uint64_t init_delta = current_init_entered() - init_before;
+    const uint64_t pub_delta = current_published_count() - pub_before;
+
+    std::ostringstream detail;
+    detail << std::fixed << std::setprecision(6) << "order=" << (clear_before_final_zero ? "clear_then_zero" : "zero_then_clear")
+           << " ret(L=" << ret.max_ratio_l << ",R=" << ret.max_ratio_r << ",db=" << ag.getOutputGainLevel() << ")"
+           << " init_delta=" << init_delta << " pub_delta=" << pub_delta;
+    record_qa2_check(failures,
+                     clear_before_final_zero ? "qa2_case_b_pending_clear_data_before_final_zero"
+                                             : "qa2_case_b_pending_clear_data_after_final_zero",
+                     pub_delta == 1 && ret.max_ratio_l > 1.01 && ret.max_ratio_l < 1.3 && ret.max_ratio_r > 1.01 &&
+                         ret.max_ratio_r < 1.3,
+                     detail.str());
+  }
+
+  // Negative controls for pending clear_data(): cold start, manual resetHistory(), format-only rate change
+  // MUST NOT arm broad cold correction (must match cold_b0).
+  for (const int mode : {0, 1, 2}) {
+    FakeClockScope clk;
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setResetAfterSilence(3);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+
+    std::vector<float> in48_l(480), in48_r(480), out48_l(480), out48_r(480);
+    std::vector<float> in44_l(441), in44_r(441), out44_l(441), out44_r(441);
+    StereoSine quiet48{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+    StereoSine quiet44{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+
+    if (mode == 1) {
+      ag.rate = 44100U;
+      ag.n_samples = 441U;
+      const uint64_t pub0 = current_published_count();
+      ag.setup();
+      wait_reinit_published_for_rate(ag, 441U, 44100UL, pub0);
+      StereoSine warm44{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+      for (int i = 0; i < 200; ++i) {
+        warm44.fill(in44_l, in44_r);
+        run_block_at(clk, kBlock10msNs, ag, in44_l, in44_r, out44_l, out44_r);
+      }
+    } else if (mode == 2) {
+      ag.rate = 48000U;
+      ag.n_samples = 480U;
+      const uint64_t pub0 = current_published_count();
+      ag.setup();
+      wait_reinit_published_for_rate(ag, 480U, 48000UL, pub0);
+      for (int i = 0; i < 200; ++i) {
+        quiet48.fill(in48_l, in48_r);
+        run_block_at(clk, kBlock10msNs, ag, in48_l, in48_r, out48_l, out48_r);
+      }
+    }
+
+    const uint64_t init_before = current_init_entered();
+    const uint64_t pub_before = current_published_count();
+    set_hold_init(true);
+    if (mode == 0) {
+      ag.rate = 44100U;
+      ag.n_samples = 441U;
+      ag.setup();
+    } else if (mode == 1) {
+      ag.resetHistory();
+    } else {
+      ag.rate = 44100U;
+      ag.n_samples = 441U;
+      ag.setup();
+    }
+    wait_init_entered(init_before);
+    ag.clear_data();
+    set_hold_init(false);
+    wait_reinit_published_for_rate(ag, 441U, 44100UL, pub_before);
+
+    quiet44.fill(in44_l, in44_r);
+    const auto ret = run_block_at(clk, kBlock10msNs, ag, in44_l, in44_r, out44_l, out44_r);
+    const uint64_t pub_delta = current_published_count() - pub_before;
+
+    const char* name = (mode == 0)   ? "qa2_case_b_pending_clear_data_neg_cold"
+                       : (mode == 1) ? "qa2_case_b_pending_clear_data_neg_manual"
+                                     : "qa2_case_b_pending_clear_data_neg_format_only";
+    std::ostringstream detail;
+    detail << std::fixed << std::setprecision(6) << "ret(L=" << ret.max_ratio_l << ",R=" << ret.max_ratio_r
+           << ") cold_b0(L=" << cold_b0_l << ",R=" << cold_b0_r << ") pub_delta=" << pub_delta;
+    record_qa2_check(failures,
+                     name,
+                     pub_delta == 1 && std::fabs(ret.max_ratio_l - cold_b0_l) < 1e-4 &&
+                         std::fabs(ret.max_ratio_r - cold_b0_r) < 1e-4,
+                     detail.str());
+  }
+
+  // Nonzero pending block breaks continuous silence (no false positive correction)
+  {
+    FakeClockScope clk;
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setResetAfterSilence(3);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published_for_rate(ag, 480U, 48000UL, pub0);
+
+    std::vector<float> in48_l(480), in48_r(480), out48_l(480), out48_r(480);
+    std::vector<float> z48_l(480, 0.0F), z48_r(480, 0.0F);
+    std::vector<float> in44_l(441), in44_r(441), out44_l(441), out44_r(441);
+    std::vector<float> z44_l(441, 0.0F), z44_r(441, 0.0F);
+    StereoSine quiet48{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+    StereoSine pending_nz{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+    StereoSine quiet44{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+
+    for (int i = 0; i < 200; ++i) {
+      quiet48.fill(in48_l, in48_r);
+      run_block_at(clk, kBlock10msNs, ag, in48_l, in48_r, out48_l, out48_r);
+    }
+    for (int i = 0; i < 298; ++i) {
+      run_block_at(clk, kBlock10msNs, ag, z48_l, z48_r, out48_l, out48_r);
+    }
+
+    const uint64_t init_before = current_init_entered();
+    const uint64_t pub_before = current_published_count();
+    set_hold_init(true);
+    ag.rate = 44100U;
+    ag.n_samples = 441U;
+    ag.setup();
+    wait_init_entered(init_before);
+    // Nonzero block breaks the 2.98s silence before 2 pending zero blocks arrive
+    pending_nz.fill(in44_l, in44_r);
+    run_block_at(clk, kBlock10msNs, ag, in44_l, in44_r, out44_l, out44_r);
+    run_block_at(clk, kBlock10msNs, ag, z44_l, z44_r, out44_l, out44_r);
+    run_block_at(clk, kBlock10msNs, ag, z44_l, z44_r, out44_l, out44_r);
+    set_hold_init(false);
+    wait_reinit_published_for_rate(ag, 441U, 44100UL, pub_before);
+
+    quiet44.fill(in44_l, in44_r);
+    const auto ret = run_block_at(clk, kBlock10msNs, ag, in44_l, in44_r, out44_l, out44_r);
+    std::ostringstream detail;
+    detail << std::fixed << std::setprecision(6) << "ret(L=" << ret.max_ratio_l << ",R=" << ret.max_ratio_r
+           << ") cold_b0(L=" << cold_b0_l << ",R=" << cold_b0_r << ")";
+    record_qa2_check(failures,
+                     "qa2_case_b_pending_nonzero_breaks_silence",
+                     std::fabs(ret.max_ratio_l - cold_b0_l) < 1e-4 && std::fabs(ret.max_ratio_r - cold_b0_r) < 1e-4,
+                     detail.str());
+  }
+
+  // No credit for pending audible history under 3/6/3 after qualifying silence reset
+  {
+    FakeClockScope clk;
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setMinimumHistory(3);
+    settings.setMaximumGain(6.0);
+    settings.setResetAfterSilence(3);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published_for_rate(ag, 480U, 48000UL, pub0);
+
+    std::vector<float> in48_l(480), in48_r(480), out48_l(480), out48_r(480);
+    std::vector<float> z48_l(480, 0.0F), z48_r(480, 0.0F);
+    StereoSine quiet48{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
+
+    for (int i = 0; i < 450; ++i) {
+      quiet48.fill(in48_l, in48_r);
+      run_block_at(clk, kBlock10msNs, ag, in48_l, in48_r, out48_l, out48_r);
+    }
+    for (int i = 0; i < 299; ++i) {
+      run_block_at(clk, kBlock10msNs, ag, z48_l, z48_r, out48_l, out48_r);
+    }
+
+    const uint64_t init_before = current_init_entered();
+    const uint64_t pub_before = current_published_count();
+    set_hold_init(true);
+    run_block_at(clk, kBlock10msNs, ag, z48_l, z48_r, out48_l, out48_r);
+    wait_init_entered(init_before);
+    // 50 pending audible blocks while !ebur128_ready must NOT reduce the 300-block renewed hold
+    bool pending_boost = false;
+    for (int i = 0; i < 50; ++i) {
+      quiet48.fill(in48_l, in48_r);
+      const auto m = run_block_at(clk, kBlock10msNs, ag, in48_l, in48_r, out48_l, out48_r);
+      if (m.any_boost || m.max_ratio_l > 1.0001 || m.max_ratio_r > 1.0001) {
+        pending_boost = true;
+      }
+    }
+    set_hold_init(false);
+    wait_reinit_published_for_rate(ag, 480U, 48000UL, pub_before);
+
+    bool hold_boost = false;
+    for (int i = 0; i < 300; ++i) {
+      quiet48.fill(in48_l, in48_r);
+      const auto m = run_block_at(clk, kBlock10msNs, ag, in48_l, in48_r, out48_l, out48_r);
+      if (m.any_boost || m.max_ratio_l > 1.0001 || m.max_ratio_r > 1.0001) {
+        hold_boost = true;
+      }
+    }
+    quiet48.fill(in48_l, in48_r);
+    const auto b301 = run_block_at(clk, kBlock10msNs, ag, in48_l, in48_r, out48_l, out48_r);
+    BlockMetrics fin = b301;
+    for (int i = 0; i < 150; ++i) {
+      quiet48.fill(in48_l, in48_r);
+      fin = run_block_at(clk, kBlock10msNs, ag, in48_l, in48_r, out48_l, out48_r);
+    }
+
+    std::ostringstream detail;
+    detail << std::fixed << std::setprecision(6) << "pending_boost=" << pending_boost << " hold_boost=" << hold_boost
+           << " b301(L=" << b301.max_ratio_l << ",R=" << b301.max_ratio_r << ")"
+           << " final(L=" << fin.max_ratio_l << ",R=" << fin.max_ratio_r << ")";
+    record_qa2_check(failures,
+                     "qa2_case_b_no_pending_audible_credit",
+                     !pending_boost && !hold_boost && b301.max_ratio_l > 1.01 && b301.max_ratio_r > 1.01 &&
+                         fin.max_ratio_l > 1.9 && fin.max_ratio_r > 1.9 && fin.max_ratio_l <= max_six_db + 0.001 &&
+                         fin.max_ratio_r <= max_six_db + 0.001,
+                     detail.str());
+  }
+}
+#endif
+
 }  // namespace
 
 extern "C" ebur128_state* __real_ebur128_init(unsigned int channels, unsigned long samplerate, int mode);
@@ -1215,6 +1958,13 @@ int main() {
   test_negative_controls_and_qualifying_window_correction();
   test_all_off_manual_reset_preserves_prev_gain_vs_guard_363();
   test_concurrent_reset_format_clear_and_shutdown_windows();
+#ifdef AUTOGAIN_DSP_WRAP_STEADY_CLOCK
+  int qa2_failures = 0;
+  test_qa2_case_a_mixed_quantum_residual_gap(qa2_failures);
+  test_qa2_case_b_rebuild_silence_and_clear_data(qa2_failures);
+  std::cout << "QA2_TOTAL_FAILURES=" << qa2_failures << '\n';
+  CHECK(qa2_failures == 0);
+#endif
   std::cout << "autogain dsp tests passed\n";
   return 0;
 }
