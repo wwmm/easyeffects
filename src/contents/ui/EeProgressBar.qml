@@ -47,11 +47,13 @@ Rectangle {
     readonly property real invLiReverseRange: liFrom !== liTo ? 1.0 / (liFrom - liTo) : 0
     readonly property real decimalFactor: Math.pow(10, -decimals)
 
-    readonly property string unitSuffix: if (control.unit.length !== 0) {
+    readonly property string unitSuffix: {
+        if (control.unit.length === 0) {
+            return "";
+        }
+
         const split = control.separateUnit ? ' ' : '';
         return `${split}${control.unit}`;
-    } else {
-        return "";
     }
 
     Layout.fillWidth: true
@@ -69,8 +71,7 @@ Rectangle {
             control.setValue(0);
 
             sampleTimer.value = 0;
-
-            valueLabel.value = 0;
+            valueLabel.updateLabel(0);
         }
     }
 
@@ -89,23 +90,16 @@ Rectangle {
 
     function setValue(value: real) {
         // Only update if meaningfully different
-
-        if (Math.abs(value - control.value) >= decimalFactor) {
-            control.value = value;
-            control.clampedValue = Common.clamp(value, control.from, control.to);
-        } else {
+        if (!Number.isFinite(value) || Math.abs(value - control.value) < control.decimalFactor) {
             return;
         }
 
-        let newDisplayValue;
+        control.value = value;
+        control.clampedValue = Common.clamp(value, control.from, control.to);
 
-        if (control.rightToLeft === false) {
-            newDisplayValue = value > sampleTimer.value ? value : sampleTimer.value;
-        } else {
-            newDisplayValue = value < sampleTimer.value ? value : sampleTimer.value;
-        }
+        const newDisplayValue = control.rightToLeft === false ? Math.max(value, sampleTimer.value) : Math.min(value, sampleTimer.value);
 
-        valueLabel.value = valueLabel.value !== newDisplayValue ? newDisplayValue : valueLabel.value;
+        valueLabel.updateLabel(newDisplayValue);
 
         // level rect
 
@@ -231,11 +225,22 @@ Rectangle {
         Label {
             id: valueLabel
 
-            property real value: 0
+            readonly property real initialValue: 0
+            property string localeValue: initialValue.toLocaleString(Qt.locale(), 'f', control.decimals)
+
+            function updateLabel(newValue: real) {
+                const newLocaleValue = newValue.toLocaleString(Qt.locale(), 'f', control.decimals);
+
+                // Cache the locale string and update the text property only if
+                // the new string is different.
+                if (newLocaleValue !== localeValue) {
+                    localeValue = newLocaleValue;
+                }
+            }
 
             horizontalAlignment: Qt.AlignRight
             verticalAlignment: Qt.AlignVCenter
-            text: value.toLocaleString(Qt.locale(), 'f', control.decimals) + control.unitSuffix
+            text: localeValue + control.unitSuffix
             elide: control.elide
             color: control.enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
             wrapMode: control.wrapMode
@@ -252,7 +257,7 @@ Rectangle {
     Timer {
         id: sampleTimer
 
-        property real value: control.value
+        property real value: 0
 
         interval: DbMain.levelMetersLabelTimer
         repeat: true
@@ -260,7 +265,7 @@ Rectangle {
 
         onTriggered: function (): void {
             value = control.value;
-            valueLabel.value = valueLabel.value !== value ? value : valueLabel.value;
+            valueLabel.updateLabel(value);
         }
     }
 }
