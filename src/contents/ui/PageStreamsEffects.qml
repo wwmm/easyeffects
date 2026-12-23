@@ -924,8 +924,8 @@ Kirigami.Page {
                 Timer {
                     id: sampleTimer
 
-                    property real leftValue: 0
-                    property real rightValue: 0
+                    property real leftValue: pageStreamsEffects.minLeftLevel
+                    property real rightValue: pageStreamsEffects.minRightLevel
 
                     interval: DbMain.levelMetersLabelTimer
                     repeat: true
@@ -945,57 +945,117 @@ Kirigami.Page {
                 Timer {
                     id: footerLevelTimer
 
-                    property real leftValue: 0
-                    property real rightValue: 0
+                    property real leftValue: pageStreamsEffects.minLeftLevel
+                    property real rightValue: pageStreamsEffects.minRightLevel
+
+                    // Since we found the standard bold too heavy for the
+                    // bottom bar, we used the font-weight style.
+                    readonly property string cssFontWeight: `style="font-weight:600"`
+                    readonly property string cssFontColor: `style="color:${Kirigami.Theme.textColor}"`
+
+                    // Cache properties to avoid unneeded label refresh
+                    property string lastRateKey: ""
+                    property string lastLatencyKey: ""
+                    property string lastLevelKey: ""
+                    property bool lastSaturation: false
 
                     interval: Math.max(1, Math.round(1000 / Math.max(1, DbMain.levelMetersFpsCap)))
                     repeat: true
                     running: pageStreamsEffects.pageType !== 2 && appWindow.visible && pipelineInstance.filtersLinked // qmllint disable
 
+                    function updateOutputLevelMeterAndSaturation() {
+                        const leftMax = Math.max(leftValue, sampleTimer.leftValue, pageStreamsEffects.minLeftLevel);
+                        const rightMax = Math.max(rightValue, sampleTimer.rightValue, pageStreamsEffects.minRightLevel);
+
+                        const saturation = leftMax > 0 || rightMax > 0;
+
+                        if (saturation !== lastSaturation) {
+                            lastSaturation = saturation;
+                            actionLevelSaturation.active = saturation;
+                        }
+
+                        const locale = Qt.locale();
+
+                        const localeLeft = leftMax.toLocaleString(locale, 'f', 0).padStart(3, ' ');
+                        const localeRight = rightMax.toLocaleString(locale, 'f', 0).padStart(3, ' ');
+                        const leftBold = leftMax > -10;
+                        const rightBold = rightMax > -10;
+                        const levelKey = `${localeLeft}|${leftBold}|${localeRight}|${rightBold}`;
+
+                        if (levelKey === lastLevelKey) {
+                            return;
+                        }
+
+                        lastLevelKey = levelKey;
+
+                        const styledLocaleLeft = leftBold ? `<span ${cssFontWeight}>${localeLeft}</span>` : localeLeft;
+                        const styledLocaleRight = rightBold ? `<span ${cssFontWeight}>${localeRight}</span>` : localeRight;
+
+                        actionLevelValue.text = `<pre ${cssFontColor}> ${styledLocaleLeft} ${styledLocaleRight} ${Units.dB}</pre>`;
+                    }
+
+                    function updateLatency() {
+                        const pipelineLatency = pageStreamsEffects.pipelineInstance.getPipeLineLatency();
+                        const latency = pipelineLatency.toLocaleString(Qt.locale(), 'f', 1);
+                        const latencyBold = pipelineLatency > 0;
+                        const latencyKey = `${latency}|${latencyBold}`;
+
+                        if (latencyKey !== lastLatencyKey) {
+                            lastLatencyKey = latencyKey;
+
+                            const styledLatency = latencyBold ? `<span ${cssFontWeight}>${latency}</span>` : latency;
+
+                            actionLatencyValue.text = `<pre ${cssFontColor}> ${styledLatency} ${Units.ms} </pre>`;
+                        }
+                    }
+
+                    function updateRate() {
+                        const rate = pageStreamsEffects.pipelineInstance.getPipeLineRate().toLocaleString(Qt.locale(), 'f', 1);
+
+                        if (rate !== lastRateKey) {
+                            lastRateKey = rate;
+
+                            actionRateValue.text = `<pre ${cssFontColor}> <span ${cssFontWeight}>${rate}</span> ${Units.kHz} </pre>`;
+                        }
+                    }
+
                     onRunningChanged: {
                         pageStreamsEffects.pipelineInstance.setUpdateLevelMeters(running);
                     }
 
-                    onTriggered: {
-                        leftValue = pageStreamsEffects.pipelineInstance.getOutputLevelLeft();
-                        rightValue = pageStreamsEffects.pipelineInstance.getOutputLevelRight();
+                    onCssFontColorChanged: {
+                        lastRateKey = "";
+                        lastLatencyKey = "";
+                        lastLevelKey = "";
 
-                        if (leftValue <= sampleTimer.leftValue && rightValue <= sampleTimer.rightValue) {
-                            return;
+                        updateOutputLevelMeterAndSaturation();
+                        updateLatency();
+                        updateRate();
+                    }
+
+                    onTriggered: {
+                        const newLeft = pageStreamsEffects.pipelineInstance.getOutputLevelLeft();
+                        const newRight = pageStreamsEffects.pipelineInstance.getOutputLevelRight();
+
+                        // Always update the footerLevelTimer gain values
+                        if (Number.isFinite(newLeft)) {
+                            leftValue = newLeft;
+                        }
+                        if (Number.isFinite(newRight)) {
+                            rightValue = newRight;
                         }
 
-                        let left = leftValue > sampleTimer.leftValue ? leftValue : sampleTimer.leftValue;
-                        let right = rightValue > sampleTimer.rightValue ? rightValue : sampleTimer.rightValue;
+                        /**
+                         * Update the level meter label and the saturation icon
+                         * in the UI only if at least one channel is above the
+                         * sampleTimer values.
+                         */
+                        if (leftValue > sampleTimer.leftValue || rightValue > sampleTimer.rightValue) {
+                            updateOutputLevelMeterAndSaturation();
+                        }
 
-                        if (Number.isNaN(left) || left < pageStreamsEffects.minLeftLevel)
-                            left = pageStreamsEffects.minLeftLevel;
-
-                        if (Number.isNaN(right) || right < pageStreamsEffects.minRightLevel)
-                            right = pageStreamsEffects.minRightLevel;
-
-                        actionLevelSaturation.active = (left > 0 || right > 0);
-
-                        const localeLeft = left.toLocaleString(Qt.locale(), 'f', 0).padStart(3, ' ');
-                        const localeRight = right.toLocaleString(Qt.locale(), 'f', 0).padStart(3, ' ');
-
-                        // Since we found the standard bold too heavy for the
-                        // bottom bar, we used the font-weight style.
-                        const cssFontWeight = `style="font-weight:600"`;
-
-                        const styledLocaleLeft = left > -10 ? `<span ${cssFontWeight}>${localeLeft}</span>` : localeLeft;
-                        const styledLocaleRight = right > -10 ? `<span ${cssFontWeight}>${localeRight}</span>` : localeRight;
-
-                        const pipelineLatency = pageStreamsEffects.pipelineInstance.getPipeLineLatency();
-                        const latency = pipelineLatency.toLocaleString(Qt.locale(), 'f', 1);
-                        const styledLatency = pipelineLatency > 0 ? `<span ${cssFontWeight}>${latency}</span>` : latency;
-
-                        const rate = pageStreamsEffects.pipelineInstance.getPipeLineRate().toLocaleString(Qt.locale(), 'f', 1);
-
-                        const cssFontColor = `style="color:${Kirigami.Theme.textColor}"`;
-
-                        actionRateValue.text = `<pre ${cssFontColor}> <span ${cssFontWeight}>${rate}</span> ${Units.kHz} </pre>`;
-                        actionLatencyValue.text = `<pre ${cssFontColor}> ${styledLatency} ${Units.ms} </pre>`;
-                        actionLevelValue.text = `<pre ${cssFontColor}> ${styledLocaleLeft} ${styledLocaleRight} ${Units.dB}</pre>`;
+                        updateLatency();
+                        updateRate();
                     }
                 }
             }
