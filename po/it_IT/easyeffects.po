@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-21 21:09+0000\n"
-"PO-Revision-Date: 2026-12-22 01:30+0000\n"
+"PO-Revision-Date: 2026-12-23 05:51+0000\n"
 "Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -4106,15 +4106,15 @@ msgstr "LR > RL (Stereo canali invertiti)"
 
 #: src/contents/ui/StereoTools.qml:136
 msgid "Side level"
-msgstr "Livello lato"
+msgstr "Livello laterale"
 
 #: src/contents/ui/StereoTools.qml:154
 msgid "Side balance"
-msgstr "Bilanciamento lato"
+msgstr "Bilanciamento laterale"
 
 #: src/contents/ui/StereoTools.qml:170
 msgid "Middle level"
-msgstr "Livello medio"
+msgstr "Livello centrale"
 
 #: src/contents/ui/StereoTools.qml:188
 msgid "Middle panorama"
