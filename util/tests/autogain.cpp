@@ -217,6 +217,79 @@ void test_callback_gap_before_first_returning_block() {
   CHECK(g.limit(2.0, 6.0) == 1.0);
 }
 
+void test_advance_gap_before_ebu_and_exact_single_missing_block() {
+  const double block = 0.01;  // 10 ms
+
+  // 299 silent 10ms blocks (2.990s) + 10ms missing gap => exact 3.000s triggers pre-block gap reset
+  {
+    AutogainGuard g;
+    for (int i = 0; i < 301; ++i) {
+      CHECK(!g.advance(block, 0.0, true, 3.0, 3.0));
+    }
+    CHECK(g.limit(2.0, 6.0) > 1.9);
+
+    for (int i = 0; i < 299; ++i) {
+      CHECK(!g.advance_gap(0.0, 3.0));
+      CHECK(!g.advance(block, 0.0, false, 3.0, 3.0));
+    }
+    CHECK(g.advance_gap(0.01, 3.0));
+    CHECK(g.limit(2.0, 6.0) == 1.0);
+    CHECK(g.limit(0.5, 6.0) == 0.5);
+
+    // After pre-block gap reset, sub-threshold/silent blocks must NOT trigger a second reset
+    for (int i = 0; i < 350; ++i) {
+      CHECK(!g.advance_gap(0.0, 3.0));
+      CHECK(!g.advance(block, 0.0, false, 3.0, 3.0));
+    }
+
+    // Renewed 300 audible 10ms blocks stay unboosted; block 301 boosts
+    for (int i = 0; i < 300; ++i) {
+      CHECK(!g.advance_gap(0.0, 3.0));
+      CHECK(!g.advance(block, 0.0, true, 3.0, 3.0));
+      CHECK(g.limit(2.0, 6.0) == 1.0);
+    }
+    CHECK(!g.advance_gap(0.0, 3.0));
+    CHECK(!g.advance(block, 0.0, true, 3.0, 3.0));
+    CHECK(g.limit(2.0, 6.0) > 1.9);
+  }
+
+  // No double counting: 298 silent 10ms blocks (2.980s) + 10ms missing gap => 2.990s < 3.000s -> NO reset
+  {
+    AutogainGuard g;
+    for (int i = 0; i < 301; ++i) {
+      CHECK(!g.advance(block, 0.0, true, 3.0, 3.0));
+    }
+    for (int i = 0; i < 298; ++i) {
+      CHECK(!g.advance_gap(0.0, 3.0));
+      CHECK(!g.advance(block, 0.0, false, 3.0, 3.0));
+    }
+    CHECK(!g.advance_gap(0.01, 3.0));
+    CHECK(!g.advance(block, 0.0, true, 3.0, 3.0));
+    CHECK(g.limit(2.0, 6.0) > 1.9);
+  }
+
+  // Short gap during warmup retains history and is not counted as audible
+  {
+    AutogainGuard g;
+    for (int i = 0; i < 150; ++i) {
+      CHECK(!g.advance_gap(0.0, 3.0));
+      CHECK(!g.advance(block, 0.0, true, 3.0, 3.0));
+      CHECK(g.limit(2.0, 6.0) == 1.0);
+    }
+    CHECK(!g.advance_gap(2.0, 3.0));
+    CHECK(!g.advance(block, 0.0, true, 3.0, 3.0));
+    CHECK(g.limit(2.0, 6.0) == 1.0);
+    for (int i = 0; i < 149; ++i) {
+      CHECK(!g.advance_gap(0.0, 3.0));
+      CHECK(!g.advance(block, 0.0, true, 3.0, 3.0));
+      CHECK(g.limit(2.0, 6.0) == 1.0);
+    }
+    CHECK(!g.advance_gap(0.0, 3.0));
+    CHECK(!g.advance(block, 0.0, true, 3.0, 3.0));
+    CHECK(g.limit(2.0, 6.0) > 1.9);
+  }
+}
+
 void test_manual_reset_and_independent_opt_in_and_all_off() {
   // Manual reset
   {
@@ -296,6 +369,7 @@ int main() {
   test_sample_rates_and_block_sizes();
   test_short_sound_silence_reset_once_and_short_pause();
   test_callback_gap_before_first_returning_block();
+  test_advance_gap_before_ebu_and_exact_single_missing_block();
   test_manual_reset_and_independent_opt_in_and_all_off();
   std::cout << "autogain guard tests passed\n";
   return 0;

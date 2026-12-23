@@ -1,0 +1,15 @@
+#pragma once
+#include <string>
+
+class QString {
+ public:
+  QString() = default;
+  QString(const char* s) : value_(s != nullptr ? s : "") {}
+  QString(std::string s) : value_(std::move(s)) {}
+  [[nodiscard]] auto toStdString() const -> std::string { return value_; }
+  friend auto operator+(const std::string& lhs, const QString& rhs) -> std::string { return lhs + rhs.value_; }
+  friend auto operator+(const char* lhs, const QString& rhs) -> std::string { return std::string(lhs) + rhs.value_; }
+
+ private:
+  std::string value_;
+};

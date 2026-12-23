@@ -40,6 +40,56 @@
 #include "tags_plugin_name.hpp"
 #include "util.hpp"
 
+namespace {
+
+auto combine_reference_loudness(int reference,
+                                double momentary,
+                                double shortterm,
+                                double global,
+                                double current_loudness) -> double {
+  switch (reference) {
+    case 0:  // momentary
+      return momentary;
+    case 1:  // shortterm
+      return shortterm;
+    case 2:  // integrated
+      return global;
+    case 3:  // Geometric Mean (MSI)
+      return std::cbrt(momentary * shortterm * global);
+    case 4: {  // Geometric Mean (MS)
+      double result = std::sqrt(std::fabs(momentary * shortterm));
+
+      if (momentary < 0 && shortterm < 0) {
+        result *= -1;
+      }
+
+      return result;
+    }
+    case 5: {  // Geometric Mean (MI)
+      double result = std::sqrt(std::fabs(momentary * global));
+
+      if (momentary < 0 && global < 0) {
+        result *= -1;
+      }
+
+      return result;
+    }
+    case 6: {  // Geometric Mean (SI)
+      double result = std::sqrt(std::fabs(shortterm * global));
+
+      if (shortterm < 0 && global < 0) {
+        result *= -1;
+      }
+
+      return result;
+    }
+    default:
+      return current_loudness;
+  }
+}
+
+}  // namespace
+
 Autogain::Autogain(const std::string& tag, pw::Manager* pipe_manager, PipelineType pipe_type, QString instance_id)
     : PluginBase(tag,
                  tags::plugin_name::BaseName::autogain,
@@ -91,6 +141,9 @@ Autogain::Autogain(const std::string& tag, pw::Manager* pipe_manager, PipelineTy
 
     if (reset_seconds <= 0.0) {
       last_process_time.reset();
+      last_block_time = 0.0;
+      silence_elapsed_seconds = 0.0;
+      partial_window_correction_armed = false;
     }
   });
 }
@@ -132,11 +185,37 @@ void Autogain::reset() {
 
   if (reset_after_silence_seconds.load(std::memory_order_relaxed) <= 0.0) {
     last_process_time.reset();
+    last_block_time = 0.0;
+    silence_elapsed_seconds = 0.0;
+    partial_window_correction_armed = false;
   }
 }
 
 void Autogain::clear_data() {
-  setup();
+  std::scoped_lock<std::mutex> lock(data_mutex);
+
+  if (configured_rate == 0U || configured_n_samples == 0U) {
+    return;
+  }
+
+  if (ebur128_ready && configured_rate == old_rate) {
+    return;
+  }
+
+  guard.reset();
+
+  if (reset_after_silence_seconds.load(std::memory_order_relaxed) > 0.0) {
+    clear_positive_gain();
+  }
+
+  apply_guard_limits();
+  last_process_time.reset();
+  last_block_time = 0.0;
+  has_audible_history = false;
+  silence_elapsed_seconds = 0.0;
+  partial_window_correction_armed = false;
+
+  request_ebur128_reinit_locked(configured_rate, configured_n_samples);
 }
 
 auto Autogain::create_ebur128(uint target_rate, uint target_n_samples, int max_history) -> ebur128_state* {
@@ -170,9 +249,15 @@ void Autogain::reinit_worker_loop() {
       return;
     }
 
-    const uint req_rate = pending_rate.load(std::memory_order_acquire);
-    const uint req_n_samples = pending_n_samples.load(std::memory_order_acquire);
+    const uint64_t packed_format = pending_format.load(std::memory_order_acquire);
+    const auto req_rate = static_cast<uint>(packed_format >> 32U);
+    const auto req_n_samples = static_cast<uint>(packed_format & 0xffffffffULL);
     const int req_max_history = max_history_seconds.load(std::memory_order_acquire);
+
+    if (reinit_state.load(std::memory_order_acquire) != current_state) {
+      observed_state = current_state;
+      continue;
+    }
 
     ebur128_state* new_state = create_ebur128(req_rate, req_n_samples, req_max_history);
     ebur128_state* old_state = nullptr;
@@ -180,11 +265,13 @@ void Autogain::reinit_worker_loop() {
     {
       std::scoped_lock<std::mutex> lock(data_mutex);
 
-      if (reinit_state.load(std::memory_order_acquire) == current_state && new_state != nullptr) {
+      if (reinit_state.load(std::memory_order_acquire) == current_state && req_rate == configured_rate &&
+          req_n_samples == configured_n_samples && new_state != nullptr) {
         old_state = ebur_state;
         ebur_state = new_state;
         new_state = nullptr;
         old_rate = req_rate;
+        ebur_measured_frames = 0U;
         set_maximum_history(max_history_seconds.load(std::memory_order_relaxed));
         ebur128_ready = true;
       }
@@ -202,12 +289,15 @@ void Autogain::reinit_worker_loop() {
   }
 }
 
-void Autogain::request_ebur128_reinit() {
+void Autogain::request_ebur128_reinit_locked(uint target_rate, uint target_n_samples) {
   ebur128_ready = false;
+  ebur_measured_frames = 0U;
 
-  pending_rate.store(rate, std::memory_order_relaxed);
-  pending_n_samples.store(n_samples, std::memory_order_relaxed);
-  reinit_state.fetch_add(k_reinit_epoch_step, std::memory_order_release);
+  const uint64_t packed_format =
+      (static_cast<uint64_t>(static_cast<uint32_t>(target_rate)) << 32U) |
+      static_cast<uint64_t>(static_cast<uint32_t>(target_n_samples));
+  pending_format.store(packed_format, std::memory_order_release);
+  reinit_state.fetch_add(k_reinit_epoch_step, std::memory_order_acq_rel);
   reinit_state.notify_one();
 }
 
@@ -243,34 +333,48 @@ void Autogain::set_maximum_history(const int& seconds) {
 }
 
 void Autogain::setup() {
-  if (rate == 0 || n_samples == 0) {
+  const uint target_rate = rate;
+  const uint target_n_samples = n_samples;
+
+  if (target_rate == 0U || target_n_samples == 0U) {
     // Some signals may be emitted before PipeWire calls our setup function
     return;
   }
 
   std::scoped_lock<std::mutex> lock(data_mutex);
 
-  block_time = static_cast<double>(n_samples) / static_cast<double>(rate);
+  configured_rate = target_rate;
+  configured_n_samples = target_n_samples;
+
+  block_time = static_cast<double>(target_n_samples) / static_cast<double>(target_rate);
 
   attack_coeff = std::exp(-block_time / attack_time);
   release_coeff = std::exp(-block_time / release_time);
 
-  if (2U * static_cast<size_t>(n_samples) != data.size()) {
-    data.resize(static_cast<size_t>(n_samples) * 2U);
+  if (2U * static_cast<size_t>(target_n_samples) != data.size()) {
+    data.resize(static_cast<size_t>(target_n_samples) * 2U);
   }
 
   // There is no need to reset libebur128 when n_samples change.
   // Only rate changes matter for it.
 
-  if (ebur128_ready && rate == old_rate) {
+  if (ebur128_ready && target_rate == old_rate) {
     return;
   }
 
   guard.reset();
-  apply_guard_limits();
-  last_process_time.reset();
 
-  request_ebur128_reinit();
+  if (reset_after_silence_seconds.load(std::memory_order_relaxed) > 0.0) {
+    clear_positive_gain();
+  }
+
+  apply_guard_limits();
+
+  if (ebur_measured_frames > 0U) {
+    partial_window_correction_armed = false;
+  }
+
+  request_ebur128_reinit_locked(target_rate, target_n_samples);
 }
 
 void Autogain::process(std::span<float>& left_in,
@@ -294,20 +398,50 @@ void Autogain::process(std::span<float>& left_in,
   const double max_gain_db = max_gain_db_limit.load(std::memory_order_relaxed);
   const double reset_after_silence = reset_after_silence_seconds.load(std::memory_order_relaxed);
 
-  const auto now = std::chrono::steady_clock::now();
   double gap_seconds = 0.0;
 
-  if (last_process_time.has_value()) {
-    const double elapsed = std::chrono::duration<double>(now - *last_process_time).count();
+  if (reset_after_silence > 0.0) {
+    const auto now = std::chrono::steady_clock::now();
 
-    if (elapsed > 2.0 * block_time) {
-      gap_seconds = std::max(0.0, elapsed - block_time);
+    if (last_process_time.has_value() && last_block_time > 0.0) {
+      const double elapsed = std::chrono::duration<double>(now - *last_process_time).count();
+
+      if (elapsed + k_gap_epsilon >= 2.0 * last_block_time) {
+        gap_seconds = std::max(0.0, elapsed - last_block_time);
+      }
     }
+
+    last_process_time = now;
+    last_block_time = block_time;
+  } else {
+    last_process_time.reset();
+    last_block_time = 0.0;
   }
 
-  last_process_time = now;
+  bool qualifying_gap_reset = false;
+
+  if (reset_after_silence > 0.0) {
+    if (has_audible_history && gap_seconds > 0.0) {
+      silence_elapsed_seconds += gap_seconds;
+
+      if (silence_elapsed_seconds + k_gap_epsilon >= reset_after_silence) {
+        qualifying_gap_reset = true;
+        has_audible_history = false;
+        silence_elapsed_seconds = 0.0;
+      }
+    }
+  } else {
+    silence_elapsed_seconds = 0.0;
+    partial_window_correction_armed = false;
+  }
 
   if (!ebur128_ready) {
+    if (qualifying_gap_reset) {
+      guard.reset();
+      clear_positive_gain();
+      partial_window_correction_armed = true;
+    }
+
     guard.sync_minimum(min_history);
 
     const double limited_gain = guard.limit(internal_output_gain, max_gain_db);
@@ -324,6 +458,42 @@ void Autogain::process(std::span<float>& left_in,
     }
 
     return;
+  }
+
+  if (guard.advance_gap(gap_seconds, reset_after_silence)) {
+    guard.sync_minimum(min_history);
+    clear_positive_gain();
+    partial_window_correction_armed = true;
+
+    const double limited_gain = guard.limit(internal_output_gain, max_gain_db);
+    internal_output_gain = limited_gain;
+    prev_gain = guard.limit(prev_gain, max_gain_db);
+
+    if (configured_rate != 0U && configured_n_samples != 0U) {
+      request_ebur128_reinit_locked(configured_rate, configured_n_samples);
+    } else {
+      ebur128_ready = false;
+    }
+
+    std::ranges::copy(left_in, left_out.begin());
+    std::ranges::copy(right_in, right_out.begin());
+
+    const float final_gain = static_cast<float>(limited_gain) * output_gain;
+
+    if (final_gain != 1.0F) {
+      apply_gain(left_out, right_out, final_gain);
+    }
+
+    if (updateLevelMeters) {
+      get_peaks(left_in, right_in, left_out, right_out);
+    }
+
+    return;
+  }
+
+  if (qualifying_gap_reset) {
+    clear_positive_gain();
+    partial_window_correction_armed = true;
   }
 
   float block_peak = 0.0F;
@@ -356,10 +526,46 @@ void Autogain::process(std::span<float>& left_in,
   const bool momentary_audible =
       !failed && std::isfinite(momentary) && (block_peak > 0.0F) && (momentary > settings->silenceThreshold());
 
-  const bool history_reset =
-      guard.advance(block_time, gap_seconds, momentary_audible, min_history, reset_after_silence);
+  const uint64_t max_window_frames =
+      (configured_rate > 0U)
+          ? static_cast<uint64_t>(std::ceil(static_cast<double>(configured_rate) * k_ebur128_shortterm_window))
+          : 0U;
 
-  if (std::isinf(momentary) || std::isnan(momentary)) {
+  if ((ebur_measured_frames > 0U || momentary_audible) && configured_rate > 0U) {
+    ebur_measured_frames = std::min(ebur_measured_frames + static_cast<uint64_t>(n_samples), max_window_frames);
+  }
+
+  if (partial_window_correction_armed && max_window_frames > 0U && ebur_measured_frames >= max_window_frames) {
+    partial_window_correction_armed = false;
+  }
+
+  const bool momentary_nonfinite = std::isinf(momentary) || std::isnan(momentary);
+  const bool shortterm_fallback = (shortterm > 10.0) || std::isinf(shortterm) || std::isnan(shortterm);
+  const bool global_fallback = (global > 10.0) || std::isinf(global) || std::isnan(global);
+
+  const bool history_reset = guard.advance(block_time, 0.0, momentary_audible, min_history, reset_after_silence);
+
+  bool qualifying_silence_reset = history_reset;
+
+  if (momentary_audible) {
+    silence_elapsed_seconds = 0.0;
+    has_audible_history = true;
+  } else if (has_audible_history && reset_after_silence > 0.0) {
+    silence_elapsed_seconds += block_time;
+
+    if (silence_elapsed_seconds + k_gap_epsilon >= reset_after_silence) {
+      has_audible_history = false;
+      silence_elapsed_seconds = 0.0;
+      qualifying_silence_reset = true;
+    }
+  }
+
+  if (history_reset) {
+    has_audible_history = false;
+    silence_elapsed_seconds = 0.0;
+  }
+
+  if (momentary_nonfinite) {
     /**
      * Assuming zero so that the output gain is negative.
      * This should avoid undesirably high amplification in case
@@ -369,7 +575,7 @@ void Autogain::process(std::span<float>& left_in,
     momentary = 0.0;
   }
 
-  if (shortterm > 10.0 || std::isinf(shortterm) || std::isnan(shortterm)) {
+  if (shortterm_fallback) {
     /**
      * Sometimes when a stream is started right after Easy Effects has been
      * initialized a very large shorterm value is calculated.
@@ -381,7 +587,7 @@ void Autogain::process(std::span<float>& left_in,
     shortterm = momentary;
   }
 
-  if (global > 10.0 || std::isinf(global) || std::isnan(global)) {
+  if (global_fallback) {
     /**
      * Sometimes when a stream is started right after Easy Effects has been
      * initialized a very large integrated value is calculated.
@@ -395,95 +601,95 @@ void Autogain::process(std::span<float>& left_in,
 
   if (history_reset) {
     clear_positive_gain();
-    request_ebur128_reinit();
+    partial_window_correction_armed = true;
+
+    if (configured_rate != 0U && configured_n_samples != 0U) {
+      request_ebur128_reinit_locked(configured_rate, configured_n_samples);
+    } else {
+      ebur128_ready = false;
+    }
 
     if (!momentary_audible && settings->forceSilence()) {
       internal_output_gain = util::minimum_linear_d_level;
     }
-  } else if (momentary > settings->silenceThreshold() && !failed) {
-    double peak_L = 0.0;
-    double peak_R = 0.0;
-
-    if (EBUR128_SUCCESS != ebur128_prev_sample_peak(ebur_state, 0U, &peak_L)) {
-      failed = true;
+  } else {
+    if (qualifying_silence_reset) {
+      clear_positive_gain();
+      partial_window_correction_armed = true;
     }
 
-    if (EBUR128_SUCCESS != ebur128_prev_sample_peak(ebur_state, 1U, &peak_R)) {
-      failed = true;
-    }
+    if (momentary > settings->silenceThreshold() && !failed) {
+      double peak_L = 0.0;
+      double peak_R = 0.0;
 
-    if (!failed) {
-      switch (settings->reference()) {
-        case 0:  // momentary
-          loudness = momentary;
-          break;
-        case 1:  // shortterm
-          loudness = shortterm;
-          break;
-        case 2:  // integrated
-          loudness = global;
-          break;
-        case 3:  // Geometric Mean (MSI)
-          loudness = std::cbrt(momentary * shortterm * global);
-          break;
-        case 4: {  // Geometric Mean (MSI)
-          loudness = std::sqrt(std::fabs(momentary * shortterm));
-
-          if (momentary < 0 && shortterm < 0) {
-            loudness *= -1;
-          }
-
-          break;
-        }
-        case 5: {  // Geometric Mean (MS)
-          loudness = std::sqrt(std::fabs(momentary * global));
-
-          if (momentary < 0 && global < 0) {
-            loudness *= -1;
-          }
-
-          break;
-        }
-        case 6: {  // Geometric Mean (SI)
-          loudness = std::sqrt(std::fabs(shortterm * global));
-
-          if (shortterm < 0 && global < 0) {
-            loudness *= -1;
-          }
-
-          break;
-        }
-        default:
-          break;
+      if (EBUR128_SUCCESS != ebur128_prev_sample_peak(ebur_state, 0U, &peak_L)) {
+        failed = true;
       }
 
-      const double diff = settings->target() - loudness;
-
-      // 10^(diff/20). The way below should be faster than using pow
-      const double gain = std::exp((diff / 20.0) * std::numbers::ln10);
-
-      const double peak = (peak_L > peak_R) ? peak_L : peak_R;
-
-      const auto db_peak = util::linear_to_db(peak);
-
-      if (db_peak > util::minimum_db_level) {
-        const double max_gain = 1.0 / peak;  // safe ceiling
-        const double target_gain = std::min(gain, max_gain);
-
-        // Smoothing the gain correction through a leaky integrator:
-        // g[n]=α⋅g[n−1]+(1−α)⋅gtarget​[n]
-
-        // choose based on whether gain is rising or falling
-        double alpha = (target_gain < prev_gain) ? attack_coeff : release_coeff;
-
-        internal_output_gain = (alpha * prev_gain) + ((1.0 - alpha) * target_gain);
-        internal_output_gain = guard.limit(internal_output_gain, max_gain_db);
-
-        prev_gain = internal_output_gain;
+      if (EBUR128_SUCCESS != ebur128_prev_sample_peak(ebur_state, 1U, &peak_R)) {
+        failed = true;
       }
+
+      if (!failed) {
+        const int reference = settings->reference();
+
+        loudness = combine_reference_loudness(reference, momentary, shortterm, global, loudness);
+
+        double gain_loudness = loudness;
+
+        if (partial_window_correction_armed && configured_rate > 0U && ebur_measured_frames > 0U &&
+            ebur_measured_frames < max_window_frames) {
+          const double measured_seconds =
+              static_cast<double>(ebur_measured_frames) / static_cast<double>(configured_rate);
+
+          double corrected_momentary = momentary;
+
+          if (!momentary_nonfinite && measured_seconds < k_ebur128_momentary_window) {
+            corrected_momentary += 10.0 * std::log10(k_ebur128_momentary_window / measured_seconds);
+          }
+
+          double corrected_shortterm = shortterm;
+
+          if (shortterm_fallback) {
+            corrected_shortterm = corrected_momentary;
+          } else {
+            corrected_shortterm += 10.0 * std::log10(k_ebur128_shortterm_window / measured_seconds);
+          }
+
+          const double corrected_global = global_fallback ? corrected_momentary : global;
+
+          gain_loudness =
+              combine_reference_loudness(reference, corrected_momentary, corrected_shortterm, corrected_global, loudness);
+        }
+
+        const double diff = settings->target() - gain_loudness;
+
+        // 10^(diff/20). The way below should be faster than using pow
+        const double gain = std::exp((diff / 20.0) * std::numbers::ln10);
+
+        const double peak = (peak_L > peak_R) ? peak_L : peak_R;
+
+        const auto db_peak = util::linear_to_db(peak);
+
+        if (db_peak > util::minimum_db_level) {
+          const double max_gain = 1.0 / peak;  // safe ceiling
+          const double target_gain = std::min(gain, max_gain);
+
+          // Smoothing the gain correction through a leaky integrator:
+          // g[n]=α⋅g[n−1]+(1−α)⋅gtarget​[n]
+
+          // choose based on whether gain is rising or falling
+          double alpha = (target_gain < prev_gain) ? attack_coeff : release_coeff;
+
+          internal_output_gain = (alpha * prev_gain) + ((1.0 - alpha) * target_gain);
+          internal_output_gain = guard.limit(internal_output_gain, max_gain_db);
+
+          prev_gain = internal_output_gain;
+        }
+      }
+    } else if (settings->forceSilence()) {
+      internal_output_gain = util::minimum_linear_d_level;
     }
-  } else if (settings->forceSilence()) {
-    internal_output_gain = util::minimum_linear_d_level;
   }
 
   const double limited_gain = guard.limit(internal_output_gain, max_gain_db);
@@ -546,13 +752,21 @@ void Autogain::resetHistory() {
   std::scoped_lock<std::mutex> lock(data_mutex);
 
   internal_output_gain = 1.0;
-  prev_gain = 1.0;
   last_process_time.reset();
+  last_block_time = 0.0;
+  has_audible_history = false;
+  silence_elapsed_seconds = 0.0;
+  partial_window_correction_armed = false;
   guard.reset();
-  guard.sync_minimum(min_history_seconds.load(std::memory_order_relaxed));
 
-  if (rate != 0U && n_samples != 0U) {
-    request_ebur128_reinit();
+  if (reset_after_silence_seconds.load(std::memory_order_relaxed) > 0.0) {
+    clear_positive_gain();
+  }
+
+  apply_guard_limits();
+
+  if (configured_rate != 0U && configured_n_samples != 0U) {
+    request_ebur128_reinit_locked(configured_rate, configured_n_samples);
   } else {
     ebur128_ready = false;
   }

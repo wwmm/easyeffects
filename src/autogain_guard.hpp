@@ -24,28 +24,37 @@
 
 class AutogainGuard {
  public:
+  auto advance_gap(double gap_seconds, double reset_seconds) -> bool {
+    const double gap = (std::isfinite(gap_seconds) && gap_seconds > 0.0) ? gap_seconds : 0.0;
+    const double reset_sec = (std::isfinite(reset_seconds) && reset_seconds > 0.0) ? reset_seconds : 0.0;
+
+    if (reset_sec <= 0.0) {
+      silent_seconds = 0.0;
+      return false;
+    }
+
+    if (has_history && gap > 0.0) {
+      silent_seconds += gap;
+
+      if (silent_seconds + k_time_epsilon >= reset_sec) {
+        reset();
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   auto advance(double block_seconds,
                double gap_seconds,
                bool audible,
                double minimum_seconds,
                double reset_seconds) -> bool {
     const double block = (std::isfinite(block_seconds) && block_seconds > 0.0) ? block_seconds : 0.0;
-    const double gap = (std::isfinite(gap_seconds) && gap_seconds > 0.0) ? gap_seconds : 0.0;
     const double min_sec = (std::isfinite(minimum_seconds) && minimum_seconds > 0.0) ? minimum_seconds : 0.0;
     const double reset_sec = (std::isfinite(reset_seconds) && reset_seconds > 0.0) ? reset_seconds : 0.0;
 
-    bool reset_triggered = false;
-
-    if (reset_sec <= 0.0) {
-      silent_seconds = 0.0;
-    } else if (has_history && gap > 0.0) {
-      silent_seconds += gap;
-
-      if (silent_seconds + k_time_epsilon >= reset_sec) {
-        reset();
-        reset_triggered = true;
-      }
-    }
+    bool reset_triggered = advance_gap(gap_seconds, reset_sec);
 
     const double audible_before_block = audible_seconds;
 

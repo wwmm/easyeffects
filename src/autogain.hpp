@@ -91,6 +91,8 @@ class Autogain : public PluginBase {
   bool ebur128_ready = false;
 
   uint old_rate = 0U;
+  uint configured_rate = 0U;
+  uint configured_n_samples = 0U;
 
   double momentary = 0.0;
   double shortterm = 0.0;
@@ -101,6 +103,11 @@ class Autogain : public PluginBase {
   double internal_output_gain = 1.0;
   double prev_gain = 1.0;
   double block_time = 0.0;
+  double last_block_time = 0.0;
+  uint64_t ebur_measured_frames = 0U;
+  double silence_elapsed_seconds = 0.0;
+  bool has_audible_history = false;
+  bool partial_window_correction_armed = false;
   double attack_time = 0.1;   // seconds
   double release_time = 0.4;  // seconds
   double attack_coeff = 1.0F;
@@ -113,12 +120,14 @@ class Autogain : public PluginBase {
   AutogainGuard guard;
   std::optional<std::chrono::steady_clock::time_point> last_process_time;
 
+  static constexpr double k_gap_epsilon = 1e-9;
+  static constexpr double k_ebur128_momentary_window = 0.4;
+  static constexpr double k_ebur128_shortterm_window = 3.0;
   static constexpr uint64_t k_reinit_stop_bit = 1ULL;
   static constexpr uint64_t k_reinit_epoch_step = 2ULL;
 
   std::atomic<uint64_t> reinit_state{0U};
-  std::atomic<uint> pending_rate{0U};
-  std::atomic<uint> pending_n_samples{0U};
+  std::atomic<uint64_t> pending_format{0U};
   std::atomic<int> max_history_seconds{15};
   std::atomic<double> min_history_seconds{0.0};
   std::atomic<double> max_gain_db_limit{0.0};
@@ -131,7 +140,7 @@ class Autogain : public PluginBase {
 
   void reinit_worker_loop();
 
-  void request_ebur128_reinit();
+  void request_ebur128_reinit_locked(uint target_rate, uint target_n_samples);
 
   void sync_guard_settings();
 

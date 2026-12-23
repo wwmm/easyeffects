@@ -121,6 +121,47 @@ if(BUILD_TESTING)
     target_include_directories(autogain_test PRIVATE src)
     add_test(NAME autogain COMMAND autogain_test)
 
+    set(AUTOGAIN_DSP_TEST_SRC_DIR ${CMAKE_CURRENT_BINARY_DIR}/autogain_dsp_src)
+    configure_file(src/autogain.cpp ${AUTOGAIN_DSP_TEST_SRC_DIR}/autogain.cpp COPYONLY)
+    configure_file(src/autogain.hpp ${AUTOGAIN_DSP_TEST_SRC_DIR}/autogain.hpp COPYONLY)
+    configure_file(src/autogain_guard.hpp ${AUTOGAIN_DSP_TEST_SRC_DIR}/autogain_guard.hpp COPYONLY)
+    configure_file(src/pipeline_type.hpp ${AUTOGAIN_DSP_TEST_SRC_DIR}/pipeline_type.hpp COPYONLY)
+
+    add_executable(autogain_dsp_test
+        util/tests/autogain_dsp.cpp
+        ${AUTOGAIN_DSP_TEST_SRC_DIR}/autogain.cpp
+    )
+    set_target_properties(autogain_dsp_test PROPERTIES
+        AUTOMOC OFF
+        AUTOUIC OFF
+        AUTORCC OFF
+    )
+    kde_target_enable_exceptions(autogain_dsp_test PRIVATE)
+    target_compile_options(autogain_dsp_test PRIVATE
+        -iquote
+        ${CMAKE_CURRENT_SOURCE_DIR}/util/tests/autogain_dsp_shims
+    )
+    target_include_directories(autogain_dsp_test PRIVATE
+        util/tests/autogain_dsp_shims
+        ${AUTOGAIN_DSP_TEST_SRC_DIR}
+    )
+    target_link_libraries(autogain_dsp_test PRIVATE
+        PkgConfig::LIBEBUR128
+        Threads::Threads
+    )
+    target_link_options(autogain_dsp_test PRIVATE
+        -Wl,--wrap=ebur128_init
+        -Wl,--wrap=ebur128_set_max_history
+    )
+    if(NOT ENABLE_LIBCPP_WORKAROUNDS)
+        target_compile_definitions(autogain_dsp_test PRIVATE AUTOGAIN_DSP_WRAP_STEADY_CLOCK=1)
+        target_link_options(autogain_dsp_test PRIVATE
+            -Wl,--wrap=_ZNSt6chrono3_V212steady_clock3nowEv
+        )
+    endif()
+    add_test(NAME autogain-dsp COMMAND autogain_dsp_test)
+    set_tests_properties(autogain-dsp PROPERTIES TIMEOUT 60)
+
     add_executable(autogain_preset_test
         util/tests/autogain_preset.cpp
         src/autogain_preset.cpp
