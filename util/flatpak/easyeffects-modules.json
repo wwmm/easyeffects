@@ -150,12 +150,12 @@
                 {
                     "type": "git",
                     "url": "https://github.com/oneapi-src/oneTBB",
-                    "tag": "v2023.2.0",
+                    "tag": "v2023.3.0",
                     "x-checker-data": {
                         "type": "git",
                         "tag-pattern": "^v([\\d.]+)$"
                     },
-                    "commit": "41158a44ab3fb7ac5df7f99ef82626c87607447f"
+                    "commit": "ffcea93a2c43897055bc98b8df296ced0a5faa45"
                 }
             ]
         },
