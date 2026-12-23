@@ -35,5 +35,11 @@
             <max>15</max>
             <default>4.5</default>
         </entry>
+        <entry name="delay" type="Double">
+            <label></label>
+            <min>0</min>
+            <max>1000</max>
+            <default>0</default>
+        </entry>
     </group>
 </kcfg>

@@ -110,6 +110,7 @@ The following properties can be modified or queried via the [local server](../us
 | **crossfeed** | `outputGain` | Double | `0` |
 | **crossfeed** | `fcut` | Int | `700` |
 | **crossfeed** | `feed` | Double | `4.5` |
+| **crossfeed** | `delay` | Double | `0` |
 | **crosstalk_canceller** | `bypass` | Bool | `false` |
 | **crosstalk_canceller** | `inputGain` | Double | `0` |
 | **crosstalk_canceller** | `outputGain` | Double | `0` |
