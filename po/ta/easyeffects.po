@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-23 15:57+0000\n"
+"POT-Creation-Date: 2026-12-24 15:28+0000\n"
 "PO-Revision-Date: 2026-06-25 10:01+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -1277,9 +1277,8 @@ msgctxt "Crossfeed control"
 msgid "Feed"
 msgstr "தீவனம்"
 
-#: src/contents/ui/Crossfeed.qml:111
-#, fuzzy
-msgctxt "Crossfeed control"
+#: src/contents/ui/Crossfeed.qml:111 src/contents/ui/CrosstalkCanceller.qml:75
+#: src/contents/ui/StereoTools.qml:294
 msgid "Delay"
 msgstr "சுணக்கம்"
 
@@ -1299,11 +1298,6 @@ msgstr "முன்னமைவுகள்"
 #: src/contents/ui/CrosstalkCanceller.qml:64
 msgid "Process only phantom center"
 msgstr "பாண்டம் மையத்தை மட்டும் செயலாக்கவும்"
-
-#: src/contents/ui/CrosstalkCanceller.qml:75
-#: src/contents/ui/StereoTools.qml:294
-msgid "Delay"
-msgstr "சுணக்கம்"
 
 #: src/contents/ui/CrosstalkCanceller.qml:91
 #: src/contents/ui/PreferencesSheet.qml:796
@@ -4763,6 +4757,11 @@ msgstr "சமநிலைப்படுத்தி, அமுக்கி ம
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "எளிய ஆடியோ விளைவுகள்"
+
+#, fuzzy
+#~ msgctxt "Crossfeed control"
+#~ msgid "Delay"
+#~ msgstr "சுணக்கம்"
 
 #~ msgid "Band"
 #~ msgstr "பட்டை"

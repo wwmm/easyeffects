@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-23 15:57+0000\n"
+"POT-Creation-Date: 2026-12-24 15:28+0000\n"
 "PO-Revision-Date: 2026-12-11 21:51+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin "
 "<aindriu80@users.noreply.hosted.weblate.org>\n"
@@ -1214,9 +1214,8 @@ msgctxt "Crossfeed control"
 msgid "Feed"
 msgstr "Fotha"
 
-#: src/contents/ui/Crossfeed.qml:111
-#, fuzzy
-msgctxt "Crossfeed control"
+#: src/contents/ui/Crossfeed.qml:111 src/contents/ui/CrosstalkCanceller.qml:75
+#: src/contents/ui/StereoTools.qml:294
 msgid "Delay"
 msgstr "Moill"
 
@@ -1236,11 +1235,6 @@ msgstr "Réamhshocruithe"
 #: src/contents/ui/CrosstalkCanceller.qml:64
 msgid "Process only phantom center"
 msgstr "Próiseas ionad taibhse amháin"
-
-#: src/contents/ui/CrosstalkCanceller.qml:75
-#: src/contents/ui/StereoTools.qml:294
-msgid "Delay"
-msgstr "Moill"
 
 #: src/contents/ui/CrosstalkCanceller.qml:91
 #: src/contents/ui/PreferencesSheet.qml:796
@@ -4576,6 +4570,11 @@ msgstr "Cothromóir, Comhbhrúiteoir agus Éifeachtaí Fuaime Eile"
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "Éifeachtaí fuaime simplí"
+
+#, fuzzy
+#~ msgctxt "Crossfeed control"
+#~ msgid "Delay"
+#~ msgstr "Moill"
 
 #~ msgid "Band"
 #~ msgstr "Banna"

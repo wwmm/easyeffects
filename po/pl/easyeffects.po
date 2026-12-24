@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EasyEffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-23 15:57+0000\n"
+"POT-Creation-Date: 2026-12-24 15:28+0000\n"
 "PO-Revision-Date: 2026-10-12 11:53+0000\n"
 "Last-Translator: NooB9496 <noob9496@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -1282,9 +1282,8 @@ msgctxt "Crossfeed control"
 msgid "Feed"
 msgstr "Kanał"
 
-#: src/contents/ui/Crossfeed.qml:111
-#, fuzzy
-msgctxt "Crossfeed control"
+#: src/contents/ui/Crossfeed.qml:111 src/contents/ui/CrosstalkCanceller.qml:75
+#: src/contents/ui/StereoTools.qml:294
 msgid "Delay"
 msgstr "Opóźnienie"
 
@@ -1304,11 +1303,6 @@ msgstr "Profile"
 #: src/contents/ui/CrosstalkCanceller.qml:64
 msgid "Process only phantom center"
 msgstr "Przetwarzaj tylko centrum fantomowe"
-
-#: src/contents/ui/CrosstalkCanceller.qml:75
-#: src/contents/ui/StereoTools.qml:294
-msgid "Delay"
-msgstr "Opóźnienie"
 
 #: src/contents/ui/CrosstalkCanceller.qml:91
 #: src/contents/ui/PreferencesSheet.qml:796
@@ -4791,6 +4785,11 @@ msgstr "Korektor, kompresor i inne efekty audio"
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "Proste efekty dźwiękowe"
+
+#, fuzzy
+#~ msgctxt "Crossfeed control"
+#~ msgid "Delay"
+#~ msgstr "Opóźnienie"
 
 #~ msgid "Band"
 #~ msgstr "Pasmo"
