@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-23 15:57+0000\n"
+"POT-Creation-Date: 2026-12-24 15:28+0000\n"
 "PO-Revision-Date: 2026-12-21 00:27+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -1212,9 +1212,8 @@ msgctxt "Crossfeed control"
 msgid "Feed"
 msgstr "Korsmatningsnivå"
 
-#: src/contents/ui/Crossfeed.qml:111
-#, fuzzy
-msgctxt "Crossfeed control"
+#: src/contents/ui/Crossfeed.qml:111 src/contents/ui/CrosstalkCanceller.qml:75
+#: src/contents/ui/StereoTools.qml:294
 msgid "Delay"
 msgstr "Fördröjning"
 
@@ -1234,11 +1233,6 @@ msgstr "Förinställningar"
 #: src/contents/ui/CrosstalkCanceller.qml:64
 msgid "Process only phantom center"
 msgstr "Bearbeta endast fantommitten"
-
-#: src/contents/ui/CrosstalkCanceller.qml:75
-#: src/contents/ui/StereoTools.qml:294
-msgid "Delay"
-msgstr "Fördröjning"
 
 #: src/contents/ui/CrosstalkCanceller.qml:91
 #: src/contents/ui/PreferencesSheet.qml:796
@@ -4548,6 +4542,11 @@ msgstr "Equalizer, kompressor och andra ljudeffekter"
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "Enkla ljudeffekter"
+
+#, fuzzy
+#~ msgctxt "Crossfeed control"
+#~ msgid "Delay"
+#~ msgstr "Fördröjning"
 
 #, fuzzy
 #~ msgid "Band"
