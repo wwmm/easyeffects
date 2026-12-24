@@ -196,8 +196,8 @@ class PluginBase : public QObject {
 
   void get_peaks(const std::span<float>& left_in,
                  const std::span<float>& right_in,
-                 std::span<float>& left_out,
-                 std::span<float>& right_out);
+                 const std::span<float>& left_out,
+                 const std::span<float>& right_out);
 
   void apply_gain(std::span<float>& left, std::span<float>& right, const float& gain) const;
 
