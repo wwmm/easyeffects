@@ -27,8 +27,8 @@ import org.kde.kirigami as Kirigami
 Rectangle {
     id: control
 
-    property real from: 0
-    property real to: 1
+    property real from: Common.minimumDecibelLevel
+    property real to: 0
     property int decimals: 2
     property string label: ""
     property string unit: ""
@@ -37,7 +37,7 @@ Rectangle {
     property int wrapMode: Text.Wrap
     property bool rightToLeft: false
     property bool convertDecibelToLinear: false
-    property real value: 0
+    property real value: control.from
     property real clampedValue: 0
     readonly property real liFrom: Common.dbToLinear(from)
     readonly property real liTo: Common.dbToLinear(to)
@@ -68,10 +68,10 @@ Rectangle {
         target: EeMetersReset // qmllint disable
 
         function onReset() {
-            control.setValue(0);
+            control.setValue(control.from);
 
-            sampleTimer.value = 0;
-            valueLabel.updateLabel(0);
+            sampleTimer.value = control.from;
+            valueLabel.updateLabel(control.from);
         }
     }
 
@@ -225,7 +225,7 @@ Rectangle {
         Label {
             id: valueLabel
 
-            readonly property real initialValue: 0
+            readonly property real initialValue: control.from
             property string localeValue: initialValue.toLocaleString(Qt.locale(), 'f', control.decimals)
 
             function updateLabel(newValue: real) {
@@ -257,7 +257,7 @@ Rectangle {
     Timer {
         id: sampleTimer
 
-        property real value: 0
+        property real value: control.from
 
         interval: DbMain.levelMetersLabelTimer
         repeat: true

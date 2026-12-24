@@ -26,13 +26,13 @@ import org.kde.kirigami as Kirigami
 Rectangle {
     id: root
 
-    property real from: 0
-    property real to: 1
+    property real from: Common.minimumDecibelLevel
+    property real to: 0
     property int decimals: 2
     property string unit: ""
     property bool convertDecibelToLinear: false
     property bool topToBottom: false
-    property real value: 0
+    property real value: root.from
     property real clampedValue: 0
     readonly property real liFrom: Common.dbToLinear(from)
     readonly property real liTo: Common.dbToLinear(to)
@@ -55,10 +55,10 @@ Rectangle {
         target: EeMetersReset // qmllint disable
 
         function onReset() {
-            root.setValue(0);
+            root.setValue(root.from);
 
-            sampleTimer.value = 0;
-            valueLabel.updateLabel(0);
+            sampleTimer.value = root.from;
+            valueLabel.updateLabel(root.from);
         }
     }
 
@@ -169,7 +169,7 @@ Rectangle {
     Label {
         id: valueLabel
 
-        readonly property real initialValue: 0
+        readonly property real initialValue: root.from
         property string localeValue: initialValue.toLocaleString(Qt.locale(), 'f', root.decimals)
         property bool showUnit: root.unit.length !== 0
 
@@ -197,7 +197,7 @@ Rectangle {
     Timer {
         id: sampleTimer
 
-        property real value: 0
+        property real value: root.from
 
         interval: DbMain.levelMetersLabelTimer
         repeat: true
