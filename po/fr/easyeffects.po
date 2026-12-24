@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-23 15:57+0000\n"
-"PO-Revision-Date: 2026-12-22 01:30+0000\n"
+"PO-Revision-Date: 2026-12-24 00:43+0000\n"
 "Last-Translator: Bundy01 <bundy01@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/easyeffects/main/"
 "fr/>\n"
@@ -1212,7 +1212,6 @@ msgid "Feed"
 msgstr "Couplage"
 
 #: src/contents/ui/Crossfeed.qml:111
-#, fuzzy
 msgctxt "Crossfeed control"
 msgid "Delay"
 msgstr "Retard"
@@ -4351,7 +4350,7 @@ msgstr "Enlèvement du Bruit Profond"
 #: src/tags_plugin_name.cpp:60
 msgctxt "Effect title"
 msgid "Delay"
-msgstr "Retard"
+msgstr "Délai"
 
 #: src/tags_plugin_name.cpp:62
 msgid "Equalizer"
