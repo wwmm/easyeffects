@@ -266,7 +266,7 @@
         <entry name="levelMetersFpsCap" type="Int">
             <label>Maximum level meter update rate.</label>
             <min>1</min>
-            <max>240</max>
+            <max>540</max>
             <default>60</default>
         </entry>
         <entry name="copyFilterInputBuffers" type="Bool">
