@@ -43,6 +43,7 @@
 #include <sndfile.hh>
 #include <stdexcept>
 #include <string>
+#include <system_error>
 #include <vector>
 #include "autogain_preset.hpp"
 #include "autotune_preset.hpp"
@@ -404,6 +405,11 @@ bool Manager::renameLocalPresetFile(const PipelineType& pipeline_type, const QSt
   new_file = conf_dir / std::filesystem::path{newName.toStdString() + DirectoryManager::json_ext};
 
   if (!std::filesystem::exists(preset_file)) {
+    return false;
+  }
+
+  // Do not overwrite another preset.
+  if (std::error_code ec; new_file != preset_file && std::filesystem::exists(new_file, ec)) {
     return false;
   }
 
