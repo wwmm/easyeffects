@@ -405,19 +405,11 @@ QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
       (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
 
   const auto name_str = name.toStdString();
-
-  const std::filesystem::path preset_file = conf_dir / std::filesystem::path{name_str + DirectoryManager::json_ext};
-
-  if (!std::filesystem::exists(preset_file)) {
-    util::warning(std::format("{} original preset name does not exist", name_str));
-
-    return "";
-  }
-
-  std::filesystem::path new_file;
-
   const auto new_name_str = new_name.toStdString();
   std::string renamed_name;
+
+  const std::filesystem::path preset_file = conf_dir / std::filesystem::path{name_str + DirectoryManager::json_ext};
+  std::filesystem::path new_file;
 
   bool preset_can_be_renamed = false;
 
@@ -425,6 +417,12 @@ QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
   static const auto max_rename_attempts = 1000;
 
   try {
+    if (!std::filesystem::exists(preset_file)) {
+      util::warning(std::format("{} original preset name does not exist", name_str));
+
+      return "";
+    }
+
     do {
       // In case of destination file already existing, we try to append
       // an incremental numeric suffix.
