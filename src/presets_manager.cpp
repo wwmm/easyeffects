@@ -394,8 +394,8 @@ QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
                                        const QString& name,
                                        const QString& new_name) {
   /**
-   * This method assumes that name and new_name are trimmed and without
-   * extensions.
+   * This method assumes that name and new_name are different (equality check
+   * is performed outside), trimmed and without extensions.
    * This method does NOT overwrite a local preset if the new_name already
    * exists and it returns the renamed filename or an empty string in case of
    * failing/error.
