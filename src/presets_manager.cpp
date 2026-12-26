@@ -390,21 +390,69 @@ bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
   return true;
 }
 
-bool Manager::renameLocalPresetFile(const PipelineType& pipeline_type, const QString& name, const QString& newName) {
-  // This method assumes the filename is valid.
-
-  std::filesystem::path preset_file;
-  std::filesystem::path new_file;
+QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
+                                       const QString& name,
+                                       const QString& new_name) {
+  /**
+   * This method assumes that name and new_name are trimmed and without
+   * extensions.
+   * This method does NOT overwrite a local preset if the new_name already
+   * exists and it returns the renamed filename or an empty string in case of
+   * failing/error.
+   */
 
   const auto conf_dir =
       (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
 
-  preset_file = conf_dir / std::filesystem::path{name.toStdString() + DirectoryManager::json_ext};
+  const auto name_str = name.toStdString();
 
-  new_file = conf_dir / std::filesystem::path{newName.toStdString() + DirectoryManager::json_ext};
+  const std::filesystem::path preset_file = conf_dir / std::filesystem::path{name_str + DirectoryManager::json_ext};
 
   if (!std::filesystem::exists(preset_file)) {
-    return false;
+    util::warning(std::format("{} original preset name does not exist", name_str));
+
+    return "";
+  }
+
+  std::filesystem::path new_file;
+
+  const auto new_name_str = new_name.toStdString();
+  std::string renamed_name;
+
+  bool preset_can_be_renamed = false;
+
+  uint i = 0U;
+  static const auto max_rename_attempts = 1000;
+
+  try {
+    do {
+      // In case of destination file already existing, we try to append
+      // an incremental numeric suffix.
+      const auto suffix = (i == 0U) ? "" : "-" + util::to_string(i);
+
+      renamed_name = new_name_str + suffix;
+
+      new_file = conf_dir / std::filesystem::path{renamed_name + DirectoryManager::json_ext};
+
+      if (!std::filesystem::exists(new_file)) {
+        preset_can_be_renamed = true;
+
+        break;
+      }
+    } while (++i < max_rename_attempts);
+  } catch (const std::exception& e) {
+    util::warning(std::format("Can't rename the preset {}", name_str));
+
+    util::warning(e.what());
+
+    return "";
+  }
+
+  if (!preset_can_be_renamed) {
+    util::warning(
+        std::format("Can't rename the preset {}. Max attempts reached. Please change the new name.", name_str));
+
+    return "";
   }
 
   std::filesystem::rename(preset_file, new_file);
@@ -413,7 +461,7 @@ bool Manager::renameLocalPresetFile(const PipelineType& pipeline_type, const QSt
 
   update_used_presets_list(pipeline_type, "");
 
-  return true;
+  return QString::fromStdString(renamed_name);
 }
 
 auto Manager::read_effects_pipeline_from_preset(const PipelineType& pipeline_type,

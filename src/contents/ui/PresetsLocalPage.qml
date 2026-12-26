@@ -259,13 +259,25 @@ ColumnLayout {
 
                                 // trim to exclude names containing only
                                 // multiple spaces
-                                if (newName.trim().length !== 0) {
-                                    if (PresetsManager.renameLocalPresetFile(columnLayout.pipeline, listItemDelegate.name, newName) === true) {
-                                        appWindow.showStatus(i18n("Renamed the %1 local preset to %2", `<strong>${listItemDelegate.name}</strong>`, `<strong>${newName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable
+                                if (newName.trim().length === 0) {
+                                    renameDialog.close();
+                                    return;
+                                }
 
-                                    } else {
-                                        appWindow.showStatus(i18n("Failed to rename the %1 local preset to %2", `<strong>${listItemDelegate.name}</strong>`, `<strong>${newName}</strong>`), Kirigami.MessageType.Error, false); // qmllint disable
-                                    }
+                                const originalName = listItemDelegate.name;
+
+                                if (newName === originalName) {
+                                    // There's nothing to rename.
+                                    renameDialog.close();
+                                    return;
+                                }
+
+                                const renamedName = PresetsManager.renameLocalPresetFile(columnLayout.pipeline, originalName, newName);
+
+                                if (renamedName.length !== 0) {
+                                    appWindow.showStatus(i18n("Renamed the %1 local preset to %2", `<strong>${originalName}</strong>`, `<strong>${renamedName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable
+                                } else {
+                                    appWindow.showStatus(i18n("Failed to rename the %1 local preset to %2", `<strong>${originalName}</strong>`, `<strong>${newName}</strong>`), Kirigami.MessageType.Error, false); // qmllint disable
                                 }
 
                                 renameDialog.close();
