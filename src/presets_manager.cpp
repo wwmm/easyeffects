@@ -43,7 +43,6 @@
 #include <sndfile.hh>
 #include <stdexcept>
 #include <string>
-#include <system_error>
 #include <vector>
 #include "autogain_preset.hpp"
 #include "autotune_preset.hpp"
@@ -454,11 +453,6 @@ QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
         std::format("Can't rename the preset {}. Max attempts reached. Please change the new name.", name_str));
 
     return "";
-  }
-
-  // Do not overwrite another preset.
-  if (std::error_code ec; new_file != preset_file && std::filesystem::exists(new_file, ec)) {
-    return false;
   }
 
   std::filesystem::rename(preset_file, new_file);
