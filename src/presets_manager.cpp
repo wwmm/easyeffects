@@ -635,28 +635,35 @@ bool Manager::exportPresets(const PipelineType& pipeline_type, const QString& di
   if (url.isLocalFile()) {
     auto output_path = std::filesystem::path{url.toLocalFile().toStdString()};
 
-    if (!std::filesystem::exists(output_path) || !std::filesystem::is_directory(output_path)) {
-      util::warning(std::format("The directory {} does not exist!", output_path.string()));
+    try {
+      if (!std::filesystem::exists(output_path) || !std::filesystem::is_directory(output_path)) {
+        util::warning(std::format("The directory {} does not exist!", output_path.string()));
+
+        return false;
+      }
+
+      const auto conf_dir =
+          (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
+
+      for (const auto& entry : std::filesystem::directory_iterator(conf_dir)) {
+        if (entry.is_regular_file()) {
+          const auto& preset_file = entry.path();
+
+          const std::filesystem::path destination_file = output_path / preset_file.filename();
+
+          std::filesystem::copy(preset_file, destination_file, std::filesystem::copy_options::overwrite_existing);
+        }
+      }
+
+      util::debug(std::format("Exported presets to: {}", output_path.string()));
+
+      return true;
+    } catch (const std::exception& e) {
+      util::warning(std::format("Can't export presets to: {}", output_path.string()));
+      util::warning(e.what());
 
       return false;
     }
-
-    const auto conf_dir =
-        (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
-
-    for (const auto& entry : std::filesystem::directory_iterator(conf_dir)) {
-      if (entry.is_regular_file()) {
-        const auto& preset_file = entry.path();
-
-        const std::filesystem::path destination_file = output_path / preset_file.filename();
-
-        std::filesystem::copy(preset_file, destination_file, std::filesystem::copy_options::overwrite_existing);
-      }
-    }
-
-    util::debug(std::format("Exported presets to: {}", output_path.string()));
-
-    return true;
   }
 
   return false;
