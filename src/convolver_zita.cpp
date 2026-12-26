@@ -233,7 +233,17 @@ void ConvolverZita::apply_kernel_autogain() {
     }
   }
 
-  const float power = std::max({power_LL, power_RR, power_LR, power_RL});
+  float power = std::max({power_LL, power_RR, power_LR, power_RL});
+
+  /**
+   * A kernel resampled to a higher rate has nothing above the Nyquist frequency
+   * of the impulse file. That empty part of the spectrum lowers the average
+   * power, so we have to compensate for it. Otherwise the autogain would raise
+   * the level when the server sampling rate increases.
+   */
+  if (kernel.original_rate > 0U && kernel.rate > kernel.original_rate) {
+    power *= static_cast<float>(kernel.rate) / static_cast<float>(kernel.original_rate);
+  }
 
   const float autogain = std::min(1.0F, 1.0F / std::sqrt(power));
 
