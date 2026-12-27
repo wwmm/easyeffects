@@ -73,6 +73,7 @@ Model::Model(QObject* parent)
           {BaseName::multibandGate, i18n("Multiband Gate")},
           {BaseName::multibandLimiter, i18n("Multiband Limiter")},
           {BaseName::pitch, i18nc("Effect title", "Pitch")},
+          {BaseName::preamp, i18nc("Effect title", "PreAmplification")},
           {BaseName::reverb, i18n("Reverberation")},
           {BaseName::rnnoise, i18n("Noise Reduction")},
           {BaseName::speex, i18n("Speech Processor")},

@@ -81,6 +81,7 @@
 #include "pitch_preset.hpp"
 #include "plugin_labels.hpp"
 #include "plugin_preset_base.hpp"
+#include "preamp_preset.hpp"
 #include "presets_autoload_manager.hpp"
 #include "presets_directory_manager.hpp"
 #include "presets_irs_manager.hpp"
@@ -1004,6 +1005,9 @@ auto Manager::create_wrapper(const PipelineType& pipeline_type, const QString& f
 
   } else if (filter_name.startsWith(tags::plugin_name::BaseName::pitch)) {
     return std::make_unique<PitchPreset>(pipeline_type, filter_name.toStdString());
+
+  } else if (filter_name.startsWith(tags::plugin_name::BaseName::preamp)) {
+    return std::make_unique<PreampPreset>(pipeline_type, filter_name.toStdString());
 
   } else if (filter_name.startsWith(tags::plugin_name::BaseName::reverb)) {
     return std::make_unique<ReverbPreset>(pipeline_type, filter_name.toStdString());
