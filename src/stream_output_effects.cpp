@@ -62,8 +62,11 @@ StreamOutputEffects::StreamOutputEffects(pw::Manager* pipe_manager) : EffectsBas
 
           set_bypass();
 
-          // The node given by the signal is a copy made before its device route was known. By the time we get here the
-          // route may already be in the model, so the preset has to be chosen from there.
+          /**
+           * The node given by the signal is a copy made before its device
+           * route was known. By the time we get here the route may already be
+           * in the model, so the preset has to be chosen from there.
+           */
           autoload_current_device();
         }
       },
