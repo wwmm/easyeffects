@@ -10,13 +10,14 @@ Description:
 - Exposed level meters for LSP Loudness effect.
 - Vertical level meters in various effects UI are now showing the measurement unit.
 - Added `delay` control to the Crossfeed effect. It delays the signal sent to the opposite channel to simulate the time sound takes to reach the farther ear.
+- Renaming a local preset to a name already in use does not overwrite the other preset anymore.
 
 - Bug fixes∶
 - The application is not crashing anymore when an autoload preset cannot be parsed.
-- The Convolver is put in the passthrough mode when settings are reset.
 - The Crossfeed `cutoff` control was changing the feed level instead of the cutoff frequency. Presets with a custom cutoff may need retuning.
 - The Crossfeed `feed` value was rounded down to a whole decibel, and saved settings were also not applied when the effect started.
 - The Convolver level does not change anymore with the sampling rate of the server. Impulse responses with a different rate were too loud or too quiet after resampling.
+- The Convolver is put in the passthrough mode when settings are reset.
 
 - Other notes∶
 - Our desktop files for applications menu and autostart service have been updated removing the `StartupNotify` key which caused a little issue on Gnome. If this change causes problems on other desktop environments, let us know in the issue section.
