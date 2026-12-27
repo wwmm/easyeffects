@@ -69,7 +69,7 @@ Preamp::~Preamp() {
   /**
    * Generally we do not reset settings on class destruction, but the PreAmp
    * is a special plugin that allows the user to set a big positive gain.
-   * If the effect was set with a hige gain and afterwards it will be loaded in
+   * If the effect was set with a huge gain and afterwards it will be loaded in
    * a different pipeline, the resulting level could be disturbing and may
    * also damage speakers/ears.
    * In order to avoid this issues, we reset the settings to always load the
@@ -102,7 +102,7 @@ void Preamp::process(std::span<float>& left_in,
   }
 
   const auto l_gain = mute_left ? 0.0F : left_gain;
-  const auto r_gain = split_channels ? (mute_right ? 0.0F : right_gain) : (mute_left ? 0.0F : left_gain);
+  const auto r_gain = split_channels ? (mute_right ? 0.0F : right_gain) : l_gain;
 
   if (l_gain != 1.0F || r_gain != 1.0F) {
     float* __restrict l_ptr = left_out.data();
