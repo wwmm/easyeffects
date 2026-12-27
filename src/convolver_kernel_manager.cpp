@@ -356,7 +356,8 @@ auto ConvolverKernelManager::saveKernel(const KernelData& kernel, const std::str
 
     // Write to file
     const auto mode = SFM_WRITE;
-    const auto format = SF_FORMAT_WAV | SF_FORMAT_PCM_32;
+    // Floating point because the samples of a combined kernel can be larger than 1.0
+    const auto format = SF_FORMAT_WAV | SF_FORMAT_FLOAT;
     const auto channels = kernel.channels;
 
     SndfileHandle sndfile(file_path.string(), mode, format, channels, kernel.rate);
