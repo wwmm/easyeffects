@@ -73,7 +73,7 @@
         <entry name="spectrumFpsCap" type="Int">
             <label>Maximum spectrum update rate.</label>
             <min>1</min>
-            <max>240</max>
+            <max>540</max>
             <default>60</default>
         </entry>
         <entry name="fftSize" type="Enum">

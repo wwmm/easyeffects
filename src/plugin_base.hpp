@@ -106,14 +106,8 @@ class PluginBase : public QObject {
 
   float latency_value = 0.0F;  // seconds
 
-  /**
-   * Even if it would be reasonable to initialize the peaks to
-   * `util::minimum_db_level`, we want the plugins UI and the output level to
-   * report 0 db in the initial stage (when nothing is playing), so 0.0F is
-   * more suitable for this purpose.
-   */
-  float input_peak_left = 0.0F, input_peak_right = 0.0F;
-  float output_peak_left = 0.0F, output_peak_right = 0.0F;
+  float input_peak_left = util::minimum_db_level, input_peak_right = util::minimum_db_level;
+  float output_peak_left = util::minimum_db_level, output_peak_right = util::minimum_db_level;
 
   bool got_null_left_in = false;
   bool got_null_left_out = false;
@@ -202,8 +196,8 @@ class PluginBase : public QObject {
 
   void get_peaks(const std::span<float>& left_in,
                  const std::span<float>& right_in,
-                 std::span<float>& left_out,
-                 std::span<float>& right_out);
+                 const std::span<float>& left_out,
+                 const std::span<float>& right_out);
 
   void apply_gain(std::span<float>& left, std::span<float>& right, const float& gain) const;
 

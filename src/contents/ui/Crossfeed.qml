@@ -108,7 +108,7 @@ Kirigami.ScrollablePage {
                 EeSpinBox {
                     id: delay
 
-                    label: i18nc("Crossfeed control", "Delay") // qmllint disable
+                    label: i18n("Delay") // qmllint disable
                     spinboxMaximumWidth: Kirigami.Units.gridUnit * 7
                     from: crossfeedPage.pluginDB.getMinValue("delay")
                     to: crossfeedPage.pluginDB.getMaxValue("delay")

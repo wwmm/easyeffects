@@ -266,6 +266,24 @@ auto ConvolverKernelManager::resampleKernel(const KernelData& kernel, const uint
     resampled_kernel.channel_RL = resampler->process(kernel.channel_RL);
   }
 
+  /**
+   * The resampler preserves the amplitude of the samples, but the gain of a
+   * convolution depends on their sum. If their number changes, they have to be
+   * scaled by the inverse ratio. Otherwise the same impulse response is louder
+   * when the server runs at a higher sampling rate and quieter at a lower one.
+   */
+  const auto gain = static_cast<float>(kernel.rate) / static_cast<float>(target_rate);
+
+  const auto scale_lambda = [gain](auto& sample) { sample *= gain; };
+
+  std::ranges::for_each(resampled_kernel.channel_L, scale_lambda);
+  std::ranges::for_each(resampled_kernel.channel_R, scale_lambda);
+
+  if (kernel.channels == 4) {
+    std::ranges::for_each(resampled_kernel.channel_LR, scale_lambda);
+    std::ranges::for_each(resampled_kernel.channel_RL, scale_lambda);
+  }
+
   return resampled_kernel;
 }
 

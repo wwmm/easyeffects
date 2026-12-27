@@ -683,14 +683,14 @@ void PluginBase::set_native_ui_update_frequency(const uint& value) {
 
 void PluginBase::get_peaks(const std::span<float>& left_in,
                            const std::span<float>& right_in,
-                           std::span<float>& left_out,
-                           std::span<float>& right_out) {
+                           const std::span<float>& left_out,
+                           const std::span<float>& right_out) {
   float in_left_max = 0.0F;
   float in_right_max = 0.0F;
   float out_left_max = 0.0F;
   float out_right_max = 0.0F;
 
-  for (size_t i = 0; i < n_samples; ++i) {
+  for (size_t i = 0U; i < n_samples; ++i) {
     in_left_max = std::max(in_left_max, std::fabs(left_in[i]));
     in_right_max = std::max(in_right_max, std::fabs(right_in[i]));
     out_left_max = std::max(out_left_max, std::fabs(left_out[i]));
@@ -711,7 +711,7 @@ void PluginBase::apply_gain(std::span<float>& left, std::span<float>& right, con
   float* __restrict l_ptr = left.data();
   float* __restrict r_ptr = right.data();
 
-  for (uint i = 0; i < n_samples; i++) {
+  for (uint i = 0U; i < n_samples; i++) {
     l_ptr[i] *= gain;
     r_ptr[i] *= gain;
   }

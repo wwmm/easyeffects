@@ -26,13 +26,13 @@ import org.kde.kirigami as Kirigami
 Rectangle {
     id: root
 
-    property real from: 0
-    property real to: 1
+    property real from: Common.minimumDecibelLevel
+    property real to: 0
     property int decimals: 2
     property string unit: ""
     property bool convertDecibelToLinear: false
     property bool topToBottom: false
-    property real value: 0
+    property real value: root.from
     property real clampedValue: 0
     readonly property real liFrom: Common.dbToLinear(from)
     readonly property real liTo: Common.dbToLinear(to)
@@ -55,10 +55,10 @@ Rectangle {
         target: EeMetersReset // qmllint disable
 
         function onReset() {
-            root.setValue(0);
+            root.setValue(root.from);
 
-            sampleTimer.value = 0;
-            valueLabel.value = 0;
+            sampleTimer.value = root.from;
+            valueLabel.updateLabel(root.from);
         }
     }
 
@@ -77,23 +77,16 @@ Rectangle {
 
     function setValue(value: real) {
         // Only update if meaningfully different
-
-        if (Math.abs(value - root.value) >= root.decimalFactor) {
-            root.value = value;
-            root.clampedValue = Common.clamp(value, root.from, root.to);
-        } else {
+        if (!Number.isFinite(value) || Math.abs(value - root.value) < root.decimalFactor) {
             return;
         }
 
-        let newDisplayValue;
+        root.value = value;
+        root.clampedValue = Common.clamp(value, root.from, root.to);
 
-        if (root.topToBottom === false) {
-            newDisplayValue = value > sampleTimer.value ? value : sampleTimer.value;
-        } else {
-            newDisplayValue = value < sampleTimer.value ? value : sampleTimer.value;
-        }
+        const newDisplayValue = root.topToBottom === false ? Math.max(value, sampleTimer.value) : Math.min(value, sampleTimer.value);
 
-        valueLabel.value = valueLabel.value !== newDisplayValue ? newDisplayValue : valueLabel.value;
+        valueLabel.updateLabel(newDisplayValue);
 
         // level rect
 
@@ -176,9 +169,19 @@ Rectangle {
     Label {
         id: valueLabel
 
-        property real value: 0
-        property string localeValue: value.toLocaleString(Qt.locale(), 'f', root.decimals)
+        readonly property real initialValue: root.from
+        property string localeValue: initialValue.toLocaleString(Qt.locale(), 'f', root.decimals)
         property bool showUnit: root.unit.length !== 0
+
+        function updateLabel(newValue: real) {
+            const newLocaleValue = newValue.toLocaleString(Qt.locale(), 'f', root.decimals);
+
+            // Cache the locale string and update the text property only if
+            // the new string is different.
+            if (newLocaleValue !== localeValue) {
+                localeValue = newLocaleValue;
+            }
+        }
 
         // Fill horizontal space and center vertically.
         anchors.left: parent.left
@@ -194,7 +197,7 @@ Rectangle {
     Timer {
         id: sampleTimer
 
-        property real value: root.value
+        property real value: root.from
 
         interval: DbMain.levelMetersLabelTimer
         repeat: true
@@ -202,7 +205,7 @@ Rectangle {
 
         onTriggered: function (): void {
             value = root.value;
-            valueLabel.value = valueLabel !== value ? value : valueLabel.value;
+            valueLabel.updateLabel(value);
         }
     }
 }

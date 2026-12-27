@@ -66,11 +66,13 @@ class Crossfeed : public PluginBase {
   auto get_latency_seconds() -> float override;
 
  private:
-  // bs2b mixes both channels inside one call, so the crossfed part cannot be
-  // delayed on its own. Each input channel therefore goes through its own bs2b
-  // instance with the other channel muted: the "direct" output keeps the
-  // highboost-filtered signal and the "cross" output holds the low-passed
-  // signal meant for the opposite ear, which is delayed before being added.
+  /**
+   * bs2b mixes both channels inside one call, so the crossfed part cannot be
+   * delayed on its own. Each input channel therefore goes through its own bs2b
+   * instance with the other channel muted: the "direct" output keeps the
+   * highboost-filtered signal and the "cross" output holds the low-passed
+   * signal meant for the opposite ear, which is delayed before being added.
+   */
 
   std::vector<float> data_left;   // interleaved (L, 0) -> (direct L, cross L)
   std::vector<float> data_right;  // interleaved (0, R) -> (cross R, direct R)
