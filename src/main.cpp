@@ -387,7 +387,7 @@ static int runSecondaryInstance(const QLockFile& lockFile,
     local_client->show_window();
   }
 
-  return 0;
+  return parser.get_exit_status();
 }
 
 int main(int argc, char* argv[]) {

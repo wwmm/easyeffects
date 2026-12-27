@@ -22,6 +22,7 @@ Description:
 - Combining two impulse responses in the Convolver does not damage the result anymore when its samples are larger than 1.0.
 - Combining two impulse responses in the Convolver does not leave out the last sample of the first one anymore.
 - The Convolver is put in the passthrough mode when settings are reset.
+- Command line options return a failure exit status when they are given an invalid value or a preset that does not exist, and Easy Effects is already running.
 
 - Other notes∶
 - Our desktop files for applications menu and autostart service have been updated removing the `StartupNotify` key which caused a little issue on Gnome. If this change causes problems on other desktop environments, let us know in the issue section.
