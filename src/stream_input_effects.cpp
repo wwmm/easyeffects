@@ -63,7 +63,9 @@ StreamInputEffects::StreamInputEffects(pw::Manager* pipe_manager) : EffectsBase(
 
           set_bypass();
 
-          presets::Manager::self().autoload(PipelineType::input, node.name, node.device_route_description);
+          // The node given by the signal is a copy made before its device route was known. By the time we get here the
+          // route may already be in the model, so the preset has to be chosen from there.
+          autoload_current_device();
         }
       },
       Qt::QueuedConnection);
