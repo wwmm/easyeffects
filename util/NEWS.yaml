@@ -19,6 +19,7 @@ Description:
 - The Crossfeed `feed` value was rounded down to a whole decibel, and saved settings were also not applied when the effect started.
 - The Convolver level does not change anymore with the sampling rate of the server. Impulse responses with a different rate were too loud or too quiet after resampling.
 - The fallback preset does not replace the autoload preset anymore when a device shows up at about the same time as Easy Effects starts.
+- When renaming or combining Convolver impulse responses, a number is added if the name is already in use.
 - Combining two impulse responses in the Convolver does not damage the result anymore when its samples are larger than 1.0.
 - Combining two impulse responses in the Convolver does not leave out the last sample of the first one anymore.
 - The Convolver is put in the passthrough mode when settings are reset.

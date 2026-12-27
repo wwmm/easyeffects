@@ -21,6 +21,9 @@
 
 #include <qlist.h>
 #include <qtypes.h>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
 #include <QStandardPaths>
 #include <QString>
 #include <filesystem>
@@ -61,6 +64,45 @@ class DirectoryManager {
                               const uint& top_scan_level,
                               const QString& origin,
                               const std::string& file_extension = json_ext) const -> QList<std::filesystem::path>;
+
+  static auto renameFile(const QString& file_path, QString new_name, const QString& target_dir = {}) -> QString {
+    const QFileInfo source(file_path);
+    if (!source.isFile() || new_name.isEmpty()) {
+      return {};
+    }
+
+    const auto dir = target_dir.isEmpty() ? source.dir() : QDir(target_dir);
+    const auto original = source.completeBaseName();
+    const auto extension = "." + source.suffix();
+    const bool impulse = extension == irs_ext || extension == sofa_ext;
+    if (impulse && new_name != original && new_name.endsWith(extension) && new_name.size() > extension.size()) {
+      new_name.chop(extension.size());
+    }
+
+    const auto taken = [&dir](const QString& filename) {
+      const QFileInfo file(dir, filename);
+      return file.exists() || file.isSymLink();
+    };
+
+    const auto suffix = impulse ? QStringLiteral(" (%1)") : QStringLiteral("-%1");
+    const auto other_ext = extension == irs_ext ? sofa_ext : irs_ext;
+    constexpr int max_rename_attempts = 1000;
+    for (int i = 0; i < max_rename_attempts; ++i) {
+      auto name = i == 0 ? new_name : new_name + suffix.arg(i);
+      if (impulse && name == original && dir == source.dir()) {
+        return name;
+      }
+
+      // The Convolver looks up impulses by name, without the extension.
+      if (taken(name + extension) || (impulse && taken(name + other_ext))) {
+        continue;
+      }
+
+      return QFile::rename(file_path, dir.filePath(name + extension)) ? name : QString{};
+    }
+
+    return {};
+  }
 
   static constexpr auto json_ext = ".json";
   static constexpr auto* irs_ext = ".irs";

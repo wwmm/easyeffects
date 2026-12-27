@@ -134,7 +134,7 @@ class Manager : public QObject {
 
   Q_INVOKABLE static bool removeImpulseFile(const QString& filePath);
 
-  Q_INVOKABLE bool renameImpulseFile(const QString& name, const QString& newName);
+  Q_INVOKABLE static QString renameImpulseFile(const QString& filePath, const QString& newName);
 
   Q_INVOKABLE static bool removeRNNoiseModel(const QString& filePath);
 
