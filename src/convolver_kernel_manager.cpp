@@ -531,7 +531,7 @@ auto ConvolverKernelManager::directConvolution(const std::vector<float>& a, cons
     const int b_size = static_cast<int>(b.size());
 
     for (int m = 0; m < b_size; m++) {
-      if (const auto z = n - m; z >= 0 && z < a_size - 1) {
+      if (const auto z = n - m; z >= 0 && z < a_size) {
         result[n] += b[m] * a[z];
       }
     }
