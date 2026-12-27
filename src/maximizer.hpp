@@ -73,6 +73,4 @@ class Maximizer : public PluginBase {
   bool ready = false;
 
   DbMaximizer* settings = nullptr;
-
-  void update_sidechain_links();
 };
