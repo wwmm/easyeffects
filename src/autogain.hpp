@@ -130,6 +130,7 @@ class Autogain : public PluginBase {
   std::atomic<uint64_t> pending_format{0U};
   std::atomic<int> max_history_seconds{15};
   std::atomic<double> min_history_seconds{0.0};
+  std::atomic<bool> max_gain_enabled{false};
   std::atomic<double> max_gain_db_limit{0.0};
   std::atomic<double> reset_after_silence_seconds{0.0};
   std::thread reinit_worker;

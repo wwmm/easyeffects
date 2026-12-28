@@ -76,22 +76,22 @@ class AutogainGuard {
     return reset_triggered;
   }
 
-  [[nodiscard]] auto limit(double linear_gain, double max_db) const -> double {
-    if (!(linear_gain > 1.0)) {
-      return linear_gain;
+  [[nodiscard]] auto limit(double linear_gain, bool max_gain_enabled, double max_db) const -> double {
+    double result = linear_gain;
+
+    if (!boost_allowed && result > 1.0) {
+      result = 1.0;
     }
 
-    if (!boost_allowed) {
-      return 1.0;
+    if (max_gain_enabled && std::isfinite(max_db)) {
+      const double max_linear = (max_db == 0.0) ? 1.0 : std::pow(10.0, max_db / 20.0);
+
+      if (result > max_linear) {
+        result = max_linear;
+      }
     }
 
-    if (std::isfinite(max_db) && max_db > 0.0) {
-      const double max_linear = std::pow(10.0, max_db / 20.0);
-
-      return std::min(linear_gain, max_linear);
-    }
-
-    return linear_gain;
+    return result;
   }
 
   void sync_minimum(double minimum_seconds) {

@@ -212,6 +212,7 @@ void test_warmup_straddle_attenuation_cap_and_fixed_gain() {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -268,6 +269,7 @@ void test_warmup_straddle_attenuation_cap_and_fixed_gain() {
       DbAutogain settings;
       settings.setDefaults();
       settings.setMinimumHistory(3);
+      settings.setEnableMaximumGain(true);
       settings.setMaximumGain(6.0);
       settings.setResetAfterSilence(3);
       db::Manager::self().autogain_db = &settings;
@@ -296,6 +298,7 @@ void test_warmup_straddle_attenuation_cap_and_fixed_gain() {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -432,6 +435,7 @@ void test_rate_change_rebuild_clears_boost_preserves_atten_and_cap() {
     CHECK(atten_post.max_ratio_l < 0.35 && atten_post.max_ratio_r < 0.35);
 
     // 0/6/3 rebuild clears positive gain and re-caps <= +6 dB
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     StereoSine quiet44{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5), 0.7};
@@ -645,6 +649,7 @@ void test_negative_controls_and_qualifying_window_correction() {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -880,6 +885,7 @@ void test_negative_controls_and_qualifying_window_correction() {
         FakeClockScope clk;
         DbAutogain settings;
         settings.setDefaults();
+        settings.setEnableMaximumGain(true);
         settings.setMaximumGain(6.0);
         db::Manager::self().autogain_db = &settings;
         pw::Manager pm;
@@ -1007,6 +1013,7 @@ void test_all_off_manual_reset_preserves_prev_gain_vs_guard_363() {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -1046,6 +1053,7 @@ void test_concurrent_reset_format_clear_and_shutdown_windows() {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -1065,6 +1073,7 @@ void test_concurrent_reset_format_clear_and_shutdown_windows() {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -1082,6 +1091,7 @@ void test_concurrent_reset_format_clear_and_shutdown_windows() {
           ag.clear_data();
         }
         settings.setMaximumHistory(10 + (iter % 10));
+        settings.setEnableMaximumGain(true);
         settings.setMaximumGain(6.0);
         settings.setMinimumHistory((iter % 2) == 0 ? 3 : 0);
         settings.setResetAfterSilence(3);
@@ -1120,6 +1130,7 @@ void test_concurrent_reset_format_clear_and_shutdown_windows() {
     // Settle on a distinct rate (96 kHz -> 48 kHz) so any in-flight 44.1 kHz build from the final
     // contention round cannot satisfy the publication barrier, then verify clean measurement.
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     const uint64_t pub_settle = current_published_count();
@@ -1149,6 +1160,7 @@ void test_concurrent_reset_format_clear_and_shutdown_windows() {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -1190,6 +1202,7 @@ void test_qa2_case_a_mixed_quantum_residual_gap(int& failures) {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -1334,6 +1347,7 @@ void test_qa2_case_a_mixed_quantum_residual_gap(int& failures) {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -1835,6 +1849,7 @@ void test_qa2_case_b_rebuild_silence_and_clear_data(int& failures) {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -1914,6 +1929,7 @@ void test_qa3_mixed_quantum_intervening_zero_gap(int& failures) {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -2080,6 +2096,7 @@ void test_qa3_mixed_quantum_intervening_zero_gap(int& failures) {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -2172,6 +2189,7 @@ void test_qa3_mixed_quantum_intervening_zero_gap(int& failures) {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -2226,6 +2244,7 @@ void test_qa3_mixed_quantum_intervening_zero_gap(int& failures) {
     DbAutogain settings;
     settings.setDefaults();
     settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
     settings.setMaximumGain(6.0);
     settings.setResetAfterSilence(3);
     db::Manager::self().autogain_db = &settings;
@@ -2338,6 +2357,474 @@ void test_qa3_mixed_quantum_intervening_zero_gap(int& failures) {
 }
 #endif
 
+void test_signed_maximum_gain_ceiling() {
+  const double minus_3_db = db_to_amp(-3.0);
+  const double plus_3_db = db_to_amp(3.0);
+  const double minus_36_db = db_to_amp(-36.0);
+  const double plus_36_db = db_to_amp(36.0);
+
+  struct NonZeroStereoTone {
+    double rate;
+    double freq;
+    double amp_l;
+    double amp_r;
+    double phase_l = 0.4;
+    double phase_r = 1.1;
+    uint64_t idx = 0;
+
+    void fill(std::vector<float>& l, std::vector<float>& r) {
+      for (size_t i = 0; i < l.size(); ++i) {
+        const double phase = 2.0 * std::numbers::pi * freq * static_cast<double>(idx++) / rate;
+        l[i] = static_cast<float>(amp_l * std::cos(phase + phase_l));
+        r[i] = static_cast<float>(amp_r * std::cos(phase + phase_r));
+      }
+      // Guarantee sample 0 on both channels is strictly non-zero for first-sample assertions.
+      if (std::fabs(l[0]) < static_cast<float>(amp_l * 0.25)) {
+        l[0] = static_cast<float>(amp_l * 0.5);
+      }
+      if (std::fabs(r[0]) < static_cast<float>(amp_r * 0.25)) {
+        r[0] = static_cast<float>(amp_r * 0.5);
+      }
+    }
+  };
+
+  auto check_all_samples_capped = [](const std::vector<float>& in_l,
+                                     const std::vector<float>& in_r,
+                                     const std::vector<float>& out_l,
+                                     const std::vector<float>& out_r,
+                                     double max_linear,
+                                     double eps = 1e-4) {
+    CHECK(!in_l.empty() && in_l.size() == in_r.size() && out_l.size() == in_l.size() && out_r.size() == in_r.size());
+    CHECK(std::fabs(in_l[0]) > 1e-6F && std::fabs(in_r[0]) > 1e-6F);
+    for (size_t i = 0; i < in_l.size(); ++i) {
+      CHECK(std::isfinite(out_l[i]) && std::isfinite(out_r[i]));
+      const double il = std::fabs(static_cast<double>(in_l[i]));
+      const double ir = std::fabs(static_cast<double>(in_r[i]));
+      const double ol = std::fabs(static_cast<double>(out_l[i]));
+      const double or_ = std::fabs(static_cast<double>(out_r[i]));
+      CHECK(ol <= il * (max_linear + eps) + 1e-7);
+      CHECK(or_ <= ir * (max_linear + eps) + 1e-7);
+    }
+  };
+
+  // 1. OFF default unchanged, and disabled flag preserves stored -3 / +3 without capping
+  for (const double stored_db : {0.0, -3.0, 3.0}) {
+    DbAutogain settings;
+    settings.setDefaults();
+    CHECK(!settings.enableMaximumGain());
+    settings.setMaximumGain(stored_db);
+    CHECK(!settings.enableMaximumGain());
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published(ag, 480U, pub0);
+
+    std::vector<float> in_l(480), in_r(480), out_l(480), out_r(480);
+    NonZeroStereoTone quiet{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5)};
+    BlockMetrics last{};
+    for (int i = 0; i < 200; ++i) {
+      quiet.fill(in_l, in_r);
+      last = run_block(ag, in_l, in_r, out_l, out_r);
+      CHECK(last.all_finite);
+    }
+    CHECK(last.max_ratio_l > 3.5 && last.max_ratio_r > 3.5);
+  }
+
+  // 2. Enabled 0 dB blocks boosts on every sample of both channels while permitting attenuation
+  {
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setEnableMaximumGain(true);
+    settings.setMaximumGain(0.0);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published(ag, 480U, pub0);
+
+    std::vector<float> in_l(480), in_r(480), out_l(480), out_r(480);
+    NonZeroStereoTone quiet{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5)};
+    for (int i = 0; i < 200; ++i) {
+      quiet.fill(in_l, in_r);
+      const auto m = run_block(ag, in_l, in_r, out_l, out_r);
+      CHECK(m.all_finite && !m.any_boost);
+      check_all_samples_capped(in_l, in_r, out_l, out_r, 1.0);
+    }
+
+    NonZeroStereoTone loud{48000.0, 1000.0, db_to_amp(-8.0), db_to_amp(-9.5)};
+    BlockMetrics atten{};
+    for (int i = 0; i < 120; ++i) {
+      loud.fill(in_l, in_r);
+      atten = run_block(ag, in_l, in_r, out_l, out_r);
+      check_all_samples_capped(in_l, in_r, out_l, out_r, 1.0);
+    }
+    CHECK(atten.max_ratio_l < 0.35 && atten.max_ratio_r < 0.35);
+  }
+
+  // 3. Enabled +3 dB caps boosts on both channels while permitting attenuation
+  {
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setEnableMaximumGain(true);
+    settings.setMaximumGain(3.0);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published(ag, 480U, pub0);
+
+    std::vector<float> in_l(480), in_r(480), out_l(480), out_r(480);
+    NonZeroStereoTone quiet{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5)};
+    BlockMetrics last{};
+    for (int i = 0; i < 200; ++i) {
+      quiet.fill(in_l, in_r);
+      last = run_block(ag, in_l, in_r, out_l, out_r);
+      check_all_samples_capped(in_l, in_r, out_l, out_r, plus_3_db, 1e-3);
+    }
+    CHECK(last.max_ratio_l > 1.38 && last.max_ratio_r > 1.38);
+
+    NonZeroStereoTone loud{48000.0, 1000.0, db_to_amp(-8.0), db_to_amp(-9.5)};
+    BlockMetrics atten{};
+    for (int i = 0; i < 120; ++i) {
+      loud.fill(in_l, in_r);
+      atten = run_block(ag, in_l, in_r, out_l, out_r);
+      check_all_samples_capped(in_l, in_r, out_l, out_r, plus_3_db, 1e-3);
+    }
+    CHECK(atten.max_ratio_l < 0.35 && atten.max_ratio_r < 0.35);
+  }
+
+  // 4. Enabled -3 dB caps BOTH channels from sample 0 on startup (held pending + ready, audible + sub-silence),
+  //    warmup, silence reset, manual resetHistory, rate-change pending reinit, stronger attenuation, and bypass
+  {
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
+    settings.setMaximumGain(-3.0);
+    settings.setResetAfterSilence(3);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    CHECK(ag.getOutputGainLevel() <= -2.99F);
+
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t ent0 = current_init_entered();
+    const uint64_t pub0 = current_published_count();
+    set_hold_init(true);
+    ag.setup();
+    wait_init_entered(ent0);
+
+    std::vector<float> in_l(480), in_r(480), out_l(480), out_r(480);
+    std::vector<float> z_l(480, 0.0F), z_r(480, 0.0F);
+    NonZeroStereoTone quiet{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5)};
+    NonZeroStereoTone sub_silence{48000.0, 1000.0, db_to_amp(-80.0), db_to_amp(-82.0)};
+
+    // Startup pending reinit (!ebur128_ready): first sample on both channels already capped at -3 dB
+    quiet.fill(in_l, in_r);
+    run_block(ag, in_l, in_r, out_l, out_r);
+    check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+    CHECK(std::fabs(static_cast<double>(out_l[0]) / static_cast<double>(in_l[0]) - minus_3_db) < 1e-3);
+    CHECK(std::fabs(static_cast<double>(out_r[0]) / static_cast<double>(in_r[0]) - minus_3_db) < 1e-3);
+
+    set_hold_init(false);
+    wait_reinit_published(ag, 480U, pub0);
+
+    // Sub-silence input (-80 dBFS < -70 dB threshold) still capped at -3 dB from sample 0 on both channels
+    sub_silence.fill(in_l, in_r);
+    run_block(ag, in_l, in_r, out_l, out_r);
+    check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+
+    // Full warmup (300 blocks) and post-warmup (150 blocks): every sample on both channels <= -3 dB
+    for (int i = 0; i < 450; ++i) {
+      quiet.fill(in_l, in_r);
+      run_block(ag, in_l, in_r, out_l, out_r);
+      check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+    }
+    CHECK(ag.getOutputGainLevel() <= -2.99F);
+
+    // Continuous silence reset (300 zero blocks) -> pending + post-reinit returning block capped from sample 0
+    const uint64_t pub_sil = current_published_count();
+    for (int i = 0; i < 300; ++i) {
+      run_block(ag, z_l, z_r, out_l, out_r);
+    }
+    wait_reinit_published(ag, 480U, pub_sil);
+    quiet.fill(in_l, in_r);
+    run_block(ag, in_l, in_r, out_l, out_r);
+    check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+    CHECK(ag.getOutputGainLevel() <= -2.99F);
+
+    // Manual resetHistory() with held reinit: pending and first ready block capped from sample 0
+    const uint64_t ent_rst = current_init_entered();
+    const uint64_t pub_rst = current_published_count();
+    set_hold_init(true);
+    ag.resetHistory();
+    wait_init_entered(ent_rst);
+    CHECK(ag.getOutputGainLevel() <= -2.99F);
+    quiet.fill(in_l, in_r);
+    run_block(ag, in_l, in_r, out_l, out_r);
+    check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+    set_hold_init(false);
+    wait_reinit_published(ag, 480U, pub_rst);
+    quiet.fill(in_l, in_r);
+    run_block(ag, in_l, in_r, out_l, out_r);
+    check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+
+    // Rate-change rebuild (48k -> 44.1k) while worker held + after publish: capped from sample 0
+    std::vector<float> in44_l(441), in44_r(441), out44_l(441), out44_r(441);
+    NonZeroStereoTone quiet44{44100.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5)};
+    const uint64_t ent_rc = current_init_entered();
+    const uint64_t pub_rc = current_published_count();
+    set_hold_init(true);
+    ag.rate = 44100U;
+    ag.n_samples = 441U;
+    ag.setup();
+    wait_init_entered(ent_rc);
+    quiet44.fill(in44_l, in44_r);
+    run_block(ag, in44_l, in44_r, out44_l, out44_r);
+    check_all_samples_capped(in44_l, in44_r, out44_l, out44_r, minus_3_db);
+    set_hold_init(false);
+    wait_reinit_published_for_rate(ag, 441U, 44100UL, pub_rc);
+    quiet44.fill(in44_l, in44_r);
+    run_block(ag, in44_l, in44_r, out44_l, out44_r);
+    check_all_samples_capped(in44_l, in44_r, out44_l, out44_r, minus_3_db);
+
+    // Bypass passes both channels unmodified even with enabled -3 dB; un-bypassing enforces -3 dB from sample 0
+    ag.bypass = true;
+    quiet44.fill(in44_l, in44_r);
+    run_block(ag, in44_l, in44_r, out44_l, out44_r);
+    for (size_t i = 0; i < in44_l.size(); ++i) {
+      CHECK(out44_l[i] == in44_l[i] && out44_r[i] == in44_r[i]);
+    }
+    ag.bypass = false;
+    quiet44.fill(in44_l, in44_r);
+    run_block(ag, in44_l, in44_r, out44_l, out44_r);
+    check_all_samples_capped(in44_l, in44_r, out44_l, out44_r, minus_3_db);
+
+    // Stronger attenuation retained (loud -8 dBFS signal attenuates well below -3 dB)
+    NonZeroStereoTone loud44{44100.0, 1000.0, db_to_amp(-8.0), db_to_amp(-9.5)};
+    BlockMetrics atten{};
+    for (int i = 0; i < 120; ++i) {
+      loud44.fill(in44_l, in44_r);
+      atten = run_block(ag, in44_l, in44_r, out44_l, out44_r);
+      check_all_samples_capped(in44_l, in44_r, out44_l, out44_r, minus_3_db);
+    }
+    CHECK(atten.max_ratio_l < 0.35 && atten.max_ratio_r < 0.35);
+  }
+
+  // 4b. Fixed outputGain (+3 dB) remains independent of automatic -3 dB ceiling (net ~0 dB)
+  {
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setEnableMaximumGain(true);
+    settings.setMaximumGain(-3.0);
+    settings.setOutputGain(3.0);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published(ag, 480U, pub0);
+
+    std::vector<float> in_l(480), in_r(480), out_l(480), out_r(480);
+    NonZeroStereoTone quiet{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5)};
+    BlockMetrics net_unity{};
+    for (int i = 0; i < 50; ++i) {
+      quiet.fill(in_l, in_r);
+      net_unity = run_block(ag, in_l, in_r, out_l, out_r);
+    }
+    CHECK(ag.getOutputGainLevel() <= -2.99F);
+    CHECK(net_unity.max_ratio_l > 0.98 && net_unity.max_ratio_l < 1.02);
+    CHECK(net_unity.max_ratio_r > 0.98 && net_unity.max_ratio_r < 1.02);
+  }
+
+  // 5. Tighter runtime changes & toggle (no smoothing overshoot on sample 0) + stronger attenuation preserved on enable
+  {
+    DbAutogain settings;
+    settings.setDefaults();
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published(ag, 480U, pub0);
+
+    std::vector<float> in_l(480), in_r(480), out_l(480), out_r(480);
+    NonZeroStereoTone quiet{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5)};
+
+    // Warm up to > +10 dB boost while OFF
+    BlockMetrics warmed{};
+    for (int i = 0; i < 200; ++i) {
+      quiet.fill(in_l, in_r);
+      warmed = run_block(ag, in_l, in_r, out_l, out_r);
+    }
+    CHECK(warmed.max_ratio_l > 3.5 && warmed.max_ratio_r > 3.5);
+
+    // Setting maximumGain to -3.0 while still OFF must NOT cap
+    settings.setMaximumGain(-3.0);
+    quiet.fill(in_l, in_r);
+    const auto still_off = run_block(ag, in_l, in_r, out_l, out_r);
+    CHECK(still_off.max_ratio_l > 3.5 && still_off.max_ratio_r > 3.5);
+
+    // Toggling enableMaximumGain ON -> immediate -3 dB cap on sample 0 with NO smoothing overshoot
+    settings.setEnableMaximumGain(true);
+    CHECK(ag.getOutputGainLevel() <= -2.99F);
+    quiet.fill(in_l, in_r);
+    run_block(ag, in_l, in_r, out_l, out_r);
+    check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+
+    // Tighter runtime change from +3 dB -> -3 dB: warm up at +3 dB then tighten to -3 dB
+    settings.setMaximumGain(3.0);
+    BlockMetrics at_plus3{};
+    for (int i = 0; i < 200; ++i) {
+      quiet.fill(in_l, in_r);
+      at_plus3 = run_block(ag, in_l, in_r, out_l, out_r);
+      check_all_samples_capped(in_l, in_r, out_l, out_r, plus_3_db, 1e-3);
+    }
+    CHECK(at_plus3.max_ratio_l > 1.38 && at_plus3.max_ratio_r > 1.38);
+
+    settings.setMaximumGain(-3.0);
+    CHECK(ag.getOutputGainLevel() <= -2.99F);
+    quiet.fill(in_l, in_r);
+    run_block(ag, in_l, in_r, out_l, out_r);
+    check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+
+    // Toggle OFF preserves stored -3.0 value and restores uncapped boost
+    settings.setEnableMaximumGain(false);
+    CHECK(std::fabs(settings.maximumGain() - (-3.0)) < 1e-6);
+    BlockMetrics reboosted{};
+    for (int i = 0; i < 200; ++i) {
+      quiet.fill(in_l, in_r);
+      reboosted = run_block(ag, in_l, in_r, out_l, out_r);
+    }
+    CHECK(reboosted.max_ratio_l > 3.5 && reboosted.max_ratio_r > 3.5);
+
+    // Toggle back ON re-applies stored -3.0 immediately from sample 0
+    settings.setEnableMaximumGain(true);
+    quiet.fill(in_l, in_r);
+    run_block(ag, in_l, in_r, out_l, out_r);
+    check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+
+    // Stronger attenuation retained when toggling OFF -> ON -3 dB while already at < -9 dB
+    settings.setEnableMaximumGain(false);
+    NonZeroStereoTone loud{48000.0, 1000.0, db_to_amp(-8.0), db_to_amp(-9.5)};
+    for (int i = 0; i < 120; ++i) {
+      loud.fill(in_l, in_r);
+      run_block(ag, in_l, in_r, out_l, out_r);
+    }
+    settings.setEnableMaximumGain(true);
+    loud.fill(in_l, in_r);
+    const auto retained_atten = run_block(ag, in_l, in_r, out_l, out_r);
+    CHECK(retained_atten.max_ratio_l < 0.35 && retained_atten.max_ratio_r < 0.35);
+  }
+
+  // 6. Signed boundary values -36 dB and +36 dB
+  {
+    // -36 dB from first sample on both channels
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setEnableMaximumGain(true);
+    settings.setMaximumGain(-36.0);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published(ag, 480U, pub0);
+
+    std::vector<float> in_l(480), in_r(480), out_l(480), out_r(480);
+    NonZeroStereoTone quiet{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5)};
+    for (int i = 0; i < 30; ++i) {
+      quiet.fill(in_l, in_r);
+      run_block(ag, in_l, in_r, out_l, out_r);
+      check_all_samples_capped(in_l, in_r, out_l, out_r, minus_36_db, 1e-5);
+    }
+    CHECK(ag.getOutputGainLevel() <= -35.99F);
+  }
+
+  // +36 dB caps very quiet signal (-65 dBFS, target -23 -> ~+42 dB requested, capped to +36 dB)
+  {
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setEnableMaximumGain(true);
+    settings.setMaximumGain(36.0);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published(ag, 480U, pub0);
+
+    std::vector<float> in_l(480), in_r(480), out_l(480), out_r(480);
+    NonZeroStereoTone very_quiet{48000.0, 1000.0, db_to_amp(-65.0), db_to_amp(-65.0)};
+    BlockMetrics last{};
+    for (int i = 0; i < 400; ++i) {
+      very_quiet.fill(in_l, in_r);
+      last = run_block(ag, in_l, in_r, out_l, out_r);
+      check_all_samples_capped(in_l, in_r, out_l, out_r, plus_36_db, 0.05);
+    }
+    CHECK(last.max_ratio_l > 62.0 && last.max_ratio_r > 62.0);
+  }
+
+#ifdef AUTOGAIN_DSP_WRAP_STEADY_CLOCK
+  // 7. Callback gap reset under -3 dB caps returning block from sample 0 on both channels
+  {
+    constexpr int64_t kBlock10msNs = 10'000'000LL;
+    FakeClockScope clk;
+    DbAutogain settings;
+    settings.setDefaults();
+    settings.setMinimumHistory(3);
+    settings.setEnableMaximumGain(true);
+    settings.setMaximumGain(-3.0);
+    settings.setResetAfterSilence(3);
+    db::Manager::self().autogain_db = &settings;
+    pw::Manager pm;
+    Autogain ag("soe: ", &pm, PipelineType::output, "0");
+    ag.rate = 48000U;
+    ag.n_samples = 480U;
+    const uint64_t pub0 = current_published_count();
+    ag.setup();
+    wait_reinit_published(ag, 480U, pub0);
+
+    std::vector<float> in_l(480), in_r(480), out_l(480), out_r(480);
+    NonZeroStereoTone quiet{48000.0, 1000.0, db_to_amp(-35.0), db_to_amp(-36.5)};
+    for (int i = 0; i < 350; ++i) {
+      quiet.fill(in_l, in_r);
+      run_block_at(clk, kBlock10msNs, ag, in_l, in_r, out_l, out_r);
+      check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+    }
+
+    const uint64_t pub_gap = current_published_count();
+    quiet.fill(in_l, in_r);
+    run_block_at(clk, 3'500'000'000LL, ag, in_l, in_r, out_l, out_r);
+    check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+    wait_reinit_published(ag, 480U, pub_gap);
+
+    quiet.fill(in_l, in_r);
+    run_block_at(clk, kBlock10msNs, ag, in_l, in_r, out_l, out_r);
+    check_all_samples_capped(in_l, in_r, out_l, out_r, minus_3_db);
+  }
+#endif
+}
+
 }  // namespace
 
 extern "C" ebur128_state* __real_ebur128_init(unsigned int channels, unsigned long samplerate, int mode);
@@ -2399,6 +2886,7 @@ int main() {
   std::cout << "QA2_TOTAL_FAILURES=" << qa2_failures << '\n';
   CHECK(qa2_failures == 0);
 #endif
+  test_signed_maximum_gain_ceiling();
   std::cout << "autogain dsp tests passed\n";
   return 0;
 }

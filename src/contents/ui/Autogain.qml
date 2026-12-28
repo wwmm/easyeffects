@@ -146,6 +146,17 @@ Kirigami.ScrollablePage {
                     }
                 }
 
+                EeSwitch {
+                    id: enableMaximumGain
+
+                    label: i18n("Limit maximum gain") // qmllint disable
+                    isChecked: autogainPage.pluginDB.enableMaximumGain
+                    onCheckedChanged: {
+                        if (isChecked !== autogainPage.pluginDB.enableMaximumGain)
+                            autogainPage.pluginDB.enableMaximumGain = isChecked;
+                    }
+                }
+
                 EeSpinBox {
                     id: maximumGain
 
@@ -157,6 +168,7 @@ Kirigami.ScrollablePage {
                     decimals: 2
                     stepSize: 0.1
                     unit: Units.dB
+                    enabled: enableMaximumGain.isChecked
                     onValueModified: v => {
                         autogainPage.pluginDB.maximumGain = v;
                     }

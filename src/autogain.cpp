@@ -107,7 +107,7 @@ Autogain::Autogain(const std::string& tag, pw::Manager* pipe_manager, PipelineTy
   // specific plugin controls
 
   sync_guard_settings();
-  guard.sync_minimum(min_history_seconds.load(std::memory_order_relaxed));
+  apply_guard_limits();
 
   reinit_worker = std::thread(&Autogain::reinit_worker_loop, this);
 
@@ -123,6 +123,13 @@ Autogain::Autogain(const std::string& tag, pw::Manager* pipe_manager, PipelineTy
     std::scoped_lock<std::mutex> lock(data_mutex);
 
     min_history_seconds.store(static_cast<double>(settings->minimumHistory()), std::memory_order_release);
+    apply_guard_limits();
+  });
+
+  connect(settings, &DbAutogain::enableMaximumGainChanged, [&] {
+    std::scoped_lock<std::mutex> lock(data_mutex);
+
+    max_gain_enabled.store(settings->enableMaximumGain(), std::memory_order_release);
     apply_guard_limits();
   });
 
@@ -303,6 +310,7 @@ void Autogain::request_ebur128_reinit_locked(uint target_rate, uint target_n_sam
 void Autogain::sync_guard_settings() {
   max_history_seconds.store(settings->maximumHistory(), std::memory_order_release);
   min_history_seconds.store(static_cast<double>(settings->minimumHistory()), std::memory_order_release);
+  max_gain_enabled.store(settings->enableMaximumGain(), std::memory_order_release);
   max_gain_db_limit.store(settings->maximumGain(), std::memory_order_release);
   reset_after_silence_seconds.store(static_cast<double>(settings->resetAfterSilence()), std::memory_order_release);
 }
@@ -310,10 +318,11 @@ void Autogain::sync_guard_settings() {
 void Autogain::apply_guard_limits() {
   guard.sync_minimum(min_history_seconds.load(std::memory_order_relaxed));
 
+  const bool ceiling_enabled = max_gain_enabled.load(std::memory_order_relaxed);
   const double max_gain_db = max_gain_db_limit.load(std::memory_order_relaxed);
 
-  internal_output_gain = guard.limit(internal_output_gain, max_gain_db);
-  prev_gain = guard.limit(prev_gain, max_gain_db);
+  internal_output_gain = guard.limit(internal_output_gain, ceiling_enabled, max_gain_db);
+  prev_gain = guard.limit(prev_gain, ceiling_enabled, max_gain_db);
 }
 
 void Autogain::clear_positive_gain() {
@@ -394,6 +403,7 @@ void Autogain::process(std::span<float>& left_in,
   }
 
   const double min_history = min_history_seconds.load(std::memory_order_relaxed);
+  const bool ceiling_enabled = max_gain_enabled.load(std::memory_order_relaxed);
   const double max_gain_db = max_gain_db_limit.load(std::memory_order_relaxed);
   const double reset_after_silence = reset_after_silence_seconds.load(std::memory_order_relaxed);
 
@@ -480,9 +490,9 @@ void Autogain::process(std::span<float>& left_in,
 
     guard.sync_minimum(min_history);
 
-    const double limited_gain = guard.limit(internal_output_gain, max_gain_db);
+    const double limited_gain = guard.limit(internal_output_gain, ceiling_enabled, max_gain_db);
     internal_output_gain = limited_gain;
-    prev_gain = guard.limit(prev_gain, max_gain_db);
+    prev_gain = guard.limit(prev_gain, ceiling_enabled, max_gain_db);
 
     std::ranges::copy(left_in, left_out.begin());
     std::ranges::copy(right_in, right_out.begin());
@@ -501,9 +511,9 @@ void Autogain::process(std::span<float>& left_in,
     clear_positive_gain();
     partial_window_correction_armed = true;
 
-    const double limited_gain = guard.limit(internal_output_gain, max_gain_db);
+    const double limited_gain = guard.limit(internal_output_gain, ceiling_enabled, max_gain_db);
     internal_output_gain = limited_gain;
-    prev_gain = guard.limit(prev_gain, max_gain_db);
+    prev_gain = guard.limit(prev_gain, ceiling_enabled, max_gain_db);
 
     if (configured_rate != 0U && configured_n_samples != 0U) {
       request_ebur128_reinit_locked(configured_rate, configured_n_samples);
@@ -637,6 +647,7 @@ void Autogain::process(std::span<float>& left_in,
 
   if (history_reset) {
     clear_positive_gain();
+    prev_gain = guard.limit(prev_gain, ceiling_enabled, max_gain_db);
     partial_window_correction_armed = true;
 
     if (configured_rate != 0U && configured_n_samples != 0U) {
@@ -651,6 +662,7 @@ void Autogain::process(std::span<float>& left_in,
   } else {
     if (qualifying_silence_reset) {
       clear_positive_gain();
+      prev_gain = guard.limit(prev_gain, ceiling_enabled, max_gain_db);
       partial_window_correction_armed = true;
     }
 
@@ -718,7 +730,7 @@ void Autogain::process(std::span<float>& left_in,
           double alpha = (target_gain < prev_gain) ? attack_coeff : release_coeff;
 
           internal_output_gain = (alpha * prev_gain) + ((1.0 - alpha) * target_gain);
-          internal_output_gain = guard.limit(internal_output_gain, max_gain_db);
+          internal_output_gain = guard.limit(internal_output_gain, ceiling_enabled, max_gain_db);
 
           prev_gain = internal_output_gain;
         }
@@ -728,7 +740,7 @@ void Autogain::process(std::span<float>& left_in,
     }
   }
 
-  const double limited_gain = guard.limit(internal_output_gain, max_gain_db);
+  const double limited_gain = guard.limit(internal_output_gain, ceiling_enabled, max_gain_db);
   internal_output_gain = limited_gain;
 
   std::ranges::copy(left_in, left_out.begin());

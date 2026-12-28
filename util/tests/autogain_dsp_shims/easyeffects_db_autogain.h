@@ -14,6 +14,7 @@ class DbAutogain {
     m_reference.store(3, std::memory_order_relaxed);
     m_maximumHistory.store(15, std::memory_order_relaxed);
     m_minimumHistory.store(0, std::memory_order_relaxed);
+    m_enableMaximumGain.store(false, std::memory_order_relaxed);
     m_maximumGain.store(0.0, std::memory_order_relaxed);
     m_resetAfterSilence.store(0, std::memory_order_relaxed);
     m_silenceThreshold.store(-70.0, std::memory_order_relaxed);
@@ -23,6 +24,7 @@ class DbAutogain {
     emit(output_gain_cbs);
     emit(max_history_cbs);
     emit(min_history_cbs);
+    emit(enable_max_gain_cbs);
     emit(max_gain_cbs);
     emit(reset_after_silence_cbs);
   }
@@ -34,6 +36,7 @@ class DbAutogain {
     output_gain_cbs.clear();
     max_history_cbs.clear();
     min_history_cbs.clear();
+    enable_max_gain_cbs.clear();
     max_gain_cbs.clear();
     reset_after_silence_cbs.clear();
   }
@@ -74,6 +77,12 @@ class DbAutogain {
     emit(min_history_cbs);
   }
 
+  [[nodiscard]] auto enableMaximumGain() const -> bool { return m_enableMaximumGain.load(std::memory_order_relaxed); }
+  void setEnableMaximumGain(bool v) {
+    m_enableMaximumGain.store(v, std::memory_order_relaxed);
+    emit(enable_max_gain_cbs);
+  }
+
   [[nodiscard]] auto maximumGain() const -> double { return m_maximumGain.load(std::memory_order_relaxed); }
   void setMaximumGain(double v) {
     m_maximumGain.store(v, std::memory_order_relaxed);
@@ -97,6 +106,7 @@ class DbAutogain {
   void outputGainChanged() {}
   void maximumHistoryChanged() {}
   void minimumHistoryChanged() {}
+  void enableMaximumGainChanged() {}
   void maximumGainChanged() {}
   void resetAfterSilenceChanged() {}
 
@@ -110,6 +120,7 @@ class DbAutogain {
   std::vector<std::function<void()>> output_gain_cbs;
   std::vector<std::function<void()>> max_history_cbs;
   std::vector<std::function<void()>> min_history_cbs;
+  std::vector<std::function<void()>> enable_max_gain_cbs;
   std::vector<std::function<void()>> max_gain_cbs;
   std::vector<std::function<void()>> reset_after_silence_cbs;
 
@@ -133,6 +144,7 @@ class DbAutogain {
   std::atomic<int> m_reference{3};
   std::atomic<int> m_maximumHistory{15};
   std::atomic<int> m_minimumHistory{0};
+  std::atomic<bool> m_enableMaximumGain{false};
   std::atomic<double> m_maximumGain{0.0};
   std::atomic<int> m_resetAfterSilence{0};
   std::atomic<double> m_silenceThreshold{-70.0};

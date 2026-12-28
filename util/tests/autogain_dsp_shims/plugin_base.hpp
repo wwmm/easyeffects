@@ -102,6 +102,8 @@ class PluginBase {
       s->add_callback(s->max_history_cbs, std::move(cb));
     } else if (sig == &DbAutogain::minimumHistoryChanged) {
       s->add_callback(s->min_history_cbs, std::move(cb));
+    } else if (sig == &DbAutogain::enableMaximumGainChanged) {
+      s->add_callback(s->enable_max_gain_cbs, std::move(cb));
     } else if (sig == &DbAutogain::maximumGainChanged) {
       s->add_callback(s->max_gain_cbs, std::move(cb));
     } else if (sig == &DbAutogain::resetAfterSilenceChanged) {
