@@ -10,8 +10,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-28 15:14+0000\n"
 "PO-Revision-Date: 2026-12-28 17:33+0000\n"
-"Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: Giusy Digital "
+"<digitalone1@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
 "it/>\n"
 "Language: it_IT\n"
@@ -513,7 +513,7 @@ msgstr "Ascolta"
 #: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:185
 #: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
 #: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
-#: src/contents/ui/VoiceSuppressor.qml:186
+#: src/contents/ui/VoiceSuppressor.qml:186 src/contents/ui/Preamp.qml:184
 msgid "Reset"
 msgstr "Reimposta"
 
@@ -970,6 +970,7 @@ msgstr "Link a ingresso"
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
 #: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:84
+#: src/contents/ui/Preamp.qml:83
 msgid "Gain"
 msgstr "Guadagno"
 
@@ -1316,6 +1317,7 @@ msgstr "Quantum fisso"
 #: src/contents/ui/MultibandGate.qml:90
 #: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:145
 #: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
+#: src/contents/ui/Preamp.qml:144
 msgid "Mute"
 msgstr "Silenzia"
 
@@ -1749,6 +1751,7 @@ msgid "Pitch right"
 msgstr "Tono destro"
 
 #: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:168
+#: src/contents/ui/Preamp.qml:167
 msgid "Split channels"
 msgstr "Separa canali"
 
@@ -4590,6 +4593,11 @@ msgstr "Equalizzatore, Compressore e Altri Effetti Audio"
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "Effetti audio semplificati"
+
+#: src/main.cpp:420
+#, fuzzy
+msgid "© 2017-2027 Easy Effects Team"
+msgstr "© 2017-2026 Il Team di Easy Effects"
 
 #, fuzzy
 #~ msgctxt "Crossfeed control"
