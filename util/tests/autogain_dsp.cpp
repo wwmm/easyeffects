@@ -2862,13 +2862,17 @@ extern "C" int __wrap_ebur128_set_max_history(ebur128_state* st, unsigned long m
 }
 
 #ifdef AUTOGAIN_DSP_WRAP_STEADY_CLOCK
-extern "C" std::chrono::steady_clock::time_point __real__ZNSt6chrono3_V212steady_clock3nowEv() noexcept;
-extern "C" std::chrono::steady_clock::time_point __wrap__ZNSt6chrono3_V212steady_clock3nowEv() noexcept {
+auto real_steady_clock_now() noexcept -> std::chrono::steady_clock::time_point
+    asm("__real__ZNSt6chrono3_V212steady_clock3nowEv");
+auto wrap_steady_clock_now() noexcept -> std::chrono::steady_clock::time_point
+    asm("__wrap__ZNSt6chrono3_V212steady_clock3nowEv");
+
+auto wrap_steady_clock_now() noexcept -> std::chrono::steady_clock::time_point {
   if (g_use_fake_clock.load(std::memory_order_acquire)) {
     return std::chrono::steady_clock::time_point(
         std::chrono::nanoseconds(g_fake_steady_ns.load(std::memory_order_relaxed)));
   }
-  return __real__ZNSt6chrono3_V212steady_clock3nowEv();
+  return real_steady_clock_now();
 }
 #endif
 
