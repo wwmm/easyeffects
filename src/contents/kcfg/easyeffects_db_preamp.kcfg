@@ -11,18 +11,6 @@
             <label></label>
             <default>false</default>
         </entry>
-        <entry name="inputGain" type="Double">
-            <label></label>
-            <min>-36</min>
-            <max>36</max>
-            <default>0</default>
-        </entry>
-        <entry name="outputGain" type="Double">
-            <label></label>
-            <min>-36</min>
-            <max>36</max>
-            <default>0</default>
-        </entry>
         <entry name="leftGain" type="Double">
             <label></label>
             <min>-80</min>
