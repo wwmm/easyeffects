@@ -86,9 +86,7 @@ class AutogainGuard {
     if (max_gain_enabled && std::isfinite(max_db)) {
       const double max_linear = (max_db == 0.0) ? 1.0 : std::pow(10.0, max_db / 20.0);
 
-      if (result > max_linear) {
-        result = max_linear;
-      }
+      result = std::min(result, max_linear);
     }
 
     return result;

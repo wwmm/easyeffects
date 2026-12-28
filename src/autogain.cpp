@@ -143,7 +143,7 @@ Autogain::Autogain(const std::string& tag, pw::Manager* pipe_manager, PipelineTy
   connect(settings, &DbAutogain::resetAfterSilenceChanged, [&] {
     std::scoped_lock<std::mutex> lock(data_mutex);
 
-    const double reset_seconds = static_cast<double>(settings->resetAfterSilence());
+    const auto reset_seconds = static_cast<double>(settings->resetAfterSilence());
     reset_after_silence_seconds.store(reset_seconds, std::memory_order_release);
 
     if (reset_seconds <= 0.0) {
@@ -453,8 +453,7 @@ void Autogain::process(std::span<float>& left_in,
     bool qualifying_pending_silence_reset = false;
 
     if (reset_after_silence > 0.0 && has_audible_history) {
-      const size_t sample_count =
-          std::min<size_t>(static_cast<size_t>(n_samples), std::min(left_in.size(), right_in.size()));
+      const auto sample_count = std::min<size_t>({static_cast<size_t>(n_samples), left_in.size(), right_in.size()});
       bool definite_stereo_zero = (block_time > 0.0) && (sample_count > 0U);
 
       if (definite_stereo_zero) {
@@ -555,7 +554,8 @@ void Autogain::process(std::span<float>& left_in,
       d[idx] = l[i];
       d[idx + 1] = r[i];
 
-      block_peak = std::max(block_peak, std::max(std::fabs(l[i]), std::fabs(r[i])));
+      const float frame_peak = std::max(std::fabs(l[i]), std::fabs(r[i]));
+      block_peak = std::max(block_peak, frame_peak);
     }
   }
 
