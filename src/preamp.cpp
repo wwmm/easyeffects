@@ -24,7 +24,6 @@
 #include <QApplication>
 #include <algorithm>
 #include <format>
-#include <memory>
 #include <span>
 #include <string>
 #include "db_manager.hpp"
@@ -102,6 +101,7 @@ void Preamp::process(std::span<float>& left_in,
   }
 
   const auto l_gain = mute_left ? 0.0F : left_gain;
+  // NOLINTNEXTLINE(readability-avoid-nested-conditional-operator)
   const auto r_gain = split_channels ? (mute_right ? 0.0F : right_gain) : l_gain;
 
   if (l_gain != 1.0F || r_gain != 1.0F) {
