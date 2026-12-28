@@ -123,9 +123,9 @@ auto CommunityManager::import_addons_from_community_package(const PipelineType& 
    * renamed with the "irs" extension, so the preset expects irs or sofa files.
    * For that reason we don't need to lookup for wav files here.
    */
-  const auto irs_ext = ".irs";
-  const auto sofa_ext = ".sofa";
-  const auto rnnn_ext = ".rnnn";
+  static constexpr auto irs_ext = ".irs";
+  static constexpr auto sofa_ext = ".sofa";
+  static constexpr auto rnnn_ext = ".rnnn";
 
   try {
     is >> json;
@@ -315,7 +315,7 @@ bool CommunityManager::import_from_community_package(const PipelineType& pipelin
 auto CommunityManager::getAllCommunityPresetsPaths(PipelineType type) -> QList<std::filesystem::path> {
   QList<std::filesystem::path> cp_paths;
 
-  const auto scan_level = 2U;
+  constexpr auto scan_level = 2U;
   const auto& cp_dir_vect =
       (type == PipelineType::output) ? dir_manager.systemDataDirOutput() : dir_manager.systemDataDirInput();
 
