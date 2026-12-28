@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-28 15:14+0000\n"
+"POT-Creation-Date: 2026-12-28 17:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -496,7 +496,7 @@ msgstr ""
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
-#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:185
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:184
 #: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
 #: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
 #: src/contents/ui/VoiceSuppressor.qml:186
@@ -953,7 +953,7 @@ msgstr ""
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:84
+#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:83
 msgid "Gain"
 msgstr ""
 
@@ -1295,7 +1295,7 @@ msgstr ""
 #: src/contents/ui/EqualizerBandMenu.qml:187
 #: src/contents/ui/MultibandCompressor.qml:90
 #: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:145
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
 #: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
 msgid "Mute"
 msgstr ""
@@ -1715,7 +1715,7 @@ msgstr ""
 msgid "Pitch right"
 msgstr ""
 
-#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:168
+#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:167
 msgid "Split channels"
 msgstr ""
 
@@ -3015,35 +3015,35 @@ msgstr ""
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr ""
 
-#: src/contents/ui/Preamp.qml:61
+#: src/contents/ui/Preamp.qml:60
 msgid "Input left"
 msgstr ""
 
-#: src/contents/ui/Preamp.qml:73
+#: src/contents/ui/Preamp.qml:72
 msgid "Input right"
 msgstr ""
 
-#: src/contents/ui/Preamp.qml:84
+#: src/contents/ui/Preamp.qml:83
 msgid "Left gain"
 msgstr ""
 
-#: src/contents/ui/Preamp.qml:101
+#: src/contents/ui/Preamp.qml:100
 msgid "Right gain"
 msgstr ""
 
-#: src/contents/ui/Preamp.qml:118
+#: src/contents/ui/Preamp.qml:117
 msgid "Output left"
 msgstr ""
 
-#: src/contents/ui/Preamp.qml:128
+#: src/contents/ui/Preamp.qml:127
 msgid "Output right"
 msgstr ""
 
-#: src/contents/ui/Preamp.qml:145
+#: src/contents/ui/Preamp.qml:144
 msgid "Mute left"
 msgstr ""
 
-#: src/contents/ui/Preamp.qml:156
+#: src/contents/ui/Preamp.qml:155
 msgid "Mute right"
 msgstr ""
 
@@ -4114,7 +4114,7 @@ msgid "Global audio effects"
 msgstr ""
 
 #: src/main.cpp:420
-msgid "© 2017-2026 Easy Effects Team"
+msgid "© 2017-2027 Easy Effects Team"
 msgstr ""
 
 #: src/main.cpp:422
