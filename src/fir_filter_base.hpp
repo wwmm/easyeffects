@@ -54,6 +54,8 @@ class FirFilterBase {
 
   [[nodiscard]] auto get_delay() const -> float;
 
+  [[nodiscard]] auto is_ready() const -> bool;
+
   template <typename T1>
   void process(T1& data_left, T1& data_right) {
     std::span conv_left_in(conv->inpdata(0), n_samples);
