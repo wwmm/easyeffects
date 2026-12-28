@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -164,7 +164,7 @@ void Autostart::fallback_enable_autostart(const bool& state) {
 
   if (state) {
     const auto service_option = DbMain::enableServiceMode() ? " --service-mode" : "";
-    
+
     std::ofstream ofs{autostart_file};
 
     ofs << "[Desktop Entry]\n";

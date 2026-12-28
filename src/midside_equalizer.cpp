@@ -1,7 +1,7 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
- * Copyright © 2026 Alessio Attilio
+ * Copyright © 2026-2027 Alessio Attilio
  *
  * This file is part of Easy Effects.
  *
@@ -71,7 +71,7 @@ MidSideEqualizer::MidSideEqualizer(const std::string& tag,
       settings_side(db::Manager::self().get_plugin_db<DbEqualizerChannel>(
           pipe_type,
           tags::plugin_name::BaseName::midsideEqualizer + "#" + instance_id + "#side")) {
-  const auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/para_equalizer_x32_ms";
+  constexpr auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/para_equalizer_x32_ms";
 
   lv2_wrapper = std::make_unique<lv2::Lv2Wrapper>(lv2_plugin_uri);
 

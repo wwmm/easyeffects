@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -50,7 +50,7 @@ Gate::Gate(const std::string& tag, pw::Manager* pipe_manager, PipelineType pipe_
                  true),
       settings(
           db::Manager::self().get_plugin_db<DbGate>(pipe_type, tags::plugin_name::BaseName::gate + "#" + instance_id)) {
-  const auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/sc_gate_stereo";
+  constexpr auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/sc_gate_stereo";
 
   lv2_wrapper = std::make_unique<lv2::Lv2Wrapper>(lv2_plugin_uri);
 

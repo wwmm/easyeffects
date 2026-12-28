@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -80,7 +80,7 @@ class RNNoise : public PluginBase {
 
   auto search_model_path(const std::string& name) -> std::string;
 
-  const std::string rnnn_ext = ".rnnn";
+  static constexpr std::string rnnn_ext = ".rnnn";
 
   bool standard_model = true;
 

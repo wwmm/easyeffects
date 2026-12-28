@@ -1,7 +1,7 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
- * Copyright © 2026 Alessio Attilio
+ * Copyright © 2026-2027 Alessio Attilio
  *
  * This file is part of Easy Effects.
  *

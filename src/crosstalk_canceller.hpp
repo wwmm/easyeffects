@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  * Crosstalk Canceller plugin developed by Antti S. Lankila <alankila@bel.fi>
  *
  * This file is part of Easy Effects.
