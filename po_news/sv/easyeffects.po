@@ -506,7 +506,8 @@ msgstr ""
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:210
 msgid "A new Level Meter plugin based on libebur128 has been added."
-msgstr "Ett nytt nivåmätarinsticksprogram baserat på libebur128 har lagts till."
+msgstr ""
+"Ett nytt nivåmätarinsticksprogram baserat på libebur128 har lagts till."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:211
 msgid ""
@@ -1090,7 +1091,8 @@ msgstr ""
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:423
 msgid ""
 "GTKMM and GLIBMM are not a dependency anymore. We now use gtk4 directly."
-msgstr "GTKMM och GLIBMM är inte längre beroenden. Vi använder nu GTK 4 direkt."
+msgstr ""
+"GTKMM och GLIBMM är inte längre beroenden. Vi använder nu GTK 4 direkt."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:431
 msgid ""
@@ -1160,8 +1162,8 @@ msgid ""
 "The APO Profile Import feature of Equalizer plugin now parses the \"Pre "
 "Amplification\" parameter."
 msgstr ""
-"Importen av APO-profiler i equalizerns insticksprogram tolkar nu parametern ”"
-"Pre Amplification”."
+"Importen av APO-profiler i equalizerns insticksprogram tolkar nu parametern "
+"”Pre Amplification”."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:449
 msgid "Optional Cubic Volume can be enabled in General Settings."

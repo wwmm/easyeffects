@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EasyEffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-24 15:28+0000\n"
+"POT-Creation-Date: 2026-12-28 15:14+0000\n"
 "PO-Revision-Date: 2026-05-17 15:45+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/easyeffects/"
@@ -118,41 +118,41 @@ msgstr ""
 msgid "Enable debug messages."
 msgstr ""
 
-#: src/command_line_parser.cpp:144
+#: src/command_line_parser.cpp:148
 msgid "Must specify preset type: input/output."
 msgstr ""
 
-#: src/command_line_parser.cpp:178
+#: src/command_line_parser.cpp:185
 #, fuzzy
 msgid "Output presets"
 msgstr "Unaprijed postavljene postavke ispisa"
 
-#: src/command_line_parser.cpp:180
+#: src/command_line_parser.cpp:187
 msgid "No output presets."
 msgstr "Bez unaprijed postavljenih postavki rezultata."
 
-#: src/command_line_parser.cpp:191
+#: src/command_line_parser.cpp:198
 #, fuzzy
 msgid "Input presets"
 msgstr "Učitaj predloške"
 
-#: src/command_line_parser.cpp:193
+#: src/command_line_parser.cpp:200
 msgid "No input presets."
 msgstr "Bez unaprijed postavljenih postavki unosa."
 
-#: src/command_line_parser.cpp:223
+#: src/command_line_parser.cpp:230
 msgid "Specified preset does not exist."
 msgstr ""
 
-#: src/command_line_parser.cpp:243
+#: src/command_line_parser.cpp:252
 msgid "Provided an invalid bypass state."
 msgstr ""
 
-#: src/command_line_parser.cpp:283
+#: src/command_line_parser.cpp:294
 msgid "Provided an invalid microphone monitoring state."
 msgstr ""
 
-#: src/command_line_parser.cpp:313
+#: src/command_line_parser.cpp:326
 msgid "Provided an invalid audio sharing state."
 msgstr ""
 
@@ -535,14 +535,15 @@ msgstr "Poslušaj"
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
-#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/RNNoise.qml:345
-#: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
-#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:186
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:185
+#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
+#: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
+#: src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
 msgstr "Vrati na tvorničke postavke"
 
 #: src/contents/ui/BassLoudness.qml:83 src/contents/ui/Compressor.qml:495
-#: src/contents/ui/EeInputOutputGain.qml:147 src/contents/ui/Expander.qml:455
+#: src/contents/ui/EeInputOutputGain.qml:149 src/contents/ui/Expander.qml:455
 #: src/contents/ui/Gate.qml:469 src/contents/ui/Loudness.qml:193
 #: src/contents/ui/Main.qml:372 src/contents/ui/StereoTools.qml:268
 msgid "Output"
@@ -756,7 +757,7 @@ msgstr "Poveznica"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/PageStreamsEffects.qml:551
 #, fuzzy
 msgid "Input device"
 msgstr "Ulazni uređaj"
@@ -1042,7 +1043,7 @@ msgstr "Postranični ulaz"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:890
+#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:84
 msgid "Gain"
 msgstr "Pojačanje"
 
@@ -1104,6 +1105,11 @@ msgstr "Prvi"
 msgctxt "Convolver impulse selection"
 msgid "Second"
 msgstr "Drugi"
+
+#: src/contents/ui/Convolver.qml:175
+#, fuzzy
+msgid "Combined impulse name"
+msgstr "Reakcija impulsa"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -1235,7 +1241,7 @@ msgstr "Nije bilo moguće učitati impuls datoteku"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:148
 #: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:275
+#: src/contents/ui/PresetsLocalPage.qml:287
 msgid "Cancel"
 msgstr "Poništi"
 
@@ -1330,7 +1336,7 @@ msgstr "Križno spajanje"
 msgid "Default"
 msgstr "Tvorničke postavke"
 
-#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:719
+#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:720
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Predlošci"
@@ -1418,8 +1424,8 @@ msgstr "Frekvencija"
 #: src/contents/ui/EqualizerBandMenu.qml:187
 #: src/contents/ui/MultibandCompressor.qml:90
 #: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/StereoTools.qml:210
-#: src/contents/ui/StereoTools.qml:242
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:145
+#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
 msgid "Mute"
 msgstr "Bezvučno"
 
@@ -1702,7 +1708,7 @@ msgstr "Kontrola audio razina"
 msgid "Input and output gain controls with level meters"
 msgstr ""
 
-#: src/contents/ui/EeInputOutputGain.qml:134 src/contents/ui/Loudness.qml:186
+#: src/contents/ui/EeInputOutputGain.qml:136 src/contents/ui/Loudness.qml:186
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "Ulaz"
@@ -1877,7 +1883,7 @@ msgstr "Najviši ton lijevo"
 msgid "Pitch right"
 msgstr "Najviši ton desno"
 
-#: src/contents/ui/Equalizer.qml:352
+#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:168
 msgid "Split channels"
 msgstr "Odvoji kanale"
 
@@ -2799,13 +2805,13 @@ msgstr "Audio efekti su aktivirani."
 msgid "Audio effects are disabled."
 msgstr "Audio efekti su deaktivirani."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:551
 #, fuzzy
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Playeri"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:560
 #, fuzzy
 msgctxt "Devices recording audio"
 msgid "Recorders"
@@ -3099,54 +3105,54 @@ msgstr "Bez efekata"
 msgid "Audio stream not modified"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:467
+#: src/contents/ui/PageStreamsEffects.qml:468
 msgid "Add effect"
 msgstr "Dodaj efekt"
 
-#: src/contents/ui/PageStreamsEffects.qml:481
+#: src/contents/ui/PageStreamsEffects.qml:482
 msgid "Close"
 msgstr "Zatvori"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Expand the list of effects pipeline"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Reduce the list of effects pipeline"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/PageStreamsEffects.qml:560
 msgid "Output device"
 msgstr "Izlazni uređaj"
 
-#: src/contents/ui/PageStreamsEffects.qml:732
+#: src/contents/ui/PageStreamsEffects.qml:733
 msgid "Excluded apps"
 msgstr "Isključene aplikacije"
 
-#: src/contents/ui/PageStreamsEffects.qml:745
-#: src/contents/ui/PageStreamsEffects.qml:763
+#: src/contents/ui/PageStreamsEffects.qml:746
+#: src/contents/ui/PageStreamsEffects.qml:764
 msgid "Input monitoring"
 msgstr "Monitoring unosa"
 
-#: src/contents/ui/PageStreamsEffects.qml:772
+#: src/contents/ui/PageStreamsEffects.qml:773
 #, fuzzy
 msgid "Toggle input monitoring"
 msgstr "Monitoring unosa"
 
-#: src/contents/ui/PageStreamsEffects.qml:792
+#: src/contents/ui/PageStreamsEffects.qml:793
 #, fuzzy
 msgid "Set input monitoring volume"
 msgstr "Monitoring unosa"
 
-#: src/contents/ui/PageStreamsEffects.qml:811
+#: src/contents/ui/PageStreamsEffects.qml:812
 msgid "Monitoring volume"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:846
+#: src/contents/ui/PageStreamsEffects.qml:847
 msgid "Share audio"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:847
+#: src/contents/ui/PageStreamsEffects.qml:848
 msgid "Send the processed desktop audio to the virtual source"
 msgstr ""
 
@@ -3322,6 +3328,46 @@ msgstr "{} nije dostupan"
 #: src/contents/ui/PluginNotAvailable.qml:35
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr ""
+
+#: src/contents/ui/Preamp.qml:61
+#, fuzzy
+msgid "Input left"
+msgstr "Invertiraj lijevo"
+
+#: src/contents/ui/Preamp.qml:73
+#, fuzzy
+msgid "Input right"
+msgstr "Invertiraj desno"
+
+#: src/contents/ui/Preamp.qml:84
+#, fuzzy
+msgid "Left gain"
+msgstr "Lijevi kanal"
+
+#: src/contents/ui/Preamp.qml:101
+#, fuzzy
+msgid "Right gain"
+msgstr "Desni kanal"
+
+#: src/contents/ui/Preamp.qml:118
+#, fuzzy
+msgid "Output left"
+msgstr "Izlazni predložak"
+
+#: src/contents/ui/Preamp.qml:128
+#, fuzzy
+msgid "Output right"
+msgstr "Izlazni predložak"
+
+#: src/contents/ui/Preamp.qml:145
+#, fuzzy
+msgid "Mute left"
+msgstr "Najviši ton lijevo"
+
+#: src/contents/ui/Preamp.qml:156
+#, fuzzy
+msgid "Mute right"
+msgstr "Najviši ton desno"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -3926,7 +3972,7 @@ msgid "Refresh"
 msgstr "Osvježi"
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:314
+#: src/contents/ui/PresetsLocalPage.qml:326
 #, fuzzy
 msgid "Load this preset"
 msgstr "Ukloni ovu datoteku predloška"
@@ -4076,27 +4122,27 @@ msgstr "Neuspjelo uklanjanje lokalne unaprijed postavljene postavke %1."
 msgid "Rename Preset"
 msgstr "Stvori novi predložak"
 
-#: src/contents/ui/PresetsLocalPage.qml:264
+#: src/contents/ui/PresetsLocalPage.qml:278
 #, fuzzy
 msgid "Renamed the %1 local preset to %2"
 msgstr "Ukloni ovu datoteku predloška"
 
-#: src/contents/ui/PresetsLocalPage.qml:267
+#: src/contents/ui/PresetsLocalPage.qml:280
 #, fuzzy
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "Nije bilo moguće učitati impuls datoteku"
 
-#: src/contents/ui/PresetsLocalPage.qml:322
+#: src/contents/ui/PresetsLocalPage.qml:334
 #, fuzzy
 msgid "Save settings to this preset"
 msgstr "Spremi trenutačne postavke u ovu datoteku predloška"
 
-#: src/contents/ui/PresetsLocalPage.qml:330
+#: src/contents/ui/PresetsLocalPage.qml:342
 #, fuzzy
 msgid "Rename this preset"
 msgstr "Ukloni ovu datoteku predloška"
 
-#: src/contents/ui/PresetsLocalPage.qml:338
+#: src/contents/ui/PresetsLocalPage.qml:350
 #, fuzzy
 msgid "Delete this preset"
 msgstr "Ukloni ovu datoteku predloška"
@@ -4554,35 +4600,35 @@ msgstr ""
 msgid "Output Level Meter"
 msgstr "Pojačanje ulaza"
 
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:838
-#: src/presets_manager.cpp:848 src/presets_manager.cpp:857
+#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
+#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
+#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
 #, fuzzy
 msgid "Preset not loaded correctly"
 msgstr "Učitaj predloške"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:868
 msgid "Wrong format in excluded apps list"
 msgstr "Krivi format u popisu izuzetih aplikacija"
 
-#: src/presets_manager.cpp:822
+#: src/presets_manager.cpp:876
 msgid "Generic error while loading excluded apps list"
 msgstr "Opća greška prilikom učitavanja popisa isključenih aplikacija"
 
-#: src/presets_manager.cpp:831
+#: src/presets_manager.cpp:885
 #, fuzzy
 msgid "Wrong format in effects list"
 msgstr "Popis izuzetih aplikacija"
 
-#: src/presets_manager.cpp:838
+#: src/presets_manager.cpp:892
 msgid "Generic error while loading effects list"
 msgstr ""
 
-#: src/presets_manager.cpp:849
+#: src/presets_manager.cpp:903
 msgid "One or more parameters have a wrong format"
 msgstr ""
 
-#: src/presets_manager.cpp:858
+#: src/presets_manager.cpp:912
 msgid "Generic error while loading the effect"
 msgstr ""
 
@@ -4743,22 +4789,28 @@ msgstr "Visina"
 
 #: src/tags_plugin_name.cpp:76
 #, fuzzy
+msgctxt "Effect title"
+msgid "PreAmplification"
+msgstr "Aplikacije"
+
+#: src/tags_plugin_name.cpp:77
+#, fuzzy
 msgid "Reverberation"
 msgstr "Reverberacija"
 
-#: src/tags_plugin_name.cpp:77
+#: src/tags_plugin_name.cpp:78
 msgid "Noise Reduction"
 msgstr "Smanjenje šumova"
 
-#: src/tags_plugin_name.cpp:78
+#: src/tags_plugin_name.cpp:79
 msgid "Speech Processor"
 msgstr "Procesor govora"
 
-#: src/tags_plugin_name.cpp:79
+#: src/tags_plugin_name.cpp:80
 msgid "Stereo Tools"
 msgstr "Stereo alati"
 
-#: src/tags_plugin_name.cpp:80
+#: src/tags_plugin_name.cpp:81
 #, fuzzy
 msgid "Voice Suppressor"
 msgstr "Suzbijanje šumova"
@@ -5251,10 +5303,6 @@ msgstr ""
 #~ msgstr "Postranični ulaz"
 
 #, fuzzy
-#~ msgid "PreAmplification"
-#~ msgstr "Aplikacije"
-
-#, fuzzy
 #~ msgid "Sidechain Filters"
 #~ msgstr "Postranični ulaz"
 
@@ -5265,12 +5313,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Low-Pass Filter Mode"
 #~ msgstr "Filter visokog prolaza"
-
-#~ msgid "Left Channel"
-#~ msgstr "Lijevi kanal"
-
-#~ msgid "Right Channel"
-#~ msgstr "Desni kanal"
 
 #~ msgid "First Kernel"
 #~ msgstr "Prvi kernel"
@@ -5551,9 +5593,6 @@ msgstr ""
 
 #~ msgid "Undefined Name - Process ID "
 #~ msgstr "Nedefinirano ime – ID procesa "
-
-#~ msgid "Output Preset"
-#~ msgstr "Izlazni predložak"
 
 #~ msgid "Input Preset"
 #~ msgstr "Ulazni predložak"
