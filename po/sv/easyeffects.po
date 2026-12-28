@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-24 15:28+0000\n"
-"PO-Revision-Date: 2026-12-21 00:27+0000\n"
+"PO-Revision-Date: 2026-12-28 10:51+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -1009,9 +1009,8 @@ msgstr ""
 "ljudet obearbetat."
 
 #: src/contents/ui/Convolver.qml:134
-#, fuzzy
 msgid "Combine Impulse Responses"
-msgstr "Ta bort impulssvar"
+msgstr "Kombinera impulssvar"
 
 #: src/contents/ui/Convolver.qml:150
 msgctxt "Convolver impulse selection"
@@ -1328,7 +1327,6 @@ msgid "Model"
 msgstr "Modell"
 
 #: src/contents/ui/DeepFilterNet.qml:105
-#, fuzzy
 msgid "Process as mono"
 msgstr "Bearbeta i mono"
 
@@ -2448,7 +2446,6 @@ msgid "Limiter"
 msgstr "Begränsare"
 
 #: src/contents/ui/Limiter.qml:178
-#, fuzzy
 msgid "Stereo link"
 msgstr "Stereolänkning"
 
@@ -2833,7 +2830,6 @@ msgid "Band Limiter"
 msgstr "Bandbegränsare"
 
 #: src/contents/ui/MultibandLimiter.qml:745
-#, fuzzy
 msgid "Input gain"
 msgstr "Ingångsförstärkning"
 
@@ -3436,7 +3432,7 @@ msgstr "Flattoppsfönster"
 #: src/contents/ui/PreferencesSheet.qml:782
 msgctxt "Spectrum control"
 msgid "Attack"
-msgstr "Attack"
+msgstr "Anslagstid"
 
 #: src/contents/ui/PreferencesSheet.qml:818
 msgid "Database autosave interval"
@@ -3854,9 +3850,8 @@ msgstr ""
 "i stället."
 
 #: src/contents/ui/RNNoise.qml:105
-#, fuzzy
 msgid "Voice Detection"
-msgstr "Försvagning"
+msgstr "Taldetektering"
 
 #: src/contents/ui/RNNoise.qml:142
 msgid "Wet level"
