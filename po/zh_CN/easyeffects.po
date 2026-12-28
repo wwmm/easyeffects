@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-24 15:28+0000\n"
-"PO-Revision-Date: 2026-12-22 15:56+0000\n"
+"PO-Revision-Date: 2026-12-28 10:52+0000\n"
 "Last-Translator: Gerald Chen <ramdomptm@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/easyeffects/main/zh_Hans/>\n"
@@ -3773,7 +3773,7 @@ msgstr "无法加载 RNNoise 模型 %1。回退到标准 RNNoise 模型。"
 
 #: src/contents/ui/RNNoise.qml:105
 msgid "Voice Detection"
-msgstr "语音侦测"
+msgstr "人声检测"
 
 #: src/contents/ui/RNNoise.qml:142
 msgid "Wet level"
