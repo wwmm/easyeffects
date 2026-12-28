@@ -1,5 +1,5 @@
 /**
- * Copyright © 2025-2026 Carl Schwan <carlschwan@kde.org>
+ * Copyright © 2025-2027 Carl Schwan <carlschwan@kde.org>
  *
  * This file is part of Easy Effects.
  *
