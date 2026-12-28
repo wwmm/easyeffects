@@ -41,10 +41,7 @@ class MidSideEqualizer : public PluginBase {
   QML_UNCREATABLE("Use the c++ instance")
 
  public:
-  MidSideEqualizer(const std::string& tag,
-                   pw::Manager* pipe_manager,
-                   PipelineType pipe_type,
-                   QString instance_id);
+  MidSideEqualizer(const std::string& tag, pw::Manager* pipe_manager, PipelineType pipe_type, QString instance_id);
   MidSideEqualizer(const MidSideEqualizer&) = delete;
   auto operator=(const MidSideEqualizer&) -> MidSideEqualizer& = delete;
   MidSideEqualizer(const MidSideEqualizer&&) = delete;

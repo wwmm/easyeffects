@@ -149,7 +149,7 @@ struct CoreServices {
       /**
        * const auto session = qEnvironmentVariable("XDG_SESSION_DESKTOP");
        * const auto desktop = qEnvironmentVariable("XDG_CURRENT_DESKTOP");
-       * 
+       *
        * We used session and desktop constants to enable global shortcuts
        * on KDE only when xdgGlobalShortcutsBound = false, but in recent
        * versions it seems the binding should always be made as on other

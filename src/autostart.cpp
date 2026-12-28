@@ -164,7 +164,7 @@ void Autostart::fallback_enable_autostart(const bool& state) {
 
   if (state) {
     const auto service_option = DbMain::enableServiceMode() ? " --service-mode" : "";
-    
+
     std::ofstream ofs{autostart_file};
 
     ofs << "[Desktop Entry]\n";
