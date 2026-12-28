@@ -134,7 +134,6 @@ Kirigami.ScrollablePage {
                     id: minimumHistory
 
                     label: i18n("Minimum history") // qmllint disable
-                    subtitle: i18n("0 disables") // qmllint disable
                     spinboxMaximumWidth: Kirigami.Units.gridUnit * 7
                     from: autogainPage.pluginDB.getMinValue("minimumHistory")
                     to: autogainPage.pluginDB.getMaxValue("minimumHistory")
@@ -151,7 +150,6 @@ Kirigami.ScrollablePage {
                     id: maximumGain
 
                     label: i18n("Maximum gain") // qmllint disable
-                    subtitle: i18n("0 disables") // qmllint disable
                     spinboxMaximumWidth: Kirigami.Units.gridUnit * 7
                     from: autogainPage.pluginDB.getMinValue("maximumGain")
                     to: autogainPage.pluginDB.getMaxValue("maximumGain")
@@ -168,7 +166,6 @@ Kirigami.ScrollablePage {
                     id: resetAfterSilence
 
                     label: i18n("Reset after silence") // qmllint disable
-                    subtitle: i18n("0 disables") // qmllint disable
                     spinboxMaximumWidth: Kirigami.Units.gridUnit * 7
                     from: autogainPage.pluginDB.getMinValue("resetAfterSilence")
                     to: autogainPage.pluginDB.getMaxValue("resetAfterSilence")
