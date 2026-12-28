@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-28 15:14+0000\n"
+"POT-Creation-Date: 2026-12-28 17:08+0000\n"
 "PO-Revision-Date: 2026-12-28 10:52+0000\n"
 "Last-Translator: neko0xff <neko0xff@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -499,7 +499,7 @@ msgstr "聆聽"
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
-#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:185
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:184
 #: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
 #: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
 #: src/contents/ui/VoiceSuppressor.qml:186
@@ -956,7 +956,7 @@ msgstr "連結至輸入"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:84
+#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:83
 msgid "Gain"
 msgstr "增益"
 
@@ -1299,7 +1299,7 @@ msgstr "固定量化"
 #: src/contents/ui/EqualizerBandMenu.qml:187
 #: src/contents/ui/MultibandCompressor.qml:90
 #: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:145
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
 #: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
 msgid "Mute"
 msgstr "靜音"
@@ -1721,7 +1721,7 @@ msgstr "向左傾斜"
 msgid "Pitch right"
 msgstr "向右傾斜"
 
-#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:168
+#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:167
 msgid "Split channels"
 msgstr "分割聲道"
 
@@ -3029,42 +3029,42 @@ msgstr "音效尚無可用"
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "無法使用 %1 ，因為系統上尚未安裝 %2 。"
 
-#: src/contents/ui/Preamp.qml:61
+#: src/contents/ui/Preamp.qml:60
 #, fuzzy
 msgid "Input left"
 msgstr "向左反轉"
 
-#: src/contents/ui/Preamp.qml:73
+#: src/contents/ui/Preamp.qml:72
 #, fuzzy
 msgid "Input right"
 msgstr "向右反轉"
 
-#: src/contents/ui/Preamp.qml:84
+#: src/contents/ui/Preamp.qml:83
 #, fuzzy
 msgid "Left gain"
 msgstr "輸入增益"
 
-#: src/contents/ui/Preamp.qml:101
+#: src/contents/ui/Preamp.qml:100
 #, fuzzy
 msgid "Right gain"
 msgstr "右"
 
-#: src/contents/ui/Preamp.qml:118
+#: src/contents/ui/Preamp.qml:117
 #, fuzzy
 msgid "Output left"
 msgstr "輸出設定檔"
 
-#: src/contents/ui/Preamp.qml:128
+#: src/contents/ui/Preamp.qml:127
 #, fuzzy
 msgid "Output right"
 msgstr "輸出設定檔"
 
-#: src/contents/ui/Preamp.qml:145
+#: src/contents/ui/Preamp.qml:144
 #, fuzzy
 msgid "Mute left"
 msgstr "向左傾斜"
 
-#: src/contents/ui/Preamp.qml:156
+#: src/contents/ui/Preamp.qml:155
 #, fuzzy
 msgid "Mute right"
 msgstr "向右傾斜"
@@ -4154,7 +4154,8 @@ msgid "Global audio effects"
 msgstr "整體音效處理"
 
 #: src/main.cpp:420
-msgid "© 2017-2026 Easy Effects Team"
+#, fuzzy
+msgid "© 2017-2027 Easy Effects Team"
 msgstr "© 2017-2026 Easy Effects 團隊"
 
 #: src/main.cpp:422
