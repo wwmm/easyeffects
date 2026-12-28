@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-24 15:28+0000\n"
+"POT-Creation-Date: 2026-12-28 15:14+0000\n"
 "PO-Revision-Date: 2026-12-28 10:52+0000\n"
 "Last-Translator: neko0xff <neko0xff@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -112,39 +112,39 @@ msgstr "啟動應用程式並已經開啟服務模式。"
 msgid "Enable debug messages."
 msgstr "啟用除錯訊息。"
 
-#: src/command_line_parser.cpp:144
+#: src/command_line_parser.cpp:148
 msgid "Must specify preset type: input/output."
 msgstr "必須指定預設集型式：輸入/輸出。"
 
-#: src/command_line_parser.cpp:178
+#: src/command_line_parser.cpp:185
 msgid "Output presets"
 msgstr "輸出預設集"
 
-#: src/command_line_parser.cpp:180
+#: src/command_line_parser.cpp:187
 msgid "No output presets."
 msgstr "無輸出預設集。"
 
-#: src/command_line_parser.cpp:191
+#: src/command_line_parser.cpp:198
 msgid "Input presets"
 msgstr "輸入預設集"
 
-#: src/command_line_parser.cpp:193
+#: src/command_line_parser.cpp:200
 msgid "No input presets."
 msgstr "無輸入預設集。"
 
-#: src/command_line_parser.cpp:223
+#: src/command_line_parser.cpp:230
 msgid "Specified preset does not exist."
 msgstr "所指定的預設集並不存在。"
 
-#: src/command_line_parser.cpp:243
+#: src/command_line_parser.cpp:252
 msgid "Provided an invalid bypass state."
 msgstr "提供了無效的略過狀態。"
 
-#: src/command_line_parser.cpp:283
+#: src/command_line_parser.cpp:294
 msgid "Provided an invalid microphone monitoring state."
 msgstr "提供了無效的麥克風進行監聽狀態。"
 
-#: src/command_line_parser.cpp:313
+#: src/command_line_parser.cpp:326
 msgid "Provided an invalid audio sharing state."
 msgstr "提供了無效的音訊進行分享狀態。"
 
@@ -499,14 +499,15 @@ msgstr "聆聽"
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
-#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/RNNoise.qml:345
-#: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
-#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:186
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:185
+#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
+#: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
+#: src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
 msgstr "重設"
 
 #: src/contents/ui/BassLoudness.qml:83 src/contents/ui/Compressor.qml:495
-#: src/contents/ui/EeInputOutputGain.qml:147 src/contents/ui/Expander.qml:455
+#: src/contents/ui/EeInputOutputGain.qml:149 src/contents/ui/Expander.qml:455
 #: src/contents/ui/Gate.qml:469 src/contents/ui/Loudness.qml:193
 #: src/contents/ui/Main.qml:372 src/contents/ui/StereoTools.qml:268
 msgid "Output"
@@ -699,7 +700,7 @@ msgstr "連結"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/PageStreamsEffects.qml:551
 msgid "Input device"
 msgstr "輸入裝置"
 
@@ -955,7 +956,7 @@ msgstr "連結至輸入"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:890
+#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:84
 msgid "Gain"
 msgstr "增益"
 
@@ -1008,6 +1009,11 @@ msgstr "第一"
 msgctxt "Convolver impulse selection"
 msgid "Second"
 msgstr "第二"
+
+#: src/contents/ui/Convolver.qml:175
+#, fuzzy
+msgid "Combined impulse name"
+msgstr "合併脈衝響應 (Impulse)"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -1125,7 +1131,7 @@ msgstr "重新命名 %1 本地脈衝響應至 %2 失敗"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:148
 #: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:275
+#: src/contents/ui/PresetsLocalPage.qml:287
 msgid "Cancel"
 msgstr "取消"
 
@@ -1211,7 +1217,7 @@ msgstr "交叉饋送預設集"
 msgid "Default"
 msgstr "預設"
 
-#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:719
+#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:720
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "預設集"
@@ -1293,8 +1299,8 @@ msgstr "固定量化"
 #: src/contents/ui/EqualizerBandMenu.qml:187
 #: src/contents/ui/MultibandCompressor.qml:90
 #: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/StereoTools.qml:210
-#: src/contents/ui/StereoTools.qml:242
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:145
+#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
 msgid "Mute"
 msgstr "靜音"
 
@@ -1564,7 +1570,7 @@ msgstr "音訊等級控制"
 msgid "Input and output gain controls with level meters"
 msgstr "使用等級量表的輸入和輸出增益控制"
 
-#: src/contents/ui/EeInputOutputGain.qml:134 src/contents/ui/Loudness.qml:186
+#: src/contents/ui/EeInputOutputGain.qml:136 src/contents/ui/Loudness.qml:186
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "輸入"
@@ -1715,7 +1721,7 @@ msgstr "向左傾斜"
 msgid "Pitch right"
 msgstr "向右傾斜"
 
-#: src/contents/ui/Equalizer.qml:352
+#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:168
 msgid "Split channels"
 msgstr "分割聲道"
 
@@ -2552,12 +2558,12 @@ msgstr "音效處理已經啟用。"
 msgid "Audio effects are disabled."
 msgstr "音效處理已經停用。"
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:551
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "播放器"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:560
 msgctxt "Devices recording audio"
 msgid "Recorders"
 msgstr "錄音器"
@@ -2812,52 +2818,52 @@ msgstr "無音效"
 msgid "Audio stream not modified"
 msgstr "音訊串流並未修改"
 
-#: src/contents/ui/PageStreamsEffects.qml:467
+#: src/contents/ui/PageStreamsEffects.qml:468
 msgid "Add effect"
 msgstr "添加音效"
 
-#: src/contents/ui/PageStreamsEffects.qml:481
+#: src/contents/ui/PageStreamsEffects.qml:482
 msgid "Close"
 msgstr "關閉"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Expand the list of effects pipeline"
 msgstr "展開音效管道列表"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Reduce the list of effects pipeline"
 msgstr "減少音效管道列表"
 
-#: src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/PageStreamsEffects.qml:560
 msgid "Output device"
 msgstr "輸出裝置"
 
-#: src/contents/ui/PageStreamsEffects.qml:732
+#: src/contents/ui/PageStreamsEffects.qml:733
 msgid "Excluded apps"
 msgstr "已經排除的應用程式"
 
-#: src/contents/ui/PageStreamsEffects.qml:745
-#: src/contents/ui/PageStreamsEffects.qml:763
+#: src/contents/ui/PageStreamsEffects.qml:746
+#: src/contents/ui/PageStreamsEffects.qml:764
 msgid "Input monitoring"
 msgstr "輸入監控"
 
-#: src/contents/ui/PageStreamsEffects.qml:772
+#: src/contents/ui/PageStreamsEffects.qml:773
 msgid "Toggle input monitoring"
 msgstr "切換輸入監控"
 
-#: src/contents/ui/PageStreamsEffects.qml:792
+#: src/contents/ui/PageStreamsEffects.qml:793
 msgid "Set input monitoring volume"
 msgstr "設定輸入監控音量"
 
-#: src/contents/ui/PageStreamsEffects.qml:811
+#: src/contents/ui/PageStreamsEffects.qml:812
 msgid "Monitoring volume"
 msgstr "監控音量"
 
-#: src/contents/ui/PageStreamsEffects.qml:846
+#: src/contents/ui/PageStreamsEffects.qml:847
 msgid "Share audio"
 msgstr "分享音訊"
 
-#: src/contents/ui/PageStreamsEffects.qml:847
+#: src/contents/ui/PageStreamsEffects.qml:848
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "傳送已經處理的桌面音訊至虛擬來源"
 
@@ -3022,6 +3028,46 @@ msgstr "音效尚無可用"
 #: src/contents/ui/PluginNotAvailable.qml:35
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "無法使用 %1 ，因為系統上尚未安裝 %2 。"
+
+#: src/contents/ui/Preamp.qml:61
+#, fuzzy
+msgid "Input left"
+msgstr "向左反轉"
+
+#: src/contents/ui/Preamp.qml:73
+#, fuzzy
+msgid "Input right"
+msgstr "向右反轉"
+
+#: src/contents/ui/Preamp.qml:84
+#, fuzzy
+msgid "Left gain"
+msgstr "輸入增益"
+
+#: src/contents/ui/Preamp.qml:101
+#, fuzzy
+msgid "Right gain"
+msgstr "右"
+
+#: src/contents/ui/Preamp.qml:118
+#, fuzzy
+msgid "Output left"
+msgstr "輸出設定檔"
+
+#: src/contents/ui/Preamp.qml:128
+#, fuzzy
+msgid "Output right"
+msgstr "輸出設定檔"
+
+#: src/contents/ui/Preamp.qml:145
+#, fuzzy
+msgid "Mute left"
+msgstr "向左傾斜"
+
+#: src/contents/ui/Preamp.qml:156
+#, fuzzy
+msgid "Mute right"
+msgstr "向右傾斜"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -3605,7 +3651,7 @@ msgid "Refresh"
 msgstr "重新整理"
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:314
+#: src/contents/ui/PresetsLocalPage.qml:326
 msgid "Load this preset"
 msgstr "載入此預設集"
 
@@ -3724,23 +3770,23 @@ msgstr "移除 %1 本地預設集失敗。"
 msgid "Rename Preset"
 msgstr "重新命名預設集"
 
-#: src/contents/ui/PresetsLocalPage.qml:264
+#: src/contents/ui/PresetsLocalPage.qml:278
 msgid "Renamed the %1 local preset to %2"
 msgstr "重新命名 %1 本地預設集至 %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:267
+#: src/contents/ui/PresetsLocalPage.qml:280
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "重新命名 %1 本地預設集至 %2 失敗"
 
-#: src/contents/ui/PresetsLocalPage.qml:322
+#: src/contents/ui/PresetsLocalPage.qml:334
 msgid "Save settings to this preset"
 msgstr "儲存設定至此預設集"
 
-#: src/contents/ui/PresetsLocalPage.qml:330
+#: src/contents/ui/PresetsLocalPage.qml:342
 msgid "Rename this preset"
 msgstr "重新命名此預設集"
 
-#: src/contents/ui/PresetsLocalPage.qml:338
+#: src/contents/ui/PresetsLocalPage.qml:350
 msgid "Delete this preset"
 msgstr "刪除此預設集"
 
@@ -4142,33 +4188,33 @@ msgstr "(喇叭)"
 msgid "Output Level Meter"
 msgstr "輸出等級量表"
 
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:838
-#: src/presets_manager.cpp:848 src/presets_manager.cpp:857
+#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
+#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
+#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
 msgid "Preset not loaded correctly"
 msgstr "預設集未正確載入"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:868
 msgid "Wrong format in excluded apps list"
 msgstr "已經排除的應用程序列表中的錯誤格式"
 
-#: src/presets_manager.cpp:822
+#: src/presets_manager.cpp:876
 msgid "Generic error while loading excluded apps list"
 msgstr "載入排除的應用程序列表時出現一般錯誤"
 
-#: src/presets_manager.cpp:831
+#: src/presets_manager.cpp:885
 msgid "Wrong format in effects list"
 msgstr "音效列表錯誤格式"
 
-#: src/presets_manager.cpp:838
+#: src/presets_manager.cpp:892
 msgid "Generic error while loading effects list"
 msgstr "載入音效列表時出現一般錯誤"
 
-#: src/presets_manager.cpp:849
+#: src/presets_manager.cpp:903
 msgid "One or more parameters have a wrong format"
 msgstr "一個或多個參數有錯誤格式"
 
-#: src/presets_manager.cpp:858
+#: src/presets_manager.cpp:912
 msgid "Generic error while loading the effect"
 msgstr "載入音效時出現一般錯誤"
 
@@ -4306,22 +4352,28 @@ msgid "Pitch"
 msgstr "音高"
 
 #: src/tags_plugin_name.cpp:76
+#, fuzzy
+msgctxt "Effect title"
+msgid "PreAmplification"
+msgstr "移除應用程式"
+
+#: src/tags_plugin_name.cpp:77
 msgid "Reverberation"
 msgstr "混響"
 
-#: src/tags_plugin_name.cpp:77
+#: src/tags_plugin_name.cpp:78
 msgid "Noise Reduction"
 msgstr "噪音抑制"
 
-#: src/tags_plugin_name.cpp:78
+#: src/tags_plugin_name.cpp:79
 msgid "Speech Processor"
 msgstr "語音處理器"
 
-#: src/tags_plugin_name.cpp:79
+#: src/tags_plugin_name.cpp:80
 msgid "Stereo Tools"
 msgstr "立體聲工具"
 
-#: src/tags_plugin_name.cpp:80
+#: src/tags_plugin_name.cpp:81
 msgid "Voice Suppressor"
 msgstr "噪音抑制"
 
@@ -4778,9 +4830,6 @@ msgstr "簡易音效處理"
 
 #~ msgid "Delay Left Right"
 #~ msgstr "延遲 左右"
-
-#~ msgid "Output Preset"
-#~ msgstr "輸出設定檔"
 
 #~ msgid "The File Is Not Regular"
 #~ msgstr "此檔案並非一般檔案"
