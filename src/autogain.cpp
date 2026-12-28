@@ -405,11 +405,12 @@ void Autogain::process(std::span<float>& left_in,
     if (last_process_time.has_value() && last_block_time > 0.0) {
       const double elapsed = std::chrono::duration<double>(now - *last_process_time).count();
       const double raw_gap = std::max(0.0, elapsed - last_block_time);
+      const double missing_quantum = (block_time > 0.0) ? std::min(last_block_time, block_time) : last_block_time;
       const bool meets_remaining_deadline =
           has_audible_history && (raw_gap > 0.0) &&
           (silence_elapsed_seconds + raw_gap + k_gap_epsilon >= reset_after_silence);
 
-      if (meets_remaining_deadline || (elapsed + k_gap_epsilon >= 2.0 * last_block_time)) {
+      if (meets_remaining_deadline || (raw_gap + k_gap_epsilon >= missing_quantum)) {
         gap_seconds = raw_gap;
       }
     }
