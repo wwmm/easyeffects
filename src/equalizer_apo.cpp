@@ -40,6 +40,32 @@ namespace apo {
 
 using namespace tags::equalizer;
 
+/**
+ * The functions of std::regex are recursive and exhaust the stack with a very
+ * long line, that may come from a file that is not a preset (issue #4702).
+ * Only GraphicEQ has long lines. In them we keep the bands that fit, that are
+ * many more than the ones we can use.
+ */
+static auto read_line(std::ifstream& file, std::string& line) -> bool {
+  constexpr size_t max_length = 8192U;
+
+  if (!std::getline(file, line)) {
+    return false;
+  }
+
+  if (line.size() > max_length) {
+    const auto last_band = line.rfind(';', max_length - 1U);
+
+    line.resize(last_band != std::string::npos ? last_band + 1U : 0U);
+  }
+
+  if (line.ends_with('\r')) {  // files made in Windows
+    line.pop_back();
+  }
+
+  return true;
+}
+
 static auto stringToApoFilter(const std::string& s) -> ApoFilter {
   static const std::unordered_map<std::string_view, ApoFilter> filterMap = {
       {"OFF", ApoFilter::OFF},         {"PK", ApoFilter::PK},           {"MODAL", ApoFilter::MODAL},
@@ -344,7 +370,7 @@ auto import_apo_preset(DbEqualizer* settings,
   double preamp = 0.0;
 
   if (const auto re = std::regex(R"(^[ \t]*#)"); eq_file.is_open()) {
-    for (std::string line; std::getline(eq_file, line);) {
+    for (std::string line; read_line(eq_file, line);) {
       if (std::regex_search(line, re)) {  // Avoid commented lines
         continue;
       }
@@ -568,7 +594,7 @@ auto import_graphiceq_preset(DbEqualizer* settings,
   std::vector<struct GraphicEQ_Band> bands;
 
   if (const auto re = std::regex(R"(^[ \t]*#)"); eq_file.is_open()) {
-    for (std::string line; std::getline(eq_file, line);) {
+    for (std::string line; read_line(eq_file, line);) {
       if (std::regex_search(line, re)) {  // Avoid commented lines
         continue;
       }
@@ -591,7 +617,7 @@ auto import_graphiceq_preset(DbEqualizer* settings,
   const auto geq_bands = static_cast<int>(bands.size());
 
   // Reset preamp
-  settings->resetProperty("input-gain");
+  settings->resetProperty("inputGain");
 
   // Apply GraphicEQ parameters obtained
 
@@ -737,7 +763,7 @@ auto import_apo_preset(DbMidSideEqualizer* settings,
   double preamp = 0.0;
 
   if (const auto re = std::regex(R"(^[ \t]*#)"); eq_file.is_open()) {
-    for (std::string line; std::getline(eq_file, line);) {
+    for (std::string line; read_line(eq_file, line);) {
       if (std::regex_search(line, re)) {  // Avoid commented lines
         continue;
       }
@@ -851,7 +877,7 @@ auto import_graphiceq_preset(DbMidSideEqualizer* settings,
   std::vector<struct GraphicEQ_Band> bands;
 
   if (const auto re = std::regex(R"(^[ \t]*#)"); eq_file.is_open()) {
-    for (std::string line; std::getline(eq_file, line);) {
+    for (std::string line; read_line(eq_file, line);) {
       if (std::regex_search(line, re)) {  // Avoid commented lines
         continue;
       }
@@ -870,7 +896,7 @@ auto import_graphiceq_preset(DbMidSideEqualizer* settings,
   const auto max_bands = static_cast<int>(settings->getMaxValue(num_bands));
   const auto geq_bands = static_cast<int>(bands.size());
 
-  settings->resetProperty("input-gain");
+  settings->resetProperty("inputGain");
 
   std::vector<DbEqualizerChannel*> settings_channels;
 
