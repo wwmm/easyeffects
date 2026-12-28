@@ -172,7 +172,7 @@ Kirigami.ScrollablePage {
                 id: combinedImpulseName
 
                 Layout.margins: Kirigami.Units.smallSpacing
-                label: "Output Impulse Name"
+                label: i18n("Combined impulse name")
 
                 validator: Validators.validFileNameRegex
             }

@@ -127,6 +127,8 @@ Item {
             Layout.leftMargin: 3 * Kirigami.Units.mediumSpacing
             Layout.rightMargin: 3 * Kirigami.Units.mediumSpacing
             uniformCellWidths: true
+            columnSpacing: Kirigami.Units.largeSpacing * 4
+            rowSpacing: Kirigami.Units.largeSpacing * 2
 
             GainRow {
                 id: inputRow

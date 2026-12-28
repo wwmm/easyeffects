@@ -155,7 +155,9 @@ Item {
                     * empty string for text property.
                     */
 
-                    if ("text" in dragHandle) { // This should avoid errors on platforms where the text property does not exist
+                    if ("text" in dragHandle) { //
+                        // This should avoid errors on platforms with Kirigami
+                        // < 6.33 where the text property does not exist.
                         dragHandle["text"] = "";
                     }
                 }

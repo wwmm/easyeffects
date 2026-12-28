@@ -58,6 +58,7 @@ qt_add_qml_module(easyeffects
         multiband_gate.hpp
         multiband_limiter.hpp
         pitch.hpp
+        preamp.hpp
         presets_manager.hpp
         pw_manager.hpp
         pw_model_nodes.hpp
@@ -124,6 +125,7 @@ qt_add_qml_module(easyeffects
         contents/ui/MenuAddPlugins.qml
         contents/ui/PageStreamsEffects.qml
         contents/ui/Pitch.qml
+        contents/ui/Preamp.qml
         contents/ui/PipeWirePage.qml
         contents/ui/PluginNotAvailable.qml
         contents/ui/PreferencesSheet.qml
@@ -223,6 +225,8 @@ target_sources(easyeffects PRIVATE
     output_level.cpp
     pitch.cpp
     pitch_preset.cpp
+    preamp.cpp
+    preamp_preset.cpp
     plugin_base.cpp
     plugin_preset_base.cpp
     presets_autoload_manager.cpp
