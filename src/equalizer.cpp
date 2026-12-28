@@ -67,7 +67,7 @@ Equalizer::Equalizer(const std::string& tag, pw::Manager* pipe_manager, Pipeline
       settings_right(db::Manager::self().get_plugin_db<DbEqualizerChannel>(
           pipe_type,
           tags::plugin_name::BaseName::equalizer + "#" + instance_id + "#right")) {
-  const auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/para_equalizer_x32_lr";
+  constexpr auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/para_equalizer_x32_lr";
 
   lv2_wrapper = std::make_unique<lv2::Lv2Wrapper>(lv2_plugin_uri);
 

@@ -51,7 +51,7 @@ Compressor::Compressor(const std::string& tag, pw::Manager* pipe_manager, Pipeli
       settings(db::Manager::self().get_plugin_db<DbCompressor>(
           pipe_type,
           tags::plugin_name::BaseName::compressor + "#" + instance_id)) {
-  const auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/sc_compressor_stereo";
+  constexpr auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/sc_compressor_stereo";
 
   lv2_wrapper = std::make_unique<lv2::Lv2Wrapper>(lv2_plugin_uri);
 

@@ -48,7 +48,7 @@ StereoTools::StereoTools(const std::string& tag, pw::Manager* pipe_manager, Pipe
       settings(db::Manager::self().get_plugin_db<DbStereoTools>(
           pipe_type,
           tags::plugin_name::BaseName::stereoTools + "#" + instance_id)) {
-  const auto lv2_plugin_uri = "http://calf.sourceforge.net/plugins/StereoTools";
+  constexpr auto lv2_plugin_uri = "http://calf.sourceforge.net/plugins/StereoTools";
 
   lv2_wrapper = std::make_unique<lv2::Lv2Wrapper>(lv2_plugin_uri);
 

@@ -46,7 +46,7 @@ Exciter::Exciter(const std::string& tag, pw::Manager* pipe_manager, PipelineType
                  pipe_type),
       settings(db::Manager::self().get_plugin_db<DbExciter>(pipe_type,
                                                             tags::plugin_name::BaseName::exciter + "#" + instance_id)) {
-  const auto lv2_plugin_uri = "http://calf.sourceforge.net/plugins/Exciter";
+  constexpr auto lv2_plugin_uri = "http://calf.sourceforge.net/plugins/Exciter";
 
   lv2_wrapper = std::make_unique<lv2::Lv2Wrapper>(lv2_plugin_uri);
 

@@ -50,7 +50,7 @@ BassLoudness::BassLoudness(const std::string& tag,
       settings(db::Manager::self().get_plugin_db<DbBassLoudness>(
           pipe_type,
           tags::plugin_name::BaseName::bassLoudness + "#" + instance_id)) {
-  const auto lv2_plugin_uri = "http://drobilla.net/plugins/mda/Loudness";
+  constexpr auto lv2_plugin_uri = "http://drobilla.net/plugins/mda/Loudness";
 
   lv2_wrapper = std::make_unique<lv2::Lv2Wrapper>(lv2_plugin_uri);
 
