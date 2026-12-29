@@ -11,6 +11,18 @@ Silence threshold. While the momentary loudness is below this value the autogain
 **Maximum History**  
 Range of time taken into account for the calculation of loudness level and output gain.
 
+**Minimum History**
+Minimum audible time (in seconds) required before automatic amplification (> 0 dB) is allowed. Loudness measurement and attenuation continue during this warmup period. `0` disables this option (default). Independent of **Maximum History**.
+
+**Limit Maximum Gain**
+Enables the signed **Maximum Gain** ceiling on automatic gain (disabled by default). Disabling preserves the configured **Maximum Gain** value without applying a ceiling.
+
+**Maximum Gain**
+Signed upper ceiling (in dB, from `-36` to `+36` dB) applied to automatic gain when **Limit Maximum Gain** is enabled. `0` dB blocks automatic boosts while permitting attenuation; positive values cap automatic boosts; negative values cap automatic gain to at least that much attenuation from the first processed sample (including during startup, warmup, meter initialization, resets, and tighter runtime changes) without smoothing overshoot. Stronger automatic attenuation, bypass, and fixed input/output gain controls remain unaffected.
+
+**Reset After Silence**
+Clears stale positive gain and resets loudness history once continuous silence or audio callback inactivity reaches this duration (in seconds), protecting the first returning block. `0` disables this option (default).
+
 **Reference**  
 The parameter used as reference to evaluate the output gain.
 

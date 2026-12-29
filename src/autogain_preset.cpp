@@ -18,7 +18,8 @@
  */
 
 #include "autogain_preset.hpp"
-#include <nlohmann/json_fwd.hpp>
+#include <cmath>
+#include <nlohmann/json.hpp>
 #include <string>
 #include "easyeffects_db_autogain.h"
 #include "pipeline_type.hpp"
@@ -43,6 +44,14 @@ void AutoGainPreset::save(nlohmann::json& json) {
 
   json[section][instance_name]["maximum-history"] = settings->maximumHistory();
 
+  json[section][instance_name]["minimum-history"] = settings->minimumHistory();
+
+  json[section][instance_name]["enable-maximum-gain"] = settings->enableMaximumGain();
+
+  json[section][instance_name]["maximum-gain"] = settings->maximumGain();
+
+  json[section][instance_name]["reset-after-silence"] = settings->resetAfterSilence();
+
   json[section][instance_name]["reference"] =
       settings->defaultReferenceLabelsValue()[settings->reference()].toStdString();
 
@@ -56,7 +65,19 @@ void AutoGainPreset::load(const nlohmann::json& json) {
   UPDATE_PROPERTY("target", Target);
   UPDATE_PROPERTY("silence-threshold", SilenceThreshold);
   UPDATE_PROPERTY("maximum-history", MaximumHistory);
+  UPDATE_PROPERTY("minimum-history", MinimumHistory);
+  UPDATE_PROPERTY("enable-maximum-gain", EnableMaximumGain);
+  UPDATE_PROPERTY("maximum-gain", MaximumGain);
+  UPDATE_PROPERTY("reset-after-silence", ResetAfterSilence);
   UPDATE_PROPERTY("force-silence", ForceSilence);
 
   UPDATE_ENUM_LIKE_PROPERTY("reference", Reference);
+
+  const auto& instance_section = json.at(section).at(instance_name);
+
+  if (!instance_section.contains("enable-maximum-gain") && instance_section.contains("maximum-gain") &&
+      instance_section.at("maximum-gain").is_number() && std::isfinite(settings->maximumGain()) &&
+      settings->maximumGain() > 0.0) {
+    settings->setEnableMaximumGain(true);
+  }
 }

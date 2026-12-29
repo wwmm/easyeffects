@@ -130,6 +130,66 @@ Kirigami.ScrollablePage {
                     }
                 }
 
+                EeSpinBox {
+                    id: minimumHistory
+
+                    label: i18n("Minimum history") // qmllint disable
+                    spinboxMaximumWidth: Kirigami.Units.gridUnit * 7
+                    from: autogainPage.pluginDB.getMinValue("minimumHistory")
+                    to: autogainPage.pluginDB.getMaxValue("minimumHistory")
+                    value: autogainPage.pluginDB.minimumHistory
+                    decimals: 0
+                    stepSize: 1
+                    unit: Units.s
+                    onValueModified: v => {
+                        autogainPage.pluginDB.minimumHistory = v;
+                    }
+                }
+
+                EeSwitch {
+                    id: enableMaximumGain
+
+                    label: i18n("Limit maximum gain") // qmllint disable
+                    isChecked: autogainPage.pluginDB.enableMaximumGain
+                    onCheckedChanged: {
+                        if (isChecked !== autogainPage.pluginDB.enableMaximumGain)
+                            autogainPage.pluginDB.enableMaximumGain = isChecked;
+                    }
+                }
+
+                EeSpinBox {
+                    id: maximumGain
+
+                    label: i18n("Maximum gain") // qmllint disable
+                    spinboxMaximumWidth: Kirigami.Units.gridUnit * 7
+                    from: autogainPage.pluginDB.getMinValue("maximumGain")
+                    to: autogainPage.pluginDB.getMaxValue("maximumGain")
+                    value: autogainPage.pluginDB.maximumGain
+                    decimals: 2
+                    stepSize: 0.1
+                    unit: Units.dB
+                    enabled: enableMaximumGain.isChecked
+                    onValueModified: v => {
+                        autogainPage.pluginDB.maximumGain = v;
+                    }
+                }
+
+                EeSpinBox {
+                    id: resetAfterSilence
+
+                    label: i18n("Reset after silence") // qmllint disable
+                    spinboxMaximumWidth: Kirigami.Units.gridUnit * 7
+                    from: autogainPage.pluginDB.getMinValue("resetAfterSilence")
+                    to: autogainPage.pluginDB.getMaxValue("resetAfterSilence")
+                    value: autogainPage.pluginDB.resetAfterSilence
+                    decimals: 0
+                    stepSize: 1
+                    unit: Units.s
+                    onValueModified: v => {
+                        autogainPage.pluginDB.resetAfterSilence = v;
+                    }
+                }
+
                 Item {
                     Layout.fillHeight: true
                 }
