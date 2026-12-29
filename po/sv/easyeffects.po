@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-28 17:08+0000\n"
-"PO-Revision-Date: 2026-12-28 10:51+0000\n"
-"Last-Translator: Daniel Nylander "
-"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-29 06:10+0000\n"
+"Last-Translator: bittin1ddc447d824349b2 "
+"<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/main/"
 "sv/>\n"
 "Language: sv\n"
@@ -1024,9 +1024,8 @@ msgid "Second"
 msgstr "Andra"
 
 #: src/contents/ui/Convolver.qml:175
-#, fuzzy
 msgid "Combined impulse name"
-msgstr "Kombinera impulssvar"
+msgstr "Kombinerat impulsnamn"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -3072,44 +3071,36 @@ msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "%1 kan inte användas eftersom %2 inte är installerat på systemet."
 
 #: src/contents/ui/Preamp.qml:60
-#, fuzzy
 msgid "Input left"
-msgstr "Invertera vänster kanal"
+msgstr "Ingång till vänster"
 
 #: src/contents/ui/Preamp.qml:72
-#, fuzzy
 msgid "Input right"
-msgstr "Invertera höger kanal"
+msgstr "Ingång till höger"
 
 #: src/contents/ui/Preamp.qml:83
-#, fuzzy
 msgid "Left gain"
-msgstr "Vänster kanal"
+msgstr "Vänster förstärkning"
 
 #: src/contents/ui/Preamp.qml:100
-#, fuzzy
 msgid "Right gain"
-msgstr "Höger kanal"
+msgstr "Höger förstärkning"
 
 #: src/contents/ui/Preamp.qml:117
-#, fuzzy
 msgid "Output left"
-msgstr "Utgångsförinställningar"
+msgstr "Utgång vänster"
 
 #: src/contents/ui/Preamp.qml:127
-#, fuzzy
 msgid "Output right"
-msgstr "Utgångsförinställningar"
+msgstr "Utgång höger"
 
 #: src/contents/ui/Preamp.qml:144
-#, fuzzy
 msgid "Mute left"
-msgstr "Tonhöjdsförskjutning, vänster kanal"
+msgstr "Tysta vänster"
 
 #: src/contents/ui/Preamp.qml:155
-#, fuzzy
 msgid "Mute right"
-msgstr "Tonhöjdsförskjutning, höger kanal"
+msgstr "Tysta höger"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -4224,9 +4215,8 @@ msgid "Global audio effects"
 msgstr "Globala ljudeffekter"
 
 #: src/main.cpp:420
-#, fuzzy
 msgid "© 2017-2027 Easy Effects Team"
-msgstr "© 2017–2026 Easy Effects-gruppen"
+msgstr "© 2017–2027 Easy Effects-gruppen"
 
 #: src/main.cpp:422
 msgid "Wellington Wallace"
@@ -4423,7 +4413,6 @@ msgid "Pitch"
 msgstr "Tonhöjd"
 
 #: src/tags_plugin_name.cpp:76
-#, fuzzy
 msgctxt "Effect title"
 msgid "PreAmplification"
 msgstr "Förförstärkning"

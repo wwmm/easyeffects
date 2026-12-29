@@ -9,9 +9,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-28 15:14+0000\n"
-"PO-Revision-Date: 2026-12-28 17:33+0000\n"
-"Last-Translator: Giusy Digital "
-"<digitalone1@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-29 13:40+0000\n"
+"Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
 "it/>\n"
 "Language: it_IT\n"
@@ -4595,9 +4595,8 @@ msgid "Simple audio effects"
 msgstr "Effetti audio semplificati"
 
 #: src/main.cpp:420
-#, fuzzy
 msgid "© 2017-2027 Easy Effects Team"
-msgstr "© 2017-2026 Il Team di Easy Effects"
+msgstr "© 2017-2027 Il Team di Easy Effects"
 
 #, fuzzy
 #~ msgctxt "Crossfeed control"
