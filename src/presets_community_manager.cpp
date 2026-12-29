@@ -233,7 +233,7 @@ bool CommunityManager::import_from_community_package(const PipelineType& pipelin
 
   std::filesystem::path p{file_path.toStdString()};
 
-  if (!std::filesystem::exists(p) || package.isEmpty()) {
+  if (!QFile::exists(p) || package.isEmpty()) {
     util::warning(std::format("{} does not exist! Please reload the community preset list", p.string()));
 
     return false;
@@ -262,27 +262,19 @@ bool CommunityManager::import_from_community_package(const PipelineType& pipelin
 
   std::filesystem::path out_path;
 
-  try {
-    do {
-      // In case of destination file already existing, we try to append
-      // an incremental numeric suffix.
-      const auto suffix = (i == 0U) ? "" : "-" + util::to_string(i);
+  do {
+    // In case of destination file already existing, we try to append
+    // an incremental numeric suffix.
+    const auto suffix = (i == 0U) ? "" : std::format(" ({})", i);
 
-      out_path = conf_dir.string() + "/" + p.stem().string() + suffix + DirectoryManager::json_ext;
+    out_path = conf_dir.string() + "/" + p.stem().string() + suffix + DirectoryManager::json_ext;
 
-      if (!std::filesystem::exists(out_path)) {
-        preset_can_be_copied = true;
+    if (!QFile::exists(out_path)) {
+      preset_can_be_copied = true;
 
-        break;
-      }
-    } while (++i < max_copy_attempts);
-  } catch (const std::exception& e) {
-    util::warning(std::format("Can't import the community preset: {}", p.string()));
-
-    util::warning(e.what());
-
-    return false;
-  }
+      break;
+    }
+  } while (++i < max_copy_attempts);
 
   if (!preset_can_be_copied) {
     util::warning(std::format("Can't import the community preset: {}", p.string()));
