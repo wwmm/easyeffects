@@ -1,5 +1,5 @@
 /**
- * Copyright © 2025-2026 Wellington Wallace
+ * Copyright © 2025-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -172,7 +172,7 @@ Kirigami.ScrollablePage {
                 id: combinedImpulseName
 
                 Layout.margins: Kirigami.Units.smallSpacing
-                label: "Output Impulse Name"
+                label: i18n("Combined impulse name")
 
                 validator: Validators.validFileNameRegex
             }

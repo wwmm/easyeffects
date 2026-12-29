@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -232,4 +232,8 @@ void FirFilterBase::direct_conv(const std::vector<float>& a, const std::vector<f
 
 auto FirFilterBase::get_delay() const -> float {
   return delay;
+}
+
+auto FirFilterBase::is_ready() const -> bool {
+  return zita_ready;
 }

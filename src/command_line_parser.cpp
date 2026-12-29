@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -76,6 +76,10 @@ void CommandLineParser::set_is_primary(const bool& state) {
   is_primary = state;
 }
 
+auto CommandLineParser::get_exit_status() const -> int {
+  return exit_status;
+}
+
 void CommandLineParser::process(KAboutData& about, QApplication* app) {
   parser->process(*app);
 
@@ -148,6 +152,9 @@ void CommandLineParser::process_events() {
       QCoreApplication::exit(EXIT_SUCCESS);
     } else {
       Q_EMIT onHideWindow();
+
+      exit_status = EXIT_FAILURE;
+
       QCoreApplication::exit(EXIT_FAILURE);
     }
   }
@@ -222,6 +229,8 @@ void CommandLineParser::process_events() {
     } else {
       std::cout << i18n("Specified preset does not exist.").toStdString() << '\n';
 
+      exit_status = EXIT_FAILURE;
+
       QCoreApplication::exit(EXIT_FAILURE);
     }
   }
@@ -246,6 +255,8 @@ void CommandLineParser::process_events() {
     if (ok) {
       QCoreApplication::exit(EXIT_SUCCESS);
     } else {
+      exit_status = EXIT_FAILURE;
+
       QCoreApplication::exit(EXIT_FAILURE);
     }
   }
@@ -286,6 +297,8 @@ void CommandLineParser::process_events() {
     if (ok) {
       QCoreApplication::exit(EXIT_SUCCESS);
     } else {
+      exit_status = EXIT_FAILURE;
+
       QCoreApplication::exit(EXIT_FAILURE);
     }
   }
@@ -316,6 +329,8 @@ void CommandLineParser::process_events() {
     if (ok) {
       QCoreApplication::exit(EXIT_SUCCESS);
     } else {
+      exit_status = EXIT_FAILURE;
+
       QCoreApplication::exit(EXIT_FAILURE);
     }
   }

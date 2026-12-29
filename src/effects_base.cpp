@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -72,6 +72,7 @@
 #include "pipeline_type.hpp"
 #include "pitch.hpp"
 #include "plugin_base.hpp"
+#include "preamp.hpp"
 #include "pw_manager.hpp"
 #include "reverb.hpp"
 #include "rnnoise.hpp"
@@ -241,6 +242,9 @@ void EffectsBase::create_filters_if_necessary() {
 
     } else if (name.startsWith(tags::plugin_name::BaseName::pitch)) {
       filter = std::make_unique<Pitch>(log_tag, pm, pipeline_type, instance_id);
+
+    } else if (name.startsWith(tags::plugin_name::BaseName::preamp)) {
+      filter = std::make_unique<Preamp>(log_tag, pm, pipeline_type, instance_id);
 
     } else if (name.startsWith(tags::plugin_name::BaseName::reverb)) {
       filter = std::make_unique<Reverb>(log_tag, pm, pipeline_type, instance_id);
@@ -415,6 +419,9 @@ QVariant EffectsBase::getPluginInstance(const QString& pluginName) {
 
   } else if (pluginName.startsWith(tags::plugin_name::BaseName::pitch)) {
     return QVariant::fromValue(dynamic_cast<Pitch*>(p.get()));
+
+  } else if (pluginName.startsWith(tags::plugin_name::BaseName::preamp)) {
+    return QVariant::fromValue(dynamic_cast<Preamp*>(p.get()));
 
   } else if (pluginName.startsWith(tags::plugin_name::BaseName::reverb)) {
     return QVariant::fromValue(dynamic_cast<Reverb*>(p.get()));

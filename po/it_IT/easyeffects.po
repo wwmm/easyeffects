@@ -8,10 +8,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-21 21:09+0000\n"
-"PO-Revision-Date: 2026-12-21 14:52+0000\n"
-"Last-Translator: Giusy Digital "
-"<digitalone1@users.noreply.hosted.weblate.org>\n"
+"POT-Creation-Date: 2026-12-28 15:14+0000\n"
+"PO-Revision-Date: 2026-12-29 13:40+0000\n"
+"Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
 "it/>\n"
 "Language: it_IT\n"
@@ -122,39 +122,39 @@ msgstr "Avvia l'applicazione con la modalità di servizio abilitata."
 msgid "Enable debug messages."
 msgstr "Abilità messaggi di debug."
 
-#: src/command_line_parser.cpp:144
+#: src/command_line_parser.cpp:148
 msgid "Must specify preset type: input/output."
 msgstr "È necessario specificare il tipo di profilo: input/output."
 
-#: src/command_line_parser.cpp:178
+#: src/command_line_parser.cpp:185
 msgid "Output presets"
 msgstr "Profili di uscita"
 
-#: src/command_line_parser.cpp:180
+#: src/command_line_parser.cpp:187
 msgid "No output presets."
 msgstr "Nessun profilo di uscita."
 
-#: src/command_line_parser.cpp:191
+#: src/command_line_parser.cpp:198
 msgid "Input presets"
 msgstr "Profili di ingresso"
 
-#: src/command_line_parser.cpp:193
+#: src/command_line_parser.cpp:200
 msgid "No input presets."
 msgstr "Nessun profilo di ingresso."
 
-#: src/command_line_parser.cpp:223
+#: src/command_line_parser.cpp:230
 msgid "Specified preset does not exist."
 msgstr "Il profilo specificato non esiste."
 
-#: src/command_line_parser.cpp:243
+#: src/command_line_parser.cpp:252
 msgid "Provided an invalid bypass state."
 msgstr "È stato fornito uno stato del bypass non valido."
 
-#: src/command_line_parser.cpp:283
+#: src/command_line_parser.cpp:294
 msgid "Provided an invalid microphone monitoring state."
 msgstr "È stato fornito uno stato del monitoraggio del microfono non valido."
 
-#: src/command_line_parser.cpp:313
+#: src/command_line_parser.cpp:326
 msgid "Provided an invalid audio sharing state."
 msgstr "È stato fornito uno stato della condivisione audio non valido."
 
@@ -250,7 +250,7 @@ msgstr "Guadagno in uscita"
 #: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
-#: src/contents/ui/Crossfeed.qml:150 src/contents/ui/Crusher.qml:236
+#: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
 #: src/contents/ui/Crystalizer.qml:155 src/contents/ui/DeepFilterNet.qml:270
 #: src/contents/ui/Deesser.qml:319 src/contents/ui/Delay.qml:376
 #: src/contents/ui/EchoCanceller.qml:158 src/contents/ui/Equalizer.qml:321
@@ -499,7 +499,7 @@ msgstr "Ascolta"
 
 #: src/contents/ui/BassEnhancer.qml:247 src/contents/ui/BassLoudness.qml:144
 #: src/contents/ui/Compressor.qml:968 src/contents/ui/Convolver.qml:557
-#: src/contents/ui/Crossfeed.qml:175 src/contents/ui/CrosstalkCanceller.qml:124
+#: src/contents/ui/Crossfeed.qml:191 src/contents/ui/CrosstalkCanceller.qml:124
 #: src/contents/ui/Crusher.qml:268 src/contents/ui/Crystalizer.qml:203
 #: src/contents/ui/Deesser.qml:361 src/contents/ui/Delay.qml:428
 #: src/contents/ui/EchoCanceller.qml:186 src/contents/ui/Equalizer.qml:411
@@ -510,14 +510,15 @@ msgstr "Ascolta"
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
-#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/RNNoise.qml:345
-#: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
-#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:186
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:185
+#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
+#: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
+#: src/contents/ui/VoiceSuppressor.qml:186 src/contents/ui/Preamp.qml:184
 msgid "Reset"
 msgstr "Reimposta"
 
 #: src/contents/ui/BassLoudness.qml:83 src/contents/ui/Compressor.qml:495
-#: src/contents/ui/EeInputOutputGain.qml:147 src/contents/ui/Expander.qml:455
+#: src/contents/ui/EeInputOutputGain.qml:149 src/contents/ui/Expander.qml:455
 #: src/contents/ui/Gate.qml:469 src/contents/ui/Loudness.qml:193
 #: src/contents/ui/Main.qml:372 src/contents/ui/StereoTools.qml:268
 msgid "Output"
@@ -712,7 +713,7 @@ msgstr "Link"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/PageStreamsEffects.qml:551
 msgid "Input device"
 msgstr "Dispositivo di ingresso"
 
@@ -968,7 +969,8 @@ msgstr "Link a ingresso"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:890
+#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:84
+#: src/contents/ui/Preamp.qml:83
 msgid "Gain"
 msgstr "Guadagno"
 
@@ -1011,9 +1013,8 @@ msgstr ""
 "inattiva."
 
 #: src/contents/ui/Convolver.qml:134
-#, fuzzy
 msgid "Combine Impulse Responses"
-msgstr "Rimuovi Risposta Impulso"
+msgstr "Combina le Risposte Impulsive"
 
 #: src/contents/ui/Convolver.qml:150
 msgctxt "Convolver impulse selection"
@@ -1024,6 +1025,10 @@ msgstr "Primo"
 msgctxt "Convolver impulse selection"
 msgid "Second"
 msgstr "Secondo"
+
+#: src/contents/ui/Convolver.qml:175
+msgid "Combined impulse name"
+msgstr "Nome dell'impulso combinato"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -1109,11 +1114,11 @@ msgstr "Cerca"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:108
 msgid "Remove Impulse Response"
-msgstr "Rimuovi Risposta Impulso"
+msgstr "Rimuovi Risposta Impulsiva"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:109
 msgid "Are you sure you want to remove this impulse response from the list?"
-msgstr "Vuoi davvero rimuovere questa risposta di impulso dalla lista?"
+msgstr "Vuoi davvero rimuovere questa risposta impulsiva dalla lista?"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:113
 msgid "Removed the %1 Convolver impulse."
@@ -1142,7 +1147,7 @@ msgstr "Modifica del nome dell'impulso da %1 a %2 non riuscita"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:148
 #: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:275
+#: src/contents/ui/PresetsLocalPage.qml:287
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -1215,15 +1220,20 @@ msgctxt "Crossfeed control"
 msgid "Feed"
 msgstr "Feed"
 
-#: src/contents/ui/Crossfeed.qml:114
+#: src/contents/ui/Crossfeed.qml:111 src/contents/ui/CrosstalkCanceller.qml:75
+#: src/contents/ui/StereoTools.qml:294
+msgid "Delay"
+msgstr "Delay"
+
+#: src/contents/ui/Crossfeed.qml:130
 msgid "Crossfeed Presets"
 msgstr "Profili del Crossfeed"
 
-#: src/contents/ui/Crossfeed.qml:118
+#: src/contents/ui/Crossfeed.qml:134
 msgid "Default"
 msgstr "Predefinito"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:719
+#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:720
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Profili"
@@ -1231,11 +1241,6 @@ msgstr "Profili"
 #: src/contents/ui/CrosstalkCanceller.qml:64
 msgid "Process only phantom center"
 msgstr "Processa solo il centro fantasma"
-
-#: src/contents/ui/CrosstalkCanceller.qml:75
-#: src/contents/ui/StereoTools.qml:294
-msgid "Delay"
-msgstr "Delay"
 
 #: src/contents/ui/CrosstalkCanceller.qml:91
 #: src/contents/ui/PreferencesSheet.qml:796
@@ -1310,8 +1315,9 @@ msgstr "Quantum fisso"
 #: src/contents/ui/EqualizerBandMenu.qml:187
 #: src/contents/ui/MultibandCompressor.qml:90
 #: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/StereoTools.qml:210
-#: src/contents/ui/StereoTools.qml:242
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:145
+#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
+#: src/contents/ui/Preamp.qml:144
 msgid "Mute"
 msgstr "Silenzia"
 
@@ -1331,9 +1337,8 @@ msgid "Model"
 msgstr "Modello"
 
 #: src/contents/ui/DeepFilterNet.qml:105
-#, fuzzy
 msgid "Process as mono"
-msgstr "Processa come Mono"
+msgstr "Processa come mono"
 
 #: src/contents/ui/DeepFilterNet.qml:109
 msgid ""
@@ -1586,7 +1591,7 @@ msgid "Input and output gain controls with level meters"
 msgstr ""
 "Regolatori del guadagno di ingresso e uscita con i misuratori di livello"
 
-#: src/contents/ui/EeInputOutputGain.qml:134 src/contents/ui/Loudness.qml:186
+#: src/contents/ui/EeInputOutputGain.qml:136 src/contents/ui/Loudness.qml:186
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "Ingresso"
@@ -1745,7 +1750,8 @@ msgstr "Tono sinistro"
 msgid "Pitch right"
 msgstr "Tono destro"
 
-#: src/contents/ui/Equalizer.qml:352
+#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:168
+#: src/contents/ui/Preamp.qml:167
 msgid "Split channels"
 msgstr "Separa canali"
 
@@ -2453,7 +2459,6 @@ msgid "Limiter"
 msgstr "Limiter"
 
 #: src/contents/ui/Limiter.qml:178
-#, fuzzy
 msgid "Stereo link"
 msgstr "Link stereo"
 
@@ -2590,12 +2595,12 @@ msgstr "Gli effetti per l'audio sono abilitati."
 msgid "Audio effects are disabled."
 msgstr "Gli effetti per l'audio sono disabilitati."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:551
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Riproduttori"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:560
 msgctxt "Devices recording audio"
 msgid "Recorders"
 msgstr "Registratori"
@@ -2700,7 +2705,7 @@ msgstr "Laterale"
 
 #: src/contents/ui/MidSideEqualizer.qml:346
 msgid "Split mid/side"
-msgstr "Separa centro/lato"
+msgstr "Separa centrale/laterale"
 
 #: src/contents/ui/MultibandCompressor.qml:127
 msgid "Compression mode"
@@ -2837,9 +2842,8 @@ msgid "Band Limiter"
 msgstr "Limiter della Banda"
 
 #: src/contents/ui/MultibandLimiter.qml:745
-#, fuzzy
 msgid "Input gain"
-msgstr "Guadagno in Ingresso"
+msgstr "Guadagno in ingresso"
 
 #: src/contents/ui/MultibandLimiter.qml:983
 msgid "Output limiter"
@@ -2861,52 +2865,52 @@ msgstr "Nessun Effetto"
 msgid "Audio stream not modified"
 msgstr "Flusso audio non alterato"
 
-#: src/contents/ui/PageStreamsEffects.qml:467
+#: src/contents/ui/PageStreamsEffects.qml:468
 msgid "Add effect"
 msgstr "Aggiungi effetto"
 
-#: src/contents/ui/PageStreamsEffects.qml:481
+#: src/contents/ui/PageStreamsEffects.qml:482
 msgid "Close"
 msgstr "Chiudi"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Expand the list of effects pipeline"
 msgstr "Espandi la lista della pipeline degli effetti"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Reduce the list of effects pipeline"
 msgstr "Riduci la lista della pipeline degli effetti"
 
-#: src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/PageStreamsEffects.qml:560
 msgid "Output device"
 msgstr "Dispositivo di uscita"
 
-#: src/contents/ui/PageStreamsEffects.qml:732
+#: src/contents/ui/PageStreamsEffects.qml:733
 msgid "Excluded apps"
 msgstr "App escluse"
 
-#: src/contents/ui/PageStreamsEffects.qml:745
-#: src/contents/ui/PageStreamsEffects.qml:763
+#: src/contents/ui/PageStreamsEffects.qml:746
+#: src/contents/ui/PageStreamsEffects.qml:764
 msgid "Input monitoring"
 msgstr "Monitoraggio del microfono"
 
-#: src/contents/ui/PageStreamsEffects.qml:772
+#: src/contents/ui/PageStreamsEffects.qml:773
 msgid "Toggle input monitoring"
 msgstr "Abilita/disabilita il monitoraggio dell'ingresso"
 
-#: src/contents/ui/PageStreamsEffects.qml:792
+#: src/contents/ui/PageStreamsEffects.qml:793
 msgid "Set input monitoring volume"
 msgstr "Imposta il monitoraggio del volume del microfono"
 
-#: src/contents/ui/PageStreamsEffects.qml:811
+#: src/contents/ui/PageStreamsEffects.qml:812
 msgid "Monitoring volume"
 msgstr "Volume del monitoraggio"
 
-#: src/contents/ui/PageStreamsEffects.qml:846
+#: src/contents/ui/PageStreamsEffects.qml:847
 msgid "Share audio"
 msgstr "Condividi audio"
 
-#: src/contents/ui/PageStreamsEffects.qml:847
+#: src/contents/ui/PageStreamsEffects.qml:848
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "Invia l'audio processato alla sorgente virtuale"
 
@@ -3072,6 +3076,38 @@ msgstr "Effetto Non Disponibile"
 #: src/contents/ui/PluginNotAvailable.qml:35
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "%1 non può essere utilizzato perché %2 non è installato nel sistema."
+
+#: src/contents/ui/Preamp.qml:61
+msgid "Input left"
+msgstr "Ingresso sinistro"
+
+#: src/contents/ui/Preamp.qml:73
+msgid "Input right"
+msgstr "Ingresso destro"
+
+#: src/contents/ui/Preamp.qml:84
+msgid "Left gain"
+msgstr "Guadagno sinistro"
+
+#: src/contents/ui/Preamp.qml:101
+msgid "Right gain"
+msgstr "Guadagno destro"
+
+#: src/contents/ui/Preamp.qml:118
+msgid "Output left"
+msgstr "Uscita sinistro"
+
+#: src/contents/ui/Preamp.qml:128
+msgid "Output right"
+msgstr "Uscita destro"
+
+#: src/contents/ui/Preamp.qml:145
+msgid "Mute left"
+msgstr "Silenzia sinistro"
+
+#: src/contents/ui/Preamp.qml:156
+msgid "Mute right"
+msgstr "Silenzia destro"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -3683,7 +3719,7 @@ msgid "Refresh"
 msgstr "Aggiorna"
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:314
+#: src/contents/ui/PresetsLocalPage.qml:326
 msgid "Load this preset"
 msgstr "Carica questo profilo"
 
@@ -3807,23 +3843,23 @@ msgstr "Rimozione del profilo locale %1 non riuscita."
 msgid "Rename Preset"
 msgstr "Rinomina Profilo"
 
-#: src/contents/ui/PresetsLocalPage.qml:264
+#: src/contents/ui/PresetsLocalPage.qml:278
 msgid "Renamed the %1 local preset to %2"
 msgstr "Modificato il profilo locale %1 in %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:267
+#: src/contents/ui/PresetsLocalPage.qml:280
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "Modifica del profilo locale %1 in %2 non riuscita"
 
-#: src/contents/ui/PresetsLocalPage.qml:322
+#: src/contents/ui/PresetsLocalPage.qml:334
 msgid "Save settings to this preset"
 msgstr "Salva configurazione in questo profilo"
 
-#: src/contents/ui/PresetsLocalPage.qml:330
+#: src/contents/ui/PresetsLocalPage.qml:342
 msgid "Rename this preset"
 msgstr "Rinomina questo profilo"
 
-#: src/contents/ui/PresetsLocalPage.qml:338
+#: src/contents/ui/PresetsLocalPage.qml:350
 msgid "Delete this preset"
 msgstr "Elimina questo profilo"
 
@@ -4082,43 +4118,43 @@ msgstr "Matrice Stereo"
 
 #: src/contents/ui/StereoTools.qml:127
 msgid "LR > LR (Stereo default)"
-msgstr "SD > SD (Predefinito Stereo)"
+msgstr "LR > LR (Stereo predefinito)"
 
 #: src/contents/ui/StereoTools.qml:127
 msgid "LR > MS (Stereo to Mid-Side)"
-msgstr "SD > MS (Stereo a Centro-Lato)"
+msgstr "LR > MS (Stereo a Centrale-Laterale)"
 
 #: src/contents/ui/StereoTools.qml:127
 msgid "MS > LR (Mid-Side to Stereo)"
-msgstr "MS > SD (Centro-Lato a Stereo)"
+msgstr "MS > LR (Centrale-Laterale a Stereo)"
 
 #: src/contents/ui/StereoTools.qml:127
 msgid "LR > LL (Mono left channel)"
-msgstr "SD > SS (Canale sinistro Mono)"
+msgstr "LR > LL (Mono canale sinistro)"
 
 #: src/contents/ui/StereoTools.qml:127
 msgid "LR > RR (Mono right channel)"
-msgstr "SD > DD (Canale destro Mono)"
+msgstr "LR > RR (Mono canale destro)"
 
 #: src/contents/ui/StereoTools.qml:127
 msgid "LR > L+R (Mono sum L+R)"
-msgstr "SD > S+D (Mono somma S+D)"
+msgstr "LR > L+R (Mono somma L+R)"
 
 #: src/contents/ui/StereoTools.qml:127
 msgid "LR > RL (Stereo flip channels)"
-msgstr "SD > DS (Inverti canali Stereo)"
+msgstr "LR > RL (Stereo canali invertiti)"
 
 #: src/contents/ui/StereoTools.qml:136
 msgid "Side level"
-msgstr "Livello lato"
+msgstr "Livello laterale"
 
 #: src/contents/ui/StereoTools.qml:154
 msgid "Side balance"
-msgstr "Bilanciamento lato"
+msgstr "Bilanciamento laterale"
 
 #: src/contents/ui/StereoTools.qml:170
 msgid "Middle level"
-msgstr "Livello medio"
+msgstr "Livello centrale"
 
 #: src/contents/ui/StereoTools.qml:188
 msgid "Middle panorama"
@@ -4227,33 +4263,33 @@ msgstr "(Altoparlanti)"
 msgid "Output Level Meter"
 msgstr "Misuratore Livello Uscita"
 
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:838
-#: src/presets_manager.cpp:848 src/presets_manager.cpp:857
+#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
+#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
+#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
 msgid "Preset not loaded correctly"
 msgstr "Profilo non caricato correttamente"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:868
 msgid "Wrong format in excluded apps list"
 msgstr "Formato errato nella lista delle applicazioni escluse"
 
-#: src/presets_manager.cpp:822
+#: src/presets_manager.cpp:876
 msgid "Generic error while loading excluded apps list"
 msgstr "Errore generico nel caricamento della lista delle applicazioni escluse"
 
-#: src/presets_manager.cpp:831
+#: src/presets_manager.cpp:885
 msgid "Wrong format in effects list"
 msgstr "Formato errato nella lista degli effetti"
 
-#: src/presets_manager.cpp:838
+#: src/presets_manager.cpp:892
 msgid "Generic error while loading effects list"
 msgstr "Errore generico nel caricamento della lista degli effetti"
 
-#: src/presets_manager.cpp:849
+#: src/presets_manager.cpp:903
 msgid "One or more parameters have a wrong format"
 msgstr "Uno o più parametri hanno un formato errato"
 
-#: src/presets_manager.cpp:858
+#: src/presets_manager.cpp:912
 msgid "Generic error while loading the effect"
 msgstr "Errore generico nel caricamento dell'effetto"
 
@@ -4391,22 +4427,27 @@ msgid "Pitch"
 msgstr "Intonazione"
 
 #: src/tags_plugin_name.cpp:76
+msgctxt "Effect title"
+msgid "PreAmplification"
+msgstr "PreAmplificazione"
+
+#: src/tags_plugin_name.cpp:77
 msgid "Reverberation"
 msgstr "Riverbero"
 
-#: src/tags_plugin_name.cpp:77
+#: src/tags_plugin_name.cpp:78
 msgid "Noise Reduction"
 msgstr "Riduzione Rumore"
 
-#: src/tags_plugin_name.cpp:78
+#: src/tags_plugin_name.cpp:79
 msgid "Speech Processor"
 msgstr "Miglioramento Voce"
 
-#: src/tags_plugin_name.cpp:79
+#: src/tags_plugin_name.cpp:80
 msgid "Stereo Tools"
 msgstr "Strumenti Stereo"
 
-#: src/tags_plugin_name.cpp:80
+#: src/tags_plugin_name.cpp:81
 msgid "Voice Suppressor"
 msgstr "Soppressione Voce"
 
@@ -4552,6 +4593,15 @@ msgstr "Equalizzatore, Compressore e Altri Effetti Audio"
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "Effetti audio semplificati"
+
+#: src/main.cpp:420
+msgid "© 2017-2027 Easy Effects Team"
+msgstr "© 2017-2027 Il Team di Easy Effects"
+
+#, fuzzy
+#~ msgctxt "Crossfeed control"
+#~ msgid "Delay"
+#~ msgstr "Delay"
 
 #~ msgid "Band"
 #~ msgstr "Banda"
@@ -5015,9 +5065,6 @@ msgstr "Effetti audio semplificati"
 #~ msgid "Sidechain Type"
 #~ msgstr "Tipo Sidechain"
 
-#~ msgid "PreAmplification"
-#~ msgstr "PreAmplificazione"
-
 #~ msgid "Sidechain Filters"
 #~ msgstr "Filtri Sidechain"
 
@@ -5029,12 +5076,6 @@ msgstr "Effetti audio semplificati"
 
 #~ msgid "Low-Pass Filter Mode"
 #~ msgstr "Modalità Filtro Passa-Basso"
-
-#~ msgid "Left Channel"
-#~ msgstr "Canale Sinistro"
-
-#~ msgid "Right Channel"
-#~ msgstr "Canale Destro"
 
 #~ msgid "First Kernel"
 #~ msgstr "Primo Kernel"
@@ -5382,9 +5423,6 @@ msgstr "Effetti audio semplificati"
 
 #~ msgid "Undefined Name - Process ID "
 #~ msgstr "Nome Indefinito - ID Processo "
-
-#~ msgid "Output Preset"
-#~ msgstr "Profilo di Uscita"
 
 #~ msgid "Input Preset"
 #~ msgstr "Profilo di Ingresso"

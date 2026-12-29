@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -27,6 +27,7 @@
 #include <qstandardpaths.h>
 #include <spa/utils/dict.h>
 #include <sys/types.h>
+#include <QFile>
 #include <QLoggingCategory>
 #include <array>
 #include <cmath>
@@ -179,14 +180,14 @@ auto search_filename(const std::filesystem::path& path,
    * sublevel (top_scan_level = 1 searches only in the path).
    */
 
-  if (!std::filesystem::exists(path) || !std::filesystem::is_directory(path)) {
+  if (!QFile::exists(path) || !std::filesystem::is_directory(path)) {
     return false;
   }
 
   const auto fn = path / filename;
 
   // Get the file in this directory, if exists.
-  if (std::filesystem::exists(fn) && std::filesystem::is_regular_file(fn)) {
+  if (QFile::exists(fn) && std::filesystem::is_regular_file(fn)) {
     // File found, abort the search.
     full_path_result = fn.string();
 
@@ -310,8 +311,7 @@ auto compare_versions(const std::string& v0, const std::string& v1) -> int {
 }
 
 auto get_lock_file() -> std::unique_ptr<QLockFile> {
-  auto sys_path =
-      std::filesystem::exists("/.flatpak-info") ? QStandardPaths::TempLocation : QStandardPaths::RuntimeLocation;
+  auto sys_path = QFile::exists("/.flatpak-info") ? QStandardPaths::TempLocation : QStandardPaths::RuntimeLocation;
 
   auto lockFile = std::make_unique<QLockFile>(
       QString::fromStdString(QStandardPaths::writableLocation(sys_path).toStdString() + "/easyeffects.lock"));

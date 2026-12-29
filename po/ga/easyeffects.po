@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-21 21:09+0000\n"
+"POT-Creation-Date: 2026-12-28 17:08+0000\n"
 "PO-Revision-Date: 2026-12-11 21:51+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin "
 "<aindriu80@users.noreply.hosted.weblate.org>\n"
@@ -121,39 +121,39 @@ msgstr "Tosaigh an feidhmchlár agus mód seirbhíse casta air."
 msgid "Enable debug messages."
 msgstr "Cumasaigh teachtaireachtaí dífhabhtaithe."
 
-#: src/command_line_parser.cpp:144
+#: src/command_line_parser.cpp:148
 msgid "Must specify preset type: input/output."
 msgstr "Ní mór cineál réamhshocraithe a shonrú: ionchur/aschur."
 
-#: src/command_line_parser.cpp:178
+#: src/command_line_parser.cpp:185
 msgid "Output presets"
 msgstr "Réamhshocruithe aschuir"
 
-#: src/command_line_parser.cpp:180
+#: src/command_line_parser.cpp:187
 msgid "No output presets."
 msgstr "Gan aon réamhshocruithe aschuir."
 
-#: src/command_line_parser.cpp:191
+#: src/command_line_parser.cpp:198
 msgid "Input presets"
 msgstr "Réamhshocruithe ionchuir"
 
-#: src/command_line_parser.cpp:193
+#: src/command_line_parser.cpp:200
 msgid "No input presets."
 msgstr "Gan aon réamhshocruithe ionchuir."
 
-#: src/command_line_parser.cpp:223
+#: src/command_line_parser.cpp:230
 msgid "Specified preset does not exist."
 msgstr "Níl an réamhshocrú sonraithe ann."
 
-#: src/command_line_parser.cpp:243
+#: src/command_line_parser.cpp:252
 msgid "Provided an invalid bypass state."
 msgstr "Cuireadh staid sheachbhóthar neamhbhailí ar fáil."
 
-#: src/command_line_parser.cpp:283
+#: src/command_line_parser.cpp:294
 msgid "Provided an invalid microphone monitoring state."
 msgstr "Cuireadh stát neamhbhailí monatóireachta micreafóin ar fáil."
 
-#: src/command_line_parser.cpp:313
+#: src/command_line_parser.cpp:326
 msgid "Provided an invalid audio sharing state."
 msgstr "Cuireadh staid neamhbhailí comhroinnte fuaime ar fáil."
 
@@ -249,7 +249,7 @@ msgstr "Gnóthachan Aschuir"
 #: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
-#: src/contents/ui/Crossfeed.qml:150 src/contents/ui/Crusher.qml:236
+#: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
 #: src/contents/ui/Crystalizer.qml:155 src/contents/ui/DeepFilterNet.qml:270
 #: src/contents/ui/Deesser.qml:319 src/contents/ui/Delay.qml:376
 #: src/contents/ui/EchoCanceller.qml:158 src/contents/ui/Equalizer.qml:321
@@ -498,7 +498,7 @@ msgstr "Éist"
 
 #: src/contents/ui/BassEnhancer.qml:247 src/contents/ui/BassLoudness.qml:144
 #: src/contents/ui/Compressor.qml:968 src/contents/ui/Convolver.qml:557
-#: src/contents/ui/Crossfeed.qml:175 src/contents/ui/CrosstalkCanceller.qml:124
+#: src/contents/ui/Crossfeed.qml:191 src/contents/ui/CrosstalkCanceller.qml:124
 #: src/contents/ui/Crusher.qml:268 src/contents/ui/Crystalizer.qml:203
 #: src/contents/ui/Deesser.qml:361 src/contents/ui/Delay.qml:428
 #: src/contents/ui/EchoCanceller.qml:186 src/contents/ui/Equalizer.qml:411
@@ -509,14 +509,15 @@ msgstr "Éist"
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
-#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/RNNoise.qml:345
-#: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
-#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:186
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:184
+#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
+#: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
+#: src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
 msgstr "Athshocraigh"
 
 #: src/contents/ui/BassLoudness.qml:83 src/contents/ui/Compressor.qml:495
-#: src/contents/ui/EeInputOutputGain.qml:147 src/contents/ui/Expander.qml:455
+#: src/contents/ui/EeInputOutputGain.qml:149 src/contents/ui/Expander.qml:455
 #: src/contents/ui/Gate.qml:469 src/contents/ui/Loudness.qml:193
 #: src/contents/ui/Main.qml:372 src/contents/ui/StereoTools.qml:268
 msgid "Output"
@@ -712,7 +713,7 @@ msgstr "Nasc"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/PageStreamsEffects.qml:551
 msgid "Input device"
 msgstr "Gléas ionchuir"
 
@@ -968,7 +969,7 @@ msgstr "Nasc chuig ionchur"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:890
+#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:83
 msgid "Gain"
 msgstr "Gnóthachan"
 
@@ -1022,6 +1023,11 @@ msgstr "Ar dtús"
 msgctxt "Convolver impulse selection"
 msgid "Second"
 msgstr "Dara"
+
+#: src/contents/ui/Convolver.qml:175
+#, fuzzy
+msgid "Combined impulse name"
+msgstr "Bain Freagairt Impulse"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -1141,7 +1147,7 @@ msgstr "Theip ar athainmniú an impulse %1 go %2"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:148
 #: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:275
+#: src/contents/ui/PresetsLocalPage.qml:287
 msgid "Cancel"
 msgstr "Cealaigh"
 
@@ -1214,15 +1220,20 @@ msgctxt "Crossfeed control"
 msgid "Feed"
 msgstr "Fotha"
 
-#: src/contents/ui/Crossfeed.qml:114
+#: src/contents/ui/Crossfeed.qml:111 src/contents/ui/CrosstalkCanceller.qml:75
+#: src/contents/ui/StereoTools.qml:294
+msgid "Delay"
+msgstr "Moill"
+
+#: src/contents/ui/Crossfeed.qml:130
 msgid "Crossfeed Presets"
 msgstr "Réamhshocruithe Trasbheathú"
 
-#: src/contents/ui/Crossfeed.qml:118
+#: src/contents/ui/Crossfeed.qml:134
 msgid "Default"
 msgstr "Réamhshocrú"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:719
+#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:720
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Réamhshocruithe"
@@ -1230,11 +1241,6 @@ msgstr "Réamhshocruithe"
 #: src/contents/ui/CrosstalkCanceller.qml:64
 msgid "Process only phantom center"
 msgstr "Próiseas ionad taibhse amháin"
-
-#: src/contents/ui/CrosstalkCanceller.qml:75
-#: src/contents/ui/StereoTools.qml:294
-msgid "Delay"
-msgstr "Moill"
 
 #: src/contents/ui/CrosstalkCanceller.qml:91
 #: src/contents/ui/PreferencesSheet.qml:796
@@ -1309,8 +1315,8 @@ msgstr "Candamach seasta"
 #: src/contents/ui/EqualizerBandMenu.qml:187
 #: src/contents/ui/MultibandCompressor.qml:90
 #: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/StereoTools.qml:210
-#: src/contents/ui/StereoTools.qml:242
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
+#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
 msgid "Mute"
 msgstr "MuteName"
 
@@ -1586,7 +1592,7 @@ msgstr "Rialú leibhéil fuaime"
 msgid "Input and output gain controls with level meters"
 msgstr "Rialuithe gnóthachain ionchuir agus aschuir le méadair leibhéal"
 
-#: src/contents/ui/EeInputOutputGain.qml:134 src/contents/ui/Loudness.qml:186
+#: src/contents/ui/EeInputOutputGain.qml:136 src/contents/ui/Loudness.qml:186
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "Ionchur"
@@ -1749,7 +1755,7 @@ msgstr "Páirc ar chlé"
 msgid "Pitch right"
 msgstr "Páirc ar dheis"
 
-#: src/contents/ui/Equalizer.qml:352
+#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:167
 msgid "Split channels"
 msgstr "Bealaí scoilte"
 
@@ -2595,12 +2601,12 @@ msgstr "Tá éifeachtaí fuaime cumasaithe."
 msgid "Audio effects are disabled."
 msgstr "Tá éifeachtaí fuaime díchumasaithe."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:551
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Imreoirí"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:560
 msgctxt "Devices recording audio"
 msgid "Recorders"
 msgstr "Taifeadáin"
@@ -2874,52 +2880,52 @@ msgstr "Gan Éifeachtaí"
 msgid "Audio stream not modified"
 msgstr "Níor athraíodh an sruth fuaime"
 
-#: src/contents/ui/PageStreamsEffects.qml:467
+#: src/contents/ui/PageStreamsEffects.qml:468
 msgid "Add effect"
 msgstr "Cuir éifeacht leis"
 
-#: src/contents/ui/PageStreamsEffects.qml:481
+#: src/contents/ui/PageStreamsEffects.qml:482
 msgid "Close"
 msgstr "Dún"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Expand the list of effects pipeline"
 msgstr "Leathnaigh an liosta de phíblíne éifeachtaí"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Reduce the list of effects pipeline"
 msgstr "Laghdaigh an liosta éifeachtaí píblíne"
 
-#: src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/PageStreamsEffects.qml:560
 msgid "Output device"
 msgstr "Gléas aschuir"
 
-#: src/contents/ui/PageStreamsEffects.qml:732
+#: src/contents/ui/PageStreamsEffects.qml:733
 msgid "Excluded apps"
 msgstr "Aipeanna eisiata"
 
-#: src/contents/ui/PageStreamsEffects.qml:745
-#: src/contents/ui/PageStreamsEffects.qml:763
+#: src/contents/ui/PageStreamsEffects.qml:746
+#: src/contents/ui/PageStreamsEffects.qml:764
 msgid "Input monitoring"
 msgstr "Monatóireacht ionchuir"
 
-#: src/contents/ui/PageStreamsEffects.qml:772
+#: src/contents/ui/PageStreamsEffects.qml:773
 msgid "Toggle input monitoring"
 msgstr "Scoránaigh monatóireacht ionchuir"
 
-#: src/contents/ui/PageStreamsEffects.qml:792
+#: src/contents/ui/PageStreamsEffects.qml:793
 msgid "Set input monitoring volume"
 msgstr "Socraigh airde fuaime na monatóireachta ionchuir"
 
-#: src/contents/ui/PageStreamsEffects.qml:811
+#: src/contents/ui/PageStreamsEffects.qml:812
 msgid "Monitoring volume"
 msgstr "Monatóireacht ar an méid"
 
-#: src/contents/ui/PageStreamsEffects.qml:846
+#: src/contents/ui/PageStreamsEffects.qml:847
 msgid "Share audio"
 msgstr "Comhroinn fuaim"
 
-#: src/contents/ui/PageStreamsEffects.qml:847
+#: src/contents/ui/PageStreamsEffects.qml:848
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "Seol an fhuaim deisce próiseáilte chuig an bhfoinse fhíorúil"
 
@@ -3084,6 +3090,46 @@ msgstr "Éifeacht Gan Fáil"
 #: src/contents/ui/PluginNotAvailable.qml:35
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "Ní féidir %1 a úsáid mar níl %2 suiteáilte ar an gcóras."
+
+#: src/contents/ui/Preamp.qml:60
+#, fuzzy
+msgid "Input left"
+msgstr "Inbhéartaigh ar chlé"
+
+#: src/contents/ui/Preamp.qml:72
+#, fuzzy
+msgid "Input right"
+msgstr "Inbhéartaigh ar dheis"
+
+#: src/contents/ui/Preamp.qml:83
+#, fuzzy
+msgid "Left gain"
+msgstr "Cainéal Ar Chlé"
+
+#: src/contents/ui/Preamp.qml:100
+#, fuzzy
+msgid "Right gain"
+msgstr "Cainéal Ar Dheis"
+
+#: src/contents/ui/Preamp.qml:117
+#, fuzzy
+msgid "Output left"
+msgstr "Réamhshocraithe Aschur"
+
+#: src/contents/ui/Preamp.qml:127
+#, fuzzy
+msgid "Output right"
+msgstr "Réamhshocraithe Aschur"
+
+#: src/contents/ui/Preamp.qml:144
+#, fuzzy
+msgid "Mute left"
+msgstr "Páirc ar chlé"
+
+#: src/contents/ui/Preamp.qml:155
+#, fuzzy
+msgid "Mute right"
+msgstr "Páirc ar dheis"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -3698,7 +3744,7 @@ msgid "Refresh"
 msgstr "Athnuaigh"
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:314
+#: src/contents/ui/PresetsLocalPage.qml:326
 msgid "Load this preset"
 msgstr "Luchtaigh an réamhshocrú seo"
 
@@ -3824,23 +3870,23 @@ msgstr "Theip ar an réamhshocrú áitiúil %1 a bhaint."
 msgid "Rename Preset"
 msgstr "Athainmnigh Réamhshocrú"
 
-#: src/contents/ui/PresetsLocalPage.qml:264
+#: src/contents/ui/PresetsLocalPage.qml:278
 msgid "Renamed the %1 local preset to %2"
 msgstr "Athainmníodh an réamhshocrú áitiúil %1 go %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:267
+#: src/contents/ui/PresetsLocalPage.qml:280
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "Theip ar athainmniú réamhshocraithe áitiúil %1 go %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:322
+#: src/contents/ui/PresetsLocalPage.qml:334
 msgid "Save settings to this preset"
 msgstr "Sábháil socruithe chuig an réamhshocrú seo"
 
-#: src/contents/ui/PresetsLocalPage.qml:330
+#: src/contents/ui/PresetsLocalPage.qml:342
 msgid "Rename this preset"
 msgstr "Athainmnigh an réamhshocrú seo"
 
-#: src/contents/ui/PresetsLocalPage.qml:338
+#: src/contents/ui/PresetsLocalPage.qml:350
 msgid "Delete this preset"
 msgstr "Scrios an réamhshocrú seo"
 
@@ -4210,7 +4256,8 @@ msgid "Global audio effects"
 msgstr "Éifeachtaí fuaime domhanda"
 
 #: src/main.cpp:420
-msgid "© 2017-2026 Easy Effects Team"
+#, fuzzy
+msgid "© 2017-2027 Easy Effects Team"
 msgstr "© 2017-2026 Foireann Easy Effects"
 
 #: src/main.cpp:422
@@ -4244,33 +4291,33 @@ msgstr "(Cainteoirí)"
 msgid "Output Level Meter"
 msgstr "Méadar Leibhéal Aschurtha"
 
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:838
-#: src/presets_manager.cpp:848 src/presets_manager.cpp:857
+#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
+#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
+#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
 msgid "Preset not loaded correctly"
 msgstr "Níor lódáileadh an réamhshocrú i gceart"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:868
 msgid "Wrong format in excluded apps list"
 msgstr "Formáid mhícheart i liosta na n-aipeanna eisiata"
 
-#: src/presets_manager.cpp:822
+#: src/presets_manager.cpp:876
 msgid "Generic error while loading excluded apps list"
 msgstr "Earráid ghinearálta agus liosta na n-aipeanna eisiata á luchtú"
 
-#: src/presets_manager.cpp:831
+#: src/presets_manager.cpp:885
 msgid "Wrong format in effects list"
 msgstr "Formáid mhícheart sa liosta éifeachtaí"
 
-#: src/presets_manager.cpp:838
+#: src/presets_manager.cpp:892
 msgid "Generic error while loading effects list"
 msgstr "Earráid ghinearálta agus liosta na n-éifeachtaí á luchtú"
 
-#: src/presets_manager.cpp:849
+#: src/presets_manager.cpp:903
 msgid "One or more parameters have a wrong format"
 msgstr "Tá formáid mhícheart ag paraiméadar amháin nó níos mó"
 
-#: src/presets_manager.cpp:858
+#: src/presets_manager.cpp:912
 msgid "Generic error while loading the effect"
 msgstr "Earráid ghinearálta agus an éifeacht á luchtú"
 
@@ -4409,22 +4456,28 @@ msgid "Pitch"
 msgstr "Tuinairde"
 
 #: src/tags_plugin_name.cpp:76
+#, fuzzy
+msgctxt "Effect title"
+msgid "PreAmplification"
+msgstr "Réamh-Aimpliú"
+
+#: src/tags_plugin_name.cpp:77
 msgid "Reverberation"
 msgstr "Aisfhuaimniú"
 
-#: src/tags_plugin_name.cpp:77
+#: src/tags_plugin_name.cpp:78
 msgid "Noise Reduction"
 msgstr "Laghdú Torainn"
 
-#: src/tags_plugin_name.cpp:78
+#: src/tags_plugin_name.cpp:79
 msgid "Speech Processor"
 msgstr "Próiseálaí Urlabhra"
 
-#: src/tags_plugin_name.cpp:79
+#: src/tags_plugin_name.cpp:80
 msgid "Stereo Tools"
 msgstr "Uirlisí Steirió"
 
-#: src/tags_plugin_name.cpp:80
+#: src/tags_plugin_name.cpp:81
 msgid "Voice Suppressor"
 msgstr "Coscóir Gutha"
 
@@ -4570,6 +4623,11 @@ msgstr "Cothromóir, Comhbhrúiteoir agus Éifeachtaí Fuaime Eile"
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "Éifeachtaí fuaime simplí"
+
+#, fuzzy
+#~ msgctxt "Crossfeed control"
+#~ msgid "Delay"
+#~ msgstr "Moill"
 
 #~ msgid "Band"
 #~ msgstr "Banna"
@@ -5370,9 +5428,6 @@ msgstr "Éifeachtaí fuaime simplí"
 #~ msgid "Sidechain Type"
 #~ msgstr "Cineál Sidechain"
 
-#~ msgid "PreAmplification"
-#~ msgstr "Réamh-Aimpliú"
-
 #~ msgid "Sidechain Filters"
 #~ msgstr "Scagairí Sidechain"
 
@@ -5381,12 +5436,6 @@ msgstr "Éifeachtaí fuaime simplí"
 
 #~ msgid "Low-Pass Filter Mode"
 #~ msgstr "Mód Scagaire Pas Íseal"
-
-#~ msgid "Left Channel"
-#~ msgstr "Cainéal Ar Chlé"
-
-#~ msgid "Right Channel"
-#~ msgstr "Cainéal Ar Dheis"
 
 #~ msgid "First Kernel"
 #~ msgstr "An Chéad Eithne"
@@ -5729,9 +5778,6 @@ msgstr "Éifeachtaí fuaime simplí"
 
 #~ msgid "Undefined Name - Process ID "
 #~ msgstr "Ainm Neamhshainithe - Aitheantas an Phróisis "
-
-#~ msgid "Output Preset"
-#~ msgstr "Réamhshocraithe Aschur"
 
 #~ msgid "Input Preset"
 #~ msgstr "Réamhshocrú Ionchuir"

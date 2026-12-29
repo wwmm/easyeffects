@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -61,7 +61,7 @@ MultibandLimiter::MultibandLimiter(const std::string& tag,
       band_input_gain(n_bands),
       band_reduction_left(n_bands),
       band_reduction_right(n_bands) {
-  const auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/sc_mb_limiter_stereo";
+  constexpr auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/sc_mb_limiter_stereo";
 
   lv2_wrapper = std::make_unique<lv2::Lv2Wrapper>(lv2_plugin_uri);
 

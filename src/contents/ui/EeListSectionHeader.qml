@@ -1,5 +1,5 @@
 /**
- * Copyright © 2025-2026 Björn Feber <bfeber@protonmail.com>
+ * Copyright © 2025-2027 Björn Feber <bfeber@protonmail.com>
  *
  * This file is part of Easy Effects.
  *

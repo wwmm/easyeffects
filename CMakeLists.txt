@@ -190,4 +190,12 @@ if(BUILD_TESTING)
         PkgConfig::LIBPIPEWIRE
     )
     add_test(NAME autogain-preset COMMAND autogain_preset_test)
+    # add_executable(preset_rename_test util/tests/preset_rename.cpp src/util.cpp)
+    # kde_target_enable_exceptions(preset_rename_test PRIVATE)
+    # target_include_directories(preset_rename_test PRIVATE src)
+    # target_link_libraries(preset_rename_test PRIVATE
+    #     Qt6::Core GSL::gsl PkgConfig::LIBPIPEWIRE PkgConfig::LIBMYSOFA
+    # )
+    # add_test(NAME preset-rename COMMAND preset_rename_test)
+    # set_tests_properties(preset-rename PROPERTIES ENVIRONMENT "QT_FORCE_STDERR_LOGGING=1")
 endif()

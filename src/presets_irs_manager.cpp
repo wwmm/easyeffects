@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -97,11 +97,19 @@ auto IrsManager::import_irs_file(const std::string& file_path) -> ImportState {
   // Collision Handling: Check if file exists and increment suffix
 
   int counter = 1;
+  constexpr auto max_attempts = 1000;
 
-  while (std::filesystem::exists(out_path)) {
+  while (QFile::exists(out_path)) {
     // Generates names like "filename (1).irs", "filename (2).irs", etc.
 
     out_path = dir_manager.userIrsDir() / std::format("{} ({}){}", base_name, counter++, extension);
+
+    if (counter > max_attempts) {
+      util::warning(std::format("Max rename attempts exceeded while importing the {} IR file. Please use another name.",
+                                base_name));
+
+      return ImportState::max_rename_exceeded;
+    }
   }
 
   std::filesystem::copy_file(p, out_path, std::filesystem::copy_options::overwrite_existing);
@@ -130,7 +138,7 @@ int IrsManager::import_impulses(const QList<QString>& url_list) {
 bool IrsManager::remove_impulse_file(const QString& filePath) {
   bool result = false;
 
-  if (std::filesystem::exists(filePath.toStdString())) {
+  if (QFile::exists(filePath)) {
     result = std::filesystem::remove(filePath.toStdString());
   }
 

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-21 21:09+0000\n"
-"PO-Revision-Date: 2026-12-21 14:52+0000\n"
+"POT-Creation-Date: 2026-12-28 17:08+0000\n"
+"PO-Revision-Date: 2026-12-22 15:56+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remus-"
 "gabriel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/easyeffects/"
@@ -122,39 +122,39 @@ msgstr "Pornește aplicația cu modul serviciu (demon) activat."
 msgid "Enable debug messages."
 msgstr "Activează mesajele de depanare."
 
-#: src/command_line_parser.cpp:144
+#: src/command_line_parser.cpp:148
 msgid "Must specify preset type: input/output."
 msgstr "Trebuie specificat tipul preconfigurării: intrare/ieșire."
 
-#: src/command_line_parser.cpp:178
+#: src/command_line_parser.cpp:185
 msgid "Output presets"
 msgstr "Preconfigurări de ieșire"
 
-#: src/command_line_parser.cpp:180
+#: src/command_line_parser.cpp:187
 msgid "No output presets."
 msgstr "Fără preconfigurări de ieșire."
 
-#: src/command_line_parser.cpp:191
+#: src/command_line_parser.cpp:198
 msgid "Input presets"
 msgstr "Preconfigurări de intrare"
 
-#: src/command_line_parser.cpp:193
+#: src/command_line_parser.cpp:200
 msgid "No input presets."
 msgstr "Fără preconfigurări de intrare."
 
-#: src/command_line_parser.cpp:223
+#: src/command_line_parser.cpp:230
 msgid "Specified preset does not exist."
 msgstr "Preconfigurarea specificată nu există."
 
-#: src/command_line_parser.cpp:243
+#: src/command_line_parser.cpp:252
 msgid "Provided an invalid bypass state."
 msgstr "A fost furnizată o stare de ocolire nevalidă."
 
-#: src/command_line_parser.cpp:283
+#: src/command_line_parser.cpp:294
 msgid "Provided an invalid microphone monitoring state."
 msgstr "A fost furnizată o stare nevalidă de monitorizare a microfonului."
 
-#: src/command_line_parser.cpp:313
+#: src/command_line_parser.cpp:326
 msgid "Provided an invalid audio sharing state."
 msgstr "A fost furnizată o stare nevalidă de partajare audio."
 
@@ -250,7 +250,7 @@ msgstr "Câștig de ieșire"
 #: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
-#: src/contents/ui/Crossfeed.qml:150 src/contents/ui/Crusher.qml:236
+#: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
 #: src/contents/ui/Crystalizer.qml:155 src/contents/ui/DeepFilterNet.qml:270
 #: src/contents/ui/Deesser.qml:319 src/contents/ui/Delay.qml:376
 #: src/contents/ui/EchoCanceller.qml:158 src/contents/ui/Equalizer.qml:321
@@ -498,7 +498,7 @@ msgstr "Ascultă"
 
 #: src/contents/ui/BassEnhancer.qml:247 src/contents/ui/BassLoudness.qml:144
 #: src/contents/ui/Compressor.qml:968 src/contents/ui/Convolver.qml:557
-#: src/contents/ui/Crossfeed.qml:175 src/contents/ui/CrosstalkCanceller.qml:124
+#: src/contents/ui/Crossfeed.qml:191 src/contents/ui/CrosstalkCanceller.qml:124
 #: src/contents/ui/Crusher.qml:268 src/contents/ui/Crystalizer.qml:203
 #: src/contents/ui/Deesser.qml:361 src/contents/ui/Delay.qml:428
 #: src/contents/ui/EchoCanceller.qml:186 src/contents/ui/Equalizer.qml:411
@@ -509,14 +509,15 @@ msgstr "Ascultă"
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
-#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/RNNoise.qml:345
-#: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
-#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:186
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:184
+#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
+#: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
+#: src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
 msgstr "Restabilește"
 
 #: src/contents/ui/BassLoudness.qml:83 src/contents/ui/Compressor.qml:495
-#: src/contents/ui/EeInputOutputGain.qml:147 src/contents/ui/Expander.qml:455
+#: src/contents/ui/EeInputOutputGain.qml:149 src/contents/ui/Expander.qml:455
 #: src/contents/ui/Gate.qml:469 src/contents/ui/Loudness.qml:193
 #: src/contents/ui/Main.qml:372 src/contents/ui/StereoTools.qml:268
 msgid "Output"
@@ -712,7 +713,7 @@ msgstr "Legătură"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/PageStreamsEffects.qml:551
 msgid "Input device"
 msgstr "Dispozitiv de intrare"
 
@@ -968,7 +969,7 @@ msgstr "Legătură către intrare"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:890
+#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:83
 msgid "Gain"
 msgstr "Câștig"
 
@@ -1013,9 +1014,8 @@ msgstr ""
 "trecere directă a semnalului „passthrough”."
 
 #: src/contents/ui/Convolver.qml:134
-#, fuzzy
 msgid "Combine Impulse Responses"
-msgstr "Elimină răspunsul la impuls"
+msgstr "Combină răspunsurile impulsurilor"
 
 #: src/contents/ui/Convolver.qml:150
 msgctxt "Convolver impulse selection"
@@ -1026,6 +1026,11 @@ msgstr "Primul"
 msgctxt "Convolver impulse selection"
 msgid "Second"
 msgstr "Al doilea"
+
+#: src/contents/ui/Convolver.qml:175
+#, fuzzy
+msgid "Combined impulse name"
+msgstr "Combină răspunsurile impulsurilor"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -1144,7 +1149,7 @@ msgstr "Redenumirea impulsului %1 în %2 a eșuat"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:148
 #: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:275
+#: src/contents/ui/PresetsLocalPage.qml:287
 msgid "Cancel"
 msgstr "Anulare"
 
@@ -1217,15 +1222,20 @@ msgctxt "Crossfeed control"
 msgid "Feed"
 msgstr "Nivel de amestec"
 
-#: src/contents/ui/Crossfeed.qml:114
+#: src/contents/ui/Crossfeed.qml:111 src/contents/ui/CrosstalkCanceller.qml:75
+#: src/contents/ui/StereoTools.qml:294
+msgid "Delay"
+msgstr "Întârziere"
+
+#: src/contents/ui/Crossfeed.qml:130
 msgid "Crossfeed Presets"
 msgstr "Preconfigurări pentru amestecare încrucișată"
 
-#: src/contents/ui/Crossfeed.qml:118
+#: src/contents/ui/Crossfeed.qml:134
 msgid "Default"
 msgstr "Implicit"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:719
+#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:720
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Preconfigurări"
@@ -1233,11 +1243,6 @@ msgstr "Preconfigurări"
 #: src/contents/ui/CrosstalkCanceller.qml:64
 msgid "Process only phantom center"
 msgstr "Procesează doar centrul fantomă"
-
-#: src/contents/ui/CrosstalkCanceller.qml:75
-#: src/contents/ui/StereoTools.qml:294
-msgid "Delay"
-msgstr "Întârziere"
 
 #: src/contents/ui/CrosstalkCanceller.qml:91
 #: src/contents/ui/PreferencesSheet.qml:796
@@ -1312,8 +1317,8 @@ msgstr "Cuantum fix"
 #: src/contents/ui/EqualizerBandMenu.qml:187
 #: src/contents/ui/MultibandCompressor.qml:90
 #: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/StereoTools.qml:210
-#: src/contents/ui/StereoTools.qml:242
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
+#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
 msgid "Mute"
 msgstr "Dezactivare sunet"
 
@@ -1333,7 +1338,6 @@ msgid "Model"
 msgstr "Model"
 
 #: src/contents/ui/DeepFilterNet.qml:105
-#, fuzzy
 msgid "Process as mono"
 msgstr "Procesează ca mono"
 
@@ -1590,7 +1594,7 @@ msgstr ""
 "Controale de amplificare de intrare și ieșire cu indicatoare de nivel "
 "(vumetre)"
 
-#: src/contents/ui/EeInputOutputGain.qml:134 src/contents/ui/Loudness.qml:186
+#: src/contents/ui/EeInputOutputGain.qml:136 src/contents/ui/Loudness.qml:186
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "Intrare"
@@ -1754,7 +1758,7 @@ msgstr "Înclinare spre stânga"
 msgid "Pitch right"
 msgstr "Înclinare spre dreapta"
 
-#: src/contents/ui/Equalizer.qml:352
+#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:167
 msgid "Split channels"
 msgstr "Separă canalele"
 
@@ -2461,7 +2465,6 @@ msgid "Limiter"
 msgstr "Limitator"
 
 #: src/contents/ui/Limiter.qml:178
-#, fuzzy
 msgid "Stereo link"
 msgstr "Legătură stereo"
 
@@ -2599,12 +2602,12 @@ msgstr "Efectele audio sunt activate."
 msgid "Audio effects are disabled."
 msgstr "Efectele audio sunt dezactivate."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:551
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Reproducătoare"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:560
 msgctxt "Devices recording audio"
 msgid "Recorders"
 msgstr "Înregistrătoare"
@@ -2851,7 +2854,6 @@ msgid "Band Limiter"
 msgstr "Limitator de bandă"
 
 #: src/contents/ui/MultibandLimiter.qml:745
-#, fuzzy
 msgid "Input gain"
 msgstr "Câștig de intrare"
 
@@ -2875,52 +2877,52 @@ msgstr "Niciun efect"
 msgid "Audio stream not modified"
 msgstr "Flux audio nemodificat"
 
-#: src/contents/ui/PageStreamsEffects.qml:467
+#: src/contents/ui/PageStreamsEffects.qml:468
 msgid "Add effect"
 msgstr "Adaugă efect"
 
-#: src/contents/ui/PageStreamsEffects.qml:481
+#: src/contents/ui/PageStreamsEffects.qml:482
 msgid "Close"
 msgstr "Închide"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Expand the list of effects pipeline"
 msgstr "Extinde lista de efecte ale canalului (pipeline)"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Reduce the list of effects pipeline"
 msgstr "Reduce lista de efecte ale canalului (pipeline)"
 
-#: src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/PageStreamsEffects.qml:560
 msgid "Output device"
 msgstr "Dispozitiv de ieșire"
 
-#: src/contents/ui/PageStreamsEffects.qml:732
+#: src/contents/ui/PageStreamsEffects.qml:733
 msgid "Excluded apps"
 msgstr "Aplicații excluse"
 
-#: src/contents/ui/PageStreamsEffects.qml:745
-#: src/contents/ui/PageStreamsEffects.qml:763
+#: src/contents/ui/PageStreamsEffects.qml:746
+#: src/contents/ui/PageStreamsEffects.qml:764
 msgid "Input monitoring"
 msgstr "Monitorizarea intrării"
 
-#: src/contents/ui/PageStreamsEffects.qml:772
+#: src/contents/ui/PageStreamsEffects.qml:773
 msgid "Toggle input monitoring"
 msgstr "Activează/dezactivează monitorizarea semnalului de intrare"
 
-#: src/contents/ui/PageStreamsEffects.qml:792
+#: src/contents/ui/PageStreamsEffects.qml:793
 msgid "Set input monitoring volume"
 msgstr "Stabilește volumul de monitorizare a semnalului de intrare"
 
-#: src/contents/ui/PageStreamsEffects.qml:811
+#: src/contents/ui/PageStreamsEffects.qml:812
 msgid "Monitoring volume"
 msgstr "Monitorizează volumul"
 
-#: src/contents/ui/PageStreamsEffects.qml:846
+#: src/contents/ui/PageStreamsEffects.qml:847
 msgid "Share audio"
 msgstr "Partajează fluxul audio"
 
-#: src/contents/ui/PageStreamsEffects.qml:847
+#: src/contents/ui/PageStreamsEffects.qml:848
 msgid "Send the processed desktop audio to the virtual source"
 msgstr ""
 "Trimite fluxul audio procesat al mediului de birou către sursa virtuală"
@@ -3087,6 +3089,46 @@ msgstr "Efectul nu este disponibil"
 #: src/contents/ui/PluginNotAvailable.qml:35
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "%1 nu poate fi utilizat deoarece %2 nu este instalat în sistem."
+
+#: src/contents/ui/Preamp.qml:60
+#, fuzzy
+msgid "Input left"
+msgstr "Inversare la stânga"
+
+#: src/contents/ui/Preamp.qml:72
+#, fuzzy
+msgid "Input right"
+msgstr "Inversare la dreapta"
+
+#: src/contents/ui/Preamp.qml:83
+#, fuzzy
+msgid "Left gain"
+msgstr "Canalul stâng"
+
+#: src/contents/ui/Preamp.qml:100
+#, fuzzy
+msgid "Right gain"
+msgstr "Canalul drept"
+
+#: src/contents/ui/Preamp.qml:117
+#, fuzzy
+msgid "Output left"
+msgstr "Preconfigurare de ieșire"
+
+#: src/contents/ui/Preamp.qml:127
+#, fuzzy
+msgid "Output right"
+msgstr "Preconfigurare de ieșire"
+
+#: src/contents/ui/Preamp.qml:144
+#, fuzzy
+msgid "Mute left"
+msgstr "Înclinare spre stânga"
+
+#: src/contents/ui/Preamp.qml:155
+#, fuzzy
+msgid "Mute right"
+msgstr "Înclinare spre dreapta"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -3697,7 +3739,7 @@ msgid "Refresh"
 msgstr "Actualizare"
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:314
+#: src/contents/ui/PresetsLocalPage.qml:326
 msgid "Load this preset"
 msgstr "Încarcă această preconfigurare"
 
@@ -3821,23 +3863,23 @@ msgstr "Eliminarea preconfigurării locale %1 a eșuat."
 msgid "Rename Preset"
 msgstr "Redenumește preconfigurarea"
 
-#: src/contents/ui/PresetsLocalPage.qml:264
+#: src/contents/ui/PresetsLocalPage.qml:278
 msgid "Renamed the %1 local preset to %2"
 msgstr "Preconfigurarea locală %1 a fost redenumită %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:267
+#: src/contents/ui/PresetsLocalPage.qml:280
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "Redenumirea preconfigurării locale %1 în %2 a eșuat"
 
-#: src/contents/ui/PresetsLocalPage.qml:322
+#: src/contents/ui/PresetsLocalPage.qml:334
 msgid "Save settings to this preset"
 msgstr "Salvează parametrii în această preconfigurare"
 
-#: src/contents/ui/PresetsLocalPage.qml:330
+#: src/contents/ui/PresetsLocalPage.qml:342
 msgid "Rename this preset"
 msgstr "Redenumește această preconfigurare"
 
-#: src/contents/ui/PresetsLocalPage.qml:338
+#: src/contents/ui/PresetsLocalPage.qml:350
 msgid "Delete this preset"
 msgstr "Șterge această preconfigurare"
 
@@ -4206,7 +4248,8 @@ msgid "Global audio effects"
 msgstr "Efecte audio globale"
 
 #: src/main.cpp:420
-msgid "© 2017-2026 Easy Effects Team"
+#, fuzzy
+msgid "© 2017-2027 Easy Effects Team"
 msgstr "© 2017-2026 Echipa Easy Effects"
 
 #: src/main.cpp:422
@@ -4240,33 +4283,33 @@ msgstr "(Difuzoare)"
 msgid "Output Level Meter"
 msgstr "Vumetru de ieșire"
 
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:838
-#: src/presets_manager.cpp:848 src/presets_manager.cpp:857
+#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
+#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
+#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
 msgid "Preset not loaded correctly"
 msgstr "Preconfigurarea nu a fost încărcată corect"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:868
 msgid "Wrong format in excluded apps list"
 msgstr "Format greșit în lista de aplicații excluse"
 
-#: src/presets_manager.cpp:822
+#: src/presets_manager.cpp:876
 msgid "Generic error while loading excluded apps list"
 msgstr "Eroare generică în timpul încărcării listei de aplicații excluse"
 
-#: src/presets_manager.cpp:831
+#: src/presets_manager.cpp:885
 msgid "Wrong format in effects list"
 msgstr "Format greșit în lista de efecte"
 
-#: src/presets_manager.cpp:838
+#: src/presets_manager.cpp:892
 msgid "Generic error while loading effects list"
 msgstr "Eroare generică în timpul încărcării listei de efecte"
 
-#: src/presets_manager.cpp:849
+#: src/presets_manager.cpp:903
 msgid "One or more parameters have a wrong format"
 msgstr "Unul sau mai mulți parametri au un format greșit"
 
-#: src/presets_manager.cpp:858
+#: src/presets_manager.cpp:912
 msgid "Generic error while loading the effect"
 msgstr "Eroare generică în timpul încărcării efectului"
 
@@ -4404,22 +4447,28 @@ msgid "Pitch"
 msgstr "Înălțime tonalitate"
 
 #: src/tags_plugin_name.cpp:76
+#, fuzzy
+msgctxt "Effect title"
+msgid "PreAmplification"
+msgstr "Preamplificare"
+
+#: src/tags_plugin_name.cpp:77
 msgid "Reverberation"
 msgstr "Reverberație"
 
-#: src/tags_plugin_name.cpp:77
+#: src/tags_plugin_name.cpp:78
 msgid "Noise Reduction"
 msgstr "Reducere zgomot"
 
-#: src/tags_plugin_name.cpp:78
+#: src/tags_plugin_name.cpp:79
 msgid "Speech Processor"
 msgstr "Procesor de vorbire"
 
-#: src/tags_plugin_name.cpp:79
+#: src/tags_plugin_name.cpp:80
 msgid "Stereo Tools"
 msgstr "Unelte stereo"
 
-#: src/tags_plugin_name.cpp:80
+#: src/tags_plugin_name.cpp:81
 msgid "Voice Suppressor"
 msgstr "Suprimare voce"
 
@@ -4565,6 +4614,11 @@ msgstr "Egalizator, compresor și alte efecte audio"
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "Efecte audio simple"
+
+#, fuzzy
+#~ msgctxt "Crossfeed control"
+#~ msgid "Delay"
+#~ msgstr "Întârziere"
 
 #~ msgid "Band"
 #~ msgstr "Bandă"
@@ -5270,9 +5324,6 @@ msgstr "Efecte audio simple"
 #~ msgid "Sidechain Type"
 #~ msgstr "Tipul de lanț lateral"
 
-#~ msgid "PreAmplification"
-#~ msgstr "Preamplificare"
-
 #~ msgid "Sidechain Filters"
 #~ msgstr "Filtre de lanț lateral"
 
@@ -5281,12 +5332,6 @@ msgstr "Efecte audio simple"
 
 #~ msgid "Low-Pass Filter Mode"
 #~ msgstr "Modul de filtru trece-jos"
-
-#~ msgid "Left Channel"
-#~ msgstr "Canalul stâng"
-
-#~ msgid "Right Channel"
-#~ msgstr "Canalul drept"
 
 #~ msgid "First Kernel"
 #~ msgstr "Primul nucleu"
@@ -5640,9 +5685,6 @@ msgstr "Efecte audio simple"
 
 #~ msgid "Undefined Name - Process ID "
 #~ msgstr "Nume nedefinit - ID-ul procesului "
-
-#~ msgid "Output Preset"
-#~ msgstr "Preconfigurare de ieșire"
 
 #~ msgid "Input Preset"
 #~ msgstr "Preconfigurare de intrare"

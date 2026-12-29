@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -56,6 +56,8 @@ class AutoloadManager : public QObject {
               const QString& preset_name,
               const QString& device_name,
               const QString& device_route);
+
+  void renamePreset(const PipelineType& pipeline_type, const QString& name, const QString& new_name);
 
   void load(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route);
 

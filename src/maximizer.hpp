@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -73,6 +73,4 @@ class Maximizer : public PluginBase {
   bool ready = false;
 
   DbMaximizer* settings = nullptr;
-
-  void update_sidechain_links();
 };

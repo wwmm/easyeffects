@@ -1,5 +1,5 @@
 /**
- * Copyright © 2025-2026 Wellington Wallace
+ * Copyright © 2025-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -102,6 +102,22 @@ Kirigami.ScrollablePage {
                     unit: Units.dB
                     onValueModified: v => {
                         crossfeedPage.pluginDB.feed = v;
+                    }
+                }
+
+                EeSpinBox {
+                    id: delay
+
+                    label: i18n("Delay") // qmllint disable
+                    spinboxMaximumWidth: Kirigami.Units.gridUnit * 7
+                    from: crossfeedPage.pluginDB.getMinValue("delay")
+                    to: crossfeedPage.pluginDB.getMaxValue("delay")
+                    value: crossfeedPage.pluginDB.delay
+                    decimals: 0
+                    stepSize: 10
+                    unit: Units.us
+                    onValueModified: v => {
+                        crossfeedPage.pluginDB.delay = v;
                     }
                 }
             }

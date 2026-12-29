@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-06-28 14:40+0000\n"
-"PO-Revision-Date: 2026-11-28 11:54+0000\n"
-"Last-Translator: Jonatan Nyberg <nickwick@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-28 10:51+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/"
 "changelog/sv/>\n"
 "Language: sv\n"
@@ -17,10 +18,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:4
-#, fuzzy
 msgid "Easy Effects"
 msgstr "Easy Effects"
 
@@ -29,56 +29,51 @@ msgid "Audio Effects for PipeWire Applications"
 msgstr "Ljudeffekter för PipeWire-applikationer"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:9
-#, fuzzy
 msgid ""
 "Easy Effects is an advanced audio manipulation tool. It includes an "
 "equalizer, limiter, compressor and a reverberation tool, just to mention a "
 "few. To complement this there is also a built in spectrum analyzer."
 msgstr ""
-"EasyEffects är ett avancerat verktyg för manipulation av ljud. Det "
-"innehåller en ljudutjämnare (equalizer), ljudbegränsare (limiter), "
-"kompressor och ett efterklangsverktyg (eko), för att bara nämna några få. "
-"Där finns även en inbyggd frekvensanalysator som kompletterar dessa."
+"Easy Effects är ett avancerat verktyg för ljudbearbetning. Det innehåller "
+"bland annat en equalizer, en limiter, en kompressor och ett verktyg för "
+"efterklang. Dessutom finns en inbyggd spektrumanalysator."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:10
 msgid ""
 "Easy Effects is the successor to PulseEffects. Easy Effects only supports "
 "PipeWire's audio server. PulseAudio users should instead use PulseEffects."
 msgstr ""
+"Easy Effects är efterföljaren till PulseEffects. Easy Effects stöder endast "
+"PipeWires ljudserver. Användare av PulseAudio bör använda PulseEffects."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:11
-#, fuzzy
 msgid ""
 "Because Easy Effects uses the default PipeWire sound server it will work "
 "with most, if not all, applications you use. All supported applications are "
 "presented in the main window, where each can be enabled individually."
 msgstr ""
-"Eftersom EasyEffects använder sig av standard PipeWire som ljudserver "
-"stödjer den de flesta, om inte alla, program du använder. Alla applikationer "
-"som stöds presenteras i huvudfönstret, där var och en kan aktiveras "
-"individuellt."
+"Eftersom Easy Effects använder PipeWires standardsljudserver fungerar det "
+"med de flesta program du använder, kanske rentav alla. Alla program som "
+"stöds visas i huvudfönstret, där du kan aktivera dem var för sig."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:12
-#, fuzzy
 msgid ""
 "Besides manipulating sound output, Easy Effects is able to apply effects to "
 "an input device, such as a microphone. This is, for example, useful in audio "
 "recording, but it also works well during voice conversations."
 msgstr ""
-"Förutom att manipulera dina programs ljud kan EasyEffects tillämpa effekter "
-"på en ingångsenhet, såsom en mikrofon. Detta är exempelvis användbart vid "
-"ljudinspelning, men det fungerar även bra under röstsamtal."
+"Utöver att bearbeta utgående ljud kan Easy Effects tillämpa effekter på en "
+"ingångsenhet, till exempel en mikrofon. Det är användbart vid exempelvis "
+"ljudinspelning och fungerar också bra vid röstsamtal."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:13
-#, fuzzy
 msgid ""
 "When Easy Effects is launched it will conveniently remember the "
 "configuration used in the last session. It is also possible to save all the "
 "current settings as profiles."
 msgstr ""
-"När EasyEffects startas kommer det ihåg konfigurationen som användes under "
-"den senaste sessionen. Det är också möjligt att spara alla aktuella "
-"inställningar som profiler."
+"När Easy Effects startas minns det konfigurationen från den senaste "
+"sessionen. Du kan också spara alla aktuella inställningar som profiler."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:16
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:18
@@ -87,15 +82,15 @@ msgstr "Wellington Wallace"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:43
 msgid "The main page showing two audio output apps"
-msgstr ""
+msgstr "Huvudsidan med två program som spelar upp ljud"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:47
 msgid "The bass enhancer page showing audio controls"
-msgstr ""
+msgstr "Sidan för basförstärkaren med ljudreglagen"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:51
 msgid "The convolver page showing audio controls"
-msgstr ""
+msgstr "Sidan för konvolvern med ljudreglagen"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:59
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:77
@@ -135,7 +130,7 @@ msgstr ""
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:547
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:560
 msgid "Features:"
-msgstr ""
+msgstr "Funktioner:"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:60
 msgid ""
@@ -145,22 +140,30 @@ msgid ""
 "volunteers. You can search them on the repositories of your favorite "
 "distribution."
 msgstr ""
+"Gemenskapsförinställningar har införts. Du kan installera paket med flera "
+"Easy Effects-förinställningar och importera och tillämpa dem i programmet. "
+"Volontärer underhåller och distribuerar paketen. Du hittar dem i "
+"paketförråden för din favoritdistribution."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:61
 msgid ""
 "Added the ability of collapsing the sidebar to hide the effects list and "
 "expand the area of the effects user interface."
 msgstr ""
+"Det går nu att fälla ihop sidopanelen för att dölja effektlistan och ge "
+"effektgränssnittet större utrymme."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:62
 msgid ""
 "EasyEffects won't touch streams that define PW_KEY_TARGET_OBJECT to an "
 "output device that is different from the one EasyEffects is using."
 msgstr ""
+"EasyEffects ändrar inte strömmar som anger PW_KEY_TARGET_OBJECT för en annan "
+"utgångsenhet än den EasyEffects använder."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:63
 msgid "Equalizer APO import feature can now apply Band-Pass filters."
-msgstr ""
+msgstr "Importfunktionen för Equalizer APO kan nu tillämpa bandpassfilter."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:64
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:79
@@ -199,13 +202,15 @@ msgstr ""
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:539
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:552
 msgid "Bug fixes:"
-msgstr ""
+msgstr "Felrättningar:"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:65
 msgid ""
 "A change in GTK 4.14.1 prevented to apply the values inserted into the text "
 "field of our SpinButton widgets. This issue is now resolved."
 msgstr ""
+"En ändring i GTK 4.14.1 hindrade de värden som skrevs in i våra SpinButton-"
+"widgetar från att tillämpas. Problemet är nu löst."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:66
 msgid ""
@@ -213,12 +218,17 @@ msgid ""
 "anymore. So we removed it from our user interface (you can use the plugin "
 "input gain to retrieve the same functionality)."
 msgstr ""
+"De senaste versionerna av insticksprogrammet Maximizer saknar reglaget för "
+"taknivån. Därför tog vi bort det från gränssnittet. Du kan använda "
+"insticksprogrammets ingångsförstärkning för samma funktion."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:67
 msgid ""
 "Equalizer APO import feature does not crash anymore on Flatpak when invalid "
 "values are provided."
 msgstr ""
+"Importfunktionen för Equalizer APO kraschar inte längre i Flatpak när den "
+"får ogiltiga värden."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:68
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:81
@@ -242,7 +252,7 @@ msgstr ""
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:421
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:437
 msgid "Other notes:"
-msgstr ""
+msgstr "Övrigt:"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:69
 msgid ""
@@ -250,6 +260,9 @@ msgid ""
 "invited to read and follow the guidelines linked inside the README of "
 "EasyEffects master branch."
 msgstr ""
+"För att gemenskapsförinställningarna ska distribueras korrekt uppmanas "
+"paketansvariga att läsa och följa riktlinjerna som länkas i README för "
+"EasyEffects huvudgren."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:70
 msgid ""
@@ -257,6 +270,9 @@ msgid ""
 "before 7.2.0 version are deprecated. Please reload the irs/model file inside "
 "the Convolver/RNNoise UI and resave the preset."
 msgstr ""
+"Förinställningar med konvolveraren och/eller brusreducering (RNNoise) som "
+"skapades före version 7.2.0 är föråldrade. Läs in irs-/modellfilen på nytt i "
+"gränssnittet för Convolver/RNNoise och spara förinställningen igen."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:78
 msgid ""
@@ -264,12 +280,17 @@ msgid ""
 "before the limiter even if the last two plugins in the pipeline are a "
 "limiter followed by a level meter."
 msgstr ""
+"Hanteringen av effektkedjan har förbättrats. Andra effekter än limitern "
+"placeras före den, även om de två sista insticksprogrammen i kedjan är en "
+"limiter följd av en nivåmätare."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:80
 msgid ""
 "Fixed a regression that prevented the level meters to be updated under "
 "certain conditions."
 msgstr ""
+"Rättade en regression som under vissa förhållanden hindrade nivåmätarna från "
+"att uppdateras."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:89
 msgid ""
@@ -277,11 +298,14 @@ msgid ""
 "allow latency offset to be properly applied by video players when PipeWire "
 "&gt; 1.0.3 is released."
 msgstr ""
+"Vi anger nu monitor.passthrough = true i våra virtuella enheter. Det gör att "
+"videospelare kan tillämpa fördröjningskompensationen korrekt när PipeWire "
+"&gt; 1.0.3 släpps."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:90
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:237
 msgid "Updated translations."
-msgstr ""
+msgstr "Uppdaterade översättningar."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:100
 msgid ""
@@ -290,6 +314,10 @@ msgid ""
 "EE is recording from. THe stream has to be started when EE is already "
 "running for this logic to take effect."
 msgstr ""
+"EasyEffects försöker undvika att flytta strömmar till sina virtuella källor "
+"om användaren har angett ett eget target.object som skiljer sig från "
+"mikrofonen som EE spelar in från. Strömmen måste startas när EE redan körs "
+"för att detta ska fungera."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:101
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:115
@@ -298,96 +326,117 @@ msgstr ""
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:396
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:522
 msgid "Updated translations"
-msgstr ""
+msgstr "Uppdaterade översättningar"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:102
 msgid "The equalizer can export basic APO preset files"
-msgstr ""
+msgstr "Equalizern kan exportera grundläggande APO-förinställningsfiler"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:103
 msgid ""
 "Our players/recorders tab will show the audio client binary name in the "
 "cases were no app name is defined."
 msgstr ""
+"Fliken för spelare och inspelare visar nu ljudklientens binärnamn när inget "
+"programnamn har angetts."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:104
 msgid ""
 "EasyEffects version can be shown in the command line through the option --"
 "version"
-msgstr ""
+msgstr "EasyEffects version kan visas på kommandoraden med flaggan --version"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:106
 msgid ""
 "A workaround for a bug in gtk4 GtkLevelBar was implemented and will be kept "
 "in place until gtk developers fiz things on their side"
 msgstr ""
+"En tillfällig lösning för ett fel i GtkLevelBar i GTK 4 har införts och "
+"behålls tills GTK-utvecklarna har rättat felet"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:117
 msgid ""
 "Fixed a regression introduced in 7.1.2 that could cause EasyEffects to crash"
 msgstr ""
+"Rättade en regression som infördes i 7.1.2 och kunde få EasyEffects att "
+"krascha"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:128
 msgid "The DeepFilterNet plugin can now be added to the preset file"
 msgstr ""
+"Insticksprogrammet DeepFilterNet kan nu läggas till i förinställningsfilen"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:137
 msgid ""
 "The spectrum has a new option that allows the dynamic vertical scale to be "
 "disabled."
 msgstr ""
+"Spektrumet har ett nytt alternativ för att inaktivera den dynamiska "
+"vertikala skalan."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:138
 msgid "Improved compatibility with the latest LSP releases."
-msgstr ""
+msgstr "Förbättrad kompatibilitet med de senaste LSP-versionerna."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:140
 msgid "Fixed an incorrect drawing of the impulse response file characteristics"
-msgstr ""
+msgstr "Rättade en felaktig uppritning av impulssvarsfilens egenskaper"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:150
 msgid ""
 "Fixed a small bug the prevented the noise reduction voice activity threshold "
 "from being properly initialized."
 msgstr ""
+"Rättade ett mindre fel som hindrade tröskelvärdet för röstaktivitet i "
+"brusreduceringen från att initieras korrekt."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:159
 msgid ""
 "Added a new control to the noise reduction plugin that allows the voice "
 "detection to be disabled."
 msgstr ""
+"Lade till ett reglage i brusreduceringen för att kunna inaktivera "
+"taldetektering."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:169
 msgid ""
 "The Filter effect has been improved with new parameters since it has been "
 "ported from Calf Studio to Linux Studio Plugins."
 msgstr ""
+"Filtret har fått nya parametrar sedan det flyttades från Calf Studio till "
+"Linux Studio Plugins."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:170
 msgid ""
 "Noise reduction by RNNoise has been improved with the addition of Release "
 "and VAD Threshold controls."
 msgstr ""
+"Brusreduceringen med RNNoise har förbättrats med reglage för återgångstid "
+"och VAD-tröskelvärde."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:171
 msgid ""
 "Noise reduction by RNNoise can now mix the original and denoised signals to "
 "avoid the output to sound too \"dry\"."
 msgstr ""
+"Brusreduceringen med RNNoise kan nu blanda originalsignalen med den "
+"brusreducerade signalen så att ljudet inte låter alltför ”torrt”."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:174
 msgid ""
 "This release is intended to work with versions of Linux Studio Plugins equal "
 "or greater than \"1.2.10\"."
 msgstr ""
+"Den här versionen är avsedd att fungera med version 1.2.10 eller senare av "
+"Linux Studio Plugins."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:175
 msgid "EasyEffects is now buildable also with libc++."
-msgstr ""
+msgstr "EasyEffects kan nu även byggas med libc++."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:183
 msgid "The Expander from Linux Studio Plugins can be used in Easy Effects."
-msgstr ""
+msgstr "Expandern från Linux Studio Plugins kan användas i Easy Effects."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:184
 msgid ""
@@ -395,16 +444,21 @@ msgid ""
 "efficient input of values that are hard to set in the scale. More details at "
 "issue 1383."
 msgstr ""
+"Equalizerns band har nu ett extra förstärkningsreglage som gör det enklare "
+"att ange värden som är svåra att ställa in på skalan. Mer information finns "
+"i ärende 1383."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:185
 msgid ""
 "Added the ability to select and load multiple files in the opening dialogs "
 "for presets, Convolver impulse responses and RNNoise models."
 msgstr ""
+"Det går nu att välja och läsa in flera filer i dialogrutorna för "
+"förinställningar, impulssvar för konvolveraren och RNNoise-modeller."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:187
 msgid "Fixed the Solo button in the Equalizer band settings."
-msgstr ""
+msgstr "Rättade knappen Solo i equalizerns bandinställningar."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:189
 msgid ""
@@ -414,21 +468,31 @@ msgid ""
 "future we will implement a new system to install, manage and import "
 "Community Presets."
 msgstr ""
+"Mapparna för Easy Effects under /etc är föråldrade och förinställningar där "
+"läses inte längre in. För närvarande läses bara lokala förinställningar "
+"under ~/.config/easyeffects automatiskt in i förinställningsmenyn. Framöver "
+"ska vi införa ett nytt system för att installera, hantera och importera "
+"gemenskapsförinställningar."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:197
 msgid ""
 "An \"Experimental Features\" section was added to our preferences window."
 msgstr ""
+"En sektion för experimentella funktioner har lagts till i "
+"inställningsfönstret."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:198
 msgid ""
 "The native window of the LSP plugins can be used. This is an experimental "
 "feature intended only for advanced users. So expect some bugs."
 msgstr ""
+"Det går att använda LSP-insticksprogrammens egna fönster. Funktionen är "
+"experimentell och avsedd för avancerade användare. Vissa fel kan därför "
+"förekomma."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:199
 msgid "Fractional semitone values can now be used in the Pitch Shift effect."
-msgstr ""
+msgstr "Effekten tonhöjdsförskjutning kan nu använda bråkdelar av halvtoner."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:201
 msgid ""
@@ -436,10 +500,14 @@ msgid ""
 "system default device changes and Use Default is enabled. This fixes issue "
 "issue 1989."
 msgstr ""
+"Menyn för in- och utmatningsenheter på PipeWire-fliken uppdateras när "
+"systemets standardenhet ändras och Använd standard är aktiverat. Detta "
+"rättar ärende 1989."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:210
 msgid "A new Level Meter plugin based on libebur128 has been added."
 msgstr ""
+"Ett nytt nivåmätarinsticksprogram baserat på libebur128 har lagts till."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:211
 msgid ""
@@ -447,112 +515,147 @@ msgid ""
 "Hopefully some of the mysterious crashes that were happening with Rubbernand "
 "are not going to happen anymore."
 msgstr ""
+"Insticksprogrammet Pitch använder nu biblioteket SoundTouch i stället för "
+"Rubberband. Förhoppningsvis försvinner därmed några av de oförklarliga "
+"krascherna med Rubberband."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:212
 msgid ""
 "Improved compatibility with recent PipeWire versions. More information at"
 msgstr ""
+"Förbättrad kompatibilitet med nyare versioner av PipeWire. Mer information "
+"finns på"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:214
 msgid ""
 "Active Equalizer filters are not set to Bell type anymore when the number of "
 "bands changes."
 msgstr ""
+"Aktiva equalizerfilter ändras inte längre till typen Bell när antalet band "
+"ändras."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:216
 msgid ""
 "Rabberband is not a dependency anymore since it has been replaced by "
 "SoundTouch."
 msgstr ""
+"Rubberband behövs inte längre som beroende eftersom det har ersatts av "
+"SoundTouch."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:224
 msgid ""
 "The presets menu now asks for confirmation before saving/deleting a preset "
 "file."
 msgstr ""
+"Förinställningsmenyn frågar nu efter bekräftelse innan en förinställningsfil "
+"sparas eller tas bort."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:226
 msgid "The plugin reset should not make its controls innefective anymore."
 msgstr ""
+"Återställning av insticksprogrammet ska inte längre göra reglagen "
+"verkningslösa."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:228
 msgid ""
 "Speex is no longer incorrectly listed as a build dependency (speexdsp is "
 "still a build dependency)"
 msgstr ""
+"Speex anges inte längre felaktigt som ett byggberoende (speexdsp är "
+"fortfarande ett byggberoende)"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:229
 msgid ""
 "RNNoise is no longer an autodependency. It is now required by default, if "
 "not available it must be explicitly disabled with -Denable-rnnoise=false"
 msgstr ""
+"RNNoise är inte längre ett automatiskt beroende. Det krävs nu som standard "
+"och måste uttryckligen inaktiveras med -Denable-rnnoise=false om det saknas"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:239
 msgid ""
 "A small mistake was done in the last release. Making a new one to make sure "
 "people have the right branch in the package"
 msgstr ""
+"Ett mindre misstag gjordes i den senaste utgåvan. Vi gör en ny för att "
+"säkerställa att rätt gren kommer med i paketet"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:247
 msgid ""
 "The Equalizer \"sort bands\" feature is now ordering bands on GSettings, so "
 "the result can be saved into presets."
 msgstr ""
+"Equalizerns funktion för att sortera band ordnar nu banden i GSettings, så "
+"att resultatet kan sparas i förinställningar."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:248
 msgid "Improved performance when resetting keys."
-msgstr ""
+msgstr "Förbättrad prestanda när nycklar återställs."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:250
 msgid ""
 "Fixed the \"Large Empty Hall\" preset selection in the Reverberation effect."
 msgstr ""
+"Rättade valet av förinställningen ”Large Empty Hall” i efterklangseffekten."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:251
 msgid ""
 "Fixed some misuses of PipeWire's API that can potentially fix some random "
 "bugs some users are facing."
 msgstr ""
+"Rättade några felaktiga användningar av PipeWires API som kan lösa vissa "
+"sporadiska problem för en del användare."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:253
 msgid ""
 "As we are removing code deprecated by GTK 4.10 the minimum GTK version has "
 "been increased."
 msgstr ""
+"Eftersom vi tar bort kod som föråldrats i GTK 4.10 har minimiversionen av "
+"GTK höjts."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:261
 msgid ""
 "The spectrum plugin update rate was improved. Different sampling rates "
 "should lead to similar update frequencies visually."
 msgstr ""
+"Spektrummodulens uppdateringshastighet har förbättrats. Olika "
+"samplingsfrekvenser bör ge visuellt liknande uppdateringsfrekvenser."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:262
 msgid ""
 "The update interval used by level meters and the spectrum can be customized "
 "by the user."
 msgstr ""
+"Användaren kan nu anpassa uppdateringsintervallet för nivåmätarna och "
+"spektrumet."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:263
 msgid ""
 "The equalizer band gain slider value can be updated in larger steps. Fine "
 "grain control is still possible through the keyboard up/down keys."
 msgstr ""
+"Förstärkningen för ett equalizerband kan ändras i större steg med "
+"skjutreglaget. Finjustering är fortfarande möjlig med tangentbordets upp- "
+"och nedpilar."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:264
 msgid "Small improvements to the echo canceller."
-msgstr ""
+msgstr "Små förbättringar av ekosläckaren."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:266
 msgid ""
 "The echo canceller probes were not being linked to the soundcard after the "
 "move to multiple filters intances. This should be fixed now."
 msgstr ""
+"Ekosläckarens prober kopplades inte till ljudkortet efter övergången till "
+"flera filterinstanser. Detta ska nu vara rättat."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:274
 msgid ""
 "It is now possible to add more than one filter instance to the effects "
 "pipeline."
-msgstr ""
+msgstr "Det går nu att lägga till fler än en filterinstans i effektkedjan."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:275
 msgid ""
@@ -560,48 +663,57 @@ msgid ""
 "providing noise suppression it also can detect voice activity. It is a "
 "decent alternative to the cases whre the rnnoise library does not work well."
 msgstr ""
+"Ett nytt Speech Processor-insticksprogram baserat på Speex-biblioteket har "
+"lagts till. Utöver brusdämpning kan det detektera röstaktivitet. Det är ett "
+"bra alternativ när rnnoise-biblioteket inte fungerar väl."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:276
 msgid "Improved compatibility with Linux Studio Plugins 1.2.3."
-msgstr ""
+msgstr "Förbättrad kompatibilitet med Linux Studio Plugins 1.2.3."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:277
 msgid "GraphicEQ presets can be imported into the Equalizer effect."
-msgstr ""
+msgstr "GraphicEQ-förinställningar kan importeras till equalizereffekten."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:278
 msgid ""
 "The application name has been changed to Easy Effects to adhere to the "
 "naming conventions of GNOME Human Interface Guidelines."
 msgstr ""
+"Programnamnet har ändrats till Easy Effects för att följa namnreglerna i "
+"GNOME:s riktlinjer för mänskliga gränssnitt."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:279
 msgid "The documentation has been updated."
-msgstr ""
+msgstr "Dokumentationen har uppdaterats."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:280
 msgid "Improved presets autoloading."
-msgstr ""
+msgstr "Automatisk inläsning av förinställningar har förbättrats."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:281
 msgid "The Autogain silence threshold can now be configured by the user."
-msgstr ""
+msgstr "Användaren kan nu konfigurera tystnadströskeln för Autogain."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:282
 msgid "Dry and wet controls added to the Stereo Tools effect."
-msgstr ""
+msgstr "Reglage för torr och våt signal har lagts till i Stereo Tools."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:283
 msgid ""
 "The echo canceller now has a residual noise suppression control also based "
 "on the Speex library."
 msgstr ""
+"Ekosläckaren har nu ett reglage för återstående brusdämpning som också "
+"bygger på Speex."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:285
 msgid ""
 "When the mouse was hovering over a chart the wrong value for the x axis "
 "coordinate was being shown. This regression is fixed."
 msgstr ""
+"När muspekaren hölls över ett diagram visades fel värde för x-koordinaten. "
+"Denna regression är rättad."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:287
 msgid ""
@@ -610,81 +722,101 @@ msgid ""
 "consideration that saving the current preset will always write it in the new "
 "format."
 msgstr ""
+"Stödet för flera instanser har ändrat formatet för förinställningar, men det "
+"går fortfarande att läsa in det gamla formatet. När du sparar en "
+"förinställning skrivs den alltid i det nya formatet."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:295
 msgid ""
 "Multiband Gate implementation has been migrated from CALF to Linux Studio "
 "Plugins."
-msgstr ""
+msgstr "Multiband Gate har flyttats från CALF till Linux Studio Plugins."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:296
 msgid ""
 "The preset autoloading code compatibility with bluez5 devices has been "
 "improved."
 msgstr ""
+"Koden för automatisk inläsning av förinställningar har fått bättre stöd för "
+"bluez5-enheter."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:297
 msgid "Wet/dry controls were added for some plugins"
 msgstr ""
+"Reglage för våt och torr signal har lagts till för vissa insticksprogram"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:298
 msgid ""
 "Effect interface is no longer loaded when the related lv2 plugin is not "
 "installed on the system. In its place a status message to the user is shown."
 msgstr ""
+"Effektgränssnittet läses inte längre in om det tillhörande LV2-"
+"insticksprogrammet saknas i systemet. Ett statusmeddelande visas i stället."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:299
 msgid "The documentation has been updated"
-msgstr ""
+msgstr "Dokumentationen har uppdaterats"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:300
 msgid "Improved debug messages"
-msgstr ""
+msgstr "Felsökningsmeddelandena har förbättrats"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:311
 msgid "Improved translations"
-msgstr ""
+msgstr "Översättningarna har förbättrats"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:313
 msgid ""
 "Fixed a bug where EasyEffects could crash when closing its window while "
 "effects were being applied."
 msgstr ""
+"Rättade ett fel som kunde få EasyEffects att krascha när fönstret stängdes "
+"medan effekter tillämpades."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:322
 msgid ""
 "The bypass state can be saved to the preset file. The reasons why this was "
 "done can be seen at issue 1039"
 msgstr ""
+"Förbikopplingsläget kan sparas i förinställningsfilen. Skälen beskrivs i "
+"ärende 1039"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:323
 msgid ""
 "The preset autoloading code compatibility with usb devices has been improved."
 msgstr ""
+"Koden för automatisk inläsning av förinställningar har fått bättre stöd för "
+"USB-enheter."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:324
 msgid ""
 "A dialog is shown to the user when a preset fails to load or a preset/"
 "impulse file fails to be imported."
 msgstr ""
+"En dialogruta visas när en förinställning inte kan läsas in eller en "
+"förinställnings- eller impulsfil inte kan importeras."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:325
 msgid ""
 "The SideChain Gate plugin from Linux Studio Plugins is now used instead of "
 "the one from Calf Studio."
 msgstr ""
+"Insticksprogrammet SideChain Gate från Linux Studio Plugins används nu i "
+"stället för det från Calf Studio."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:327
 msgid ""
 "EasyEffects should not crash anymore when the user locale is not properly "
 "configured."
 msgstr ""
+"EasyEffects ska inte längre krascha när användarens lokala inställningar är "
+"felkonfigurerade."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:328
 msgid ""
 "A workaround was implemented in our icon to deal with the lack of proper SVG "
 "support in QT."
-msgstr ""
+msgstr "En tillfällig lösning i vår ikon hanterar bristande SVG-stöd i Qt."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:337
 msgid ""
@@ -692,6 +824,9 @@ msgid ""
 "null. This will allow the media session manager (wireplumber) to properly "
 "move the stream to a new device."
 msgstr ""
+"När effekter är avstängda för ett program sätter vi nu dess målmetadata till "
+"null. Det låter mediesessionshanteraren WirePlumber flytta strömmen till en "
+"ny enhet på rätt sätt."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:338
 msgid ""
@@ -699,21 +834,26 @@ msgid ""
 "streams whose purpose is to monitor sink devices. This will help to fix some "
 "of problems our users were having when using OBS."
 msgstr ""
+"Ett nytt konfigurationsalternativ låter EasyEffects ignorera strömmar som "
+"övervakar utgångsenheter. Det hjälper till att lösa problem som användare "
+"haft med OBS."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:339
 msgid "The code that shows the stream sample format has been improved"
-msgstr ""
+msgstr "Koden som visar strömmens samplingsformat har förbättrats"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:340
 msgid ""
 "The rnnoise library is now optional. This should help package maintainers to "
 "build a Debian package. See issue 1000 for more information."
 msgstr ""
+"Biblioteket rnnoise är nu valfritt. Det bör underlätta för paketansvariga "
+"att bygga ett Debian-paket. Se ärende 1000 för mer information."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:341
 msgid ""
 "Our logs now show the source code line where the messages are being printed"
-msgstr ""
+msgstr "Våra loggar visar nu källkodsraden där meddelandena skrivs ut"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:343
 msgid ""
@@ -721,29 +861,34 @@ msgid ""
 "third party programs like pavucontrol moved the stream away from our virtual "
 "devices. This should be fixed now."
 msgstr ""
+"Kryssrutan ”Aktivera effekter” i vårt fönster uppdaterades inte när "
+"tredjepartsprogram som pavucontrol flyttade strömmen från våra virtuella "
+"enheter. Detta ska nu vara rättat."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:344
 msgid ""
 "Fixed a crash that could happen when the maximum autogain history was "
 "changed."
 msgstr ""
+"Rättade en krasch som kunde inträffa när den maximala historiken för "
+"automatisk förstärkning ändrades."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:345
 msgid "Avoid crashes when pw-mididump is running"
-msgstr ""
+msgstr "Förhindra krascher när pw-mididump körs"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:353
 msgid "The interface of the pitch plugin was improved"
-msgstr ""
+msgstr "Gränssnittet för Pitch-insticksprogrammet har förbättrats"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:354
 msgid "Our application icon is now compatible with desktops that uses QT"
-msgstr ""
+msgstr "Vår programikon är nu kompatibel med skrivbord som använder Qt"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:355
 msgid ""
 "Our blocklist code will use the application.id tag if the stream sets it"
-msgstr ""
+msgstr "Blocklistans kod använder taggen application.id om strömmen anger den"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:356
 msgid ""
@@ -752,16 +897,21 @@ msgid ""
 "scale anymore. More details about the problem and the solution for it can be "
 "found on issue 1211 and issue 1427"
 msgstr ""
+"För att undvika problem med mushjulet visar posterna i programlistan på "
+"fliken Spelare/Inspelare inte längre någon volymskala. Mer information om "
+"problemet och lösningen finns i ärende 1211 och 1427"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:357
 msgid ""
 "When no application is available for display in the Players/Recorders a "
 "message will be shown to the user"
 msgstr ""
+"När inget program finns att visa på fliken Spelare/Inspelare visas ett "
+"meddelande"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:358
 msgid "Many translation updates"
-msgstr ""
+msgstr "Många översättningar har uppdaterats"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:360
 msgid ""
@@ -769,12 +919,16 @@ msgid ""
 "the spectrum was changed while our pipeline was active and the spectrum "
 "widget was visible"
 msgstr ""
+"Rättade ett fel som fick EasyEffects att krascha när antalet punkter i "
+"spektrumet ändrades medan effektkedjan var aktiv och spektrumwidgeten syntes"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:361
 msgid ""
 "The pipeline latency value displayed in our window could be wrong in some "
 "situations. This was fixed."
 msgstr ""
+"Det fördröjningsvärde för effektkedjan som visades i fönstret kunde vara "
+"felaktigt i vissa situationer. Det är nu rättat."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:369
 msgid ""
@@ -783,12 +937,19 @@ msgid ""
 "filters will be unlinked after the timeout is reached. This is done to make "
 "sure we do not waste CPU power processing silence."
 msgstr ""
+"En ny inställning låter användaren välja en tidsgräns för inaktivitet i "
+"effektkedjan. När ingen klient spelar upp eller spelar in via våra enheter "
+"kopplas filtren från när tidsgränsen nås. Då slösar vi inte processorkraft "
+"på att bearbeta tystnad."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:370
 msgid ""
 "The autogain plugin now allows the user to select which of the three "
 "loudness are used to calculate the geometric mean."
 msgstr ""
+"Insticksprogrammet för automatisk förstärkning låter nu användaren välja "
+"vilka av de tre ljudstyrkevärdena som används för att beräkna det "
+"geometriska medelvärdet."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:371
 msgid ""
@@ -796,18 +957,24 @@ msgid ""
 "use libebur128 histogram mode anymore. This should avoid the cases where the "
 "Integrated loudness gets stuck forever in the same value."
 msgstr ""
+"Insticksprogrammet för automatisk förstärkning låter dig nu ange maximal "
+"historik och använder inte längre histogramläget i libebur128. Det bör "
+"förhindra att den integrerade ljudstyrkan fastnar på samma värde."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:372
 msgid ""
 "EasyEffects icon has been updated in a way that should make it visible in QT "
 "desktops."
 msgstr ""
+"EasyEffects ikon har uppdaterats så att den bör synas i Qt-skrivbordsmiljöer."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:374
 msgid ""
 "The command line option that returns the global bypass state is working "
 "again."
 msgstr ""
+"Kommandoradsalternativet som returnerar det globala förbikopplingsläget "
+"fungerar igen."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:382
 msgid ""
@@ -815,16 +982,20 @@ msgid ""
 "switches. Jumps in volume level should not happen anymore in these "
 "situations."
 msgstr ""
+"Crossfeed-filtret ska hantera PipeWires dynamiska fördröjningsväxlingar "
+"bättre. Volymnivån ska inte längre hoppa i dessa situationer."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:384
 msgid ""
 "Fixed a bug that prevented mono microphones from properly working with "
 "EasyEffects"
 msgstr ""
+"Rättade ett fel som hindrade monomikrofoner från att fungera korrekt med "
+"EasyEffects"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:392
 msgid "Support for the next PipeWire release 0.3.44"
-msgstr ""
+msgstr "Stöd för den kommande PipeWire-versionen 0.3.44"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:393
 msgid ""
@@ -832,6 +1003,9 @@ msgid ""
 "switches. Jumps in volume level should not happen anymore in these "
 "situations."
 msgstr ""
+"Filtret för automatisk förstärkning ska hantera PipeWires dynamiska "
+"fördröjningsväxlingar bättre. Volymnivån ska inte längre hoppa i dessa "
+"situationer."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:394
 msgid ""
@@ -839,32 +1013,41 @@ msgid ""
 "devices to be reset when EasyEffects starts. It should help with the cases "
 "were our devices are muted by the audio server for unknown reasons."
 msgstr ""
+"Vi lade till ett alternativ som återställer volymen och tystningsläget för "
+"våra virtuella enheter när EasyEffects startar. Det bör hjälpa när "
+"ljudservern av okänd anledning tystar enheterna."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:395
 msgid "Better support for computer suspending."
-msgstr ""
+msgstr "Bättre stöd för viloläge på datorn."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:398
 msgid ""
 "Fixed a bug where trying to create an autoloading profile without having "
 "presets caused the application to crash."
 msgstr ""
+"Rättade ett fel som fick programmet att krascha när man försökte skapa en "
+"profil för automatisk inläsning utan några förinställningar."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:406
 msgid ""
 "Fixed a bug where setting a equalizer band quality to zero would lead to an "
 "application crash."
 msgstr ""
+"Rättade ett fel som fick programmet att krascha när Q-värdet för ett "
+"equalizerband sattes till noll."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:414
 msgid ""
 "LibAdwaita is used to create some parts of our window and for handling the "
 "switching between dark and light themes."
 msgstr ""
+"LibAdwaita används för delar av fönstret och för att växla mellan mörka och "
+"ljusa teman."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:415
 msgid "The settings menu has been redesigned using LibAdwaita widgets."
-msgstr ""
+msgstr "Inställningsmenyn har gjorts om med LibAdwaita-widgetar."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:416
 msgid ""
@@ -872,45 +1055,60 @@ msgid ""
 "Bell filter, but also other supported ones (at the moment only the Bandpass "
 "filter is not available in LSP plugin)."
 msgstr ""
+"Importen av Equalizer APO-förinställningar har förbättrats och kan nu "
+"tillämpa även andra filter än Bell. För närvarande saknas bara "
+"bandpassfiltret i LSP-insticksprogrammet."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:417
 msgid "The Reset All Settings function in our menu should work in Flatpak now."
 msgstr ""
+"Funktionen Återställ alla inställningar i menyn bör nu fungera i Flatpak."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:418
 msgid ""
 "We have a new option that allows the user to disable our menus autohide. "
 "This may help to workaround some bugs Popover menus currently have on gtk4."
 msgstr ""
+"Ett nytt alternativ låter användaren stänga av automatisk döljning av "
+"menyerna. Det kan kringgå vissa fel i Popover-menyer i GTK 4."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:420
 msgid ""
 "More robust parsing to import APO presets saved with comma as thousands "
 "separator in central frequency band."
 msgstr ""
+"Robustare tolkning vid import av APO-förinställningar som använder "
+"kommatecken som tusentalsavgränsare i mittfrekvensbandet."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:422
 msgid ""
 "The fmt library is a new dependency At least while the c++ compilers do not "
 "implement its features. This is expected to happen in the next years."
 msgstr ""
+"Biblioteket fmt är ett nytt beroende, åtminstone tills C++-kompilatorerna "
+"implementerar dess funktioner. Det väntas ske under de närmaste åren."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:423
 msgid ""
 "GTKMM and GLIBMM are not a dependency anymore. We now use gtk4 directly."
 msgstr ""
+"GTKMM och GLIBMM är inte längre beroenden. Vi använder nu GTK 4 direkt."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:431
 msgid ""
 "It is now possible to combine impulse responses in the Convolver interface. "
 "A new impulse file is generated and it should be visible in the impulse list."
 msgstr ""
+"Det går nu att kombinera impulssvar i konvolverarens gränssnitt. En ny "
+"impulsfil skapas och ska synas i impulslistan."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:432
 msgid ""
 "Improved x axis drawings in our plots. Now the number of labels is adjusted "
 "dynamically depending on our window width."
 msgstr ""
+"Uppritningen av x-axeln i diagrammen har förbättrats. Antalet etiketter "
+"anpassas nu dynamiskt efter fönstrets bredd."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:433
 msgid ""
@@ -918,54 +1116,70 @@ msgid ""
 "Old references about PulseEffects have been removed. The documentation "
 "button has been added in the menu section."
 msgstr ""
+"Dokumentationen har uppdaterats med EasyEffects nya funktioner. Gamla "
+"hänvisningar till PulseEffects har tagits bort och en dokumentationsknapp "
+"har lagts till i menyn."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:435
 msgid ""
 "When a spinbutton is filled with an out of range value, now it is updated "
 "with the lowest/highest value rather than resetting to the previous one."
 msgstr ""
+"När ett numeriskt fält får ett värde utanför intervallet används nu det "
+"lägsta eller högsta tillåtna värdet i stället för att återställa det "
+"föregående."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:436
 msgid ""
 "The application window now remembers the maximized state and restores it on "
 "the next opening event."
 msgstr ""
+"Programfönstret minns nu om det var maximerat och återställer det läget "
+"nästa gång det öppnas."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:438
 msgid "The tbb library is a new dependency"
-msgstr ""
+msgstr "Biblioteket tbb är ett nytt beroende"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:446
 msgid ""
 "The Limiter and the Multiband Compressor plugins can now use an optional "
 "external sidechain."
 msgstr ""
+"Insticksprogrammen Limiter och Multiband Compressor kan nu använda en valfri "
+"extern sidokedja."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:447
 msgid ""
 "The Autogain plugin now allows the user to select which Loudness is used as "
 "reference for the volume correction."
 msgstr ""
+"Insticksprogrammet för automatisk förstärkning låter nu användaren välja "
+"vilken ljudstyrka som används som referens för volymkorrigeringen."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:448
 msgid ""
 "The APO Profile Import feature of Equalizer plugin now parses the \"Pre "
 "Amplification\" parameter."
 msgstr ""
+"Importen av APO-profiler i equalizerns insticksprogram tolkar nu parametern "
+"”Pre Amplification”."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:449
 msgid "Optional Cubic Volume can be enabled in General Settings."
-msgstr ""
+msgstr "Kubisk volymskalning kan aktiveras i de allmänna inställningarna."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:451
 msgid ""
 "The Spectrum plugin was supposed to enter passthrough whenever it was not "
 "visible, but this was happening only when our window was closed."
 msgstr ""
+"Spektrumets insticksprogram skulle kopplas förbi när det inte syntes, men "
+"det skedde bara när fönstret stängdes."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:452
 msgid "Improved support for Assistive Technology."
-msgstr ""
+msgstr "Förbättrat stöd för hjälpmedelsteknik."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:453
 msgid ""
@@ -973,26 +1187,31 @@ msgid ""
 "being relinked after changing the order of the plugins in the pipeline. It "
 "should be working now."
 msgstr ""
+"Proberna som används i vissa filter, som kompressorn och limitern, "
+"återanslöts inte när insticksprogrammens ordning i effektkedjan ändrades. "
+"Det ska nu fungera."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:461
 msgid ""
 "PipeWire monitor streams are now excluded and removed from the applications "
 "list."
-msgstr ""
+msgstr "PipeWires monitorströmmar utesluts nu och tas bort från programlistan."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:463
 msgid "Hopefully crashes like the one reported at issue 1172 are fixed."
-msgstr ""
+msgstr "Förhoppningsvis är krascher som den i ärende 1172 nu rättade."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:464
 msgid "Prevented a case in which Spectrum was crashing."
-msgstr ""
+msgstr "Förhindrade ett fall där spektrumet kraschade."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:465
 msgid ""
 "Pavucontrol is not added anymore to input applications list on systems with "
 "localization different than English."
 msgstr ""
+"Pavucontrol läggs inte längre till i listan över ingångsprogram på system "
+"med annan språkinställning än engelska."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:473
 msgid ""
@@ -1000,6 +1219,9 @@ msgid ""
 "that decided to use it instead of the built-in PipeWire session manager. "
 "More information at issue 1144."
 msgstr ""
+"Förbättrad kompatibilitet med WirePlumber. Det behövs på system som använder "
+"det i stället för PipeWires inbyggda sessionshanterare. Mer information "
+"finns i ärende 1144."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:481
 msgid ""
@@ -1007,12 +1229,17 @@ msgid ""
 "its target preset will be updated. This way we can change the profile preset "
 "without having to remove and recreating it."
 msgstr ""
+"När du lägger till en profil för automatisk inläsning för en enhet som redan "
+"finns i listan uppdateras dess målkonfiguration. Du kan då byta profilens "
+"förinställning utan att ta bort och skapa profilen på nytt."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:482
 msgid ""
 "The preset autoloading support implementation was redesigned again. It "
 "should work on more hardware now. For more information see issue 1051."
 msgstr ""
+"Stödet för automatisk inläsning av förinställningar har gjorts om igen. Det "
+"bör nu fungera på fler typer av maskinvara. Se ärende 1051."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:483
 msgid ""
@@ -1020,34 +1247,45 @@ msgid ""
 "stack, new plugins are added at the second to last position in order to "
 "prevent hardware damage on eventually high output level."
 msgstr ""
+"Om limitern eller Maximizer ligger sist i insticksprogramskedjan läggs nya "
+"insticksprogram näst sist för att förhindra maskinvaruskador vid eventuellt "
+"hög utgångsnivå."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:484
 msgid ""
 "Removing an application from the blocklist, its previous enabled state is "
 "restored."
 msgstr ""
+"När ett program tas bort från blocklistan återställs dess tidigare "
+"aktiveringsläge."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:486
 msgid ""
 "Sometimes when removing imported models from the noise reduction plugin the "
 "current used model was not properly updated. This should be fixed now."
 msgstr ""
+"När importerade modeller togs bort från brusreduceringen uppdaterades ibland "
+"inte den modell som användes. Det ska nu vara rättat."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:487
 msgid ""
 "When editing presets files in an external editor, duplicated entries won't "
 "be shown in our presets menu."
 msgstr ""
+"Om du redigerar förinställningsfiler i en extern redigerare visas inte "
+"längre dubbla poster i förinställningsmenyn."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:488
 msgid "Now the blocklist is correctly set when switching presets."
-msgstr ""
+msgstr "Blocklistan ställs nu in korrekt när du byter förinställning."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:489
 msgid ""
 "Now the status of the global bypass button is correctly updated when "
 "changing plugin stack."
 msgstr ""
+"Statusen för den globala förbikopplingsknappen uppdateras nu korrekt när du "
+"ändrar kedjan av insticksprogram."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:490
 msgid ""
@@ -1055,96 +1293,120 @@ msgid ""
 "UI (if an application icon could not be shown even if you're sure it's "
 "correctly installed, please open an issue)."
 msgstr ""
+"Ikoner som saknas i systemet ska inte visas i programinformationen. Öppna "
+"ett ärende om en programikon inte visas trots att du är säker på att den är "
+"korrekt installerad."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:491
 msgid ""
 "Some icons not showing in Plasma DE with Breeze icon theme should appear now."
-msgstr ""
+msgstr "Vissa ikoner som saknades i Plasma med ikontemat Breeze bör nu visas."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:499
 msgid "Updated Chinese translation."
-msgstr ""
+msgstr "Uppdaterad kinesisk översättning."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:500
 msgid "Updated Italian translation."
-msgstr ""
+msgstr "Uppdaterad italiensk översättning."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:501
 msgid "Added support for the compressor parameter Boost Amount"
-msgstr ""
+msgstr "Lagt till stöd för kompressorparametern Boost Amount"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:502
 msgid ""
 "The multiband compressor plugin now uses the stereo multiband compressor "
 "plugin from Linux Studio Plugins instead of the one from Calf Studio."
 msgstr ""
+"Insticksprogrammet för flerbandskomprimering använder nu stereokompressorn "
+"från Linux Studio Plugins i stället för den från Calf Studio."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:503
 msgid ""
 "The limiter plugin now uses the stereo limiter plugin from Linux Studio "
 "Plugins instead of the one from Calf Studio."
 msgstr ""
+"Limitern använder nu stereolimitern från Linux Studio Plugins i stället för "
+"den från Calf Studio."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:504
 msgid ""
 "LV2 filters now are spawned in PipeWire graph only when loaded the first "
 "time. Once loaded, they remain connected until EasyEffects shutdown."
 msgstr ""
+"LV2-filter skapas nu i PipeWire-grafen först när de läses in första gången. "
+"Därefter förblir de anslutna tills EasyEffects avslutas."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:506
 msgid "The echo canceller sampling rate is now properly set."
-msgstr ""
+msgstr "Samplingsfrekvensen för ekosläckaren ställs nu in korrekt."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:507
 msgid ""
 "The threshold parameter from the deesser plugin is now saved to the preset "
 "file."
-msgstr ""
+msgstr "Tröskelvärdet för deessern sparas nu i förinställningsfilen."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:508
 msgid ""
 "Improved band splitting for crystalizer with new default intensity values."
 msgstr ""
+"Banduppdelningen för Crystalizer har förbättrats med nya standardvärden för "
+"intensiteten."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:509
 msgid ""
 "Depending on the input gain or output gain values the corresponding level "
 "bars could not be aligned."
 msgstr ""
+"Beroende på värdena för ingångs- och utgångsförstärkning kunde motsvarande "
+"nivåmätare hamna ur linje."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:510
 msgid "When adding more equalizer bands they are set to Bell instead of Off."
-msgstr ""
+msgstr "Nya equalizerband ställs nu in på Bell i stället för Off."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:511
 msgid ""
 "Equalizer APO presets loading is now working properly on locales different "
 "than C."
 msgstr ""
+"Inläsning av Equalizer APO-förinställningar fungerar nu korrekt även med "
+"andra språkinställningar än C."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:512
 msgid "Improved linking management between port filter nodes in PipeWire."
 msgstr ""
+"Hanteringen av anslutningar mellan portfilternoder i PipeWire har "
+"förbättrats."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:513
 msgid ""
 "The crystalizer plugin signal amplification was too high before. It should "
 "be within more reasonable levels now."
 msgstr ""
+"Crystalizer-insticksprogrammet förstärkte tidigare signalen för mycket. "
+"Nivåerna bör nu vara rimligare."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:521
 msgid ""
 "Improved the resampler used in the plugins that require one(like the rnnoise "
 "plugin)"
 msgstr ""
+"Omsamplaren i insticksprogram som behöver den, exempelvis rnnoise, har "
+"förbättrats"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:524
 msgid "Setting multiple autoloading presets should be fine now"
 msgstr ""
+"Det bör nu fungera att ange flera förinställningar för automatisk inläsning"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:525
 msgid "Transient windows are now properly set for some plugins dialogs"
 msgstr ""
+"Det överordnade fönstret anges nu korrekt för vissa dialogrutor i "
+"insticksprogrammen"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:526
 msgid ""
@@ -1152,49 +1414,58 @@ msgid ""
 "where the impulse files was not loaded when only one was available in the "
 "menu, see issue 1011"
 msgstr ""
+"Menyn för konvolverarens impulssvar har förbättrats för att kringgå ett fel "
+"där impulsfilen inte lästes in om bara en fil fanns i menyn. Se ärende 1011"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:527
 msgid ""
 "Fixed a bug that could make the pitch plugin to not be properly initialized"
 msgstr ""
+"Rättade ett fel som kunde hindra Pitch-insticksprogrammet från att initieras "
+"korrekt"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:528
 msgid "The saturation warning should not displace its neighbor widgets anymore"
-msgstr ""
+msgstr "Varningen för mättnad ska inte längre flytta intilliggande widgetar"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:529
 msgid "Fixed the locale in a few widgets"
-msgstr ""
+msgstr "Rättade språkinställningen i några widgetar"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:530
 msgid "Fixed wrong alignment in a few widgets"
-msgstr ""
+msgstr "Rättade felaktig justering i några widgetar"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:538
 msgid ""
 "The Loudness plugin is being used again for the reasons described at issue "
 "820. This means that is an optional dependency again."
 msgstr ""
+"Insticksprogrammet Loudness används igen av skälen i ärende 820. Beroendet "
+"är därmed valfritt igen."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:540
 msgid ""
 "Fixed a segmentation fault that happened when optional dependencies were not "
 "installed"
 msgstr ""
+"Rättade ett segmenteringsfel som inträffade när valfria beroenden saknades"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:548
 msgid "Improved equalizer interface."
-msgstr ""
+msgstr "Förbättrat gränssnitt för equalizern."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:549
 msgid ""
 "Now we use a sidechain LSP compressor that allows the user to select and "
 "external source as the sidechain input."
 msgstr ""
+"Vi använder nu en LSP-kompressor med sidokedja som låter användaren välja en "
+"extern källa som ingång för sidokedjan."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:550
 msgid "We now support the LSP compressor Boosting mode."
-msgstr ""
+msgstr "Vi stöder nu LSP-kompressorns förstärkningsläge."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:551
 msgid ""
@@ -1203,38 +1474,49 @@ msgid ""
 "allow to import different presets for each channel instead of just settings "
 "the same values to both."
 msgstr ""
+"När kanaluppdelning är aktiverad i equalizern tillämpas en importerad APO-"
+"förinställning bara på kanalen som visas i fönstret. Då går det att "
+"importera olika förinställningar för varje kanal."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:553
 msgid ""
 "Fixed some segmentation faults that could happen when creating a preset "
 "autoloading profile or removing presets"
 msgstr ""
+"Rättade några segmenteringsfel som kunde inträffa när en profil för "
+"automatisk inläsning skapades eller förinställningar togs bort"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:561
 msgid ""
 "This is one of the biggest releases that I have ever made. The amount of "
 "changes is so big that it is hard to talk about everything here."
 msgstr ""
+"Detta är en av de största versionerna jag har släppt. Ändringarna är så "
+"många att det är svårt att beskriva allt här."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:562
 msgid ""
 "The following are just the most import ones. People interested on the "
 "journey that got us here can take a look at issue 904 and issue 874."
 msgstr ""
+"Följande är bara de viktigaste ändringarna. Den som vill läsa om vägen hit "
+"kan titta på ärende 904 och 874."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:563
 msgid ""
 "The application and its repository have been renamed from PulseEffects to "
 "EasyEffects"
 msgstr ""
+"Programmet och dess kodförråd har bytt namn från PulseEffects till "
+"EasyEffects"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:564
 msgid "gtkmm3 was replaced by gtkmm4"
-msgstr ""
+msgstr "gtkmm3 ersattes av gtkmm4"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:565
 msgid "Gstreamer was replaced by native PipeWire filters."
-msgstr ""
+msgstr "GStreamer ersattes av inbyggda PipeWire-filter."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:566
 msgid ""
@@ -1243,6 +1525,10 @@ msgid ""
 "menu. Now the user can show in the window only the plugins that he/she wants "
 "to use."
 msgstr ""
+"Många funktioner har implementerats på nytt från grunden. Automatisk "
+"inläsning av förinställningar är ett exempel. En annan stor ändring finns i "
+"menyn för val av insticksprogram. Nu kan användaren välja att bara visa de "
+"insticksprogram som hen vill använda."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:567
 msgid ""
@@ -1251,12 +1537,18 @@ msgid ""
 "PulseEffects presets in a text editor and make them work in EasyEffects. "
 "Hopefully someone will come up with a script for this in the feature."
 msgstr ""
+"Boost är inte längre ett beroende. Priset för det var en mindre ändring av "
+"förinställningarnas struktur. Med lite tålamod går det att redigera "
+"PulseEffects-förinställningar i en textredigerare så att de fungerar i "
+"EasyEffects. Förhoppningsvis tar någon fram ett skript för detta framöver."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:568
 msgid ""
 "New libraries are being used and some of the librarires that were optional "
 "before are now required"
 msgstr ""
+"Nya bibliotek används och några av de bibliotek som tidigare var valfria är "
+"nu obligatoriska"
 
 #, fuzzy
 #~ msgid "Reset Easy Effects."

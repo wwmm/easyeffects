@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -123,9 +123,9 @@ auto CommunityManager::import_addons_from_community_package(const PipelineType& 
    * renamed with the "irs" extension, so the preset expects irs or sofa files.
    * For that reason we don't need to lookup for wav files here.
    */
-  const auto irs_ext = ".irs";
-  const auto sofa_ext = ".sofa";
-  const auto rnnn_ext = ".rnnn";
+  static constexpr auto irs_ext = ".irs";
+  static constexpr auto sofa_ext = ".sofa";
+  static constexpr auto rnnn_ext = ".rnnn";
 
   try {
     is >> json;
@@ -233,7 +233,7 @@ bool CommunityManager::import_from_community_package(const PipelineType& pipelin
 
   std::filesystem::path p{file_path.toStdString()};
 
-  if (!std::filesystem::exists(p) || package.isEmpty()) {
+  if (!QFile::exists(p) || package.isEmpty()) {
     util::warning(std::format("{} does not exist! Please reload the community preset list", p.string()));
 
     return false;
@@ -262,27 +262,19 @@ bool CommunityManager::import_from_community_package(const PipelineType& pipelin
 
   std::filesystem::path out_path;
 
-  try {
-    do {
-      // In case of destination file already existing, we try to append
-      // an incremental numeric suffix.
-      const auto suffix = (i == 0U) ? "" : "-" + util::to_string(i);
+  do {
+    // In case of destination file already existing, we try to append
+    // an incremental numeric suffix.
+    const auto suffix = (i == 0U) ? "" : std::format(" ({})", i);
 
-      out_path = conf_dir.string() + "/" + p.stem().string() + suffix + DirectoryManager::json_ext;
+    out_path = conf_dir.string() + "/" + p.stem().string() + suffix + DirectoryManager::json_ext;
 
-      if (!std::filesystem::exists(out_path)) {
-        preset_can_be_copied = true;
+    if (!QFile::exists(out_path)) {
+      preset_can_be_copied = true;
 
-        break;
-      }
-    } while (++i < max_copy_attempts);
-  } catch (const std::exception& e) {
-    util::warning(std::format("Can't import the community preset: {}", p.string()));
-
-    util::warning(e.what());
-
-    return false;
-  }
+      break;
+    }
+  } while (++i < max_copy_attempts);
 
   if (!preset_can_be_copied) {
     util::warning(std::format("Can't import the community preset: {}", p.string()));
@@ -315,14 +307,14 @@ bool CommunityManager::import_from_community_package(const PipelineType& pipelin
 auto CommunityManager::getAllCommunityPresetsPaths(PipelineType type) -> QList<std::filesystem::path> {
   QList<std::filesystem::path> cp_paths;
 
-  const auto scan_level = 2U;
+  constexpr auto scan_level = 2U;
   const auto& cp_dir_vect =
       (type == PipelineType::output) ? dir_manager.systemDataDirOutput() : dir_manager.systemDataDirInput();
 
   for (const auto& cp_dir : cp_dir_vect) {
     auto cp_fs_path = std::filesystem::path{cp_dir};
 
-    if (!std::filesystem::exists(cp_fs_path)) {
+    if (!QFile::exists(cp_fs_path)) {
       continue;
     }
 

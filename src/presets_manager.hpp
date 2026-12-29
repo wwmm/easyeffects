@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -118,9 +118,9 @@ class Manager : public QObject {
 
   Q_INVOKABLE bool remove(const PipelineType& pipeline_type, const QString& name);
 
-  Q_INVOKABLE bool renameLocalPresetFile(const PipelineType& pipeline_type,
-                                         const QString& name,
-                                         const QString& newName);
+  Q_INVOKABLE QString renameLocalPresetFile(const PipelineType& pipeline_type,
+                                            const QString& name,
+                                            const QString& new_name);
 
   Q_INVOKABLE bool loadLocalPresetFile(const PipelineType& pipeline_type, const QString& name);
 
@@ -134,7 +134,7 @@ class Manager : public QObject {
 
   Q_INVOKABLE static bool removeImpulseFile(const QString& filePath);
 
-  Q_INVOKABLE bool renameImpulseFile(const QString& name, const QString& newName);
+  Q_INVOKABLE static QString renameImpulseFile(const QString& filePath, const QString& newName);
 
   Q_INVOKABLE static bool removeRNNoiseModel(const QString& filePath);
 
@@ -203,6 +203,8 @@ class Manager : public QObject {
   static void save_blocklist(const PipelineType& pipeline_type, nlohmann::json& json);
 
   auto load_blocklist(const PipelineType& pipeline_type, const nlohmann::json& json) -> bool;
+
+  static auto is_last_loaded_local_preset(const PipelineType& pipeline_type, const QString& name) -> bool;
 
   static void set_last_preset_keys(const PipelineType& pipeline_type,
                                    const QString& preset_name = "",

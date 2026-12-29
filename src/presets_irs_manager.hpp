@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -36,7 +36,7 @@ class IrsManager : public QObject {
   Q_OBJECT
 
  public:
-  enum class ImportState { success, no_regular_file, no_frame, unsupported };
+  enum class ImportState { success, no_regular_file, no_frame, unsupported, max_rename_exceeded };
 
   explicit IrsManager(DirectoryManager& directory_manager);
   IrsManager(const IrsManager&) = delete;

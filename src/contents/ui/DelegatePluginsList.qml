@@ -1,5 +1,5 @@
 /**
- * Copyright © 2025-2026 Wellington Wallace
+ * Copyright © 2025-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -141,17 +141,26 @@ Item {
             }
 
             Kirigami.ListItemDragHandle {
-                /**
-                 * From Kirigami 6.33 the ListItemDragHandle widget has a
-                 * default "Reorder" text label on Gnome. See issue #5566.
-                 * To workaround this issue which shows en allipsized label
-                 * below the default drag handle icon, we need to specify an
-                 * empty string for text property.
-                 */
-                text: ""
+                id: dragHandle
+
                 listItem: listItemDelegate
                 listView: delegateItem.listView
                 visible: !DbMain.collapsePluginsList
+                Component.onCompleted: {
+                    /**
+                    * From Kirigami 6.33 the ListItemDragHandle widget has a
+                    * default "Reorder" text label on Gnome. See issue #5566.
+                    * To workaround this issue which shows en allipsized label
+                    * below the default drag handle icon, we need to specify an
+                    * empty string for text property.
+                    */
+
+                    if ("text" in dragHandle) { //
+                        // This should avoid errors on platforms with Kirigami
+                        // < 6.33 where the text property does not exist.
+                        dragHandle["text"] = "";
+                    }
+                }
                 onMoveRequested: function (oldIndex: int, newIndex: int) {
                     if (oldIndex === newIndex)
                         return;

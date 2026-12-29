@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -497,9 +497,8 @@ Manager::Manager(QObject* parent)
                 !DbMain::outputSinkBlocklist().contains(DbStreamOutputs::outputDevice())) {
               connectStreamOutput(node.id);
             }
-          } else if (node.media_class == tags::pipewire::media_class::input_stream &&
-                     DbMain::processAllInputs() && !node.is_blocklisted &&
-                     !DbMain::inputSourceBlocklist().contains(DbStreamInputs::inputDevice())) {
+          } else if (node.media_class == tags::pipewire::media_class::input_stream && DbMain::processAllInputs() &&
+                     !node.is_blocklisted && !DbMain::inputSourceBlocklist().contains(DbStreamInputs::inputDevice())) {
             connectStreamInput(node.id);
           }
         }

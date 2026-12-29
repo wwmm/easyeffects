@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -63,7 +63,12 @@ StreamInputEffects::StreamInputEffects(pw::Manager* pipe_manager) : EffectsBase(
 
           set_bypass();
 
-          presets::Manager::self().autoload(PipelineType::input, node.name, node.device_route_description);
+          /**
+           * The node given by the signal is a copy made before its device
+           * route was known. By the time we get here the route may already be
+           * in the model, so the preset has to be chosen from there.
+           */
+          autoload_current_device();
         }
       },
       Qt::QueuedConnection);

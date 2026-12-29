@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-21 21:09+0000\n"
+"POT-Creation-Date: 2026-12-28 17:08+0000\n"
 "PO-Revision-Date: 2025-07-20 18:39+0000\n"
 "Last-Translator: Giusy Digital <kurmikon@yahoo.com>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/"
@@ -119,43 +119,43 @@ msgstr ""
 msgid "Enable debug messages."
 msgstr ""
 
-#: src/command_line_parser.cpp:144
+#: src/command_line_parser.cpp:148
 msgid "Must specify preset type: input/output."
 msgstr ""
 
-#: src/command_line_parser.cpp:178
+#: src/command_line_parser.cpp:185
 #, fuzzy
 msgid "Output presets"
 msgstr "Utgangsforhåndsinnstillinger"
 
-#: src/command_line_parser.cpp:180
+#: src/command_line_parser.cpp:187
 #, fuzzy
 msgid "No output presets."
 msgstr "Utgangsforhåndsinnstillinger"
 
-#: src/command_line_parser.cpp:191
+#: src/command_line_parser.cpp:198
 #, fuzzy
 msgid "Input presets"
 msgstr "Inngangsforhåndsinnstillinger"
 
-#: src/command_line_parser.cpp:193
+#: src/command_line_parser.cpp:200
 #, fuzzy
 msgid "No input presets."
 msgstr "Inngangsforhåndsinnstillinger"
 
-#: src/command_line_parser.cpp:223
+#: src/command_line_parser.cpp:230
 msgid "Specified preset does not exist."
 msgstr ""
 
-#: src/command_line_parser.cpp:243
+#: src/command_line_parser.cpp:252
 msgid "Provided an invalid bypass state."
 msgstr ""
 
-#: src/command_line_parser.cpp:283
+#: src/command_line_parser.cpp:294
 msgid "Provided an invalid microphone monitoring state."
 msgstr ""
 
-#: src/command_line_parser.cpp:313
+#: src/command_line_parser.cpp:326
 msgid "Provided an invalid audio sharing state."
 msgstr ""
 
@@ -261,7 +261,7 @@ msgstr "Utgangs Forsterkning"
 #: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
-#: src/contents/ui/Crossfeed.qml:150 src/contents/ui/Crusher.qml:236
+#: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
 #: src/contents/ui/Crystalizer.qml:155 src/contents/ui/DeepFilterNet.qml:270
 #: src/contents/ui/Deesser.qml:319 src/contents/ui/Delay.qml:376
 #: src/contents/ui/EchoCanceller.qml:158 src/contents/ui/Equalizer.qml:321
@@ -527,7 +527,7 @@ msgstr "Lytt"
 
 #: src/contents/ui/BassEnhancer.qml:247 src/contents/ui/BassLoudness.qml:144
 #: src/contents/ui/Compressor.qml:968 src/contents/ui/Convolver.qml:557
-#: src/contents/ui/Crossfeed.qml:175 src/contents/ui/CrosstalkCanceller.qml:124
+#: src/contents/ui/Crossfeed.qml:191 src/contents/ui/CrosstalkCanceller.qml:124
 #: src/contents/ui/Crusher.qml:268 src/contents/ui/Crystalizer.qml:203
 #: src/contents/ui/Deesser.qml:361 src/contents/ui/Delay.qml:428
 #: src/contents/ui/EchoCanceller.qml:186 src/contents/ui/Equalizer.qml:411
@@ -538,14 +538,15 @@ msgstr "Lytt"
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
-#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/RNNoise.qml:345
-#: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
-#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:186
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:184
+#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
+#: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
+#: src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
 msgstr "Tilbakestill"
 
 #: src/contents/ui/BassLoudness.qml:83 src/contents/ui/Compressor.qml:495
-#: src/contents/ui/EeInputOutputGain.qml:147 src/contents/ui/Expander.qml:455
+#: src/contents/ui/EeInputOutputGain.qml:149 src/contents/ui/Expander.qml:455
 #: src/contents/ui/Gate.qml:469 src/contents/ui/Loudness.qml:193
 #: src/contents/ui/Main.qml:372 src/contents/ui/StereoTools.qml:268
 msgid "Output"
@@ -756,7 +757,7 @@ msgstr "Lenke"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/PageStreamsEffects.qml:551
 #, fuzzy
 msgid "Input device"
 msgstr "Inndataenhet"
@@ -1037,7 +1038,7 @@ msgstr "Inndataenhet"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:890
+#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:83
 msgid "Gain"
 msgstr "Forsterkning"
 
@@ -1096,6 +1097,11 @@ msgstr ""
 msgctxt "Convolver impulse selection"
 msgid "Second"
 msgstr "Andre kjerne"
+
+#: src/contents/ui/Convolver.qml:175
+#, fuzzy
+msgid "Combined impulse name"
+msgstr "Kombinert kjernenavn"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -1227,7 +1233,7 @@ msgstr "Importer forhåndsinnstillinger"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:148
 #: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:275
+#: src/contents/ui/PresetsLocalPage.qml:287
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -1306,16 +1312,21 @@ msgctxt "Crossfeed control"
 msgid "Feed"
 msgstr "Respons"
 
-#: src/contents/ui/Crossfeed.qml:114
+#: src/contents/ui/Crossfeed.qml:111 src/contents/ui/CrosstalkCanceller.qml:75
+#: src/contents/ui/StereoTools.qml:294
+msgid "Delay"
+msgstr ""
+
+#: src/contents/ui/Crossfeed.qml:130
 msgid "Crossfeed Presets"
 msgstr ""
 
-#: src/contents/ui/Crossfeed.qml:118
+#: src/contents/ui/Crossfeed.qml:134
 #, fuzzy
 msgid "Default"
 msgstr "Standard"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:719
+#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:720
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 #, fuzzy
 msgid "Presets"
@@ -1323,11 +1334,6 @@ msgstr "Profiler"
 
 #: src/contents/ui/CrosstalkCanceller.qml:64
 msgid "Process only phantom center"
-msgstr ""
-
-#: src/contents/ui/CrosstalkCanceller.qml:75
-#: src/contents/ui/StereoTools.qml:294
-msgid "Delay"
 msgstr ""
 
 #: src/contents/ui/CrosstalkCanceller.qml:91
@@ -1408,8 +1414,8 @@ msgstr "Maksimum"
 #: src/contents/ui/EqualizerBandMenu.qml:187
 #: src/contents/ui/MultibandCompressor.qml:90
 #: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/StereoTools.qml:210
-#: src/contents/ui/StereoTools.qml:242
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
+#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
 msgid "Mute"
 msgstr "Forstum"
 
@@ -1703,7 +1709,7 @@ msgstr ""
 msgid "Input and output gain controls with level meters"
 msgstr ""
 
-#: src/contents/ui/EeInputOutputGain.qml:134 src/contents/ui/Loudness.qml:186
+#: src/contents/ui/EeInputOutputGain.qml:136 src/contents/ui/Loudness.qml:186
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "Inngang"
@@ -1872,7 +1878,7 @@ msgstr "Høyre"
 msgid "Pitch right"
 msgstr "Høyre"
 
-#: src/contents/ui/Equalizer.qml:352
+#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:167
 #, fuzzy
 msgid "Split channels"
 msgstr "Kanaler"
@@ -2756,13 +2762,13 @@ msgstr ""
 msgid "Audio effects are disabled."
 msgstr ""
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:551
 #, fuzzy
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Avspillere"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:560
 #, fuzzy
 msgctxt "Devices recording audio"
 msgid "Recorders"
@@ -3054,58 +3060,58 @@ msgstr "EasyEffects"
 msgid "Audio stream not modified"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:467
+#: src/contents/ui/PageStreamsEffects.qml:468
 #, fuzzy
 msgid "Add effect"
 msgstr "Legg til effekt"
 
-#: src/contents/ui/PageStreamsEffects.qml:481
+#: src/contents/ui/PageStreamsEffects.qml:482
 msgid "Close"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Expand the list of effects pipeline"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Reduce the list of effects pipeline"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/PageStreamsEffects.qml:560
 #, fuzzy
 msgid "Output device"
 msgstr "Utgangsenhet"
 
-#: src/contents/ui/PageStreamsEffects.qml:732
+#: src/contents/ui/PageStreamsEffects.qml:733
 #, fuzzy
 msgid "Excluded apps"
 msgstr "Vis svartelistede programmer"
 
-#: src/contents/ui/PageStreamsEffects.qml:745
-#: src/contents/ui/PageStreamsEffects.qml:763
+#: src/contents/ui/PageStreamsEffects.qml:746
+#: src/contents/ui/PageStreamsEffects.qml:764
 #, fuzzy
 msgid "Input monitoring"
 msgstr "Slå på/ Slå av denne applikasjonen"
 
-#: src/contents/ui/PageStreamsEffects.qml:772
+#: src/contents/ui/PageStreamsEffects.qml:773
 #, fuzzy
 msgid "Toggle input monitoring"
 msgstr "Slå på/ Slå av denne applikasjonen"
 
-#: src/contents/ui/PageStreamsEffects.qml:792
+#: src/contents/ui/PageStreamsEffects.qml:793
 #, fuzzy
 msgid "Set input monitoring volume"
 msgstr "Slå på/ Slå av denne applikasjonen"
 
-#: src/contents/ui/PageStreamsEffects.qml:811
+#: src/contents/ui/PageStreamsEffects.qml:812
 msgid "Monitoring volume"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:846
+#: src/contents/ui/PageStreamsEffects.qml:847
 msgid "Share audio"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:847
+#: src/contents/ui/PageStreamsEffects.qml:848
 msgid "Send the processed desktop audio to the virtual source"
 msgstr ""
 
@@ -3288,6 +3294,46 @@ msgstr "{} Ikke tilgjengelig"
 #: src/contents/ui/PluginNotAvailable.qml:35
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr ""
+
+#: src/contents/ui/Preamp.qml:60
+#, fuzzy
+msgid "Input left"
+msgstr "Inverter fase"
+
+#: src/contents/ui/Preamp.qml:72
+#, fuzzy
+msgid "Input right"
+msgstr "Inverter fase"
+
+#: src/contents/ui/Preamp.qml:83
+#, fuzzy
+msgid "Left gain"
+msgstr "Venstre kanal"
+
+#: src/contents/ui/Preamp.qml:100
+#, fuzzy
+msgid "Right gain"
+msgstr "Høyre kanal"
+
+#: src/contents/ui/Preamp.qml:117
+#, fuzzy
+msgid "Output left"
+msgstr "Utgangsforhåndsinnstillinger"
+
+#: src/contents/ui/Preamp.qml:127
+#, fuzzy
+msgid "Output right"
+msgstr "Utgangsforhåndsinnstillinger"
+
+#: src/contents/ui/Preamp.qml:144
+#, fuzzy
+msgid "Mute left"
+msgstr "Høyre"
+
+#: src/contents/ui/Preamp.qml:155
+#, fuzzy
+msgid "Mute right"
+msgstr "Høyre"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -3888,7 +3934,7 @@ msgid "Refresh"
 msgstr ""
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:314
+#: src/contents/ui/PresetsLocalPage.qml:326
 #, fuzzy
 msgid "Load this preset"
 msgstr "Fjern denne modellfilen"
@@ -4033,27 +4079,27 @@ msgstr "Importer forhåndsinnstillinger"
 msgid "Rename Preset"
 msgstr "Opprett forhåndsinnstilling"
 
-#: src/contents/ui/PresetsLocalPage.qml:264
+#: src/contents/ui/PresetsLocalPage.qml:278
 #, fuzzy
 msgid "Renamed the %1 local preset to %2"
 msgstr "Fjern denne modellfilen"
 
-#: src/contents/ui/PresetsLocalPage.qml:267
+#: src/contents/ui/PresetsLocalPage.qml:280
 #, fuzzy
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "Importer forhåndsinnstillinger"
 
-#: src/contents/ui/PresetsLocalPage.qml:322
+#: src/contents/ui/PresetsLocalPage.qml:334
 #, fuzzy
 msgid "Save settings to this preset"
 msgstr "Fjern denne modellfilen"
 
-#: src/contents/ui/PresetsLocalPage.qml:330
+#: src/contents/ui/PresetsLocalPage.qml:342
 #, fuzzy
 msgid "Rename this preset"
 msgstr "Fjern denne modellfilen"
 
-#: src/contents/ui/PresetsLocalPage.qml:338
+#: src/contents/ui/PresetsLocalPage.qml:350
 #, fuzzy
 msgid "Delete this preset"
 msgstr "Fjern denne modellfilen"
@@ -4475,7 +4521,7 @@ msgid "Global audio effects"
 msgstr "_Snarveier"
 
 #: src/main.cpp:420
-msgid "© 2017-2026 Easy Effects Team"
+msgid "© 2017-2027 Easy Effects Team"
 msgstr ""
 
 #: src/main.cpp:422
@@ -4513,36 +4559,36 @@ msgstr "Høyttalere"
 msgid "Output Level Meter"
 msgstr "Utgangsenhet"
 
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:838
-#: src/presets_manager.cpp:848 src/presets_manager.cpp:857
+#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
+#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
+#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
 #, fuzzy
 msgid "Preset not loaded correctly"
 msgstr "Nytt inngangforhåndsinnstillingsnavn"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:868
 #, fuzzy
 msgid "Wrong format in excluded apps list"
 msgstr "Svartelistede programmer"
 
-#: src/presets_manager.cpp:822
+#: src/presets_manager.cpp:876
 msgid "Generic error while loading excluded apps list"
 msgstr ""
 
-#: src/presets_manager.cpp:831
+#: src/presets_manager.cpp:885
 #, fuzzy
 msgid "Wrong format in effects list"
 msgstr "Svartelistede programmer"
 
-#: src/presets_manager.cpp:838
+#: src/presets_manager.cpp:892
 msgid "Generic error while loading effects list"
 msgstr ""
 
-#: src/presets_manager.cpp:849
+#: src/presets_manager.cpp:903
 msgid "One or more parameters have a wrong format"
 msgstr ""
 
-#: src/presets_manager.cpp:858
+#: src/presets_manager.cpp:912
 msgid "Generic error while loading the effect"
 msgstr ""
 
@@ -4699,24 +4745,30 @@ msgstr "Høyre"
 
 #: src/tags_plugin_name.cpp:76
 #, fuzzy
+msgctxt "Effect title"
+msgid "PreAmplification"
+msgstr "Førforsterkning"
+
+#: src/tags_plugin_name.cpp:77
+#, fuzzy
 msgid "Reverberation"
 msgstr "Klang"
 
-#: src/tags_plugin_name.cpp:77
+#: src/tags_plugin_name.cpp:78
 msgid "Noise Reduction"
 msgstr "Støyreduksjon"
 
-#: src/tags_plugin_name.cpp:78
+#: src/tags_plugin_name.cpp:79
 #, fuzzy
 msgid "Speech Processor"
 msgstr "Vokalprosessor"
 
-#: src/tags_plugin_name.cpp:79
+#: src/tags_plugin_name.cpp:80
 #, fuzzy
 msgid "Stereo Tools"
 msgstr "Stereo verktøy"
 
-#: src/tags_plugin_name.cpp:80
+#: src/tags_plugin_name.cpp:81
 #, fuzzy
 msgid "Voice Suppressor"
 msgstr "Reduksjon"
@@ -4868,6 +4920,11 @@ msgstr "Tonekontroll, kompressor og andre lydeffekter"
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr ""
+
+#, fuzzy
+#~ msgctxt "Crossfeed control"
+#~ msgid "Delay"
+#~ msgstr "Høyre kanal"
 
 #, fuzzy
 #~ msgid "Band"
@@ -5071,30 +5128,17 @@ msgstr ""
 #~ msgid "Low-Pass Filter"
 #~ msgstr "Lavpassfilter"
 
-#, fuzzy
-#~ msgid "PreAmplification"
-#~ msgstr "Førforsterkning"
-
 #~ msgid "High-Pass Filter Frequency"
 #~ msgstr "Høypassfilter-frekvens"
 
 #~ msgid "Low-Pass Filter Mode"
 #~ msgstr "Lavpassfilter-modus"
 
-#~ msgid "Left Channel"
-#~ msgstr "Venstre kanal"
-
-#~ msgid "Right Channel"
-#~ msgstr "Høyre kanal"
-
 #~ msgid "First Kernel"
 #~ msgstr "Første kjerne"
 
 #~ msgid "Output File Name"
 #~ msgstr "Utdata-filnavn"
-
-#~ msgid "Combined Kernel Name"
-#~ msgstr "Kombinert kjernenavn"
 
 #~ msgid "Frequency 1 Split"
 #~ msgstr "Frekvens 1 Splitt"
@@ -5193,10 +5237,6 @@ msgstr ""
 
 #~ msgid "Overview"
 #~ msgstr "Oversikt"
-
-#, fuzzy
-#~ msgid "Output Preset"
-#~ msgstr "Utgangsforhåndsinnstillinger"
 
 #, fuzzy
 #~ msgid "Input Preset"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-21 21:09+0000\n"
+"POT-Creation-Date: 2026-12-28 17:08+0000\n"
 "PO-Revision-Date: 2026-06-25 10:01+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -120,40 +120,40 @@ msgstr "பணி பயன்முறையை இயக்கியவுட�
 msgid "Enable debug messages."
 msgstr "பிழைத்திருத்த செய்திகளை இயக்கு."
 
-#: src/command_line_parser.cpp:144
+#: src/command_line_parser.cpp:148
 msgid "Must specify preset type: input/output."
 msgstr "முன்னமைக்கப்பட்ட வகையைக் குறிப்பிட வேண்டும்: உள்ளீடு/வெளியீடு."
 
-#: src/command_line_parser.cpp:178
+#: src/command_line_parser.cpp:185
 msgid "Output presets"
 msgstr "வெளியீட்டு முன்னமைவுகள்"
 
-#: src/command_line_parser.cpp:180
+#: src/command_line_parser.cpp:187
 msgid "No output presets."
 msgstr "வெளியீட்டு முன்னமைவுகள் இல்லை."
 
-#: src/command_line_parser.cpp:191
+#: src/command_line_parser.cpp:198
 msgid "Input presets"
 msgstr "உள்ளீடு முன்னமைவுகள்"
 
-#: src/command_line_parser.cpp:193
+#: src/command_line_parser.cpp:200
 msgid "No input presets."
 msgstr "உள்ளீடு முன்னமைவுகள் இல்லை."
 
-#: src/command_line_parser.cpp:223
+#: src/command_line_parser.cpp:230
 msgid "Specified preset does not exist."
 msgstr "குறிப்பிட்ட முன்னமைவு இல்லை."
 
-#: src/command_line_parser.cpp:243
+#: src/command_line_parser.cpp:252
 msgid "Provided an invalid bypass state."
 msgstr "தவறான பைபாச் நிலை வழங்கப்பட்டது."
 
-#: src/command_line_parser.cpp:283
+#: src/command_line_parser.cpp:294
 #, fuzzy
 msgid "Provided an invalid microphone monitoring state."
 msgstr "தவறான பைபாச் நிலை வழங்கப்பட்டது."
 
-#: src/command_line_parser.cpp:313
+#: src/command_line_parser.cpp:326
 #, fuzzy
 msgid "Provided an invalid audio sharing state."
 msgstr "தவறான பைபாச் நிலை வழங்கப்பட்டது."
@@ -257,7 +257,7 @@ msgstr "வெளியீடு ஆதாயம்"
 #: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
-#: src/contents/ui/Crossfeed.qml:150 src/contents/ui/Crusher.qml:236
+#: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
 #: src/contents/ui/Crystalizer.qml:155 src/contents/ui/DeepFilterNet.qml:270
 #: src/contents/ui/Deesser.qml:319 src/contents/ui/Delay.qml:376
 #: src/contents/ui/EchoCanceller.qml:158 src/contents/ui/Equalizer.qml:321
@@ -519,7 +519,7 @@ msgstr "கேளுங்கள்"
 
 #: src/contents/ui/BassEnhancer.qml:247 src/contents/ui/BassLoudness.qml:144
 #: src/contents/ui/Compressor.qml:968 src/contents/ui/Convolver.qml:557
-#: src/contents/ui/Crossfeed.qml:175 src/contents/ui/CrosstalkCanceller.qml:124
+#: src/contents/ui/Crossfeed.qml:191 src/contents/ui/CrosstalkCanceller.qml:124
 #: src/contents/ui/Crusher.qml:268 src/contents/ui/Crystalizer.qml:203
 #: src/contents/ui/Deesser.qml:361 src/contents/ui/Delay.qml:428
 #: src/contents/ui/EchoCanceller.qml:186 src/contents/ui/Equalizer.qml:411
@@ -530,14 +530,15 @@ msgstr "கேளுங்கள்"
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
-#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/RNNoise.qml:345
-#: src/contents/ui/Reverb.qml:357 src/contents/ui/Speex.qml:195
-#: src/contents/ui/StereoTools.qml:424 src/contents/ui/VoiceSuppressor.qml:186
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:184
+#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
+#: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
+#: src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
 msgstr "மீட்டமை"
 
 #: src/contents/ui/BassLoudness.qml:83 src/contents/ui/Compressor.qml:495
-#: src/contents/ui/EeInputOutputGain.qml:147 src/contents/ui/Expander.qml:455
+#: src/contents/ui/EeInputOutputGain.qml:149 src/contents/ui/Expander.qml:455
 #: src/contents/ui/Gate.qml:469 src/contents/ui/Loudness.qml:193
 #: src/contents/ui/Main.qml:372 src/contents/ui/StereoTools.qml:268
 msgid "Output"
@@ -744,7 +745,7 @@ msgstr "இணைப்பு"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/PageStreamsEffects.qml:551
 msgid "Input device"
 msgstr "உள்ளீட்டு சாதனம்"
 
@@ -1023,7 +1024,7 @@ msgstr "உள்ளீட்டிற்கான இணைப்பு"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:890
+#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:83
 msgid "Gain"
 msgstr "பெருக்கம்"
 
@@ -1081,6 +1082,11 @@ msgstr "முதலில்"
 msgctxt "Convolver impulse selection"
 msgid "Second"
 msgstr "இரண்டாவது"
+
+#: src/contents/ui/Convolver.qml:175
+#, fuzzy
+msgid "Combined impulse name"
+msgstr "இம்பல்ச் ரெச்பான்சை அகற்று"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -1202,7 +1208,7 @@ msgstr "%1 தூண்டுதலை %2 என மறுபெயரிடு�
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:148
 #: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:275
+#: src/contents/ui/PresetsLocalPage.qml:287
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
@@ -1277,15 +1283,20 @@ msgctxt "Crossfeed control"
 msgid "Feed"
 msgstr "தீவனம்"
 
-#: src/contents/ui/Crossfeed.qml:114
+#: src/contents/ui/Crossfeed.qml:111 src/contents/ui/CrosstalkCanceller.qml:75
+#: src/contents/ui/StereoTools.qml:294
+msgid "Delay"
+msgstr "சுணக்கம்"
+
+#: src/contents/ui/Crossfeed.qml:130
 msgid "Crossfeed Presets"
 msgstr "கிராச்ஃபீட் முன்னமைவுகள்"
 
-#: src/contents/ui/Crossfeed.qml:118
+#: src/contents/ui/Crossfeed.qml:134
 msgid "Default"
 msgstr "இயல்புநிலை"
 
-#: src/contents/ui/Crossfeed.qml:167 src/contents/ui/PageStreamsEffects.qml:719
+#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:720
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "முன்னமைவுகள்"
@@ -1293,11 +1304,6 @@ msgstr "முன்னமைவுகள்"
 #: src/contents/ui/CrosstalkCanceller.qml:64
 msgid "Process only phantom center"
 msgstr "பாண்டம் மையத்தை மட்டும் செயலாக்கவும்"
-
-#: src/contents/ui/CrosstalkCanceller.qml:75
-#: src/contents/ui/StereoTools.qml:294
-msgid "Delay"
-msgstr "சுணக்கம்"
 
 #: src/contents/ui/CrosstalkCanceller.qml:91
 #: src/contents/ui/PreferencesSheet.qml:796
@@ -1372,8 +1378,8 @@ msgstr "நிலையான குவாண்டம்"
 #: src/contents/ui/EqualizerBandMenu.qml:187
 #: src/contents/ui/MultibandCompressor.qml:90
 #: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/StereoTools.qml:210
-#: src/contents/ui/StereoTools.qml:242
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
+#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
 msgid "Mute"
 msgstr "முடக்கு"
 
@@ -1650,7 +1656,7 @@ msgstr "ஆடியோ நிலை கட்டுப்பாடு"
 msgid "Input and output gain controls with level meters"
 msgstr "நிலை மீட்டர்களுடன் உள்ளீடு மற்றும் வெளியீடு ஆதாயக் கட்டுப்பாடுகள்"
 
-#: src/contents/ui/EeInputOutputGain.qml:134 src/contents/ui/Loudness.qml:186
+#: src/contents/ui/EeInputOutputGain.qml:136 src/contents/ui/Loudness.qml:186
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "உள்ளீடு"
@@ -1816,7 +1822,7 @@ msgstr "பிட்ச் இடது"
 msgid "Pitch right"
 msgstr "சுருதி வலது"
 
-#: src/contents/ui/Equalizer.qml:352
+#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:167
 msgid "Split channels"
 msgstr "சேனல்களைப் பிரிக்கவும்"
 
@@ -2720,13 +2726,13 @@ msgstr "ஆடியோ விளைவுகள் இயக்கப்பட�
 msgid "Audio effects are disabled."
 msgstr "ஆடியோ விளைவுகள் முடக்கப்பட்டுள்ளன."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:550
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:551
 #, fuzzy
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "வீரர்கள்"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:560
 #, fuzzy
 msgctxt "Devices recording audio"
 msgid "Recorders"
@@ -3020,54 +3026,54 @@ msgstr "விளைவுகள் இல்லை"
 msgid "Audio stream not modified"
 msgstr "ஆடியோ ச்ட்ரீம் மாற்றப்படவில்லை"
 
-#: src/contents/ui/PageStreamsEffects.qml:467
+#: src/contents/ui/PageStreamsEffects.qml:468
 msgid "Add effect"
 msgstr "விளைவைச் சேர்க்கவும்"
 
-#: src/contents/ui/PageStreamsEffects.qml:481
+#: src/contents/ui/PageStreamsEffects.qml:482
 msgid "Close"
 msgstr "மூடு"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Expand the list of effects pipeline"
 msgstr "விளைவுகளின் பட்டியலை விரிவாக்கவும்"
 
-#: src/contents/ui/PageStreamsEffects.qml:485
+#: src/contents/ui/PageStreamsEffects.qml:486
 msgid "Reduce the list of effects pipeline"
 msgstr "விளைவு பைப்லைன் பட்டியலைக் குறைக்கவும்"
 
-#: src/contents/ui/PageStreamsEffects.qml:559
+#: src/contents/ui/PageStreamsEffects.qml:560
 msgid "Output device"
 msgstr "வெளியீட்டு சாதனம்"
 
-#: src/contents/ui/PageStreamsEffects.qml:732
+#: src/contents/ui/PageStreamsEffects.qml:733
 msgid "Excluded apps"
 msgstr "விலக்கப்பட்ட பயன்பாடுகள்"
 
-#: src/contents/ui/PageStreamsEffects.qml:745
-#: src/contents/ui/PageStreamsEffects.qml:763
+#: src/contents/ui/PageStreamsEffects.qml:746
+#: src/contents/ui/PageStreamsEffects.qml:764
 msgid "Input monitoring"
 msgstr "உள்ளீடு கண்காணிப்பு"
 
-#: src/contents/ui/PageStreamsEffects.qml:772
+#: src/contents/ui/PageStreamsEffects.qml:773
 #, fuzzy
 msgid "Toggle input monitoring"
 msgstr "மைக்ரோஃபோன் கண்காணிப்பை நிலைமாற்று"
 
-#: src/contents/ui/PageStreamsEffects.qml:792
+#: src/contents/ui/PageStreamsEffects.qml:793
 #, fuzzy
 msgid "Set input monitoring volume"
 msgstr "உள்ளீடு கண்காணிப்பு"
 
-#: src/contents/ui/PageStreamsEffects.qml:811
+#: src/contents/ui/PageStreamsEffects.qml:812
 msgid "Monitoring volume"
 msgstr ""
 
-#: src/contents/ui/PageStreamsEffects.qml:846
+#: src/contents/ui/PageStreamsEffects.qml:847
 msgid "Share audio"
 msgstr "ஆடியோவைப் பகிரவும்"
 
-#: src/contents/ui/PageStreamsEffects.qml:847
+#: src/contents/ui/PageStreamsEffects.qml:848
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "செயலாக்கப்பட்ட டெச்க்டாப் ஆடியோவை மெய்நிகர் மூலத்திற்கு அனுப்பவும்"
 
@@ -3236,6 +3242,46 @@ msgstr "விளைவு கிடைக்கவில்லை"
 #: src/contents/ui/PluginNotAvailable.qml:35
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "கணினியில் %2 நிறுவப்படாததால் %1ஐப் பயன்படுத்த முடியாது."
+
+#: src/contents/ui/Preamp.qml:60
+#, fuzzy
+msgid "Input left"
+msgstr "இடதுபுறமாக தலைகீழாக மாற்றவும்"
+
+#: src/contents/ui/Preamp.qml:72
+#, fuzzy
+msgid "Input right"
+msgstr "வலதுபுறமாக மாற்றவும்"
+
+#: src/contents/ui/Preamp.qml:83
+#, fuzzy
+msgid "Left gain"
+msgstr "இடது சேனல்"
+
+#: src/contents/ui/Preamp.qml:100
+#, fuzzy
+msgid "Right gain"
+msgstr "சரியான சேனல்"
+
+#: src/contents/ui/Preamp.qml:117
+#, fuzzy
+msgid "Output left"
+msgstr "வெளியீட்டு முன்னமைவு"
+
+#: src/contents/ui/Preamp.qml:127
+#, fuzzy
+msgid "Output right"
+msgstr "வெளியீட்டு முன்னமைவு"
+
+#: src/contents/ui/Preamp.qml:144
+#, fuzzy
+msgid "Mute left"
+msgstr "பிட்ச் இடது"
+
+#: src/contents/ui/Preamp.qml:155
+#, fuzzy
+msgid "Mute right"
+msgstr "சுருதி வலது"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -3852,7 +3898,7 @@ msgid "Refresh"
 msgstr "புதுப்பிப்பு"
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:314
+#: src/contents/ui/PresetsLocalPage.qml:326
 msgid "Load this preset"
 msgstr "இந்த முன்னமைவை ஏற்றவும்"
 
@@ -3981,23 +4027,23 @@ msgstr "% 1 உள்ளக முன்னமைவை அகற்றுவத
 msgid "Rename Preset"
 msgstr "முன்னமைவை மறுபெயரிடவும்"
 
-#: src/contents/ui/PresetsLocalPage.qml:264
+#: src/contents/ui/PresetsLocalPage.qml:278
 msgid "Renamed the %1 local preset to %2"
 msgstr "% 1 உள்ளக முன்னமைவை % 2 என மறுபெயரிடப்பட்டது"
 
-#: src/contents/ui/PresetsLocalPage.qml:267
+#: src/contents/ui/PresetsLocalPage.qml:280
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "%1 உள்ளக முன்னமைவை %2 என மறுபெயரிடுவதில் தோல்வி"
 
-#: src/contents/ui/PresetsLocalPage.qml:322
+#: src/contents/ui/PresetsLocalPage.qml:334
 msgid "Save settings to this preset"
 msgstr "இந்த முன்னமைவில் அமைப்புகளைச் சேமிக்கவும்"
 
-#: src/contents/ui/PresetsLocalPage.qml:330
+#: src/contents/ui/PresetsLocalPage.qml:342
 msgid "Rename this preset"
 msgstr "இந்த முன்னமைவை மறுபெயரிடவும்"
 
-#: src/contents/ui/PresetsLocalPage.qml:338
+#: src/contents/ui/PresetsLocalPage.qml:350
 msgid "Delete this preset"
 msgstr "இந்த முன்னமைவை நீக்கவும்"
 
@@ -4379,7 +4425,8 @@ msgid "Global audio effects"
 msgstr "உலகளாவிய ஆடியோ விளைவுகள்"
 
 #: src/main.cpp:420
-msgid "© 2017-2026 Easy Effects Team"
+#, fuzzy
+msgid "© 2017-2027 Easy Effects Team"
 msgstr "© 2017-2026 ஈசி எஃபெக்ட்ச் குழு"
 
 #: src/main.cpp:422
@@ -4413,33 +4460,33 @@ msgstr "(பேச்சாளர்கள்)"
 msgid "Output Level Meter"
 msgstr "வெளியீட்டு நிலை மீட்டர்"
 
-#: src/presets_manager.cpp:814 src/presets_manager.cpp:821
-#: src/presets_manager.cpp:831 src/presets_manager.cpp:838
-#: src/presets_manager.cpp:848 src/presets_manager.cpp:857
+#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
+#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
+#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
 msgid "Preset not loaded correctly"
 msgstr "முன்னமைவு சரியாக ஏற்றப்படவில்லை"
 
-#: src/presets_manager.cpp:814
+#: src/presets_manager.cpp:868
 msgid "Wrong format in excluded apps list"
 msgstr "விலக்கப்பட்ட ஆப்ச் பட்டியலில் தவறான வடிவம்"
 
-#: src/presets_manager.cpp:822
+#: src/presets_manager.cpp:876
 msgid "Generic error while loading excluded apps list"
 msgstr "விலக்கப்பட்ட ஆப்ச் பட்டியலை ஏற்றும்போது பொதுவான பிழை"
 
-#: src/presets_manager.cpp:831
+#: src/presets_manager.cpp:885
 msgid "Wrong format in effects list"
 msgstr "விளைவுகள் பட்டியலில் தவறான வடிவம்"
 
-#: src/presets_manager.cpp:838
+#: src/presets_manager.cpp:892
 msgid "Generic error while loading effects list"
 msgstr "விளைவுகள் பட்டியலை ஏற்றும்போது பொதுவான பிழை"
 
-#: src/presets_manager.cpp:849
+#: src/presets_manager.cpp:903
 msgid "One or more parameters have a wrong format"
 msgstr "ஒன்று அல்லது அதற்கு மேற்பட்ட அளவுருக்கள் தவறான வடிவமைப்பைக் கொண்டுள்ளன"
 
-#: src/presets_manager.cpp:858
+#: src/presets_manager.cpp:912
 msgid "Generic error while loading the effect"
 msgstr "விளைவை ஏற்றும்போது பொதுவான பிழை"
 
@@ -4593,22 +4640,28 @@ msgid "Pitch"
 msgstr "குனிவு"
 
 #: src/tags_plugin_name.cpp:76
+#, fuzzy
+msgctxt "Effect title"
+msgid "PreAmplification"
+msgstr "முன்னுரிமை"
+
+#: src/tags_plugin_name.cpp:77
 msgid "Reverberation"
 msgstr "எதிரொலித்தல்"
 
-#: src/tags_plugin_name.cpp:77
+#: src/tags_plugin_name.cpp:78
 msgid "Noise Reduction"
 msgstr "ஒலி குறைப்பு"
 
-#: src/tags_plugin_name.cpp:78
+#: src/tags_plugin_name.cpp:79
 msgid "Speech Processor"
 msgstr "பேச்சு செயலி"
 
-#: src/tags_plugin_name.cpp:79
+#: src/tags_plugin_name.cpp:80
 msgid "Stereo Tools"
 msgstr "ச்டீரியோ கருவிகள்"
 
-#: src/tags_plugin_name.cpp:80
+#: src/tags_plugin_name.cpp:81
 msgid "Voice Suppressor"
 msgstr "குரல் அடக்கி"
 
@@ -4757,6 +4810,11 @@ msgstr "சமநிலைப்படுத்தி, அமுக்கி ம
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "எளிய ஆடியோ விளைவுகள்"
+
+#, fuzzy
+#~ msgctxt "Crossfeed control"
+#~ msgid "Delay"
+#~ msgstr "சுணக்கம்"
 
 #~ msgid "Band"
 #~ msgstr "பட்டை"
@@ -5037,9 +5095,6 @@ msgstr "எளிய ஆடியோ விளைவுகள்"
 #~ msgid "Sidechain Type"
 #~ msgstr "பக்கவாட்டு வகை"
 
-#~ msgid "PreAmplification"
-#~ msgstr "முன்னுரிமை"
-
 #~ msgid "Sidechain Filters"
 #~ msgstr "சைட்செயின் வடிப்பான்கள்"
 
@@ -5048,12 +5103,6 @@ msgstr "எளிய ஆடியோ விளைவுகள்"
 
 #~ msgid "Low-Pass Filter Mode"
 #~ msgstr "குறைந்த பாச் வடிகட்டி பயன்முறை"
-
-#~ msgid "Left Channel"
-#~ msgstr "இடது சேனல்"
-
-#~ msgid "Right Channel"
-#~ msgstr "சரியான சேனல்"
 
 #~ msgid "First Kernel"
 #~ msgstr "முதல் கர்னல்"
@@ -5385,9 +5434,6 @@ msgstr "எளிய ஆடியோ விளைவுகள்"
 
 #~ msgid "Undefined Name - Process ID "
 #~ msgstr "வரையறுக்கப்படாத பெயர் - செயல்முறை ஐடி "
-
-#~ msgid "Output Preset"
-#~ msgstr "வெளியீட்டு முன்னமைவு"
 
 #~ msgid "Input Preset"
 #~ msgstr "உள்ளீட்டு முன்னமைவு"

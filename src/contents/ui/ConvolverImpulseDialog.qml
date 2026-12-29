@@ -1,5 +1,5 @@
 /**
- * Copyright © 2025-2026 Wellington Wallace
+ * Copyright © 2025-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -133,9 +133,9 @@ Kirigami.Dialog {
                                     // trim to exclude names containing only
                                     // multiple spaces
                                     if (newName.trim().length !== 0) {
-                                        if (PresetsManager.renameImpulseFile(listItemDelegate.name, newName) === true) {
-                                            appWindow.showStatus(i18n("Renamed the %1 impulse to %2", `<strong>${listItemDelegate.name}</strong>`, `<strong>${newName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable
-
+                                        const renamedName = PresetsManager.renameImpulseFile(listItemDelegate.path, newName);
+                                        if (renamedName.length !== 0) {
+                                            appWindow.showStatus(i18n("Renamed the %1 impulse to %2", `<strong>${listItemDelegate.name}</strong>`, `<strong>${renamedName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable
                                         } else {
                                             appWindow.showStatus(i18n("Failed to rename the %1 impulse to %2", `<strong>${listItemDelegate.name}</strong>`, `<strong>${newName}</strong>`), Kirigami.MessageType.Error, false); // qmllint disable
                                         }

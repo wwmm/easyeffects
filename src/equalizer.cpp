@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -67,7 +67,7 @@ Equalizer::Equalizer(const std::string& tag, pw::Manager* pipe_manager, Pipeline
       settings_right(db::Manager::self().get_plugin_db<DbEqualizerChannel>(
           pipe_type,
           tags::plugin_name::BaseName::equalizer + "#" + instance_id + "#right")) {
-  const auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/para_equalizer_x32_lr";
+  constexpr auto lv2_plugin_uri = "http://lsp-plug.in/plugins/lv2/para_equalizer_x32_lr";
 
   lv2_wrapper = std::make_unique<lv2::Lv2Wrapper>(lv2_plugin_uri);
 
@@ -334,16 +334,17 @@ void Equalizer::sortBands() {
       const auto f = channel->property(band_frequency[n].data()).value<double>();
 
       sorted_bands.emplace(
-          std::pair<double, struct EQ_Band>(f, {.freq = f,
-                                                .type = channel->property(band_type[n].data()).value<int>(),
-                                                .mode = channel->property(band_mode[n].data()).value<int>(),
-                                                .slope = channel->property(band_slope[n].data()).value<int>(),
-                                                .gain = channel->property(band_gain[n].data()).value<double>(),
-                                                .q = channel->property(band_q[n].data()).value<double>(),
-                                                .width = channel->property(band_width[n].data()).value<double>(),
-                                                .solo = channel->property(band_solo[n].data()).value<bool>(),
-                                                .mute = channel->property(band_mute[n].data()).value<bool>(),
-                                            }));
+          std::pair<double, struct EQ_Band>(f, {
+                                                   .freq = f,
+                                                   .type = channel->property(band_type[n].data()).value<int>(),
+                                                   .mode = channel->property(band_mode[n].data()).value<int>(),
+                                                   .slope = channel->property(band_slope[n].data()).value<int>(),
+                                                   .gain = channel->property(band_gain[n].data()).value<double>(),
+                                                   .q = channel->property(band_q[n].data()).value<double>(),
+                                                   .width = channel->property(band_width[n].data()).value<double>(),
+                                                   .solo = channel->property(band_solo[n].data()).value<bool>(),
+                                                   .mute = channel->property(band_mute[n].data()).value<bool>(),
+                                               }));
     }
 
     for (int n = 0; const auto& p : sorted_bands) {

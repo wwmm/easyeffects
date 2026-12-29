@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -60,6 +60,7 @@
 #include "easyeffects_db_multiband_gate.h"
 #include "easyeffects_db_multiband_limiter.h"
 #include "easyeffects_db_pitch.h"
+#include "easyeffects_db_preamp.h"
 #include "easyeffects_db_reverb.h"
 #include "easyeffects_db_rnnoise.h"
 #include "easyeffects_db_spectrum.h"
@@ -335,6 +336,9 @@ void Manager::create_plugin_db(const QString& parentGroup,
 
     } else if (name.startsWith(tags::plugin_name::BaseName::pitch)) {
       ensureExists(makeKey(tags::plugin_name::BaseName::pitch, id), [&] { return new DbPitch(parentGroup, id); });
+
+    } else if (name.startsWith(tags::plugin_name::BaseName::preamp)) {
+      ensureExists(makeKey(tags::plugin_name::BaseName::preamp, id), [&] { return new DbPreamp(parentGroup, id); });
 
     } else if (name.startsWith(tags::plugin_name::BaseName::reverb)) {
       ensureExists(makeKey(tags::plugin_name::BaseName::reverb, id), [&] { return new DbReverb(parentGroup, id); });

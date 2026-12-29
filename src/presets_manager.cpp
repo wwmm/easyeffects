@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -50,7 +50,6 @@
 #include "bass_loudness_preset.hpp"
 #include "compressor_preset.hpp"
 #include "config.h"
-#include "convolver_kernel_manager.hpp"
 #include "convolver_preset.hpp"
 #include "crossfeed_preset.hpp"
 #include "crosstalk_canceller_preset.hpp"
@@ -81,6 +80,7 @@
 #include "pitch_preset.hpp"
 #include "plugin_labels.hpp"
 #include "plugin_preset_base.hpp"
+#include "preamp_preset.hpp"
 #include "presets_autoload_manager.hpp"
 #include "presets_directory_manager.hpp"
 #include "presets_irs_manager.hpp"
@@ -360,6 +360,14 @@ bool Manager::add(const PipelineType& pipeline_type, const QString& name) {
   return true;
 }
 
+auto Manager::is_last_loaded_local_preset(const PipelineType& pipeline_type, const QString& name) -> bool {
+  if (pipeline_type == PipelineType::output) {
+    return DbMain::lastLoadedOutputCommunityPackage().isEmpty() && name == DbMain::lastLoadedOutputPreset();
+  }
+
+  return DbMain::lastLoadedInputCommunityPackage().isEmpty() && name == DbMain::lastLoadedInputPreset();
+}
+
 bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
   std::filesystem::path preset_file;
 
@@ -368,19 +376,14 @@ bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
 
   preset_file = conf_dir / std::filesystem::path{name.toStdString() + DirectoryManager::json_ext};
 
-  if (!std::filesystem::exists(preset_file)) {
+  if (!QFile::exists(preset_file)) {
     return false;
   }
 
   std::filesystem::remove(preset_file);
 
-  // Check if the removed name is the last local preset loaded.
-  if (pipeline_type == PipelineType::output && DbMain::lastLoadedOutputCommunityPackage().isEmpty() &&
-      name == DbMain::lastLoadedOutputPreset()) {
-    DbMain::setLastLoadedOutputPreset(DbMain::defaultLastLoadedOutputPresetValue());
-  } else if (pipeline_type == PipelineType::input && DbMain::lastLoadedInputCommunityPackage().isEmpty() &&
-             name == DbMain::lastLoadedInputPreset()) {
-    DbMain::setLastLoadedInputPreset(DbMain::defaultLastLoadedInputPresetValue());
+  if (is_last_loaded_local_preset(pipeline_type, name)) {
+    set_last_preset_keys(pipeline_type);
   }
 
   util::debug(std::format("Removed preset: {}", preset_file.string()));
@@ -390,30 +393,41 @@ bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
   return true;
 }
 
-bool Manager::renameLocalPresetFile(const PipelineType& pipeline_type, const QString& name, const QString& newName) {
-  // This method assumes the filename is valid.
-
-  std::filesystem::path preset_file;
-  std::filesystem::path new_file;
+QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
+                                       const QString& name,
+                                       const QString& new_name) {
+  /**
+   * This method assumes that name and new_name are different (equality check
+   * is performed outside), trimmed and without extensions.
+   * This method does NOT overwrite a local preset if the new_name already
+   * exists and it returns the renamed filename or an empty string in case of
+   * failing/error.
+   */
 
   const auto conf_dir =
       (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
 
-  preset_file = conf_dir / std::filesystem::path{name.toStdString() + DirectoryManager::json_ext};
-
-  new_file = conf_dir / std::filesystem::path{newName.toStdString() + DirectoryManager::json_ext};
-
-  if (!std::filesystem::exists(preset_file)) {
-    return false;
+  const auto preset_file = conf_dir / (name.toStdString() + DirectoryManager::json_ext);
+  auto renamed_name = DirectoryManager::renameFile(QString::fromStdString(preset_file.string()), new_name);
+  if (renamed_name.isEmpty()) {
+    util::warning(std::format("Can't rename the preset {}", name.toStdString()));
+    return {};
   }
 
-  std::filesystem::rename(preset_file, new_file);
-
+  const auto new_file = conf_dir / (renamed_name.toStdString() + DirectoryManager::json_ext);
   util::debug(std::format("Renamed preset: {} to {}", preset_file.string(), new_file.string()));
+
+  const auto preset_name = QString::fromStdString(new_file.stem().string());
+
+  if (is_last_loaded_local_preset(pipeline_type, name)) {
+    set_last_preset_keys(pipeline_type, preset_name);
+  }
+
+  autoload_manager.renamePreset(pipeline_type, name, preset_name);
 
   update_used_presets_list(pipeline_type, "");
 
-  return true;
+  return renamed_name;
 }
 
 auto Manager::read_effects_pipeline_from_preset(const PipelineType& pipeline_type,
@@ -545,7 +559,7 @@ bool Manager::loadLocalPresetFile(const PipelineType& pipeline_type, const QStri
   const auto input_file = conf_dir / std::filesystem::path{name.toStdString() + DirectoryManager::json_ext};
 
   // Check preset existence
-  if (!std::filesystem::exists(input_file)) {
+  if (!QFile::exists(input_file)) {
     util::debug(std::format("Can't find the local preset \"{}\" on the filesystem", name.toStdString()));
 
     update_used_presets_list(pipeline_type, "");
@@ -572,7 +586,7 @@ bool Manager::loadCommunityPresetFile(const PipelineType& pipeline_type,
   const auto input_file = std::filesystem::path{file_path.toStdString()};
 
   // Check preset existence
-  if (!std::filesystem::exists(input_file)) {
+  if (!QFile::exists(input_file)) {
     util::warning(std::format("The community preset \"{}\" does not exist on the filesystem", input_file.string()));
 
     return false;
@@ -629,28 +643,35 @@ bool Manager::exportPresets(const PipelineType& pipeline_type, const QString& di
   if (url.isLocalFile()) {
     auto output_path = std::filesystem::path{url.toLocalFile().toStdString()};
 
-    if (!std::filesystem::exists(output_path) || !std::filesystem::is_directory(output_path)) {
-      util::warning(std::format("The directory {} does not exist!", output_path.string()));
+    try {
+      if (!QFile::exists(output_path) || !std::filesystem::is_directory(output_path)) {
+        util::warning(std::format("The directory {} does not exist!", output_path.string()));
+
+        return false;
+      }
+
+      const auto conf_dir =
+          (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
+
+      for (const auto& entry : std::filesystem::directory_iterator(conf_dir)) {
+        if (entry.is_regular_file()) {
+          const auto& preset_file = entry.path();
+
+          const std::filesystem::path destination_file = output_path / preset_file.filename();
+
+          std::filesystem::copy(preset_file, destination_file, std::filesystem::copy_options::overwrite_existing);
+        }
+      }
+
+      util::debug(std::format("Exported presets to: {}", output_path.string()));
+
+      return true;
+    } catch (const std::exception& e) {
+      util::warning(std::format("Can't export presets to: {}", output_path.string()));
+      util::warning(e.what());
 
       return false;
     }
-
-    const auto conf_dir =
-        (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
-
-    for (const auto& entry : std::filesystem::directory_iterator(conf_dir)) {
-      if (entry.is_regular_file()) {
-        const auto& preset_file = entry.path();
-
-        const std::filesystem::path destination_file = output_path / preset_file.filename();
-
-        std::filesystem::copy(preset_file, destination_file, std::filesystem::copy_options::overwrite_existing);
-      }
-    }
-
-    util::debug(std::format("Exported presets to: {}", output_path.string()));
-
-    return true;
   }
 
   return false;
@@ -668,44 +689,8 @@ bool Manager::removeImpulseFile(const QString& filePath) {
   return IrsManager::remove_impulse_file(filePath);
 }
 
-bool Manager::renameImpulseFile(const QString& name, const QString& newName) {
-  const std::vector<std::string> extensions = {ConvolverKernelManager::irs_ext, ConvolverKernelManager::sofa_ext};
-
-  std::filesystem::path current_path;
-
-  for (const auto& ext : extensions) {
-    std::string path = dir_manager.userIrsDir().string();
-
-    path.append("/");
-    path.append(name.toStdString());
-    path.append(ext);
-
-    auto impulse_file = std::filesystem::path{path};
-
-    if (std::filesystem::exists(impulse_file)) {
-      current_path = std::move(impulse_file);
-
-      break;
-    }
-  }
-
-  if (!std::filesystem::exists(current_path)) {
-    util::debug(std::format("Could not find any impulse file named: {}. Renaming aobrted!", name.toStdString()));
-
-    return false;
-  }
-
-  std::filesystem::path new_file;
-
-  new_file = dir_manager.userIrsDir() / std::filesystem::path{newName.toStdString()};
-
-  new_file.replace_extension(current_path.extension());
-
-  std::filesystem::rename(current_path, new_file);
-
-  util::debug(std::format("Renamed impulse: {} to {}", current_path.string(), new_file.string()));
-
-  return true;
+QString Manager::renameImpulseFile(const QString& filePath, const QString& newName) {
+  return DirectoryManager::renameFile(filePath, newName);
 }
 
 bool Manager::removeRNNoiseModel(const QString& filePath) {
@@ -790,7 +775,7 @@ auto Manager::preset_file_exists(const PipelineType& pipeline_type, const std::s
 
   const auto input_file = conf_dir / std::filesystem::path{name + DirectoryManager::json_ext};
 
-  return std::filesystem::exists(input_file);
+  return QFile::exists(input_file);
 }
 
 void Manager::notify_error(const PresetError& preset_error, const std::string& plugin_name) {
@@ -951,6 +936,9 @@ auto Manager::create_wrapper(const PipelineType& pipeline_type, const QString& f
 
   } else if (filter_name.startsWith(tags::plugin_name::BaseName::pitch)) {
     return std::make_unique<PitchPreset>(pipeline_type, filter_name.toStdString());
+
+  } else if (filter_name.startsWith(tags::plugin_name::BaseName::preamp)) {
+    return std::make_unique<PreampPreset>(pipeline_type, filter_name.toStdString());
 
   } else if (filter_name.startsWith(tags::plugin_name::BaseName::reverb)) {
     return std::make_unique<ReverbPreset>(pipeline_type, filter_name.toStdString());

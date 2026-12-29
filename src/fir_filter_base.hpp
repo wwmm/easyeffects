@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -53,6 +53,8 @@ class FirFilterBase {
   void free_zita();
 
   [[nodiscard]] auto get_delay() const -> float;
+
+  [[nodiscard]] auto is_ready() const -> bool;
 
   template <typename T1>
   void process(T1& data_left, T1& data_right) {

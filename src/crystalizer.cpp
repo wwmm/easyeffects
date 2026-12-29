@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -323,10 +323,12 @@ void Crystalizer::setup() {
         /**
          * Setups superseded while this one was running must not be activated.
          * The lambda queued by the most recent setup() call will publish its
-         * own results.
+         * own results. If zita could not be initialized for one of the bands
+         * its buffers do not exist and the plugin has to stay in passthrough.
          */
 
-        filters_are_ready = generation == setup_generation;
+        filters_are_ready = generation == setup_generation &&
+                            std::ranges::all_of(filters, [](const auto& filter) { return filter->is_ready(); });
 
         if (filters_are_ready) {
           current_rate = worker_rate;

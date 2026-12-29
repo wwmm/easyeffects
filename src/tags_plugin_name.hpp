@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -149,6 +149,7 @@ class BaseName : public QObject {
   CREATE_PROPERTY(QString, multibandLimiter, QStringLiteral("multiband_limiter"));
   CREATE_PROPERTY(QString, outputLevel, QStringLiteral("output_level"));
   CREATE_PROPERTY(QString, pitch, QStringLiteral("pitch"));
+  CREATE_PROPERTY(QString, preamp, QStringLiteral("preamp"));
   CREATE_PROPERTY(QString, speex, QStringLiteral("speex"));
   CREATE_PROPERTY(QString, spectrum, QStringLiteral("spectrum"));
   CREATE_PROPERTY(QString, reverb, QStringLiteral("reverb"));

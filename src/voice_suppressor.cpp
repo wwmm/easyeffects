@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -387,7 +387,7 @@ void VoiceSuppressor::free_fftw() {
 }
 
 auto VoiceSuppressor::compute_local_kurtosis(int k, double* magnitude_spectrum) const -> double {
-  const int W = 1;
+  constexpr int W = 1;
   double mean = 0;
   double var = 0;
   double fourth = 0;

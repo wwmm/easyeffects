@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -149,7 +149,7 @@ struct CoreServices {
       /**
        * const auto session = qEnvironmentVariable("XDG_SESSION_DESKTOP");
        * const auto desktop = qEnvironmentVariable("XDG_CURRENT_DESKTOP");
-       * 
+       *
        * We used session and desktop constants to enable global shortcuts
        * on KDE only when xdgGlobalShortcutsBound = false, but in recent
        * versions it seems the binding should always be made as on other
@@ -387,7 +387,7 @@ static int runSecondaryInstance(const QLockFile& lockFile,
     local_client->show_window();
   }
 
-  return 0;
+  return parser.get_exit_status();
 }
 
 int main(int argc, char* argv[]) {
@@ -417,7 +417,7 @@ int main(int argc, char* argv[]) {
 
   KAboutData about(QStringLiteral(APPLICATION_DOMAIN), QStringLiteral(APPLICATION_NAME),
                    QStringLiteral(PROJECT_VERSION), i18n("Global audio effects"), KAboutLicense::GPL_V3,
-                   i18n("© 2017-2026 Easy Effects Team"));
+                   i18n("© 2017-2027 Easy Effects Team"));
 
   about.addAuthor(i18n("Wellington Wallace"), i18nc("@info:credit", "Developer"),
                   QStringLiteral("wellingtonwallace@gmail.com"));

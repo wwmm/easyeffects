@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -23,6 +23,7 @@
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QObject>
+#include <cstdlib>
 #include <memory>
 #include "pipeline_type.hpp"
 
@@ -43,6 +44,8 @@ class CommandLineParser : public QObject {
   void process_events();
 
   void set_is_primary(const bool& state);
+
+  [[nodiscard]] auto get_exit_status() const -> int;
 
  Q_SIGNALS:
   void onReset();
@@ -79,4 +82,6 @@ class CommandLineParser : public QObject {
   std::unique_ptr<QCommandLineParser> parser;
 
   bool is_primary = true;
+
+  int exit_status = EXIT_SUCCESS;
 };

@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -33,6 +33,7 @@
 #include <qstandardpaths.h>
 #include <qtmetamacros.h>
 #include <KLocalizedString>
+#include <QFile>
 #include <QWindow>
 #include <filesystem>
 #include <format>
@@ -110,7 +111,7 @@ Autostart::Autostart(QObject* parent) : QObject(parent) {
 
 void Autostart::update_state() {  // NOLINT
 #ifdef ENABLE_LIBPORTAL
-  if (std::filesystem::exists("/.flatpak-info")) {
+  if (QFile::exists("/.flatpak-info")) {
     update_background_portal();
 
     return;
@@ -164,7 +165,7 @@ void Autostart::fallback_enable_autostart(const bool& state) {
 
   if (state) {
     const auto service_option = DbMain::enableServiceMode() ? " --service-mode" : "";
-    
+
     std::ofstream ofs{autostart_file};
 
     ofs << "[Desktop Entry]\n";
@@ -182,7 +183,7 @@ void Autostart::fallback_enable_autostart(const bool& state) {
     util::debug("autostart desktop file created");
 
   } else {
-    if (std::filesystem::exists(autostart_file)) {
+    if (QFile::exists(autostart_file)) {
       std::filesystem::remove(autostart_file);
 
       util::debug("autostart desktop file removed");
