@@ -263,7 +263,7 @@ auto DirectoryManager::renameFile(const QString& file_path, QString new_name, co
     return file.exists() || file.isSymLink();
   };
 
-  const auto suffix = impulse ? QStringLiteral(" (%1)") : QStringLiteral("-%1");
+  const auto suffix = QStringLiteral(" (%1)");
   const auto other_ext = extension == irs_ext ? sofa_ext : irs_ext;
   constexpr int max_rename_attempts = 1000;
   for (int i = 0; i < max_rename_attempts; ++i) {
