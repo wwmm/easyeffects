@@ -20,6 +20,7 @@
 #include "rnnoise.hpp"
 #include <qstandardpaths.h>
 #include <qtmetamacros.h>
+#include <QFile>
 #include <algorithm>
 #include <cstdio>
 #include <filesystem>
@@ -302,7 +303,7 @@ auto RNNoise::search_model_path(const std::string& name) -> std::string {
     // Search local model
     const auto local_model_file = std::filesystem::path{local_dir_rnnoise + "/" + model_filename};
 
-    if (std::filesystem::exists(local_model_file)) {
+    if (QFile::exists(local_model_file)) {
       model_full_path = local_model_file.string();
     }
   } else {

@@ -182,7 +182,7 @@ auto ConvolverKernelManager::searchKernelPath(const std::string& name) -> std::s
 
       auto local_kernel_file = std::filesystem::path{path};
 
-      if (std::filesystem::exists(local_kernel_file)) {
+      if (QFile::exists(local_kernel_file)) {
         kernel_full_path = local_kernel_file.string();
 
         break;
@@ -500,7 +500,7 @@ auto ConvolverKernelManager::validateKernel(const KernelData& kernel) -> bool {
 
 auto ConvolverKernelManager::findKernelInDirectory(const std::filesystem::path& directory,
                                                    const std::string& kernel_name) -> std::string {
-  if (!std::filesystem::exists(directory)) {
+  if (!QFile::exists(directory)) {
     return "";
   }
 
