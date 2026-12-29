@@ -18,8 +18,11 @@
  */
 
 #include "presets_autoload_manager.hpp"
+#include <qbytearray.h>
 #include <qcontainerfwd.h>
 #include <qfilesystemwatcher.h>
+#include <qiodevice.h>
+#include <qsavefile.h>
 #include <qtmetamacros.h>
 #include <qtypes.h>
 #include <exception>
@@ -30,6 +33,7 @@
 #include <nlohmann/json.hpp>
 #include <nlohmann/json_fwd.hpp>
 #include <string>
+#include <system_error>
 #include <vector>
 #include "easyeffects_db.h"
 #include "pipeline_type.hpp"
@@ -148,6 +152,47 @@ void AutoloadManager::remove(const PipelineType& pipeline_type,
     util::warning(std::format("Cannot parse {} autoload JSON format: {}", path.stem().string(), e.what()));
   } catch (...) {
     util::warning(std::format("Cannot parse {} autoload JSON format: generic error", path.stem().string()));
+  }
+}
+
+void AutoloadManager::renamePreset(const PipelineType& pipeline_type, const QString& name, const QString& new_name) {
+  if (pipeline_type == PipelineType::input && DbMain::inputAutoloadingFallbackPreset() == name) {
+    DbMain::setInputAutoloadingFallbackPreset(new_name);
+  } else if (pipeline_type == PipelineType::output && DbMain::outputAutoloadingFallbackPreset() == name) {
+    DbMain::setOutputAutoloadingFallbackPreset(new_name);
+  }
+
+  auto* model = pipeline_type == PipelineType::input ? input_model : output_model;
+
+  for (const auto& path : model->getList()) {
+    // A symlink could point to a profile in the other pipeline.
+    std::error_code ec;
+    if (!std::filesystem::is_regular_file(std::filesystem::symlink_status(path, ec))) {
+      continue;
+    }
+
+    try {
+      std::ifstream is(path);
+      auto json = nlohmann::json::parse(is);
+
+      if (json.value("preset-name", "") != name.toStdString()) {
+        continue;
+      }
+
+      json["preset-name"] = new_name.toStdString();
+      const auto data = QByteArray::fromStdString(json.dump(4) + '\n');
+
+      QSaveFile file(QString::fromStdString(path.string()));
+      if (!file.open(QIODevice::WriteOnly) || file.write(data) != data.size() || !file.commit()) {
+        util::warning(
+            std::format("Cannot update autoload profile {}: {}", path.string(), file.errorString().toStdString()));
+        continue;
+      }
+
+      model->emit_data_changed(path);
+    } catch (const nlohmann::json::exception& e) {
+      util::warning(std::format("Cannot parse {} autoload JSON format: {}", path.stem().string(), e.what()));
+    }
   }
 }
 

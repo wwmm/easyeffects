@@ -204,6 +204,8 @@ class Manager : public QObject {
 
   auto load_blocklist(const PipelineType& pipeline_type, const nlohmann::json& json) -> bool;
 
+  static auto is_last_loaded_local_preset(const PipelineType& pipeline_type, const QString& name) -> bool;
+
   static void set_last_preset_keys(const PipelineType& pipeline_type,
                                    const QString& preset_name = "",
                                    const QString& package_name = "");
