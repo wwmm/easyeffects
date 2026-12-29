@@ -99,7 +99,7 @@ void AutoloadManager::add(const PipelineType& pipeline_type,
 
   auto path = getFilePath(pipeline_type, device_name, device_route);
 
-  bool already_exists = std::filesystem::exists(path);
+  bool already_exists = QFile::exists(path);
 
   std::ofstream o(path);
 

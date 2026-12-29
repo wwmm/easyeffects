@@ -368,7 +368,7 @@ bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
 
   preset_file = conf_dir / std::filesystem::path{name.toStdString() + DirectoryManager::json_ext};
 
-  if (!std::filesystem::exists(preset_file)) {
+  if (!QFile::exists(preset_file)) {
     return false;
   }
 
@@ -548,7 +548,7 @@ bool Manager::loadLocalPresetFile(const PipelineType& pipeline_type, const QStri
   const auto input_file = conf_dir / std::filesystem::path{name.toStdString() + DirectoryManager::json_ext};
 
   // Check preset existence
-  if (!std::filesystem::exists(input_file)) {
+  if (!QFile::exists(input_file)) {
     util::debug(std::format("Can't find the local preset \"{}\" on the filesystem", name.toStdString()));
 
     update_used_presets_list(pipeline_type, "");
@@ -575,7 +575,7 @@ bool Manager::loadCommunityPresetFile(const PipelineType& pipeline_type,
   const auto input_file = std::filesystem::path{file_path.toStdString()};
 
   // Check preset existence
-  if (!std::filesystem::exists(input_file)) {
+  if (!QFile::exists(input_file)) {
     util::warning(std::format("The community preset \"{}\" does not exist on the filesystem", input_file.string()));
 
     return false;
@@ -633,7 +633,7 @@ bool Manager::exportPresets(const PipelineType& pipeline_type, const QString& di
     auto output_path = std::filesystem::path{url.toLocalFile().toStdString()};
 
     try {
-      if (!std::filesystem::exists(output_path) || !std::filesystem::is_directory(output_path)) {
+      if (!QFile::exists(output_path) || !std::filesystem::is_directory(output_path)) {
         util::warning(std::format("The directory {} does not exist!", output_path.string()));
 
         return false;
@@ -764,7 +764,7 @@ auto Manager::preset_file_exists(const PipelineType& pipeline_type, const std::s
 
   const auto input_file = conf_dir / std::filesystem::path{name + DirectoryManager::json_ext};
 
-  return std::filesystem::exists(input_file);
+  return QFile::exists(input_file);
 }
 
 void Manager::notify_error(const PresetError& preset_error, const std::string& plugin_name) {

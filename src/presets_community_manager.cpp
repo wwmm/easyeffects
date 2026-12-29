@@ -314,7 +314,7 @@ auto CommunityManager::getAllCommunityPresetsPaths(PipelineType type) -> QList<s
   for (const auto& cp_dir : cp_dir_vect) {
     auto cp_fs_path = std::filesystem::path{cp_dir};
 
-    if (!std::filesystem::exists(cp_fs_path)) {
+    if (!QFile::exists(cp_fs_path)) {
       continue;
     }
 

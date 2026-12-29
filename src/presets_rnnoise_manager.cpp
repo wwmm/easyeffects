@@ -84,7 +84,7 @@ int RnnoiseManager::import_model(const QList<QString>& url_list) {
 bool RnnoiseManager::remove_model(const QString& filePath) {
   bool result = false;
 
-  if (std::filesystem::exists(filePath.toStdString())) {
+  if (QFile::exists(filePath)) {
     result = std::filesystem::remove(filePath.toStdString());
   }
 

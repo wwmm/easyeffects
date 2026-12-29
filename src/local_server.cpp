@@ -54,8 +54,7 @@ LocalServer::~LocalServer() {
 }
 
 void LocalServer::startServer() {
-  auto sys_path =
-      std::filesystem::exists("/.flatpak-info") ? QStandardPaths::TempLocation : QStandardPaths::RuntimeLocation;
+  auto sys_path = QFile::exists("/.flatpak-info") ? QStandardPaths::TempLocation : QStandardPaths::RuntimeLocation;
 
   auto path = QStandardPaths::writableLocation(sys_path) + "/" + tags::local_server::server_name;
 
