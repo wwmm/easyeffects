@@ -74,7 +74,7 @@ Preamp::~Preamp() {
    * In order to avoid these issues, we reset the settings to always load the
    * plugin at 0 db gain level.
    */
-  reset();
+  Preamp::reset();
 
   settings->disconnect();
 
