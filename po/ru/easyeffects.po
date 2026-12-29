@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-28 17:08+0000\n"
+"POT-Creation-Date: 2026-12-29 15:45+0000\n"
 "PO-Revision-Date: 2026-12-29 06:10+0000\n"
 "Last-Translator: Andrei Stepanov <adem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -20,7 +20,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
-#: src/autostart.cpp:93
+#: src/autostart.cpp:94
 msgid ""
 "Cannot enable autostart option because background access has been denied. "
 "Please allow \"Run in Background\" permission for Easy Effects in your "
@@ -176,13 +176,13 @@ msgstr "Элементы управления"
 msgid "Reference"
 msgstr "База"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:148
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:208
 #: src/contents/ui/LevelMeter.qml:199
 msgctxt "EBU R 128 loudness measure"
 msgid "Momentary"
 msgstr "Мгновенный замер"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:158
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:218
 #: src/contents/ui/LevelMeter.qml:209
 msgctxt "EBU R 128 loudness measure"
 msgid "Short-term"
@@ -193,7 +193,7 @@ msgstr "Кратковременный замер"
 # В документе выше переводчик перевел 'Integrated' как 'Интегрированные',
 # хотя сам же написал, что это "измерения от начала до конца"
 # Яндекс.Переводчик перевел лучше — "Комплексные измерения"
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:168
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:228
 #: src/contents/ui/LevelMeter.qml:219
 msgctxt "EBU R 128 loudness measure"
 msgid "Integrated"
@@ -231,26 +231,45 @@ msgstr "Тишина"
 msgid "Maximum history"
 msgstr "Исторический максимум"
 
-#: src/contents/ui/Autogain.qml:143 src/contents/ui/Autogain.qml:198
+#: src/contents/ui/Autogain.qml:136
+#, fuzzy
+msgid "Minimum history"
+msgstr "Исторический максимум"
+
+#: src/contents/ui/Autogain.qml:152
+msgid "Limit maximum gain"
+msgstr ""
+
+#: src/contents/ui/Autogain.qml:163
+#, fuzzy
+msgid "Maximum gain"
+msgstr "Максимальное квантование"
+
+#: src/contents/ui/Autogain.qml:180
+#, fuzzy
+msgid "Reset after silence"
+msgstr "База"
+
+#: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
 msgid "Loudness"
 msgstr "Громкость"
 
-#: src/contents/ui/Autogain.qml:178 src/contents/ui/LevelMeter.qml:229
+#: src/contents/ui/Autogain.qml:238 src/contents/ui/LevelMeter.qml:229
 msgid "Relative"
 msgstr "Относительный замер"
 
 # ??? Не уверен в переводе
-#: src/contents/ui/Autogain.qml:188 src/contents/ui/Crusher.qml:192
+#: src/contents/ui/Autogain.qml:248 src/contents/ui/Crusher.qml:192
 #: src/contents/ui/LevelMeter.qml:239
 msgid "Range"
 msgstr "Диапазон"
 
-#: src/contents/ui/Autogain.qml:208
+#: src/contents/ui/Autogain.qml:268
 msgid "Output gain"
 msgstr "Усиление выхода"
 
-#: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
+#: src/contents/ui/Autogain.qml:293 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
 #: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
@@ -272,21 +291,21 @@ msgid "Using %1"
 msgstr "Используется %1"
 
 # #, fuzzy
-#: src/contents/ui/Autogain.qml:250 src/contents/ui/DeepFilterNet.qml:287
+#: src/contents/ui/Autogain.qml:310 src/contents/ui/DeepFilterNet.qml:287
 #: src/contents/ui/LevelMeter.qml:273 src/contents/ui/Pitch.qml:285
 msgid "Reset history"
 msgstr "Сброс истории"
 
-#: src/contents/ui/Autogain.qml:257
+#: src/contents/ui/Autogain.qml:317
 msgid "Force silence"
 msgstr "Заглушить принудительно"
 
-#: src/contents/ui/Autogain.qml:258
+#: src/contents/ui/Autogain.qml:318
 msgid "Force silence when the level is below the silence threshold"
 msgstr ""
 "Принудительно заглушить, когда уровень звука ниже порогового значения тишины"
 
-#: src/contents/ui/Autogain.qml:270 src/contents/ui/Autotune.qml:437
+#: src/contents/ui/Autogain.qml:330 src/contents/ui/Autotune.qml:437
 #: src/contents/ui/DeepFilterNet.qml:295 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 msgid "Reset settings"
@@ -1150,7 +1169,7 @@ msgstr "Переименовать импульс"
 msgid "Rename"
 msgstr "Переименовать"
 
-#: src/contents/ui/ConvolverImpulseDialog.qml:137
+#: src/contents/ui/ConvolverImpulseDialog.qml:138
 msgid "Renamed the %1 impulse to %2"
 msgstr "Переименован импульс %1 в %2"
 
@@ -4291,33 +4310,33 @@ msgstr "(Динамики)"
 msgid "Output Level Meter"
 msgstr "Уровнемер выхода"
 
-#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
-#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
-#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
+#: src/presets_manager.cpp:799 src/presets_manager.cpp:806
+#: src/presets_manager.cpp:816 src/presets_manager.cpp:823
+#: src/presets_manager.cpp:833 src/presets_manager.cpp:842
 msgid "Preset not loaded correctly"
 msgstr "Предустановка загружена неправильно"
 
-#: src/presets_manager.cpp:868
+#: src/presets_manager.cpp:799
 msgid "Wrong format in excluded apps list"
 msgstr "Неверный формат в списке исключённых приложений"
 
-#: src/presets_manager.cpp:876
+#: src/presets_manager.cpp:807
 msgid "Generic error while loading excluded apps list"
 msgstr "Общая ошибка при загрузке списка исключённых приложений"
 
-#: src/presets_manager.cpp:885
+#: src/presets_manager.cpp:816
 msgid "Wrong format in effects list"
 msgstr "Неверный формат в списке эффектов"
 
-#: src/presets_manager.cpp:892
+#: src/presets_manager.cpp:823
 msgid "Generic error while loading effects list"
 msgstr "Общая ошибка при загрузке списка эффектов"
 
-#: src/presets_manager.cpp:903
+#: src/presets_manager.cpp:834
 msgid "One or more parameters have a wrong format"
 msgstr "Один или несколько параметров содержат неверный формат"
 
-#: src/presets_manager.cpp:912
+#: src/presets_manager.cpp:843
 msgid "Generic error while loading the effect"
 msgstr "Общая ошибка при загрузке эффекта"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-28 17:08+0000\n"
+"POT-Creation-Date: 2026-12-29 15:45+0000\n"
 "PO-Revision-Date: 2026-11-18 22:51+0000\n"
 "Last-Translator: Abdullah Albaroty "
 "<albaroty@users.noreply.hosted.weblate.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "X-Generator: Weblate 2026.12.dev0\n"
 
-#: src/autostart.cpp:93
+#: src/autostart.cpp:94
 msgid ""
 "Cannot enable autostart option because background access has been denied. "
 "Please allow \"Run in Background\" permission for Easy Effects in your "
@@ -172,21 +172,21 @@ msgstr "متحكمات"
 msgid "Reference"
 msgstr "المرجع"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:148
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:208
 #: src/contents/ui/LevelMeter.qml:199
 #, fuzzy
 msgctxt "EBU R 128 loudness measure"
 msgid "Momentary"
 msgstr "لحظي"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:158
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:218
 #: src/contents/ui/LevelMeter.qml:209
 #, fuzzy
 msgctxt "EBU R 128 loudness measure"
 msgid "Short-term"
 msgstr "قصير المدى"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:168
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:228
 #: src/contents/ui/LevelMeter.qml:219
 msgctxt "EBU R 128 loudness measure"
 msgid "Integrated"
@@ -228,25 +228,44 @@ msgstr "الصمت"
 msgid "Maximum history"
 msgstr "أقصى زمن"
 
-#: src/contents/ui/Autogain.qml:143 src/contents/ui/Autogain.qml:198
+#: src/contents/ui/Autogain.qml:136
+#, fuzzy
+msgid "Minimum history"
+msgstr "أقصى زمن"
+
+#: src/contents/ui/Autogain.qml:152
+msgid "Limit maximum gain"
+msgstr ""
+
+#: src/contents/ui/Autogain.qml:163
+#, fuzzy
+msgid "Maximum gain"
+msgstr "أقصى زمن"
+
+#: src/contents/ui/Autogain.qml:180
+#, fuzzy
+msgid "Reset after silence"
+msgstr "المرجع"
+
+#: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
 msgid "Loudness"
 msgstr "الجهارة"
 
-#: src/contents/ui/Autogain.qml:178 src/contents/ui/LevelMeter.qml:229
+#: src/contents/ui/Autogain.qml:238 src/contents/ui/LevelMeter.qml:229
 msgid "Relative"
 msgstr "نسبي"
 
-#: src/contents/ui/Autogain.qml:188 src/contents/ui/Crusher.qml:192
+#: src/contents/ui/Autogain.qml:248 src/contents/ui/Crusher.qml:192
 #: src/contents/ui/LevelMeter.qml:239
 msgid "Range"
 msgstr "النطاق"
 
-#: src/contents/ui/Autogain.qml:208
+#: src/contents/ui/Autogain.qml:268
 msgid "Output gain"
 msgstr "تضخيم الخرج"
 
-#: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
+#: src/contents/ui/Autogain.qml:293 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
 #: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
@@ -267,21 +286,21 @@ msgctxt "Library in use (plugin credit)"
 msgid "Using %1"
 msgstr "‎%1 استخدم"
 
-#: src/contents/ui/Autogain.qml:250 src/contents/ui/DeepFilterNet.qml:287
+#: src/contents/ui/Autogain.qml:310 src/contents/ui/DeepFilterNet.qml:287
 #: src/contents/ui/LevelMeter.qml:273 src/contents/ui/Pitch.qml:285
 #, fuzzy
 msgid "Reset history"
 msgstr "إعادة تعيين السجل"
 
-#: src/contents/ui/Autogain.qml:257
+#: src/contents/ui/Autogain.qml:317
 msgid "Force silence"
 msgstr "كتم إجباري"
 
-#: src/contents/ui/Autogain.qml:258
+#: src/contents/ui/Autogain.qml:318
 msgid "Force silence when the level is below the silence threshold"
 msgstr "فرض الصمت عندما يكون مستوى الصوت أقل من عتبة الصمت"
 
-#: src/contents/ui/Autogain.qml:270 src/contents/ui/Autotune.qml:437
+#: src/contents/ui/Autogain.qml:330 src/contents/ui/Autotune.qml:437
 #: src/contents/ui/DeepFilterNet.qml:295 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 #, fuzzy
@@ -1176,7 +1195,7 @@ msgstr "استيراد استجابة نبضية"
 msgid "Rename"
 msgstr ""
 
-#: src/contents/ui/ConvolverImpulseDialog.qml:137
+#: src/contents/ui/ConvolverImpulseDialog.qml:138
 #, fuzzy
 msgid "Renamed the %1 impulse to %2"
 msgstr "احذف مِلَفّ الإعداد المسبق هذا"
@@ -4435,38 +4454,38 @@ msgstr ""
 msgid "Output Level Meter"
 msgstr ""
 
-#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
-#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
-#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
+#: src/presets_manager.cpp:799 src/presets_manager.cpp:806
+#: src/presets_manager.cpp:816 src/presets_manager.cpp:823
+#: src/presets_manager.cpp:833 src/presets_manager.cpp:842
 #, fuzzy
 msgid "Preset not loaded correctly"
 msgstr "لا يوجد إعداد مسبق محمل"
 
-#: src/presets_manager.cpp:868
+#: src/presets_manager.cpp:799
 #, fuzzy
 msgid "Wrong format in excluded apps list"
 msgstr "صيغة خاطئة في قائمة التطبيقات المستثناة"
 
-#: src/presets_manager.cpp:876
+#: src/presets_manager.cpp:807
 #, fuzzy
 msgid "Generic error while loading excluded apps list"
 msgstr "خطأ عام عند تحميل قائمة التطبيقات المستثناة"
 
-#: src/presets_manager.cpp:885
+#: src/presets_manager.cpp:816
 #, fuzzy
 msgid "Wrong format in effects list"
 msgstr "صيغة خاطئة في قائمة التطبيقات المستثناة"
 
-#: src/presets_manager.cpp:892
+#: src/presets_manager.cpp:823
 #, fuzzy
 msgid "Generic error while loading effects list"
 msgstr "خطأ عام عند تحميل قائمة التطبيقات المستثناة"
 
-#: src/presets_manager.cpp:903
+#: src/presets_manager.cpp:834
 msgid "One or more parameters have a wrong format"
 msgstr ""
 
-#: src/presets_manager.cpp:912
+#: src/presets_manager.cpp:843
 #, fuzzy
 msgid "Generic error while loading the effect"
 msgstr "خطأ عام عند تحميل قائمة التطبيقات المستثناة"

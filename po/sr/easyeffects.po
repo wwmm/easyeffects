@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-28 17:08+0000\n"
+"POT-Creation-Date: 2026-12-29 15:45+0000\n"
 "PO-Revision-Date: 2025-12-13 15:00+0000\n"
 "Last-Translator: SloppyPuppy <momo.injac@gmail.com>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -20,7 +20,7 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.15-dev\n"
 
-#: src/autostart.cpp:93
+#: src/autostart.cpp:94
 msgid ""
 "Cannot enable autostart option because background access has been denied. "
 "Please allow \"Run in Background\" permission for Easy Effects in your "
@@ -175,19 +175,19 @@ msgstr ""
 msgid "Reference"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:148
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:208
 #: src/contents/ui/LevelMeter.qml:199
 msgctxt "EBU R 128 loudness measure"
 msgid "Momentary"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:158
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:218
 #: src/contents/ui/LevelMeter.qml:209
 msgctxt "EBU R 128 loudness measure"
 msgid "Short-term"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:168
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:228
 #: src/contents/ui/LevelMeter.qml:219
 msgctxt "EBU R 128 loudness measure"
 msgid "Integrated"
@@ -225,25 +225,41 @@ msgstr ""
 msgid "Maximum history"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:143 src/contents/ui/Autogain.qml:198
+#: src/contents/ui/Autogain.qml:136
+msgid "Minimum history"
+msgstr ""
+
+#: src/contents/ui/Autogain.qml:152
+msgid "Limit maximum gain"
+msgstr ""
+
+#: src/contents/ui/Autogain.qml:163
+msgid "Maximum gain"
+msgstr ""
+
+#: src/contents/ui/Autogain.qml:180
+msgid "Reset after silence"
+msgstr ""
+
+#: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
 msgid "Loudness"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:178 src/contents/ui/LevelMeter.qml:229
+#: src/contents/ui/Autogain.qml:238 src/contents/ui/LevelMeter.qml:229
 msgid "Relative"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:188 src/contents/ui/Crusher.qml:192
+#: src/contents/ui/Autogain.qml:248 src/contents/ui/Crusher.qml:192
 #: src/contents/ui/LevelMeter.qml:239
 msgid "Range"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:208
+#: src/contents/ui/Autogain.qml:268
 msgid "Output gain"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
+#: src/contents/ui/Autogain.qml:293 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
 #: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
@@ -264,20 +280,20 @@ msgctxt "Library in use (plugin credit)"
 msgid "Using %1"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:250 src/contents/ui/DeepFilterNet.qml:287
+#: src/contents/ui/Autogain.qml:310 src/contents/ui/DeepFilterNet.qml:287
 #: src/contents/ui/LevelMeter.qml:273 src/contents/ui/Pitch.qml:285
 msgid "Reset history"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:257
+#: src/contents/ui/Autogain.qml:317
 msgid "Force silence"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:258
+#: src/contents/ui/Autogain.qml:318
 msgid "Force silence when the level is below the silence threshold"
 msgstr ""
 
-#: src/contents/ui/Autogain.qml:270 src/contents/ui/Autotune.qml:437
+#: src/contents/ui/Autogain.qml:330 src/contents/ui/Autotune.qml:437
 #: src/contents/ui/DeepFilterNet.qml:295 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 msgid "Reset settings"
@@ -1126,7 +1142,7 @@ msgstr ""
 msgid "Rename"
 msgstr ""
 
-#: src/contents/ui/ConvolverImpulseDialog.qml:137
+#: src/contents/ui/ConvolverImpulseDialog.qml:138
 msgid "Renamed the %1 impulse to %2"
 msgstr ""
 
@@ -4159,33 +4175,33 @@ msgstr ""
 msgid "Output Level Meter"
 msgstr ""
 
-#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
-#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
-#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
+#: src/presets_manager.cpp:799 src/presets_manager.cpp:806
+#: src/presets_manager.cpp:816 src/presets_manager.cpp:823
+#: src/presets_manager.cpp:833 src/presets_manager.cpp:842
 msgid "Preset not loaded correctly"
 msgstr ""
 
-#: src/presets_manager.cpp:868
+#: src/presets_manager.cpp:799
 msgid "Wrong format in excluded apps list"
 msgstr ""
 
-#: src/presets_manager.cpp:876
+#: src/presets_manager.cpp:807
 msgid "Generic error while loading excluded apps list"
 msgstr ""
 
-#: src/presets_manager.cpp:885
+#: src/presets_manager.cpp:816
 msgid "Wrong format in effects list"
 msgstr ""
 
-#: src/presets_manager.cpp:892
+#: src/presets_manager.cpp:823
 msgid "Generic error while loading effects list"
 msgstr ""
 
-#: src/presets_manager.cpp:903
+#: src/presets_manager.cpp:834
 msgid "One or more parameters have a wrong format"
 msgstr ""
 
-#: src/presets_manager.cpp:912
+#: src/presets_manager.cpp:843
 msgid "Generic error while loading the effect"
 msgstr ""
 

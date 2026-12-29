@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-28 17:08+0000\n"
+"POT-Creation-Date: 2026-12-29 15:45+0000\n"
 "PO-Revision-Date: 2026-11-02 12:51+0000\n"
 "Last-Translator: coffeelover <coffeelover@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.11.dev0\n"
 
-#: src/autostart.cpp:93
+#: src/autostart.cpp:94
 msgid ""
 "Cannot enable autostart option because background access has been denied. "
 "Please allow \"Run in Background\" permission for Easy Effects in your "
@@ -192,21 +192,21 @@ msgstr "Denetimler"
 msgid "Reference"
 msgstr "Referans"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:148
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:208
 #: src/contents/ui/LevelMeter.qml:199
 #, fuzzy
 msgctxt "EBU R 128 loudness measure"
 msgid "Momentary"
 msgstr "Anlık"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:158
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:218
 #: src/contents/ui/LevelMeter.qml:209
 #, fuzzy
 msgctxt "EBU R 128 loudness measure"
 msgid "Short-term"
 msgstr "Kısa Süreli"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:168
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:228
 #: src/contents/ui/LevelMeter.qml:219
 #, fuzzy
 msgctxt "EBU R 128 loudness measure"
@@ -250,26 +250,45 @@ msgstr "Sessizlik"
 msgid "Maximum history"
 msgstr "Azami Geçmiş"
 
-#: src/contents/ui/Autogain.qml:143 src/contents/ui/Autogain.qml:198
+#: src/contents/ui/Autogain.qml:136
+#, fuzzy
+msgid "Minimum history"
+msgstr "Azami Geçmiş"
+
+#: src/contents/ui/Autogain.qml:152
+msgid "Limit maximum gain"
+msgstr ""
+
+#: src/contents/ui/Autogain.qml:163
+#, fuzzy
+msgid "Maximum gain"
+msgstr "Azami Kuantum"
+
+#: src/contents/ui/Autogain.qml:180
+#, fuzzy
+msgid "Reset after silence"
+msgstr "Referans"
+
+#: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
 msgid "Loudness"
 msgstr "Yüksek Ses"
 
-#: src/contents/ui/Autogain.qml:178 src/contents/ui/LevelMeter.qml:229
+#: src/contents/ui/Autogain.qml:238 src/contents/ui/LevelMeter.qml:229
 msgid "Relative"
 msgstr "Göreceli"
 
-#: src/contents/ui/Autogain.qml:188 src/contents/ui/Crusher.qml:192
+#: src/contents/ui/Autogain.qml:248 src/contents/ui/Crusher.qml:192
 #: src/contents/ui/LevelMeter.qml:239
 msgid "Range"
 msgstr "Sınır"
 
-#: src/contents/ui/Autogain.qml:208
+#: src/contents/ui/Autogain.qml:268
 #, fuzzy
 msgid "Output gain"
 msgstr "Çıktı Kazancı"
 
-#: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
+#: src/contents/ui/Autogain.qml:293 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
 #: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
@@ -291,22 +310,22 @@ msgctxt "Library in use (plugin credit)"
 msgid "Using %1"
 msgstr "%1 Kullanılıyor"
 
-#: src/contents/ui/Autogain.qml:250 src/contents/ui/DeepFilterNet.qml:287
+#: src/contents/ui/Autogain.qml:310 src/contents/ui/DeepFilterNet.qml:287
 #: src/contents/ui/LevelMeter.qml:273 src/contents/ui/Pitch.qml:285
 #, fuzzy
 msgid "Reset history"
 msgstr "Geçmişi Sıfırla"
 
-#: src/contents/ui/Autogain.qml:257
+#: src/contents/ui/Autogain.qml:317
 #, fuzzy
 msgid "Force silence"
 msgstr "Sessizlik"
 
-#: src/contents/ui/Autogain.qml:258
+#: src/contents/ui/Autogain.qml:318
 msgid "Force silence when the level is below the silence threshold"
 msgstr "Seviye sessizlik eşiğinin altına düştüğünde tamamen sessizleştir"
 
-#: src/contents/ui/Autogain.qml:270 src/contents/ui/Autotune.qml:437
+#: src/contents/ui/Autogain.qml:330 src/contents/ui/Autotune.qml:437
 #: src/contents/ui/DeepFilterNet.qml:295 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 #, fuzzy
@@ -1244,7 +1263,7 @@ msgstr "Dürtüyü Kaldır"
 msgid "Rename"
 msgstr ""
 
-#: src/contents/ui/ConvolverImpulseDialog.qml:137
+#: src/contents/ui/ConvolverImpulseDialog.qml:138
 #, fuzzy
 msgid "Renamed the %1 impulse to %2"
 msgstr "Hazır ayar dosyasını kaldır"
@@ -4687,39 +4706,39 @@ msgstr "Hoparlörler"
 msgid "Output Level Meter"
 msgstr "Çıktı Düzey Ölçer"
 
-#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
-#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
-#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
+#: src/presets_manager.cpp:799 src/presets_manager.cpp:806
+#: src/presets_manager.cpp:816 src/presets_manager.cpp:823
+#: src/presets_manager.cpp:833 src/presets_manager.cpp:842
 #, fuzzy
 msgid "Preset not loaded correctly"
 msgstr "Ön Ayar Doğru Yüklenmedi"
 
-#: src/presets_manager.cpp:868
+#: src/presets_manager.cpp:799
 #, fuzzy
 msgid "Wrong format in excluded apps list"
 msgstr "Hariç Tutulan Uygulamalar Listesinde Yanlış Biçim"
 
-#: src/presets_manager.cpp:876
+#: src/presets_manager.cpp:807
 #, fuzzy
 msgid "Generic error while loading excluded apps list"
 msgstr "Hariç Tutulan Uygulamalar Listesi Yüklenirken Genel Hata"
 
-#: src/presets_manager.cpp:885
+#: src/presets_manager.cpp:816
 #, fuzzy
 msgid "Wrong format in effects list"
 msgstr "Efektler Listesinde Yanlış Biçim"
 
-#: src/presets_manager.cpp:892
+#: src/presets_manager.cpp:823
 #, fuzzy
 msgid "Generic error while loading effects list"
 msgstr "Efekt Listesi Yüklenirken Genel Hata"
 
-#: src/presets_manager.cpp:903
+#: src/presets_manager.cpp:834
 #, fuzzy
 msgid "One or more parameters have a wrong format"
 msgstr "Bir veya Daha Fazla Parametre Yanlış Biçime Sahip"
 
-#: src/presets_manager.cpp:912
+#: src/presets_manager.cpp:843
 #, fuzzy
 msgid "Generic error while loading the effect"
 msgstr "Efekt Yüklenirken Genel Hata"

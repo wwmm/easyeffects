@@ -8,10 +8,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-28 15:14+0000\n"
+"POT-Creation-Date: 2026-12-29 15:45+0000\n"
 "PO-Revision-Date: 2026-12-29 13:40+0000\n"
-"Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: Giusy Digital "
+"<digitalone1@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
 "it/>\n"
 "Language: it_IT\n"
@@ -22,7 +22,7 @@ msgstr ""
 "X-Generator: Weblate 2027.1.0.dev0\n"
 "Translator: Albano Battistella <albano_battistella@hotmail.com>\n"
 
-#: src/autostart.cpp:93
+#: src/autostart.cpp:94
 msgid ""
 "Cannot enable autostart option because background access has been denied. "
 "Please allow \"Run in Background\" permission for Easy Effects in your "
@@ -179,19 +179,19 @@ msgstr "Parametri"
 msgid "Reference"
 msgstr "Riferimento"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:148
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:208
 #: src/contents/ui/LevelMeter.qml:199
 msgctxt "EBU R 128 loudness measure"
 msgid "Momentary"
 msgstr "Momentaneo"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:158
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:218
 #: src/contents/ui/LevelMeter.qml:209
 msgctxt "EBU R 128 loudness measure"
 msgid "Short-term"
 msgstr "Breve-termine"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:168
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:228
 #: src/contents/ui/LevelMeter.qml:219
 msgctxt "EBU R 128 loudness measure"
 msgid "Integrated"
@@ -229,25 +229,44 @@ msgstr "Silenzio"
 msgid "Maximum history"
 msgstr "Limite cronologia"
 
-#: src/contents/ui/Autogain.qml:143 src/contents/ui/Autogain.qml:198
+#: src/contents/ui/Autogain.qml:136
+#, fuzzy
+msgid "Minimum history"
+msgstr "Limite cronologia"
+
+#: src/contents/ui/Autogain.qml:152
+msgid "Limit maximum gain"
+msgstr ""
+
+#: src/contents/ui/Autogain.qml:163
+#, fuzzy
+msgid "Maximum gain"
+msgstr "Quantum massimo"
+
+#: src/contents/ui/Autogain.qml:180
+#, fuzzy
+msgid "Reset after silence"
+msgstr "Riferimento"
+
+#: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
 msgid "Loudness"
 msgstr "Loudness"
 
-#: src/contents/ui/Autogain.qml:178 src/contents/ui/LevelMeter.qml:229
+#: src/contents/ui/Autogain.qml:238 src/contents/ui/LevelMeter.qml:229
 msgid "Relative"
 msgstr "Relativo"
 
-#: src/contents/ui/Autogain.qml:188 src/contents/ui/Crusher.qml:192
+#: src/contents/ui/Autogain.qml:248 src/contents/ui/Crusher.qml:192
 #: src/contents/ui/LevelMeter.qml:239
 msgid "Range"
 msgstr "Gamma"
 
-#: src/contents/ui/Autogain.qml:208
+#: src/contents/ui/Autogain.qml:268
 msgid "Output gain"
 msgstr "Guadagno in uscita"
 
-#: src/contents/ui/Autogain.qml:233 src/contents/ui/Autotune.qml:409
+#: src/contents/ui/Autogain.qml:293 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
 #: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
@@ -268,21 +287,21 @@ msgctxt "Library in use (plugin credit)"
 msgid "Using %1"
 msgstr "Utilizzo %1"
 
-#: src/contents/ui/Autogain.qml:250 src/contents/ui/DeepFilterNet.qml:287
+#: src/contents/ui/Autogain.qml:310 src/contents/ui/DeepFilterNet.qml:287
 #: src/contents/ui/LevelMeter.qml:273 src/contents/ui/Pitch.qml:285
 msgid "Reset history"
 msgstr "Reimposta cronologia"
 
-#: src/contents/ui/Autogain.qml:257
+#: src/contents/ui/Autogain.qml:317
 msgid "Force silence"
 msgstr "Forza silenzio"
 
-#: src/contents/ui/Autogain.qml:258
+#: src/contents/ui/Autogain.qml:318
 msgid "Force silence when the level is below the silence threshold"
 msgstr ""
 "Forza il silenzio quando il livello è al di sotto della soglia del silenzio"
 
-#: src/contents/ui/Autogain.qml:270 src/contents/ui/Autotune.qml:437
+#: src/contents/ui/Autogain.qml:330 src/contents/ui/Autotune.qml:437
 #: src/contents/ui/DeepFilterNet.qml:295 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 msgid "Reset settings"
@@ -510,10 +529,10 @@ msgstr "Ascolta"
 #: src/contents/ui/Maximizer.qml:154 src/contents/ui/MidSideEqualizer.qml:399
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
-#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:185
+#: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:184
 #: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
 #: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
-#: src/contents/ui/VoiceSuppressor.qml:186 src/contents/ui/Preamp.qml:184
+#: src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
 msgstr "Reimposta"
 
@@ -969,8 +988,7 @@ msgstr "Link a ingresso"
 #: src/contents/ui/Expander.qml:665 src/contents/ui/Filter.qml:173
 #: src/contents/ui/Limiter.qml:506 src/contents/ui/Loudness.qml:200
 #: src/contents/ui/MultibandCompressor.qml:784
-#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:84
-#: src/contents/ui/Preamp.qml:83
+#: src/contents/ui/MultibandLimiter.qml:890 src/contents/ui/Preamp.qml:83
 msgid "Gain"
 msgstr "Guadagno"
 
@@ -1137,7 +1155,7 @@ msgstr "Rinomina Impulso"
 msgid "Rename"
 msgstr "Rinomina"
 
-#: src/contents/ui/ConvolverImpulseDialog.qml:137
+#: src/contents/ui/ConvolverImpulseDialog.qml:138
 msgid "Renamed the %1 impulse to %2"
 msgstr "Impulso %1 rinominato in %2"
 
@@ -1315,9 +1333,8 @@ msgstr "Quantum fisso"
 #: src/contents/ui/EqualizerBandMenu.qml:187
 #: src/contents/ui/MultibandCompressor.qml:90
 #: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:145
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
 #: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
-#: src/contents/ui/Preamp.qml:144
 msgid "Mute"
 msgstr "Silenzia"
 
@@ -1750,8 +1767,7 @@ msgstr "Tono sinistro"
 msgid "Pitch right"
 msgstr "Tono destro"
 
-#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:168
-#: src/contents/ui/Preamp.qml:167
+#: src/contents/ui/Equalizer.qml:352 src/contents/ui/Preamp.qml:167
 msgid "Split channels"
 msgstr "Separa canali"
 
@@ -3077,35 +3093,35 @@ msgstr "Effetto Non Disponibile"
 msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "%1 non può essere utilizzato perché %2 non è installato nel sistema."
 
-#: src/contents/ui/Preamp.qml:61
+#: src/contents/ui/Preamp.qml:60
 msgid "Input left"
 msgstr "Ingresso sinistro"
 
-#: src/contents/ui/Preamp.qml:73
+#: src/contents/ui/Preamp.qml:72
 msgid "Input right"
 msgstr "Ingresso destro"
 
-#: src/contents/ui/Preamp.qml:84
+#: src/contents/ui/Preamp.qml:83
 msgid "Left gain"
 msgstr "Guadagno sinistro"
 
-#: src/contents/ui/Preamp.qml:101
+#: src/contents/ui/Preamp.qml:100
 msgid "Right gain"
 msgstr "Guadagno destro"
 
-#: src/contents/ui/Preamp.qml:118
+#: src/contents/ui/Preamp.qml:117
 msgid "Output left"
 msgstr "Uscita sinistro"
 
-#: src/contents/ui/Preamp.qml:128
+#: src/contents/ui/Preamp.qml:127
 msgid "Output right"
 msgstr "Uscita destro"
 
-#: src/contents/ui/Preamp.qml:145
+#: src/contents/ui/Preamp.qml:144
 msgid "Mute left"
 msgstr "Silenzia sinistro"
 
-#: src/contents/ui/Preamp.qml:156
+#: src/contents/ui/Preamp.qml:155
 msgid "Mute right"
 msgstr "Silenzia destro"
 
@@ -4229,8 +4245,8 @@ msgid "Global audio effects"
 msgstr "Effetti audio globali"
 
 #: src/main.cpp:420
-msgid "© 2017-2026 Easy Effects Team"
-msgstr "© 2017-2026 Il Team di Easy Effects"
+msgid "© 2017-2027 Easy Effects Team"
+msgstr "© 2017-2027 Il Team di Easy Effects"
 
 #: src/main.cpp:422
 msgid "Wellington Wallace"
@@ -4263,33 +4279,33 @@ msgstr "(Altoparlanti)"
 msgid "Output Level Meter"
 msgstr "Misuratore Livello Uscita"
 
-#: src/presets_manager.cpp:868 src/presets_manager.cpp:875
-#: src/presets_manager.cpp:885 src/presets_manager.cpp:892
-#: src/presets_manager.cpp:902 src/presets_manager.cpp:911
+#: src/presets_manager.cpp:799 src/presets_manager.cpp:806
+#: src/presets_manager.cpp:816 src/presets_manager.cpp:823
+#: src/presets_manager.cpp:833 src/presets_manager.cpp:842
 msgid "Preset not loaded correctly"
 msgstr "Profilo non caricato correttamente"
 
-#: src/presets_manager.cpp:868
+#: src/presets_manager.cpp:799
 msgid "Wrong format in excluded apps list"
 msgstr "Formato errato nella lista delle applicazioni escluse"
 
-#: src/presets_manager.cpp:876
+#: src/presets_manager.cpp:807
 msgid "Generic error while loading excluded apps list"
 msgstr "Errore generico nel caricamento della lista delle applicazioni escluse"
 
-#: src/presets_manager.cpp:885
+#: src/presets_manager.cpp:816
 msgid "Wrong format in effects list"
 msgstr "Formato errato nella lista degli effetti"
 
-#: src/presets_manager.cpp:892
+#: src/presets_manager.cpp:823
 msgid "Generic error while loading effects list"
 msgstr "Errore generico nel caricamento della lista degli effetti"
 
-#: src/presets_manager.cpp:903
+#: src/presets_manager.cpp:834
 msgid "One or more parameters have a wrong format"
 msgstr "Uno o più parametri hanno un formato errato"
 
-#: src/presets_manager.cpp:912
+#: src/presets_manager.cpp:843
 msgid "Generic error while loading the effect"
 msgstr "Errore generico nel caricamento dell'effetto"
 
@@ -4594,9 +4610,8 @@ msgstr "Equalizzatore, Compressore e Altri Effetti Audio"
 msgid "Simple audio effects"
 msgstr "Effetti audio semplificati"
 
-#: src/main.cpp:420
-msgid "© 2017-2027 Easy Effects Team"
-msgstr "© 2017-2027 Il Team di Easy Effects"
+#~ msgid "© 2017-2026 Easy Effects Team"
+#~ msgstr "© 2017-2026 Il Team di Easy Effects"
 
 #, fuzzy
 #~ msgctxt "Crossfeed control"
