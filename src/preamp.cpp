@@ -71,7 +71,7 @@ Preamp::~Preamp() {
    * If the effect was set with a huge gain and afterwards it will be loaded in
    * a different pipeline, the resulting level could be disturbing and may
    * also damage speakers/ears.
-   * In order to avoid this issues, we reset the settings to always load the
+   * In order to avoid these issues, we reset the settings to always load the
    * plugin at 0 db gain level.
    */
   reset();
