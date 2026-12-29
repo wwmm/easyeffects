@@ -361,6 +361,14 @@ bool Manager::add(const PipelineType& pipeline_type, const QString& name) {
   return true;
 }
 
+auto Manager::is_last_loaded_local_preset(const PipelineType& pipeline_type, const QString& name) -> bool {
+  if (pipeline_type == PipelineType::output) {
+    return DbMain::lastLoadedOutputCommunityPackage().isEmpty() && name == DbMain::lastLoadedOutputPreset();
+  }
+
+  return DbMain::lastLoadedInputCommunityPackage().isEmpty() && name == DbMain::lastLoadedInputPreset();
+}
+
 bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
   std::filesystem::path preset_file;
 
@@ -375,13 +383,8 @@ bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
 
   std::filesystem::remove(preset_file);
 
-  // Check if the removed name is the last local preset loaded.
-  if (pipeline_type == PipelineType::output && DbMain::lastLoadedOutputCommunityPackage().isEmpty() &&
-      name == DbMain::lastLoadedOutputPreset()) {
-    DbMain::setLastLoadedOutputPreset(DbMain::defaultLastLoadedOutputPresetValue());
-  } else if (pipeline_type == PipelineType::input && DbMain::lastLoadedInputCommunityPackage().isEmpty() &&
-             name == DbMain::lastLoadedInputPreset()) {
-    DbMain::setLastLoadedInputPreset(DbMain::defaultLastLoadedInputPresetValue());
+  if (is_last_loaded_local_preset(pipeline_type, name)) {
+    set_last_preset_keys(pipeline_type);
   }
 
   util::debug(std::format("Removed preset: {}", preset_file.string()));
@@ -457,6 +460,14 @@ QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
   std::filesystem::rename(preset_file, new_file);
 
   util::debug(std::format("Renamed preset: {} to {}", preset_file.string(), new_file.string()));
+
+  const auto preset_name = QString::fromStdString(new_file.stem().string());
+
+  if (is_last_loaded_local_preset(pipeline_type, name)) {
+    set_last_preset_keys(pipeline_type, preset_name);
+  }
+
+  autoload_manager.renamePreset(pipeline_type, name, preset_name);
 
   update_used_presets_list(pipeline_type, "");
 

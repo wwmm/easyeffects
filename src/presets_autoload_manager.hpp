@@ -57,6 +57,8 @@ class AutoloadManager : public QObject {
               const QString& device_name,
               const QString& device_route);
 
+  void renamePreset(const PipelineType& pipeline_type, const QString& name, const QString& new_name);
+
   void load(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route);
 
   auto getProfiles(const PipelineType& pipeline_type) -> std::vector<nlohmann::json>;
