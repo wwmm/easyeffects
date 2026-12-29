@@ -244,6 +244,18 @@ auto DirectoryManager::scanDirectoryRecursive(std::filesystem::directory_iterato
   return cp_paths;
 }
 
+/**
+ * Used by:
+ * - local presets rename;
+ * - convolver presets rename;
+ * - combine convolver impulses.
+ *
+ * Try to rename an existing file with given "new_name". If the "new_name"
+ * already exists, try to rename the file using an existing incremental
+ * suffix. Renaming attempts do not exceed a constant maximum.
+ * New renamed name is returned on success, an empty string on failing.
+ */
+
 auto DirectoryManager::renameFile(const QString& file_path, QString new_name, const QString& target_dir) -> QString {
   const QFileInfo source(file_path);
   if (!source.isFile() || new_name.isEmpty()) {

@@ -65,17 +65,6 @@ class DirectoryManager {
                               const QString& origin,
                               const std::string& file_extension = json_ext) const -> QList<std::filesystem::path>;
 
-  /**
-   * Used by:
-   * - local presets rename;
-   * - convolver presets rename;
-   * - combine convolver impulses.
-   *
-   * Try to rename an existing file with given "new_name". If the "new_name"
-   * already exists, try to rename the file using an existing incremental
-   * suffix. Renaming attempts do not exceed a constant maximum.
-   * New renamed name is returned on success, an empty string on failing.
-   */
   static auto renameFile(const QString& file_path, QString new_name, const QString& target_dir = {}) -> QString;
 
   static constexpr auto json_ext = ".json";
