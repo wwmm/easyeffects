@@ -50,7 +50,6 @@
 #include "bass_loudness_preset.hpp"
 #include "compressor_preset.hpp"
 #include "config.h"
-#include "convolver_kernel_manager.hpp"
 #include "convolver_preset.hpp"
 #include "crossfeed_preset.hpp"
 #include "crosstalk_canceller_preset.hpp"
@@ -405,62 +404,19 @@ QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
   const auto conf_dir =
       (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
 
-  const auto name_str = name.toStdString();
-  const auto new_name_str = new_name.toStdString();
-  std::string renamed_name;
-
-  const std::filesystem::path preset_file = conf_dir / std::filesystem::path{name_str + DirectoryManager::json_ext};
-  std::filesystem::path new_file;
-
-  bool preset_can_be_renamed = false;
-
-  uint i = 0U;
-  static const auto max_rename_attempts = 1000;
-
-  try {
-    if (!std::filesystem::exists(preset_file)) {
-      util::warning(std::format("{} original preset name does not exist", name_str));
-
-      return "";
-    }
-
-    do {
-      // In case of destination file already existing, we try to append
-      // an incremental numeric suffix.
-      const auto suffix = (i == 0U) ? "" : "-" + util::to_string(i);
-
-      renamed_name = new_name_str + suffix;
-
-      new_file = conf_dir / std::filesystem::path{renamed_name + DirectoryManager::json_ext};
-
-      if (!std::filesystem::exists(new_file)) {
-        preset_can_be_renamed = true;
-
-        break;
-      }
-    } while (++i < max_rename_attempts);
-  } catch (const std::exception& e) {
-    util::warning(std::format("Can't rename the preset {}", name_str));
-
-    util::warning(e.what());
-
-    return "";
+  const auto preset_file = conf_dir / (name.toStdString() + DirectoryManager::json_ext);
+  auto renamed_name = DirectoryManager::renameFile(QString::fromStdString(preset_file.string()), new_name);
+  if (renamed_name.isEmpty()) {
+    util::warning(std::format("Can't rename the preset {}", name.toStdString()));
+    return {};
   }
 
-  if (!preset_can_be_renamed) {
-    util::warning(
-        std::format("Can't rename the preset {}. Max attempts reached. Please change the new name.", name_str));
-
-    return "";
-  }
-
-  std::filesystem::rename(preset_file, new_file);
-
+  const auto new_file = conf_dir / (renamed_name.toStdString() + DirectoryManager::json_ext);
   util::debug(std::format("Renamed preset: {} to {}", preset_file.string(), new_file.string()));
 
   update_used_presets_list(pipeline_type, "");
 
-  return QString::fromStdString(renamed_name);
+  return renamed_name;
 }
 
 auto Manager::read_effects_pipeline_from_preset(const PipelineType& pipeline_type,
@@ -722,44 +678,8 @@ bool Manager::removeImpulseFile(const QString& filePath) {
   return IrsManager::remove_impulse_file(filePath);
 }
 
-bool Manager::renameImpulseFile(const QString& name, const QString& newName) {
-  const std::vector<std::string> extensions = {ConvolverKernelManager::irs_ext, ConvolverKernelManager::sofa_ext};
-
-  std::filesystem::path current_path;
-
-  for (const auto& ext : extensions) {
-    std::string path = dir_manager.userIrsDir().string();
-
-    path.append("/");
-    path.append(name.toStdString());
-    path.append(ext);
-
-    auto impulse_file = std::filesystem::path{path};
-
-    if (std::filesystem::exists(impulse_file)) {
-      current_path = std::move(impulse_file);
-
-      break;
-    }
-  }
-
-  if (!std::filesystem::exists(current_path)) {
-    util::debug(std::format("Could not find any impulse file named: {}. Renaming aobrted!", name.toStdString()));
-
-    return false;
-  }
-
-  std::filesystem::path new_file;
-
-  new_file = dir_manager.userIrsDir() / std::filesystem::path{newName.toStdString()};
-
-  new_file.replace_extension(current_path.extension());
-
-  std::filesystem::rename(current_path, new_file);
-
-  util::debug(std::format("Renamed impulse: {} to {}", current_path.string(), new_file.string()));
-
-  return true;
+QString Manager::renameImpulseFile(const QString& filePath, const QString& newName) {
+  return DirectoryManager::renameFile(filePath, newName);
 }
 
 bool Manager::removeRNNoiseModel(const QString& filePath) {

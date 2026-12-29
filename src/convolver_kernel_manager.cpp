@@ -22,6 +22,7 @@
 #include <qstandardpaths.h>
 #include <qtypes.h>
 #include <sndfile.h>
+#include <QTemporaryDir>
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -39,6 +40,7 @@
 #include "db_manager.hpp"
 #include "easyeffects_db_convolver.h"
 #include "pipeline_type.hpp"
+#include "presets_directory_manager.hpp"
 #include "resampler.hpp"
 #include "tags_app.hpp"
 #include "util.hpp"
@@ -156,17 +158,7 @@ auto ConvolverKernelManager::combineKernels(const std::string& kernel1_name,
     combined_kernel.channel_RL = directConvolution(resampled_kernel1.channel_RL, resampled_kernel2.channel_RL);
   }
 
-  combined_kernel.name = QString::fromStdString(output_name);
-
-  // Save the combined kernel
-  const auto success = saveKernel(combined_kernel, output_name);
-
-  if (success) {
-    util::debug(
-        std::format("Successfully combined kernels '{}' and '{}' into '{}'", kernel1_name, kernel2_name, output_name));
-  }
-
-  return success;
+  return saveKernel(combined_kernel, output_name);
 }
 
 auto ConvolverKernelManager::searchKernelPath(const std::string& name) -> std::string {
@@ -333,11 +325,9 @@ auto ConvolverKernelManager::saveKernel(const KernelData& kernel, const std::str
     return false;
   }
 
-  const auto file_path = std::filesystem::path{local_dir_irs} / (file_name + irs_ext);
-
   try {
     // Ensure directory exists
-    std::filesystem::create_directories(file_path.parent_path());
+    std::filesystem::create_directories(local_dir_irs);
 
     // Prepare interleaved buffer
     std::vector<float> buffer(kernel.sampleCount() * kernel.channels);
@@ -354,13 +344,21 @@ auto ConvolverKernelManager::saveKernel(const KernelData& kernel, const std::str
       }
     }
 
-    // Write to file
+    // Only add the impulse to the list after the WAV header and samples are complete.
+    const auto dir = QString::fromStdString(local_dir_irs);
+    const QTemporaryDir temp(dir + "/.XXXXXX");
+    if (!temp.isValid()) {
+      util::warning(std::format("Failed to create temporary directory: {}", temp.errorString().toStdString()));
+      return false;
+    }
+
+    const auto file_path = temp.filePath("combined.irs");
     const auto mode = SFM_WRITE;
     // Floating point because the samples of a combined kernel can be larger than 1.0
     const auto format = SF_FORMAT_WAV | SF_FORMAT_FLOAT;
     const auto channels = kernel.channels;
 
-    SndfileHandle sndfile(file_path.string(), mode, format, channels, kernel.rate);
+    SndfileHandle sndfile(file_path.toStdString(), mode, format, channels, kernel.rate);
 
     if (sndfile.error() != 0) {
       util::warning(std::format("Failed to create kernel file: {}", sndfile.strError()));
@@ -375,7 +373,18 @@ auto ConvolverKernelManager::saveKernel(const KernelData& kernel, const std::str
       return false;
     }
 
-    util::debug(std::format("Saved kernel '{}' to {}", file_name, file_path.string()));
+    if (sf_close(sndfile.takeOwnership()) != 0) {
+      util::warning("Failed to finalize kernel file");
+      return false;
+    }
+
+    const auto name = presets::DirectoryManager::renameFile(file_path, QString::fromStdString(file_name), dir);
+    if (name.isEmpty()) {
+      util::warning(std::format("Failed to save kernel '{}'", file_name));
+      return false;
+    }
+
+    util::debug(std::format("Saved kernel '{}' to {}", name.toStdString(), local_dir_irs));
 
     return true;
 
