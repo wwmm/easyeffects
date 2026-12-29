@@ -36,7 +36,7 @@ class IrsManager : public QObject {
   Q_OBJECT
 
  public:
-  enum class ImportState { success, no_regular_file, no_frame, unsupported };
+  enum class ImportState { success, no_regular_file, no_frame, unsupported, max_rename_exceeded };
 
   explicit IrsManager(DirectoryManager& directory_manager);
   IrsManager(const IrsManager&) = delete;
