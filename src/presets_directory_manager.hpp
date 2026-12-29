@@ -65,6 +65,17 @@ class DirectoryManager {
                               const QString& origin,
                               const std::string& file_extension = json_ext) const -> QList<std::filesystem::path>;
 
+  /**
+   * Used by:
+   * - local presets rename;
+   * - convolver presets rename;
+   * - combine convolver impulses.
+   *
+   * Try to rename an existing file with given "new_name". If the "new_name"
+   * already exists, try to rename the file using an existing incremental
+   * suffix. Renaming attempts do not exceed a constant maximum.
+   * New renamed name is returned on success, an empty string on failing.
+   */
   static auto renameFile(const QString& file_path, QString new_name, const QString& target_dir = {}) -> QString {
     const QFileInfo source(file_path);
     if (!source.isFile() || new_name.isEmpty()) {
@@ -84,7 +95,7 @@ class DirectoryManager {
       return file.exists() || file.isSymLink();
     };
 
-    const auto suffix = impulse ? QStringLiteral(" (%1)") : QStringLiteral("-%1");
+    const auto suffix = QStringLiteral(" (%1)");
     const auto other_ext = extension == irs_ext ? sofa_ext : irs_ext;
     constexpr int max_rename_attempts = 1000;
     for (int i = 0; i < max_rename_attempts; ++i) {
