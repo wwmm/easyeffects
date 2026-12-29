@@ -25,7 +25,6 @@
 #include <qsavefile.h>
 #include <qtmetamacros.h>
 #include <qtypes.h>
-#include <exception>
 #include <filesystem>
 #include <format>
 #include <fstream>
