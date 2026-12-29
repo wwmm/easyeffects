@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-28 17:08+0000\n"
-"PO-Revision-Date: 2026-12-24 00:43+0000\n"
+"PO-Revision-Date: 2026-12-29 06:10+0000\n"
 "Last-Translator: Bundy01 <bundy01@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/easyeffects/main/"
 "fr/>\n"
@@ -1023,9 +1023,8 @@ msgid "Second"
 msgstr "Deuxième"
 
 #: src/contents/ui/Convolver.qml:175
-#, fuzzy
 msgid "Combined impulse name"
-msgstr "Combiner les Réponse Impulsionnelle"
+msgstr "Nom de l'impulsion combinée"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -3081,44 +3080,36 @@ msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "%1 ne peut pas être utilisé car %2 n'est pas installé sur le système."
 
 #: src/contents/ui/Preamp.qml:60
-#, fuzzy
 msgid "Input left"
-msgstr "Inverser à gauche"
+msgstr "Entrée gauche"
 
 #: src/contents/ui/Preamp.qml:72
-#, fuzzy
 msgid "Input right"
-msgstr "Inverser à droite"
+msgstr "Entrée droite"
 
 #: src/contents/ui/Preamp.qml:83
-#, fuzzy
 msgid "Left gain"
-msgstr "Canal Gauche"
+msgstr "Gain gauche"
 
 #: src/contents/ui/Preamp.qml:100
-#, fuzzy
 msgid "Right gain"
-msgstr "Canal Droit"
+msgstr "Gain droit"
 
 #: src/contents/ui/Preamp.qml:117
-#, fuzzy
 msgid "Output left"
-msgstr "Préréglage de Sortie"
+msgstr "Sortie gauche"
 
 #: src/contents/ui/Preamp.qml:127
-#, fuzzy
 msgid "Output right"
-msgstr "Préréglage de Sortie"
+msgstr "Sortie droite"
 
 #: src/contents/ui/Preamp.qml:144
-#, fuzzy
 msgid "Mute left"
-msgstr "Hauteur gauche"
+msgstr "Muet gauche"
 
 #: src/contents/ui/Preamp.qml:155
-#, fuzzy
 msgid "Mute right"
-msgstr "Hauteur droite"
+msgstr "Muet droit"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -4247,9 +4238,8 @@ msgid "Global audio effects"
 msgstr "Effets audio globaux"
 
 #: src/main.cpp:420
-#, fuzzy
 msgid "© 2017-2027 Easy Effects Team"
-msgstr "© 2017-2026 Équipe d'Easy Effects"
+msgstr "L'équipe Easy Effects © 2017-2027"
 
 #: src/main.cpp:422
 msgid "Wellington Wallace"
@@ -4447,10 +4437,9 @@ msgid "Pitch"
 msgstr "Hauteur"
 
 #: src/tags_plugin_name.cpp:76
-#, fuzzy
 msgctxt "Effect title"
 msgid "PreAmplification"
-msgstr "Pré-Amplification"
+msgstr "PréAmplification"
 
 #: src/tags_plugin_name.cpp:77
 msgid "Reverberation"
