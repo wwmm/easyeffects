@@ -74,4 +74,6 @@ class StreamOutputEffects : public EffectsBase {
   void on_link_changed(pw::LinkInfo link_info);
 
   void on_link_removed();
+
+  void on_port_added(uint node_id);
 };
