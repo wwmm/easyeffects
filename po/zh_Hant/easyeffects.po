@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
 "PO-Revision-Date: 2026-12-30 13:52+0000\n"
-"Last-Translator: neko0xff <neko0xff@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: 麋麓 BigELK176 <BigELK176@gmail.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/easyeffects/main/zh_Hant/>\n"
 "Language: zh_Hant\n"
@@ -220,7 +220,6 @@ msgid "Maximum history"
 msgstr "最大化歷史記錄"
 
 #: src/contents/ui/Autogain.qml:136
-#, fuzzy
 msgid "Minimum history"
 msgstr "最大化歷史記錄"
 
@@ -229,14 +228,12 @@ msgid "Limit maximum gain"
 msgstr "限制最大增益"
 
 #: src/contents/ui/Autogain.qml:163
-#, fuzzy
 msgid "Maximum gain"
-msgstr "最大化限量"
+msgstr "最大化增益"
 
 #: src/contents/ui/Autogain.qml:180
-#, fuzzy
 msgid "Reset after silence"
-msgstr "參考資料"
+msgstr "安靜之後重設"
 
 #: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
@@ -1030,9 +1027,8 @@ msgid "Second"
 msgstr "第二"
 
 #: src/contents/ui/Convolver.qml:175
-#, fuzzy
 msgid "Combined impulse name"
-msgstr "合併脈衝響應 (Impulse)"
+msgstr "混合的脈衝名稱"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -3049,44 +3045,36 @@ msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "無法使用 %1 ，因為系統上尚未安裝 %2 。"
 
 #: src/contents/ui/Preamp.qml:60
-#, fuzzy
 msgid "Input left"
-msgstr "向左反轉"
+msgstr "輸入左側"
 
 #: src/contents/ui/Preamp.qml:72
-#, fuzzy
 msgid "Input right"
-msgstr "向右反轉"
+msgstr "輸入右側"
 
 #: src/contents/ui/Preamp.qml:83
-#, fuzzy
 msgid "Left gain"
-msgstr "輸入增益"
+msgstr "左側增益"
 
 #: src/contents/ui/Preamp.qml:100
-#, fuzzy
 msgid "Right gain"
-msgstr "右"
+msgstr "右側增益"
 
 #: src/contents/ui/Preamp.qml:117
-#, fuzzy
 msgid "Output left"
-msgstr "輸出設定檔"
+msgstr "輸出左側"
 
 #: src/contents/ui/Preamp.qml:127
-#, fuzzy
 msgid "Output right"
-msgstr "輸出設定檔"
+msgstr "輸出右側"
 
 #: src/contents/ui/Preamp.qml:144
-#, fuzzy
 msgid "Mute left"
-msgstr "向左傾斜"
+msgstr "靜音左側"
 
 #: src/contents/ui/Preamp.qml:155
-#, fuzzy
 msgid "Mute right"
-msgstr "向右傾斜"
+msgstr "靜音右側"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -4173,9 +4161,8 @@ msgid "Global audio effects"
 msgstr "整體音效處理"
 
 #: src/main.cpp:420
-#, fuzzy
 msgid "© 2017-2027 Easy Effects Team"
-msgstr "© 2017-2026 Easy Effects 團隊"
+msgstr "© 2017-2027 Easy Effects 團隊"
 
 #: src/main.cpp:422
 msgid "Wellington Wallace"
@@ -4372,10 +4359,9 @@ msgid "Pitch"
 msgstr "音高"
 
 #: src/tags_plugin_name.cpp:76
-#, fuzzy
 msgctxt "Effect title"
 msgid "PreAmplification"
-msgstr "移除應用程式"
+msgstr "前級放大"
 
 #: src/tags_plugin_name.cpp:77
 msgid "Reverberation"
