@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
-"PO-Revision-Date: 2026-12-22 15:56+0000\n"
+"PO-Revision-Date: 2026-12-29 21:49+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remus-"
 "gabriel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/easyeffects/"
@@ -230,23 +230,20 @@ msgid "Maximum history"
 msgstr "Istoric maxim"
 
 #: src/contents/ui/Autogain.qml:136
-#, fuzzy
 msgid "Minimum history"
-msgstr "Istoric maxim"
+msgstr "Istoric minim"
 
 #: src/contents/ui/Autogain.qml:152
 msgid "Limit maximum gain"
-msgstr ""
+msgstr "Limitează câștigul maxim"
 
 #: src/contents/ui/Autogain.qml:163
-#, fuzzy
 msgid "Maximum gain"
-msgstr "Cuantum maxim"
+msgstr "Câștigul maxim"
 
 #: src/contents/ui/Autogain.qml:180
-#, fuzzy
 msgid "Reset after silence"
-msgstr "Referință"
+msgstr "Reinițializează după ieșirea din modul silențios"
 
 #: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
@@ -1047,9 +1044,8 @@ msgid "Second"
 msgstr "Al doilea"
 
 #: src/contents/ui/Convolver.qml:175
-#, fuzzy
 msgid "Combined impulse name"
-msgstr "Combină răspunsurile impulsurilor"
+msgstr "Numele impulsului combinat"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -3110,44 +3106,36 @@ msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "%1 nu poate fi utilizat deoarece %2 nu este instalat în sistem."
 
 #: src/contents/ui/Preamp.qml:60
-#, fuzzy
 msgid "Input left"
-msgstr "Inversare la stânga"
+msgstr "Intrare canal stânga"
 
 #: src/contents/ui/Preamp.qml:72
-#, fuzzy
 msgid "Input right"
-msgstr "Inversare la dreapta"
+msgstr "Intrare canal dreapta"
 
 #: src/contents/ui/Preamp.qml:83
-#, fuzzy
 msgid "Left gain"
-msgstr "Canalul stâng"
+msgstr "Câștig canal stânga"
 
 #: src/contents/ui/Preamp.qml:100
-#, fuzzy
 msgid "Right gain"
-msgstr "Canalul drept"
+msgstr "Câștig canal dreapta"
 
 #: src/contents/ui/Preamp.qml:117
-#, fuzzy
 msgid "Output left"
-msgstr "Preconfigurare de ieșire"
+msgstr "Ieșire canal stânga"
 
 #: src/contents/ui/Preamp.qml:127
-#, fuzzy
 msgid "Output right"
-msgstr "Preconfigurare de ieșire"
+msgstr "Ieșire canal dreapta"
 
 #: src/contents/ui/Preamp.qml:144
-#, fuzzy
 msgid "Mute left"
-msgstr "Înclinare spre stânga"
+msgstr "Dezactivează sunetul canalului stânga"
 
 #: src/contents/ui/Preamp.qml:155
-#, fuzzy
 msgid "Mute right"
-msgstr "Înclinare spre dreapta"
+msgstr "Dezactivează sunetul canalului dreapta"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -4267,9 +4255,8 @@ msgid "Global audio effects"
 msgstr "Efecte audio globale"
 
 #: src/main.cpp:420
-#, fuzzy
 msgid "© 2017-2027 Easy Effects Team"
-msgstr "© 2017-2026 Echipa Easy Effects"
+msgstr "© 2017-2027 Echipa Easy Effects"
 
 #: src/main.cpp:422
 msgid "Wellington Wallace"
@@ -4466,7 +4453,6 @@ msgid "Pitch"
 msgstr "Înălțime tonalitate"
 
 #: src/tags_plugin_name.cpp:76
-#, fuzzy
 msgctxt "Effect title"
 msgid "PreAmplification"
 msgstr "Preamplificare"

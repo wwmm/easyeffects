@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
-"PO-Revision-Date: 2026-12-29 06:10+0000\n"
+"PO-Revision-Date: 2026-12-30 13:52+0000\n"
 "Last-Translator: Bundy01 <bundy01@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/easyeffects/main/"
 "fr/>\n"
@@ -228,23 +228,20 @@ msgid "Maximum history"
 msgstr "Historique maximal"
 
 #: src/contents/ui/Autogain.qml:136
-#, fuzzy
 msgid "Minimum history"
-msgstr "Historique maximal"
+msgstr "Historique minimal"
 
 #: src/contents/ui/Autogain.qml:152
 msgid "Limit maximum gain"
-msgstr ""
+msgstr "Limite de gain maximal"
 
 #: src/contents/ui/Autogain.qml:163
-#, fuzzy
 msgid "Maximum gain"
-msgstr "Quantum maximal"
+msgstr "Gain maximal"
 
 #: src/contents/ui/Autogain.qml:180
-#, fuzzy
 msgid "Reset after silence"
-msgstr "Référence"
+msgstr "Réinitialisation après un silence"
 
 #: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187

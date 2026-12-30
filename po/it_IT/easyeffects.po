@@ -9,9 +9,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
-"PO-Revision-Date: 2026-12-29 13:40+0000\n"
-"Last-Translator: Giusy Digital "
-"<digitalone1@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-29 20:32+0000\n"
+"Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
 "it/>\n"
 "Language: it_IT\n"
@@ -227,26 +227,23 @@ msgstr "Silenzio"
 
 #: src/contents/ui/Autogain.qml:120
 msgid "Maximum history"
-msgstr "Limite cronologia"
+msgstr "Massimo della cronologia"
 
 #: src/contents/ui/Autogain.qml:136
-#, fuzzy
 msgid "Minimum history"
-msgstr "Limite cronologia"
+msgstr "Minimo della cronologia"
 
 #: src/contents/ui/Autogain.qml:152
 msgid "Limit maximum gain"
-msgstr ""
+msgstr "Limite guadagno massimo"
 
 #: src/contents/ui/Autogain.qml:163
-#, fuzzy
 msgid "Maximum gain"
-msgstr "Quantum massimo"
+msgstr "Guadagno massimo"
 
 #: src/contents/ui/Autogain.qml:180
-#, fuzzy
 msgid "Reset after silence"
-msgstr "Riferimento"
+msgstr "Reimposta dopo il silenzio"
 
 #: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
