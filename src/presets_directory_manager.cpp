@@ -255,7 +255,6 @@ auto DirectoryManager::scanDirectoryRecursive(std::filesystem::directory_iterato
  * suffix. Renaming attempts do not exceed a constant maximum.
  * New renamed name is returned on success, an empty string on failing.
  */
-
 auto DirectoryManager::renameFile(const QString& file_path, QString new_name, const QString& target_dir) -> QString {
   const QFileInfo source(file_path);
   if (!source.isFile() || new_name.isEmpty()) {

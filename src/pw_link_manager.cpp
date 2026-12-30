@@ -170,8 +170,10 @@ auto LinkManager::register_port(pw_registry* registry, uint32_t id, const char* 
   port_info.id = id;
   port_info.serial = serial;
 
-  // std::cout << port_info.name << "\t" << port_info.audio_channel << "\t" << port_info.direction << "\t"
-  //           << port_info.format_dsp << "\t" << port_info.port_id << "\t" << port_info.node_id << std::endl;
+  /*
+  std::cout << port_info.name << "\t" << port_info.audio_channel << "\t" << port_info.direction << "\t"
+            << port_info.format_dsp << "\t" << port_info.port_id << "\t" << port_info.node_id << std::endl;
+  */
 
   list_ports.push_back(port_info);
 

@@ -603,9 +603,10 @@ auto Crystalizer::compute_adaptive_intensity(const uint& band_index,
 
   auto intensity = base_intensity * std::cbrtf(crest_ratio * kurtosis_ratio * flux_ratio);
 
-  // util::warning(std::format("n = {}, intensity = {}, kurtosis_r = {}, crest_r = {}, flux_r = {}", band_index,
-  // intensity,
-  //                           kurtosis_ratio, crest_ratio, flux_ratio));
+  /*
+  util::warning(std::format("n = {}, intensity = {}, kurtosis_r = {}, crest_r = {}, flux_r = {}", band_index, intensity,
+                            kurtosis_ratio, crest_ratio, flux_ratio));
+  */
 
   return intensity;
 }

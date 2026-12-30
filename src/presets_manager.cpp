@@ -445,7 +445,7 @@ auto Manager::read_effects_pipeline_from_preset(const PipelineType& pipeline_typ
       for (const auto& v : tags::plugin_name::Model::self().getBaseNames()) {
         if (p.starts_with(v.toStdString())) {
           // Old format presets do not have the instance id number in the
-          //  filter names. They are equal to the base name.
+          // filter names. They are equal to the base name.
 
           if (p != v.toStdString()) {
             plugins.push_back(p);
