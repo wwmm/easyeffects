@@ -310,6 +310,8 @@ Manager::Manager(QObject* parent)
 
   connect(&link_manager, &LinkManager::linkRemoved, [&] { Q_EMIT linkRemoved(); });
 
+  connect(&link_manager, &LinkManager::portAdded, [&](uint node_id) { Q_EMIT portAdded(node_id); });
+
   connect(&device_manager, &DeviceManager::inputRouteChanged, [&](DeviceInfo device) {
     QTimer::singleShot(DbMain::presetsAutoloadInterval(), this, [&, device] {
       auto nodes = model_nodes.get_nodes_by_device_id(device.id);

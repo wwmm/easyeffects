@@ -73,6 +73,7 @@ class LinkManager : public QObject {
  Q_SIGNALS:
   void linkChanged(LinkInfo link);
   void linkRemoved();
+  void portAdded(uint node_id);
 
  private:
   struct proxy_data {
