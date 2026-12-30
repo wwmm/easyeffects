@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
-"PO-Revision-Date: 2026-12-28 10:52+0000\n"
+"PO-Revision-Date: 2026-12-30 13:52+0000\n"
 "Last-Translator: neko0xff <neko0xff@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/easyeffects/main/zh_Hant/>\n"
@@ -226,7 +226,7 @@ msgstr "最大化歷史記錄"
 
 #: src/contents/ui/Autogain.qml:152
 msgid "Limit maximum gain"
-msgstr ""
+msgstr "限制最大增益"
 
 #: src/contents/ui/Autogain.qml:163
 #, fuzzy
