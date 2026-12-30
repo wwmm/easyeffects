@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
-"PO-Revision-Date: 2026-12-30 13:52+0000\n"
+"PO-Revision-Date: 2026-12-31 01:23+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -1358,8 +1358,8 @@ msgid ""
 "microphones. Both output channels receive the same audio; stereo separation "
 "is lost."
 msgstr ""
-"Beräkna medelvärdet av vänster och höger ingångssignal och bearbeta det med "
-"en enda DPDFNet-instans i stället för två. Det kan minska "
+"Beräkna medelvärdet av den vänstra och den högra ingångssignalen och "
+"bearbeta det med en enda DPDFNet-instans i stället för två. Det kan minska "
 "processorbelastningen avsevärt för monomikrofoner. Båda utgångskanalerna får "
 "samma ljud och stereoseparationen går förlorad."
 
@@ -1811,12 +1811,12 @@ msgstr "Klockfilter"
 #: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
 msgctxt "Filter type"
 msgid "High-shelf"
-msgstr "Diskanthylla"
+msgstr "Högfrekvent hyllfilter"
 
 #: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
 msgctxt "Filter type"
 msgid "Low-shelf"
-msgstr "Bashylla"
+msgstr "Lågfrekvent hyllfilter"
 
 #: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
 msgctxt "Filter type"
@@ -3254,7 +3254,7 @@ msgstr "Slå på eller av medhörning av ingången"
 
 #: src/contents/ui/PreferencesSheet.qml:328
 msgid "Mic monitor plays to output effects pipeline"
-msgstr "Spela upp mikrofonens medhörning via utgångens effektkedja"
+msgstr "Mikrofonens medhörning spelas upp via utgångens effektkedja."
 
 #: src/contents/ui/PreferencesSheet.qml:340
 msgid "Copy the input audio buffer"
@@ -3285,7 +3285,9 @@ msgstr "Fördröj sammankopplingen"
 
 #: src/contents/ui/PreferencesSheet.qml:367
 msgid "When enabled, a delay is applied before linking the audio filters."
-msgstr "Vänta en stund innan ljudfiltren kopplas ihop."
+msgstr ""
+"När alternativet är aktiverat kopplas ljudfiltren ihop först efter en "
+"fördröjning."
 
 #: src/contents/ui/PreferencesSheet.qml:379
 msgid "Link delay"
@@ -4037,12 +4039,12 @@ msgstr "Visa hjälp"
 
 #: src/contents/ui/ShortcutsSheet.qml:80
 msgid "Toggle fullscreen"
-msgstr "Växla helskärmsläge"
+msgstr "Växla till eller från helskärmsläge"
 
 #: src/contents/ui/ShortcutsSheet.qml:108
 #: src/contents/ui/ShortcutsSheet.qml:359 src/global_shortcuts.hpp:87
 msgid "Toggle global bypass"
-msgstr "Växla global förbikoppling"
+msgstr "Slå på eller av global förbikoppling"
 
 #: src/contents/ui/ShortcutsSheet.qml:136
 msgid "Close the window"
@@ -4104,7 +4106,7 @@ msgstr "Röstdetektering"
 
 #: src/contents/ui/Speex.qml:149
 msgid "Continue"
-msgstr "Fortsättning"
+msgstr "Sannolikhet för fortsatt tal"
 
 #: src/contents/ui/StereoTools.qml:65
 msgid "Softclip"
