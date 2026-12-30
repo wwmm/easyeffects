@@ -125,6 +125,8 @@ StreamOutputEffects::StreamOutputEffects(pw::Manager* pipe_manager) : EffectsBas
 
   connect(pm, &pw::Manager::linkRemoved, this, &StreamOutputEffects::on_link_removed, Qt::QueuedConnection);
 
+  connect(pm, &pw::Manager::portAdded, this, &StreamOutputEffects::on_port_added, Qt::QueuedConnection);
+
   connect(
       pm, &pw::Manager::sinkRouteChanged, this,
       [](pw::NodeInfo node) {
@@ -238,6 +240,34 @@ void StreamOutputEffects::on_link_removed() {
       disconnect_filters();
     }
   });
+}
+
+void StreamOutputEffects::on_port_added(const uint node_id) {
+  /**
+   * When a DSD stream is played directly to the output device its ports are
+   * replaced and our links to them are destroyed by PipeWire. Once the normal
+   * ports are back we have to link to them again.
+   */
+
+  const auto output_device = pm->model_nodes.get_node_by_name(DbStreamOutputs::outputDevice());
+
+  if (output_device.id != node_id || pm->count_node_ports(node_id) < 2) {
+    return;
+  }
+
+  if (list_proxies.empty() && !apps_want_to_play()) {
+    return;
+  }
+
+  const auto n_links = std::ranges::count_if(pm->get_links(), [&](const auto& link) {
+    return link.output_node_id == output_level->get_node_id() && link.input_node_id == node_id;
+  });
+
+  if (n_links < 2) {
+    util::debug("The ports of the output device are back. Linking our filters.");
+
+    set_bypass();
+  }
 }
 
 void StreamOutputEffects::connect_filters() {

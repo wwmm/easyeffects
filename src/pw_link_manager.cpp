@@ -175,6 +175,8 @@ auto LinkManager::register_port(pw_registry* registry, uint32_t id, const char* 
 
   list_ports.push_back(port_info);
 
+  Q_EMIT portAdded(port_info.node_id);
+
   return true;
 }
 

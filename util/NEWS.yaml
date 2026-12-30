@@ -26,6 +26,7 @@ Description:
 - Combining two impulse responses in the Convolver does not leave out the last sample of the first one anymore.
 - The Convolver is put in the passthrough mode when settings are reset.
 - The application is not crashing anymore when one of the Crystalizer filters cannot be initialized.
+- The effects are linked to the output device again as soon as its ports come back after a DSD stream was played directly to it.
 - Command line options return a failure exit status when they are given an invalid value or a preset that does not exist, and Easy Effects is already running.
 
 - Other notes∶
