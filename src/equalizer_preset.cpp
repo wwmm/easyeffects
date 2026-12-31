@@ -82,7 +82,7 @@ void EqualizerPreset::save(nlohmann::json& json) {
   }
 }
 
-void EqualizerPreset::save_channel(nlohmann::json& json, DbEqualizerChannel* settings, const int& nbands) {
+void EqualizerPreset::save_channel(nlohmann::json& json, DbEqualizerChannel* settings, const int nbands) {
   for (int n = 0; n < nbands; n++) {
     const auto* const bandn = band_id[n];
 
@@ -133,7 +133,7 @@ void EqualizerPreset::load(const nlohmann::json& json) {
   }
 }
 
-void EqualizerPreset::load_channel(const nlohmann::json& json, DbEqualizerChannel* settings, const int& nbands) {
+void EqualizerPreset::load_channel(const nlohmann::json& json, DbEqualizerChannel* settings, const int nbands) {
   for (int n = 0; n < nbands; n++) {
     const auto bandn = "band" + util::to_string(n);
 

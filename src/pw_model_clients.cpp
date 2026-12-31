@@ -84,7 +84,7 @@ void Clients::append(const ClientInfo& info) {
   Q_EMIT dataChanged(index(0), index(list.size() - 1));
 }
 
-void Clients::remove_by_id(const uint& id) {
+void Clients::remove_by_id(const uint id) {
   int rowIndex = -1;
 
   for (int n = 0; n < list.size(); n++) {

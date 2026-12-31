@@ -215,7 +215,7 @@ auto DirectoryManager::searchPresetsPath(std::filesystem::directory_iterator& it
 }
 
 auto DirectoryManager::scanDirectoryRecursive(std::filesystem::directory_iterator& it,
-                                              const uint& top_scan_level,
+                                              const uint top_scan_level,
                                               const QString& origin,
                                               const std::string& file_extension) const -> QList<std::filesystem::path> {
   const auto scan_level = top_scan_level - 1U;

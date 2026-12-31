@@ -25,7 +25,7 @@ KColorManager::KColorManager() : manager(KColorSchemeManager::instance()), model
   manager->setAutosaveChanges(true);
 }
 
-void KColorManager::activateScheme(const int& index) {
+void KColorManager::activateScheme(const int index) {
   manager->activateScheme(model->index(index, 0));
 }
 

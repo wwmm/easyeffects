@@ -122,12 +122,12 @@ auto copy_all_files(const std::filesystem::path& source_dir, const std::filesyst
   return count;
 }
 
-auto normalize(const double& x, const double& max, const double& min) -> double {
+auto normalize(const double x, const double max, const double min) -> double {
   // Mainly used for gating level bar in gate effects
   return (x - min) / (max - min);
 }
 
-auto linear_to_db(const float& amp) -> float {
+auto linear_to_db(const float amp) -> float {
   if (amp >= minimum_linear_level) {
     return 20.0F * std::log10(amp);
   }
@@ -135,7 +135,7 @@ auto linear_to_db(const float& amp) -> float {
   return minimum_db_level;
 }
 
-auto linear_to_db(const double& amp) -> double {
+auto linear_to_db(const double amp) -> double {
   if (amp >= minimum_linear_d_level) {
     return 20.0 * std::log10(amp);
   }
@@ -143,11 +143,11 @@ auto linear_to_db(const double& amp) -> double {
   return minimum_db_d_level;
 }
 
-auto db_to_linear(const float& db) -> float {
+auto db_to_linear(const float db) -> float {
   return std::exp((db / 20.0F) * std::numbers::ln10_v<float>);
 }
 
-auto db_to_linear(const double& db) -> double {
+auto db_to_linear(const double db) -> double {
   return std::exp((db / 20.0) * std::numbers::ln10);
 }
 
@@ -173,7 +173,7 @@ auto random_string(const size_t& length) -> std::string {
 auto search_filename(const std::filesystem::path& path,
                      const std::string& filename,
                      std::string& full_path_result,
-                     const uint& top_scan_level) -> bool {
+                     const uint top_scan_level) -> bool {
   /**
    * Recursive util to search a filename from an origin full path directory.
    * The search is performed in subdirectories and it's stopped at a specified
@@ -385,7 +385,7 @@ auto interpolate(const std::vector<double>& x_source,
   return output;
 }
 
-auto mysofa_error_to_string(const int& error) -> const char* {
+auto mysofa_error_to_string(const int error) -> const char* {
   switch (error) {
     case MYSOFA_OK:
       return "No error";

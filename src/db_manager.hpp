@@ -89,7 +89,7 @@ class Manager : public QObject {
 
   Q_INVOKABLE void resetAll() const;
 
-  Q_INVOKABLE void enableAutosave(const bool& state);
+  Q_INVOKABLE void enableAutosave(const bool state);
 
   DbGraph* graph;
   DbMain* main;

@@ -308,7 +308,7 @@ PluginBase::PluginBase(std::string tag,
                        QString instance_id,
                        pw::Manager* pipe_manager,
                        PipelineType pipe_type,
-                       const bool& enable_probe)
+                       const bool enable_probe)
     : log_tag(std::move(tag)),
       name(std::move(plugin_name)),
       package(std::move(package)),
@@ -538,7 +538,7 @@ auto PluginBase::get_node_id() const -> uint {
   return node_id;
 }
 
-void PluginBase::set_active(const bool& state) const {
+void PluginBase::set_active(const bool state) const {
   pw_filter_set_active(filter, state);
 }
 
@@ -673,7 +673,7 @@ void PluginBase::closeNativeUi() {
   // NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
 }
 
-void PluginBase::set_native_ui_update_frequency(const uint& value) {
+void PluginBase::set_native_ui_update_frequency(const uint value) {
   if (lv2_wrapper == nullptr) {
     return;
   }
@@ -703,7 +703,7 @@ void PluginBase::get_peaks(const std::span<float>& left_in,
   output_peak_right = util::linear_to_db(out_right_max);
 }
 
-void PluginBase::apply_gain(std::span<float>& left, std::span<float>& right, const float& gain) const {
+void PluginBase::apply_gain(std::span<float>& left, std::span<float>& right, const float gain) const {
   if (left.empty() || right.empty()) {
     return;
   }

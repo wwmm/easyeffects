@@ -303,7 +303,7 @@ TestSignals::~TestSignals() {
   pm->sync_wait_unlock();
 }
 
-void TestSignals::set_state(const bool& state) {
+void TestSignals::set_state(const bool state) {
   if (hearing_test) {
     return;
   }
@@ -321,7 +321,7 @@ void TestSignals::set_state(const bool& state) {
   }
 }
 
-void TestSignals::set_frequency(const float& value) {
+void TestSignals::set_frequency(const float value) {
   if (hearing_test) {
     return;
   }
@@ -336,7 +336,7 @@ auto TestSignals::white_noise() -> float {
   return std::clamp(v, -1.0F, 1.0F);
 }
 
-void TestSignals::set_channel(const int& value) {
+void TestSignals::set_channel(const int value) {
   if (hearing_test) {
     return;
   }

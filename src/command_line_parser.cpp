@@ -72,7 +72,7 @@ CommandLineParser::CommandLineParser(KAboutData& about, QObject* parent)
   });
 }
 
-void CommandLineParser::set_is_primary(const bool& state) {
+void CommandLineParser::set_is_primary(const bool state) {
   is_primary = state;
 }
 

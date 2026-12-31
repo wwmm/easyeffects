@@ -367,7 +367,7 @@ void Nodes::append(NodeInfo info) {
       Qt::QueuedConnection);
 }
 
-void Nodes::remove_by_id(const uint& id) {
+void Nodes::remove_by_id(const uint id) {
   int rowIndex = -1;
 
   for (int n = 0; n < list.size(); n++) {
@@ -398,7 +398,7 @@ void Nodes::remove_by_id(const uint& id) {
       Qt::QueuedConnection);
 }
 
-void Nodes::remove_by_serial(const uint& serial) {
+void Nodes::remove_by_serial(const uint serial) {
   int rowIndex = -1;
 
   for (int n = 0; n < list.size(); n++) {
@@ -429,7 +429,7 @@ void Nodes::remove_by_serial(const uint& serial) {
       Qt::QueuedConnection);
 }
 
-auto Nodes::has_serial(const uint& serial) -> bool {
+auto Nodes::has_serial(const uint serial) -> bool {
   return std::ranges::find_if(list, [=](const NodeInfo& ni) { return ni.serial == serial; }) != list.end();
 }
 
@@ -483,7 +483,7 @@ void Nodes::update_info(NodeInfo new_info) {
   updateIfDifferent(Roles::DeviceRouteDescription, info.device_route_description, new_info.device_route_description);
 }
 
-auto Nodes::get_row_by_serial(const uint& serial) -> int {
+auto Nodes::get_row_by_serial(const uint serial) -> int {
   for (int n = 0; n < list.size(); n++) {
     if (list[n].serial == serial) {
       return n;
@@ -493,7 +493,7 @@ auto Nodes::get_row_by_serial(const uint& serial) -> int {
   return -1;
 }
 
-auto Nodes::get_proxy_by_serial(const uint& serial) -> pw_proxy* {
+auto Nodes::get_proxy_by_serial(const uint serial) -> pw_proxy* {
   for (auto& info : list) {
     if (info.serial == serial) {
       return info.proxy;
@@ -570,7 +570,7 @@ auto Nodes::get_app_icon_name(const NodeInfo* node_info) -> QString {
   return icon_name;
 }
 
-QString Nodes::getNodeName(const uint& rowIndex) {
+QString Nodes::getNodeName(const uint rowIndex) {
   if (rowIndex >= qml_list.size()) {
     return "";
   }
@@ -608,7 +608,7 @@ auto Nodes::get_node_by_name(QString name) -> NodeInfo {
   return {};
 }
 
-auto Nodes::get_node_by_id(const uint& id) -> NodeInfo {
+auto Nodes::get_node_by_id(const uint id) -> NodeInfo {
   for (const auto& node : list) {
     if (node.id == id) {
       return node;
@@ -618,7 +618,7 @@ auto Nodes::get_node_by_id(const uint& id) -> NodeInfo {
   return {};
 }
 
-auto Nodes::get_nodes_by_device_id(const uint& id) -> QList<NodeInfo> {
+auto Nodes::get_nodes_by_device_id(const uint id) -> QList<NodeInfo> {
   QList<NodeInfo> nodes;
 
   for (const auto& node : list) {

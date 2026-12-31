@@ -38,15 +38,15 @@ class FirFilterBase {
   auto operator=(const FirFilterBase&&) -> FirFilterBase& = delete;
   virtual ~FirFilterBase();
 
-  void set_rate(const uint& value);
+  void set_rate(const uint value);
 
-  void set_n_samples(const uint& value);
+  void set_n_samples(const uint value);
 
-  void set_min_frequency(const float& value);
+  void set_min_frequency(const float value);
 
-  void set_max_frequency(const float& value);
+  void set_max_frequency(const float value);
 
-  void set_transition_band(const float& value);
+  void set_transition_band(const float value);
 
   virtual void setup();
 
@@ -70,7 +70,7 @@ class FirFilterBase {
     if (zita_ready) {
       std::scoped_lock<std::mutex> lock(util::fftw_lock());
 
-      const int& ret = conv->process(true);  // thread sync mode set to true
+      const int ret = conv->process(true);  // thread sync mode set to true
 
       if (ret != 0) {
         util::debug(std::format("{}IR: process failed: {}", log_tag, ret));
@@ -100,8 +100,7 @@ class FirFilterBase {
 
   Convproc* conv = nullptr;
 
-  [[nodiscard]] auto create_lowpass_kernel(const float& cutoff, const float& transition_band) const
-      -> std::vector<float>;
+  [[nodiscard]] auto create_lowpass_kernel(const float cutoff, const float transition_band) const -> std::vector<float>;
 
   void setup_zita();
 

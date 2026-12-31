@@ -27,14 +27,14 @@
 
 class Resampler {
  public:
-  Resampler(const int& input_rate, const int& output_rate);
+  Resampler(const int input_rate, const int output_rate);
   Resampler(const Resampler&) = delete;
   auto operator=(const Resampler&) -> Resampler& = delete;
   Resampler(const Resampler&&) = delete;
   auto operator=(const Resampler&&) -> Resampler& = delete;
   ~Resampler();
 
-  void set_quality(const int& value);
+  void set_quality(const int value);
 
   template <typename T>
   auto process(const T& input) -> const std::vector<float>& {

@@ -50,7 +50,7 @@ class CommunityManager : public QObject {
                                      const QString& package);
 
   auto scan_community_package_recursive(std::filesystem::directory_iterator& it,
-                                        const uint& top_scan_level,
+                                        const uint top_scan_level,
                                         const QString& origin = "") -> QList<std::filesystem::path>;
 
   auto get_input_model() -> ListModel*;

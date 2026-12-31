@@ -526,7 +526,7 @@ auto Crystalizer::compute_spectral_flux(float* data, float* previous_data) const
   return flux > 1e-6 ? flux : 1.0F;
 }
 
-void Crystalizer::compute_global_crest(float* data, const bool& isLeft) {
+void Crystalizer::compute_global_crest(float* data, const bool isLeft) {
   const float crest = compute_crest(data);
 
   auto& env_crest = isLeft ? global_crest_L : global_crest_R;
@@ -536,7 +536,7 @@ void Crystalizer::compute_global_crest(float* data, const bool& isLeft) {
   env_crest = (alpha * env_crest) + ((1.0F - alpha) * crest);
 }
 
-void Crystalizer::compute_global_kurtosis(float* data, const bool& isLeft) {
+void Crystalizer::compute_global_kurtosis(float* data, const bool isLeft) {
   const float kurtosis = compute_kurtosis(data);
 
   auto& env_kurtosis = isLeft ? global_kurtosis_L : global_kurtosis_R;
@@ -546,7 +546,7 @@ void Crystalizer::compute_global_kurtosis(float* data, const bool& isLeft) {
   env_kurtosis = (alpha * env_kurtosis) + ((1.0F - alpha) * kurtosis);
 }
 
-void Crystalizer::compute_global_flux(float* data, const bool& isLeft) {
+void Crystalizer::compute_global_flux(float* data, const bool isLeft) {
   auto& previous_data = isLeft ? previous_data_L : previous_data_R;
 
   const auto flux = compute_spectral_flux(data, previous_data.data());
@@ -558,10 +558,10 @@ void Crystalizer::compute_global_flux(float* data, const bool& isLeft) {
   env_flux = (alpha * env_flux) + ((1.0F - alpha) * flux);
 }
 
-auto Crystalizer::compute_adaptive_intensity(const uint& band_index,
+auto Crystalizer::compute_adaptive_intensity(const uint band_index,
                                              float base_intensity,
                                              float* band_data,
-                                             const bool& isLeft) -> float {
+                                             const bool isLeft) -> float {
   // kurtosis calculation
 
   const float kurtosis = compute_kurtosis(band_data);
@@ -666,7 +666,7 @@ auto Crystalizer::compute_band_centers(const std::array<float, nbands + 1U>& edg
   return centers;
 }
 
-float Crystalizer::getBandFrequency(const int& index) {
+float Crystalizer::getBandFrequency(const int index) {
   return freq_centers[index];
 }
 

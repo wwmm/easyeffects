@@ -415,7 +415,7 @@ auto VoiceSuppressor::compute_local_kurtosis(int k, double* magnitude_spectrum) 
   return fourth / ((var * var) + epsilon);
 }
 
-auto VoiceSuppressor::calc_instantaneous_frequency(const int& k) -> double {
+auto VoiceSuppressor::calc_instantaneous_frequency(const int k) -> double {
   const double wrapped = std::atan2(fft_cross_img[k], fft_cross_real[k]);
 
   // --- unwrap
@@ -443,6 +443,6 @@ auto VoiceSuppressor::calc_instantaneous_frequency(const int& k) -> double {
   return dphi / (2.0 * std::numbers::pi_v<double> * block_time);
 }
 
-auto VoiceSuppressor::sigmoid(const double& x) -> double {
+auto VoiceSuppressor::sigmoid(const double x) -> double {
   return x / (1.0 + std::abs(x));
 }

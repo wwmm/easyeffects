@@ -67,7 +67,7 @@ class ListModel : public QAbstractListModel {
 
   void remove(const QString& name);
 
-  void remove(const int& rowIndex);
+  void remove(const int rowIndex);
 
   void remove(const std::filesystem::path& path);
 

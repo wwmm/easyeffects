@@ -78,7 +78,7 @@ class Autostart : public QObject {
   void update_background_portal();
 #endif
 
-  static void fallback_enable_autostart(const bool& state);
+  static void fallback_enable_autostart(const bool state);
 
   void update_state();
 };

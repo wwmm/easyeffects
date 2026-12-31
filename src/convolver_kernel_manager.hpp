@@ -83,7 +83,7 @@ class ConvolverKernelManager {
 
   auto searchKernelPath(const std::string& name) -> std::string;
 
-  static auto resampleKernel(const KernelData& kernel, const uint& target_rate) -> KernelData;
+  static auto resampleKernel(const KernelData& kernel, const uint target_rate) -> KernelData;
 
   static void normalizeKernel(KernelData& kernel);
 

@@ -24,7 +24,7 @@ Manager::Manager(QObject* parent) : QObject(parent) {}
 Manager::~Manager() = default;
 void Manager::saveAll() const {}
 void Manager::resetAll() const {}
-void Manager::enableAutosave(const bool&) {}
+void Manager::enableAutosave(const bool) {}
 }  // namespace db
 
 namespace {

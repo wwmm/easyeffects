@@ -71,7 +71,7 @@ void CommunityManager::refreshListModels() {
 }
 
 auto CommunityManager::scan_community_package_recursive(std::filesystem::directory_iterator& it,
-                                                        const uint& top_scan_level,
+                                                        const uint top_scan_level,
                                                         const QString& origin) -> QList<std::filesystem::path> {
   const auto scan_level = top_scan_level - 1U;
 

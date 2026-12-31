@@ -137,15 +137,15 @@ class Manager : public QObject {
   ClientManager client_manager;
   DeviceManager device_manager;
 
-  [[nodiscard]] auto count_node_ports(const uint& node_id) const -> uint;
+  [[nodiscard]] auto count_node_ports(const uint node_id) const -> uint;
 
   // Links the output ports of the node output_node_id to the input ports of
   // the node input_node_id
 
-  auto link_nodes(const uint& output_node_id, const uint& input_node_id, const bool& probe_link = false)
+  auto link_nodes(const uint output_node_id, const uint input_node_id, const bool probe_link = false)
       -> std::vector<pw_proxy*>;
 
-  void destroy_object(const int& id) const;
+  void destroy_object(const int id) const;
 
   // Destroy all the filters links
 
@@ -166,12 +166,12 @@ class Manager : public QObject {
 
   void refreshDefaultDevicesForEeDefault();
 
-  Q_INVOKABLE void setNodeMute(const uint& serial, const bool& state);
-  Q_INVOKABLE void setNodeVolume(const uint& serial, const uint& n_vol_ch, const float& value);
-  Q_INVOKABLE void setNodeMonitorVolume(const uint& serial, const uint& n_vol_ch, const float& value);
-  Q_INVOKABLE void connectStreamOutput(const uint& id) const;
-  Q_INVOKABLE void connectStreamInput(const uint& id) const;
-  Q_INVOKABLE void disconnectStream(const uint& id) const;
+  Q_INVOKABLE void setNodeMute(const uint serial, const bool state);
+  Q_INVOKABLE void setNodeVolume(const uint serial, const uint n_vol_ch, const float value);
+  Q_INVOKABLE void setNodeMonitorVolume(const uint serial, const uint n_vol_ch, const float value);
+  Q_INVOKABLE void connectStreamOutput(const uint id) const;
+  Q_INVOKABLE void connectStreamInput(const uint id) const;
+  Q_INVOKABLE void disconnectStream(const uint id) const;
 
  Q_SIGNALS:
 
@@ -216,7 +216,7 @@ class Manager : public QObject {
 
   QThread workerThread;
 
-  void set_metadata_target_node(const uint& origin_id, const uint& target_id, const uint64_t& target_serial) const;
+  void set_metadata_target_node(const uint origin_id, const uint target_id, const uint64_t target_serial) const;
 };
 
 }  // namespace pw

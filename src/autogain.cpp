@@ -329,7 +329,7 @@ void Autogain::clear_positive_gain() {
   internal_output_gain = std::min(internal_output_gain, 1.0);
 }
 
-void Autogain::set_maximum_history(const int& seconds) {
+void Autogain::set_maximum_history(const int seconds) {
   if (ebur_state == nullptr) {
     return;
   }
