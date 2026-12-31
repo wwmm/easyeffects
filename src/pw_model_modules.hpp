@@ -96,10 +96,10 @@ class Modules : public QAbstractListModel {
 
   void append(const ModuleInfo& info);
 
-  void remove_by_id(const uint& id);
+  void remove_by_id(const uint id);
 
   template <typename T>
-  void update_field(const int& row, const Roles& role, const T& value) {
+  void update_field(const int row, const Roles& role, const T& value) {
     auto model_index = this->index(row);
 
     auto it = std::next(list.begin(), row);

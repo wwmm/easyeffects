@@ -792,7 +792,7 @@ auto NodeManager::load_virtual_devices(pw_core* core) -> std::pair<pw_proxy*, pw
   return std::make_pair(proxy_stream_input_source, proxy_stream_output_sink);
 }
 
-auto NodeManager::stream_is_connected(const uint& id, const QString& media_class) -> bool {
+auto NodeManager::stream_is_connected(const uint id, const QString& media_class) -> bool {
   if (media_class == tags::pipewire::media_class::output_stream) {
     for (const auto& link : list_links) {
       if (link.output_node_id == id && link.input_node_id == ee_sink_node.id) {

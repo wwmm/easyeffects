@@ -56,13 +56,13 @@ void create_user_directory(const std::filesystem::path& path);
 
 auto copy_all_files(const std::filesystem::path& source_dir, const std::filesystem::path& target_dir) -> int;
 
-auto normalize(const double& x, const double& max, const double& min = 1.0) -> double;
+auto normalize(const double x, const double max, const double min = 1.0) -> double;
 
-auto linear_to_db(const float& amp) -> float;
-auto linear_to_db(const double& amp) -> double;
+auto linear_to_db(const float amp) -> float;
+auto linear_to_db(const double amp) -> double;
 
-auto db_to_linear(const float& db) -> float;
-auto db_to_linear(const double& db) -> double;
+auto db_to_linear(const float db) -> float;
+auto db_to_linear(const double db) -> double;
 
 auto remove_filename_extension(const std::string& basename) -> std::string;
 
@@ -70,12 +70,12 @@ void print_thread_id();
 
 auto compare_versions(const std::string& v0, const std::string& v1) -> int;
 
-auto random_string(const size_t& length) -> std::string;
+auto random_string(const size_t length) -> std::string;
 
 auto search_filename(const std::filesystem::path& path,
                      const std::string& filename,
                      std::string& full_path_result,
-                     const uint& top_scan_level = std::numeric_limits<uint>::max()) -> bool;
+                     const uint top_scan_level = std::numeric_limits<uint>::max()) -> bool;
 
 auto get_lock_file() -> std::unique_ptr<QLockFile>;
 
@@ -87,7 +87,7 @@ auto interpolate(const std::vector<double>& x_source,
                  const std::vector<double>& y_source,
                  const std::vector<double>& x_new) -> std::vector<double>;
 
-auto mysofa_error_to_string(const int& error) -> const char*;
+auto mysofa_error_to_string(const int error) -> const char*;
 
 inline std::mutex& fftw_lock() {
   static std::mutex fftw_mutex;
@@ -182,7 +182,7 @@ template <class T>
 concept Number = std::is_integral_v<T> || std::is_floating_point_v<T>;
 
 template <Number T>
-auto logspace(const T& start, const T& stop, const uint& npoints) -> std::vector<T> {
+auto logspace(const T& start, const T& stop, const uint npoints) -> std::vector<T> {
   std::vector<T> output;
 
   if (stop <= start || npoints < 2) {
@@ -214,7 +214,7 @@ auto logspace(const T& start, const T& stop, const uint& npoints) -> std::vector
 }
 
 template <Number T>
-auto linspace(const T& start, const T& stop, const uint& npoints) -> std::vector<T> {
+auto linspace(const T& start, const T& stop, const uint npoints) -> std::vector<T> {
   std::vector<T> output;
 
   if (stop <= start || npoints < 2) {

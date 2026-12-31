@@ -576,10 +576,10 @@ void EffectsBase::requestSpectrumData() {
   // NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
 }
 
-void EffectsBase::setUpdateLevelMeters(const bool& state) {
+void EffectsBase::setUpdateLevelMeters(const bool state) {
   output_level->updateLevelMeters = state;
 }
 
-void EffectsBase::setSpectrumBypass(const bool& state) {
+void EffectsBase::setSpectrumBypass(const bool state) {
   spectrum->bypass = state;
 }

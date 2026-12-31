@@ -43,7 +43,7 @@ class CommandLineParser : public QObject {
 
   void process_events();
 
-  void set_is_primary(const bool& state);
+  void set_is_primary(const bool state);
 
   [[nodiscard]] auto get_exit_status() const -> int;
 

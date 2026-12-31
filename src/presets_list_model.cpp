@@ -170,7 +170,7 @@ void ListModel::remove(const QString& name) {
   endRemoveRows();
 }
 
-void ListModel::remove(const int& rowIndex) {
+void ListModel::remove(const int rowIndex) {
   beginRemoveRows(QModelIndex(), rowIndex, rowIndex);
 
   listPaths.remove(rowIndex);

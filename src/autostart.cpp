@@ -153,7 +153,7 @@ void Autostart::update_background_portal() {
 }
 #endif
 
-void Autostart::fallback_enable_autostart(const bool& state) {
+void Autostart::fallback_enable_autostart(const bool state) {
   std::filesystem::path autostart_dir{QStandardPaths::writableLocation(QStandardPaths::ConfigLocation).toStdString() +
                                       "/autostart"};
 

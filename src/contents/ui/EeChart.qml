@@ -290,14 +290,16 @@ Item {
             axisRectangle.color = chart.theme.labelBackgroundColor;
         }
 
-        // Component.onCompleted: {
-        //     console.log("plot area: " + plotAreaBackgroundColor);
-        //     console.log("backgroundColor: " + backgroundColor);
-        //     console.log("seriesColors: " + seriesColors);
-        //     console.log("labelTextColor: " + labelTextColor);
-        //     console.log("labelBackgroundColor: " + labelBackgroundColor);
-        //     console.log("borderColors: " + borderColors);
-        // }
+        /*
+        Component.onCompleted: {
+            console.log("plot area: " + plotAreaBackgroundColor);
+            console.log("backgroundColor: " + backgroundColor);
+            console.log("seriesColors: " + seriesColors);
+            console.log("labelTextColor: " + labelTextColor);
+            console.log("labelBackgroundColor: " + labelBackgroundColor);
+            console.log("borderColors: " + borderColors);
+        }
+        */
     }
 
     GraphsTheme {
@@ -471,8 +473,8 @@ Item {
             Row {
                 id: axisRow
                 padding: 0
-                x: chart.plotArea.x  // Align with plot area start
-                width: chart.plotArea.width  // Match plot area width
+                x: chart.plotArea.x // Align with plot area start
+                width: chart.plotArea.width // Match plot area width
 
                 Repeater {
                     id: axisRepeater

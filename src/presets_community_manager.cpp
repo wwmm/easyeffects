@@ -52,7 +52,7 @@ auto CommunityManager::get_output_model() -> ListModel* {
   return output_model;
 }
 
-void CommunityManager::refresh_list_model(const PipelineType& pipeline_type) {
+void CommunityManager::refresh_list_model(const PipelineType pipeline_type) {
   switch (pipeline_type) {
     case PipelineType::input: {
       input_model->update(getAllCommunityPresetsPaths(PipelineType::input));
@@ -71,7 +71,7 @@ void CommunityManager::refreshListModels() {
 }
 
 auto CommunityManager::scan_community_package_recursive(std::filesystem::directory_iterator& it,
-                                                        const uint& top_scan_level,
+                                                        const uint top_scan_level,
                                                         const QString& origin) -> QList<std::filesystem::path> {
   const auto scan_level = top_scan_level - 1U;
 
@@ -102,7 +102,7 @@ auto CommunityManager::scan_community_package_recursive(std::filesystem::directo
   return cp_paths;
 }
 
-auto CommunityManager::import_addons_from_community_package(const PipelineType& pipeline_type,
+auto CommunityManager::import_addons_from_community_package(const PipelineType pipeline_type,
                                                             const std::filesystem::path& path,
                                                             const std::string& package) -> bool {
   /**
@@ -225,7 +225,7 @@ auto CommunityManager::import_addons_from_community_package(const PipelineType& 
   }
 }
 
-bool CommunityManager::import_from_community_package(const PipelineType& pipeline_type,
+bool CommunityManager::import_from_community_package(const PipelineType pipeline_type,
                                                      const QString& file_path,
                                                      const QString& package) {
   // When importing presets from a community package, we do NOT overwrite

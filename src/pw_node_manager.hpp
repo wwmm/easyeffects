@@ -135,7 +135,7 @@ class NodeManager : public QObject {
   constexpr static auto blocklist_notification_nodes =
       std::to_array({"libcanberra", "org.gnome.VolumeControl", "GNOME Shell", "Mutter", "gsd-media-keys"});
 
-  auto stream_is_connected(const uint& id, const QString& media_class) -> bool;
+  auto stream_is_connected(const uint id, const QString& media_class) -> bool;
 };
 
 }  // namespace pw

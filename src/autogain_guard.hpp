@@ -1,5 +1,5 @@
 /**
- * Copyright © 2017-2026 Wellington Wallace
+ * Copyright © 2017-2027 Wellington Wallace
  *
  * This file is part of Easy Effects.
  *
@@ -45,11 +45,8 @@ class AutogainGuard {
     return false;
   }
 
-  auto advance(double block_seconds,
-               double gap_seconds,
-               bool audible,
-               double minimum_seconds,
-               double reset_seconds) -> bool {
+  auto advance(double block_seconds, double gap_seconds, bool audible, double minimum_seconds, double reset_seconds)
+      -> bool {
     const double block = (std::isfinite(block_seconds) && block_seconds > 0.0) ? block_seconds : 0.0;
     const double min_sec = (std::isfinite(minimum_seconds) && minimum_seconds > 0.0) ? minimum_seconds : 0.0;
     const double reset_sec = (std::isfinite(reset_seconds) && reset_seconds > 0.0) ? reset_seconds : 0.0;

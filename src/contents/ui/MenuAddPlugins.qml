@@ -105,7 +105,7 @@ Kirigami.Dialog {
                             }
                         }
 
-                        const new_id = (index_list.length === 0) ? 0 : Math.max.apply(null, index_list) + 1;
+                        const new_id = (index_list.length === 0) ? 0 : Math.max(...index_list) + 1;
                         const new_name = listItemDelegate.name + "#" + new_id;
 
                         /**

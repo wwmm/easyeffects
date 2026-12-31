@@ -140,30 +140,30 @@ class Nodes : public QAbstractListModel {
 
   void append(NodeInfo info);
 
-  void remove_by_id(const uint& id);
+  void remove_by_id(const uint id);
 
-  void remove_by_serial(const uint& serial);
+  void remove_by_serial(const uint serial);
 
-  auto has_serial(const uint& serial) -> bool;
+  auto has_serial(const uint serial) -> bool;
 
   void update_info(NodeInfo new_info);
 
-  auto get_row_by_serial(const uint& serial) -> int;
+  auto get_row_by_serial(const uint serial) -> int;
 
-  auto get_proxy_by_serial(const uint& serial) -> pw_proxy*;
+  auto get_proxy_by_serial(const uint serial) -> pw_proxy*;
 
   auto get_node_by_name(QString name) -> NodeInfo;
 
-  auto get_node_by_id(const uint& id) -> NodeInfo;
+  auto get_node_by_id(const uint id) -> NodeInfo;
 
-  auto get_nodes_by_device_id(const uint& id) -> QList<NodeInfo>;
+  auto get_nodes_by_device_id(const uint id) -> QList<NodeInfo>;
 
-  Q_INVOKABLE QString getNodeName(const uint& rowIndex);
+  Q_INVOKABLE QString getNodeName(const uint rowIndex);
   Q_INVOKABLE QString getNodeDescription(QString nodeName);
   Q_INVOKABLE QModelIndex getModelIndexByName(QString nodeName);
 
   template <typename T>
-  void update_list_field(QList<NodeInfo>& target_list, const int& row, const Roles& role, const T& value) {
+  void update_list_field(QList<NodeInfo>& target_list, const int row, const Roles& role, const T& value) {
     auto it = std::next(target_list.begin(), row);
 
     switch (role) {
@@ -376,7 +376,7 @@ class Nodes : public QAbstractListModel {
   }
 
   template <typename T>
-  void update_field(const int& row, const Roles& role, const T& value) {
+  void update_field(const int row, const Roles& role, const T& value) {
     update_list_field(this->list, row, role, value);
 
     QMetaObject::invokeMethod(

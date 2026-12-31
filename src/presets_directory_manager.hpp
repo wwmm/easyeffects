@@ -61,7 +61,7 @@ class DirectoryManager {
   [[nodiscard]] auto getLocalRnnoisePaths() const -> QList<std::filesystem::path>;
 
   auto scanDirectoryRecursive(std::filesystem::directory_iterator& it,
-                              const uint& top_scan_level,
+                              const uint top_scan_level,
                               const QString& origin,
                               const std::string& file_extension = json_ext) const -> QList<std::filesystem::path>;
 

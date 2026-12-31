@@ -57,7 +57,7 @@ class LinkManager : public QObject {
 
   auto register_port(pw_registry* registry, uint32_t id, const char* type, const spa_dict* props) -> bool;
 
-  auto link_nodes(const uint& output_node_id, const uint& input_node_id, const bool& probe_link = false)
+  auto link_nodes(const uint output_node_id, const uint input_node_id, const bool probe_link = false)
       -> std::vector<pw_proxy*>;
 
   static void destroy_links(const std::vector<pw_proxy*>& list);
@@ -66,9 +66,9 @@ class LinkManager : public QObject {
 
   [[nodiscard]] auto get_ports() const -> const std::vector<PortInfo>&;
 
-  [[nodiscard]] auto count_node_ports(const uint& node_id) const -> uint;
+  [[nodiscard]] auto count_node_ports(const uint node_id) const -> uint;
 
-  [[nodiscard]] auto get_node_ports(const uint& node_id, const QString& direction = "") const -> std::vector<PortInfo>;
+  [[nodiscard]] auto get_node_ports(const uint node_id, const QString& direction = "") const -> std::vector<PortInfo>;
 
  Q_SIGNALS:
   void linkChanged(LinkInfo link);
@@ -141,7 +141,7 @@ class LinkManager : public QObject {
 
   [[nodiscard]] static auto find_matching_ports(const std::vector<PortInfo>& output_ports,
                                                 const std::vector<PortInfo>& input_ports,
-                                                const bool& probe_link) -> std::vector<std::pair<PortInfo, PortInfo>>;
+                                                const bool probe_link) -> std::vector<std::pair<PortInfo, PortInfo>>;
 };
 
 }  // namespace pw

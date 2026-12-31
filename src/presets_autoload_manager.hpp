@@ -46,40 +46,40 @@ class AutoloadManager : public QObject {
   auto operator=(const AutoloadManager&&) -> AutoloadManager& = delete;
   ~AutoloadManager() override = default;
 
-  void add(const PipelineType& pipeline_type,
+  void add(const PipelineType pipeline_type,
            const QString& preset_name,
            const QString& device_name,
            const QString& device_description,
            const QString& device_route);
 
-  void remove(const PipelineType& pipeline_type,
+  void remove(const PipelineType pipeline_type,
               const QString& preset_name,
               const QString& device_name,
               const QString& device_route);
 
-  void renamePreset(const PipelineType& pipeline_type, const QString& name, const QString& new_name);
+  void renamePreset(const PipelineType pipeline_type, const QString& name, const QString& new_name);
 
-  void load(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route);
+  void load(const PipelineType pipeline_type, const QString& device_name, const QString& device_route);
 
-  auto getProfiles(const PipelineType& pipeline_type) -> std::vector<nlohmann::json>;
+  auto getProfiles(const PipelineType pipeline_type) -> std::vector<nlohmann::json>;
 
   auto get_input_model() -> ListModel*;
 
   auto get_output_model() -> ListModel*;
 
-  Q_INVOKABLE void addAutoload(const PipelineType& pipelineType,
+  Q_INVOKABLE void addAutoload(const PipelineType pipelineType,
                                const QString& presetName,
                                const QString& deviceName,
                                const QString& deviceDescription,
                                const QString& deviceProfile);
 
-  Q_INVOKABLE void removeAutoload(const PipelineType& pipelineType,
+  Q_INVOKABLE void removeAutoload(const PipelineType pipelineType,
                                   const QString& presetName,
                                   const QString& deviceName,
                                   const QString& deviceProfile);
 
  Q_SIGNALS:
-  void loadPresetRequested(const PipelineType& pipeline_type, const QString& preset_name);
+  void loadPresetRequested(const PipelineType pipeline_type, const QString& preset_name);
 
  private:
   DirectoryManager& dir_manager;
@@ -94,9 +94,9 @@ class AutoloadManager : public QObject {
 
   void refreshListModels();
 
-  auto find(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route) -> std::string;
+  auto find(const PipelineType pipeline_type, const QString& device_name, const QString& device_route) -> std::string;
 
-  auto getFilePath(const PipelineType& pipeline_type, QString device_name, QString device_route)
+  auto getFilePath(const PipelineType pipeline_type, QString device_name, QString device_route)
       -> std::filesystem::path;
 };
 

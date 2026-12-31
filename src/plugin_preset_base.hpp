@@ -38,7 +38,7 @@ class PluginPresetBase {
   virtual ~PluginPresetBase() = default;
 
   template <typename dbType>
-  auto get_db_instance(const PipelineType& pipeline_type) -> dbType* {
+  auto get_db_instance(const PipelineType pipeline_type) -> dbType* {
     auto instance = db::Manager::self().get_plugin_db<dbType>(pipeline_type, QString::fromStdString(instance_name));
 
     if (instance == nullptr) {
