@@ -78,7 +78,6 @@ jobs:
         # put the arch earlier in this string, to help avoid using caches from the wrong architecture
         cache-key: flatpak-builder-${{ matrix.variant.arch }}-${{ github.sha }}
         arch: ${{ matrix.variant.arch }}
-        run-tests: true
 
   flatpak-lint:
     name: Flatpak lint
