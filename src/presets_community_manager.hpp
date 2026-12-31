@@ -45,7 +45,7 @@ class CommunityManager : public QObject {
   auto operator=(const CommunityManager&&) -> CommunityManager& = delete;
   ~CommunityManager() override = default;
 
-  bool import_from_community_package(const PipelineType& pipeline_type,
+  bool import_from_community_package(const PipelineType pipeline_type,
                                      const QString& file_path,
                                      const QString& package);
 
@@ -57,7 +57,7 @@ class CommunityManager : public QObject {
 
   auto get_output_model() -> ListModel*;
 
-  void refresh_list_model(const PipelineType& pipeline_type);
+  void refresh_list_model(const PipelineType pipeline_type);
 
   [[nodiscard]] auto getAllCommunityPresetsPaths(PipelineType type) -> QList<std::filesystem::path>;
 
@@ -69,7 +69,7 @@ class CommunityManager : public QObject {
 
   void refreshListModels();
 
-  auto import_addons_from_community_package(const PipelineType& pipeline_type,
+  auto import_addons_from_community_package(const PipelineType pipeline_type,
                                             const std::filesystem::path& path,
                                             const std::string& package) -> bool;
 };

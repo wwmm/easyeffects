@@ -106,29 +106,29 @@ class Manager : public QObject {
     plugin_generic,
   };
 
-  auto preset_file_exists(const PipelineType& pipeline_type, const std::string& name) -> bool;
+  auto preset_file_exists(const PipelineType pipeline_type, const std::string& name) -> bool;
 
-  void autoload(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route);
+  void autoload(const PipelineType pipeline_type, const QString& device_name, const QString& device_route);
 
-  auto get_local_presets_paths(const PipelineType& pipeline_type) -> QList<std::filesystem::path>;
+  auto get_local_presets_paths(const PipelineType pipeline_type) -> QList<std::filesystem::path>;
 
-  Q_INVOKABLE bool add(const PipelineType& pipeline_type, const QString& name);
+  Q_INVOKABLE bool add(const PipelineType pipeline_type, const QString& name);
 
   Q_INVOKABLE bool savePresetFile(const PipelineType pipeline_type, const QString& name);
 
   Q_INVOKABLE bool duplicateEffect(const PipelineType pipeline_type, const uint position);
 
-  Q_INVOKABLE bool remove(const PipelineType& pipeline_type, const QString& name);
+  Q_INVOKABLE bool remove(const PipelineType pipeline_type, const QString& name);
 
-  Q_INVOKABLE QString renameLocalPresetFile(const PipelineType& pipeline_type,
+  Q_INVOKABLE QString renameLocalPresetFile(const PipelineType pipeline_type,
                                             const QString& name,
                                             const QString& new_name);
 
-  Q_INVOKABLE bool loadLocalPresetFile(const PipelineType& pipeline_type, const QString& name);
+  Q_INVOKABLE bool loadLocalPresetFile(const PipelineType pipeline_type, const QString& name);
 
-  Q_INVOKABLE bool importPresets(const PipelineType& pipeline_type, const QList<QString>& url_list);
+  Q_INVOKABLE bool importPresets(const PipelineType pipeline_type, const QList<QString>& url_list);
 
-  Q_INVOKABLE bool exportPresets(const PipelineType& pipeline_type, const QString& dirUrl);
+  Q_INVOKABLE bool exportPresets(const PipelineType pipeline_type, const QString& dirUrl);
 
   Q_INVOKABLE int importImpulses(const QList<QString>& url_list);
 
@@ -140,23 +140,23 @@ class Manager : public QObject {
 
   Q_INVOKABLE static bool removeRNNoiseModel(const QString& filePath);
 
-  Q_INVOKABLE void refreshCommunityPresets(const PipelineType& pipeline_type);
+  Q_INVOKABLE void refreshCommunityPresets(const PipelineType pipeline_type);
 
-  Q_INVOKABLE bool loadCommunityPresetFile(const PipelineType& pipeline_type,
+  Q_INVOKABLE bool loadCommunityPresetFile(const PipelineType pipeline_type,
                                            const QString& file_path,
                                            const QString& package_name);
 
-  Q_INVOKABLE bool importFromCommunityPackage(const PipelineType& pipeline_type,
+  Q_INVOKABLE bool importFromCommunityPackage(const PipelineType pipeline_type,
                                               const QString& file_path,
                                               const QString& package);
 
-  Q_INVOKABLE void addAutoload(const PipelineType& pipelineType,
+  Q_INVOKABLE void addAutoload(const PipelineType pipelineType,
                                const QString& presetName,
                                const QString& deviceName,
                                const QString& deviceDescription,
                                const QString& deviceProfile);
 
-  Q_INVOKABLE void removeAutoload(const PipelineType& pipelineType,
+  Q_INVOKABLE void removeAutoload(const PipelineType pipelineType,
                                   const QString& presetName,
                                   const QString& deviceName,
                                   const QString& deviceProfile);
@@ -191,37 +191,37 @@ class Manager : public QObject {
 
   auto savePreset(const PipelineType pipeline_type) -> std::optional<nlohmann::json>;
 
-  static void write_plugins_preset(const PipelineType& pipeline_type, const QStringList& plugins, nlohmann::json& json);
+  static void write_plugins_preset(const PipelineType pipeline_type, const QStringList& plugins, nlohmann::json& json);
 
-  auto read_effects_pipeline_from_preset(const PipelineType& pipeline_type,
+  auto read_effects_pipeline_from_preset(const PipelineType pipeline_type,
                                          const std::filesystem::path& input_file,
                                          nlohmann::json& json,
                                          std::vector<std::string>& plugins) -> bool;
 
-  auto read_plugins_preset(const PipelineType& pipeline_type,
+  auto read_plugins_preset(const PipelineType pipeline_type,
                            const std::vector<std::string>& plugins,
                            const nlohmann::json& json) -> bool;
 
-  void prepare_last_used_preset_key(const PipelineType& pipeline_type);
+  void prepare_last_used_preset_key(const PipelineType pipeline_type);
 
-  static void save_blocklist(const PipelineType& pipeline_type, nlohmann::json& json);
+  static void save_blocklist(const PipelineType pipeline_type, nlohmann::json& json);
 
-  auto load_blocklist(const PipelineType& pipeline_type, const nlohmann::json& json) -> bool;
+  auto load_blocklist(const PipelineType pipeline_type, const nlohmann::json& json) -> bool;
 
-  static auto is_last_loaded_local_preset(const PipelineType& pipeline_type, const QString& name) -> bool;
+  static auto is_last_loaded_local_preset(const PipelineType pipeline_type, const QString& name) -> bool;
 
-  static void set_last_preset_keys(const PipelineType& pipeline_type,
+  static void set_last_preset_keys(const PipelineType pipeline_type,
                                    const QString& preset_name = "",
                                    const QString& package_name = "");
 
   auto load_preset_file(const PipelineType pipeline_type, const std::filesystem::path& input_file) -> bool;
 
-  void notify_error(const PresetError& preset_error, const std::string& plugin_name = "");
+  void notify_error(const PresetError preset_error, const std::string& plugin_name = "");
 
-  static auto create_wrapper(const PipelineType& pipeline_type, const QString& filter_name)
+  static auto create_wrapper(const PipelineType pipeline_type, const QString& filter_name)
       -> std::optional<std::unique_ptr<PluginPresetBase>>;
 
-  void update_used_presets_list(const PipelineType& pipeline_type, const QString& name);
+  void update_used_presets_list(const PipelineType pipeline_type, const QString& name);
 };
 
 }  // namespace presets

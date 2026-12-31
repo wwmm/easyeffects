@@ -74,7 +74,7 @@ void AutoloadManager::refreshListModels() {
   output_model->update(dir_manager.getAutoloadProfilesPaths(PipelineType::output));
 }
 
-auto AutoloadManager::getFilePath(const PipelineType& pipeline_type, QString device_name, QString device_route)
+auto AutoloadManager::getFilePath(const PipelineType pipeline_type, QString device_name, QString device_route)
     -> std::filesystem::path {
   device_name.replace("/", "_");
   device_route.replace("/", "_");  // pipewire can put "/" in the route description
@@ -93,7 +93,7 @@ auto AutoloadManager::getFilePath(const PipelineType& pipeline_type, QString dev
   return {};
 }
 
-void AutoloadManager::add(const PipelineType& pipeline_type,
+void AutoloadManager::add(const PipelineType pipeline_type,
                           const QString& preset_name,
                           const QString& device_name,
                           const QString& device_description,
@@ -124,7 +124,7 @@ void AutoloadManager::add(const PipelineType& pipeline_type,
   }
 }
 
-void AutoloadManager::remove(const PipelineType& pipeline_type,
+void AutoloadManager::remove(const PipelineType pipeline_type,
                              const QString& preset_name,
                              const QString& device_name,
                              const QString& device_route) {
@@ -154,7 +154,7 @@ void AutoloadManager::remove(const PipelineType& pipeline_type,
   }
 }
 
-void AutoloadManager::renamePreset(const PipelineType& pipeline_type, const QString& name, const QString& new_name) {
+void AutoloadManager::renamePreset(const PipelineType pipeline_type, const QString& name, const QString& new_name) {
   if (pipeline_type == PipelineType::input && DbMain::inputAutoloadingFallbackPreset() == name) {
     DbMain::setInputAutoloadingFallbackPreset(new_name);
   } else if (pipeline_type == PipelineType::output && DbMain::outputAutoloadingFallbackPreset() == name) {
@@ -195,7 +195,7 @@ void AutoloadManager::renamePreset(const PipelineType& pipeline_type, const QStr
   }
 }
 
-auto AutoloadManager::find(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route)
+auto AutoloadManager::find(const PipelineType pipeline_type, const QString& device_name, const QString& device_route)
     -> std::string {
   auto path = getFilePath(pipeline_type, device_name, device_route);
 
@@ -222,7 +222,7 @@ auto AutoloadManager::find(const PipelineType& pipeline_type, const QString& dev
   }
 }
 
-void AutoloadManager::load(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route) {
+void AutoloadManager::load(const PipelineType pipeline_type, const QString& device_name, const QString& device_route) {
   const auto name = find(pipeline_type, device_name, device_route);
 
   if (name.empty()) {
@@ -266,7 +266,7 @@ void AutoloadManager::load(const PipelineType& pipeline_type, const QString& dev
   Q_EMIT loadPresetRequested(pipeline_type, QString::fromStdString(name));
 }
 
-auto AutoloadManager::getProfiles(const PipelineType& pipeline_type) -> std::vector<nlohmann::json> {
+auto AutoloadManager::getProfiles(const PipelineType pipeline_type) -> std::vector<nlohmann::json> {
   std::filesystem::path autoload_dir;
   std::vector<nlohmann::json> list;
 
@@ -305,7 +305,7 @@ auto AutoloadManager::getProfiles(const PipelineType& pipeline_type) -> std::vec
   return list;
 }
 
-void AutoloadManager::addAutoload(const PipelineType& pipelineType,
+void AutoloadManager::addAutoload(const PipelineType pipelineType,
                                   const QString& presetName,
                                   const QString& deviceName,
                                   const QString& deviceDescription,
@@ -313,7 +313,7 @@ void AutoloadManager::addAutoload(const PipelineType& pipelineType,
   add(pipelineType, presetName, deviceName, deviceDescription, deviceProfile);
 }
 
-void AutoloadManager::removeAutoload(const PipelineType& pipelineType,
+void AutoloadManager::removeAutoload(const PipelineType pipelineType,
                                      const QString& presetName,
                                      const QString& deviceName,
                                      const QString& deviceProfile) {

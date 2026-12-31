@@ -74,7 +74,7 @@ class ConvolverKernelManager {
     [[nodiscard]] auto sampleCount() const -> size_t;
   };
 
-  ConvolverKernelManager(DbConvolver* settings, const PipelineType& pipeline_type);
+  ConvolverKernelManager(DbConvolver* settings, const PipelineType pipeline_type);
 
   auto loadKernel(const std::string& name) -> KernelData;
 

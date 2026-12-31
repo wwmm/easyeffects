@@ -137,7 +137,7 @@ void Manager::prepare_filesystem_watchers() {
           [&] { outputListModel->update(dir_manager.getLocalPresetsPaths(PipelineType::output)); });
 }
 
-void Manager::prepare_last_used_preset_key(const PipelineType& pipeline_type) {
+void Manager::prepare_last_used_preset_key(const PipelineType pipeline_type) {
   const auto preset_name =
       pipeline_type == PipelineType::input ? DbMain::lastLoadedInputPreset() : DbMain::lastLoadedOutputPreset();
 
@@ -167,15 +167,15 @@ void Manager::prepare_last_used_preset_key(const PipelineType& pipeline_type) {
   }
 }
 
-auto Manager::get_local_presets_paths(const PipelineType& pipeline_type) -> QList<std::filesystem::path> {
+auto Manager::get_local_presets_paths(const PipelineType pipeline_type) -> QList<std::filesystem::path> {
   return dir_manager.getLocalPresetsPaths(pipeline_type);
 }
 
-void Manager::refreshCommunityPresets(const PipelineType& pipeline_type) {
+void Manager::refreshCommunityPresets(const PipelineType pipeline_type) {
   community_manager.refresh_list_model(pipeline_type);
 }
 
-void Manager::save_blocklist(const PipelineType& pipeline_type, nlohmann::json& json) {
+void Manager::save_blocklist(const PipelineType pipeline_type, nlohmann::json& json) {
   std::vector<std::string> blocklist;
 
   switch (pipeline_type) {
@@ -204,7 +204,7 @@ void Manager::save_blocklist(const PipelineType& pipeline_type, nlohmann::json& 
   }
 }
 
-auto Manager::load_blocklist(const PipelineType& pipeline_type, const nlohmann::json& json) -> bool {
+auto Manager::load_blocklist(const PipelineType pipeline_type, const nlohmann::json& json) -> bool {
   if (DbMain::ignorePresetBlocklist()) {
     return true;
   }
@@ -517,7 +517,7 @@ bool Manager::duplicateEffect(const PipelineType pipeline_type, const uint posit
   return load_preset_file(pipeline_type, temp_preset_file);
 }
 
-bool Manager::add(const PipelineType& pipeline_type, const QString& name) {
+bool Manager::add(const PipelineType pipeline_type, const QString& name) {
   // This method assumes the filename is valid.
 
   for (const auto& p : dir_manager.getLocalPresetsPaths(pipeline_type)) {
@@ -537,7 +537,7 @@ bool Manager::add(const PipelineType& pipeline_type, const QString& name) {
   return true;
 }
 
-auto Manager::is_last_loaded_local_preset(const PipelineType& pipeline_type, const QString& name) -> bool {
+auto Manager::is_last_loaded_local_preset(const PipelineType pipeline_type, const QString& name) -> bool {
   if (pipeline_type == PipelineType::output) {
     return DbMain::lastLoadedOutputCommunityPackage().isEmpty() && name == DbMain::lastLoadedOutputPreset();
   }
@@ -545,7 +545,7 @@ auto Manager::is_last_loaded_local_preset(const PipelineType& pipeline_type, con
   return DbMain::lastLoadedInputCommunityPackage().isEmpty() && name == DbMain::lastLoadedInputPreset();
 }
 
-bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
+bool Manager::remove(const PipelineType pipeline_type, const QString& name) {
   std::filesystem::path preset_file;
 
   const auto conf_dir =
@@ -570,9 +570,7 @@ bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
   return true;
 }
 
-QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
-                                       const QString& name,
-                                       const QString& new_name) {
+QString Manager::renameLocalPresetFile(const PipelineType pipeline_type, const QString& name, const QString& new_name) {
   /**
    * This method assumes that name and new_name are different (equality check
    * is performed outside), trimmed and without extensions.
@@ -607,7 +605,7 @@ QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
   return renamed_name;
 }
 
-auto Manager::read_effects_pipeline_from_preset(const PipelineType& pipeline_type,
+auto Manager::read_effects_pipeline_from_preset(const PipelineType pipeline_type,
                                                 const std::filesystem::path& input_file,
                                                 nlohmann::json& json,
                                                 std::vector<std::string>& plugins) -> bool {
@@ -664,7 +662,7 @@ auto Manager::read_effects_pipeline_from_preset(const PipelineType& pipeline_typ
   return true;
 }
 
-auto Manager::read_plugins_preset(const PipelineType& pipeline_type,
+auto Manager::read_plugins_preset(const PipelineType pipeline_type,
                                   const std::vector<std::string>& plugins,
                                   const nlohmann::json& json) -> bool {
   for (const auto& name : plugins) {
@@ -690,9 +688,7 @@ auto Manager::read_plugins_preset(const PipelineType& pipeline_type,
   return true;
 }
 
-void Manager::write_plugins_preset(const PipelineType& pipeline_type,
-                                   const QStringList& plugins,
-                                   nlohmann::json& json) {
+void Manager::write_plugins_preset(const PipelineType pipeline_type, const QStringList& plugins, nlohmann::json& json) {
   for (const auto& name : plugins) {
     if (auto wrapper = create_wrapper(pipeline_type, name); wrapper != std::nullopt && wrapper.has_value()) {
       wrapper.value()->write(json);
@@ -729,7 +725,7 @@ auto Manager::load_preset_file(const PipelineType pipeline_type, const std::file
   return false;
 }
 
-bool Manager::loadLocalPresetFile(const PipelineType& pipeline_type, const QString& name) {
+bool Manager::loadLocalPresetFile(const PipelineType pipeline_type, const QString& name) {
   const auto conf_dir =
       (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
 
@@ -757,7 +753,7 @@ bool Manager::loadLocalPresetFile(const PipelineType& pipeline_type, const QStri
   return loaded;
 }
 
-bool Manager::loadCommunityPresetFile(const PipelineType& pipeline_type,
+bool Manager::loadCommunityPresetFile(const PipelineType pipeline_type,
                                       const QString& file_path,
                                       const QString& package_name) {
   const auto input_file = std::filesystem::path{file_path.toStdString()};
@@ -780,7 +776,7 @@ bool Manager::loadCommunityPresetFile(const PipelineType& pipeline_type,
   return loaded;
 }
 
-bool Manager::importPresets(const PipelineType& pipeline_type, const QList<QString>& url_list) {
+bool Manager::importPresets(const PipelineType pipeline_type, const QList<QString>& url_list) {
   return std::ranges::all_of(url_list, [&](auto u) {
     auto url = QUrl(u);
 
@@ -814,7 +810,7 @@ bool Manager::importPresets(const PipelineType& pipeline_type, const QList<QStri
   });
 }
 
-bool Manager::exportPresets(const PipelineType& pipeline_type, const QString& dirUrl) {
+bool Manager::exportPresets(const PipelineType pipeline_type, const QString& dirUrl) {
   auto url = QUrl(dirUrl);
 
   if (url.isLocalFile()) {
@@ -874,13 +870,13 @@ bool Manager::removeRNNoiseModel(const QString& filePath) {
   return RnnoiseManager::remove_model(filePath);
 }
 
-bool Manager::importFromCommunityPackage(const PipelineType& pipeline_type,
+bool Manager::importFromCommunityPackage(const PipelineType pipeline_type,
                                          const QString& file_path,
                                          const QString& package) {
   return community_manager.import_from_community_package(pipeline_type, file_path, package);
 }
 
-void Manager::addAutoload(const PipelineType& pipelineType,
+void Manager::addAutoload(const PipelineType pipelineType,
                           const QString& presetName,
                           const QString& deviceName,
                           const QString& deviceDescription,
@@ -888,18 +884,18 @@ void Manager::addAutoload(const PipelineType& pipelineType,
   autoload_manager.add(pipelineType, presetName, deviceName, deviceDescription, deviceProfile);
 }
 
-void Manager::removeAutoload(const PipelineType& pipelineType,
+void Manager::removeAutoload(const PipelineType pipelineType,
                              const QString& presetName,
                              const QString& deviceName,
                              const QString& deviceProfile) {
   autoload_manager.remove(pipelineType, presetName, deviceName, deviceProfile);
 }
 
-void Manager::autoload(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route) {
+void Manager::autoload(const PipelineType pipeline_type, const QString& device_name, const QString& device_route) {
   autoload_manager.load(pipeline_type, device_name, device_route);
 }
 
-void Manager::set_last_preset_keys(const PipelineType& pipeline_type,
+void Manager::set_last_preset_keys(const PipelineType pipeline_type,
                                    const QString& preset_name,
                                    const QString& package_name) {
   // In order to avoid race conditions, the community package key should be
@@ -946,7 +942,7 @@ void Manager::set_last_preset_keys(const PipelineType& pipeline_type,
   }
 }
 
-auto Manager::preset_file_exists(const PipelineType& pipeline_type, const std::string& name) -> bool {
+auto Manager::preset_file_exists(const PipelineType pipeline_type, const std::string& name) -> bool {
   const auto conf_dir =
       (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
 
@@ -955,7 +951,7 @@ auto Manager::preset_file_exists(const PipelineType& pipeline_type, const std::s
   return QFile::exists(input_file);
 }
 
-void Manager::notify_error(const PresetError& preset_error, const std::string& plugin_name) {
+void Manager::notify_error(const PresetError preset_error, const std::string& plugin_name) {
   QString plugin_translated;
 
   if (!plugin_name.empty()) {
@@ -1026,7 +1022,7 @@ void Manager::notify_error(const PresetError& preset_error, const std::string& p
   }
 }
 
-auto Manager::create_wrapper(const PipelineType& pipeline_type, const QString& filter_name)
+auto Manager::create_wrapper(const PipelineType pipeline_type, const QString& filter_name)
     -> std::optional<std::unique_ptr<PluginPresetBase>> {
   if (filter_name.startsWith(tags::plugin_name::BaseName::autogain)) {
     return std::make_unique<AutoGainPreset>(pipeline_type, filter_name.toStdString());
@@ -1137,7 +1133,7 @@ auto Manager::create_wrapper(const PipelineType& pipeline_type, const QString& f
   return std::nullopt;
 }
 
-void Manager::update_used_presets_list(const PipelineType& pipeline_type, const QString& name) {
+void Manager::update_used_presets_list(const PipelineType pipeline_type, const QString& name) {
   QList<QString> names;
   QList<int> count_list;
 
