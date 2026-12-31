@@ -151,7 +151,7 @@ auto str_to_num(const std::string& str, T& num) -> bool {
 }
 
 template <typename T>
-auto to_string(const T& num, const std::string def = "0") -> std::string {
+auto to_string(const T num, const std::string def = "0") -> std::string {
   /**
    * This is used to replace `std::to_string` as a locale independent
    * number conversion using `std::to_chars`.
@@ -182,7 +182,7 @@ template <class T>
 concept Number = std::is_integral_v<T> || std::is_floating_point_v<T>;
 
 template <Number T>
-auto logspace(const T& start, const T& stop, const uint npoints) -> std::vector<T> {
+auto logspace(const T start, const T stop, const uint npoints) -> std::vector<T> {
   std::vector<T> output;
 
   if (stop <= start || npoints < 2) {
@@ -214,7 +214,7 @@ auto logspace(const T& start, const T& stop, const uint npoints) -> std::vector<
 }
 
 template <Number T>
-auto linspace(const T& start, const T& stop, const uint npoints) -> std::vector<T> {
+auto linspace(const T start, const T stop, const uint npoints) -> std::vector<T> {
   std::vector<T> output;
 
   if (stop <= start || npoints < 2) {
