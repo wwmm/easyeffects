@@ -81,6 +81,13 @@ class Pitch : public PluginBase {
   bool soundtouch_ready = false;
   bool notify_latency = false;
 
+  /**
+   * Incremented under data_mutex by every setup() call. It allows the worker
+   * to discard an initialization that has been superseded by a newer one.
+   */
+
+  uint setup_generation = 0U;
+
   uint latency_n_frames = 0U;
 
   float dry = 0.0F, wet = 1.0F;
@@ -99,5 +106,5 @@ class Pitch : public PluginBase {
   void set_anti_alias();
   void set_tempo_difference();
   void set_rate_difference();
-  void init_soundtouch();
+  void init_soundtouch(uint worker_rate);
 };

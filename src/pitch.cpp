@@ -25,6 +25,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <format>
+#include <memory>
 #include <mutex>
 #include <span>
 #include <string>
@@ -120,27 +121,44 @@ void Pitch::setup() {
 
   soundtouch_ready = false;
 
+  const auto generation = ++setup_generation;
+
+  /**
+   * Quantum changes can arrive in bursts, so the realtime thread may call
+   * setup() again while the worker is still busy with the previous call. The
+   * worker only uses the values captured here and a superseded initialization
+   * is never published. Otherwise process() would run with a buffer that is
+   * too small for the new quantum and write past its end.
+   */
+
+  const auto worker_rate = rate;
+  const auto worker_n_samples = n_samples;
+
   QMetaObject::invokeMethod(
       baseWorker,
-      [this] {
-        if (soundtouch_ready) {
-          return;
+      [this, generation, worker_rate, worker_n_samples] {
+        {
+          std::scoped_lock<std::mutex> lock(data_mutex);
+
+          if (generation != setup_generation) {
+            // The lambda queued by the newer setup() call does the work
+
+            return;
+          }
         }
 
         latency_n_frames = 0U;
 
-        if (data.size() != static_cast<size_t>(n_samples) * 2) {
-          data.resize(2U * static_cast<size_t>(n_samples));
-        }
+        data.resize(2U * static_cast<size_t>(worker_n_samples));
 
         deque_out_L.resize(0U);
         deque_out_R.resize(0U);
 
-        init_soundtouch();
+        init_soundtouch(worker_rate);
 
         std::scoped_lock<std::mutex> lock(data_mutex);
 
-        soundtouch_ready = true;
+        soundtouch_ready = generation == setup_generation;
       },
       Qt::QueuedConnection);
 }
@@ -249,6 +267,8 @@ void Pitch::process([[maybe_unused]] std::span<float>& left_in,
                     [[maybe_unused]] std::span<float>& probe_right) {}
 
 void Pitch::set_semitones() {
+  std::scoped_lock<std::mutex> lock(data_mutex);
+
   if (snd_touch == nullptr) {
     return;
   }
@@ -257,93 +277,97 @@ void Pitch::set_semitones() {
   const auto new_semitones =
       std::clamp(settings->semitones() + (settings->octaves() * 12.0) + (settings->cents() / 100.0), -12.0, 12.0);
 
-  std::scoped_lock<std::mutex> lock(data_mutex);
-
   snd_touch->setPitchSemiTones(new_semitones);
 }
 
 void Pitch::set_sequence_length() {
+  std::scoped_lock<std::mutex> lock(data_mutex);
+
   if (snd_touch == nullptr) {
     return;
   }
-
-  std::scoped_lock<std::mutex> lock(data_mutex);
 
   snd_touch->setSetting(SETTING_SEQUENCE_MS, settings->sequenceLength());
 }
 
 void Pitch::set_seek_window() {
+  std::scoped_lock<std::mutex> lock(data_mutex);
+
   if (snd_touch == nullptr) {
     return;
   }
-
-  std::scoped_lock<std::mutex> lock(data_mutex);
 
   snd_touch->setSetting(SETTING_SEEKWINDOW_MS, settings->seekWindow());
 }
 
 void Pitch::set_overlap_length() {
+  std::scoped_lock<std::mutex> lock(data_mutex);
+
   if (snd_touch == nullptr) {
     return;
   }
-
-  std::scoped_lock<std::mutex> lock(data_mutex);
 
   snd_touch->setSetting(SETTING_OVERLAP_MS, settings->overlapLength());
 }
 
 void Pitch::set_quick_seek() {
+  std::scoped_lock<std::mutex> lock(data_mutex);
+
   if (snd_touch == nullptr) {
     return;
   }
-
-  std::scoped_lock<std::mutex> lock(data_mutex);
 
   snd_touch->setSetting(SETTING_USE_QUICKSEEK, static_cast<int>(settings->quickSeek()));
 }
 
 void Pitch::set_anti_alias() {
+  std::scoped_lock<std::mutex> lock(data_mutex);
+
   if (snd_touch == nullptr) {
     return;
   }
-
-  std::scoped_lock<std::mutex> lock(data_mutex);
 
   snd_touch->setSetting(SETTING_USE_AA_FILTER, static_cast<int>(settings->antiAlias()));
 }
 
 void Pitch::set_tempo_difference() {
+  std::scoped_lock<std::mutex> lock(data_mutex);
+
   if (snd_touch == nullptr) {
     return;
   }
-
-  std::scoped_lock<std::mutex> lock(data_mutex);
 
   snd_touch->setTempoChange(settings->tempoDifference());
 }
 
 void Pitch::set_rate_difference() {
+  std::scoped_lock<std::mutex> lock(data_mutex);
+
   if (snd_touch == nullptr) {
     return;
   }
-
-  std::scoped_lock<std::mutex> lock(data_mutex);
 
   snd_touch->setRateChange(settings->rateDifference());
 }
 
-void Pitch::init_soundtouch() {
-  delete snd_touch;
+void Pitch::init_soundtouch(uint worker_rate) {
+  auto new_snd_touch = std::make_unique<soundtouch::SoundTouch>();
 
-  snd_touch = new soundtouch::SoundTouch();
+  new_snd_touch->setSampleRate(worker_rate);
+  new_snd_touch->setChannels(2);
 
-  if (snd_touch == nullptr) {
-    util::warning(std::format("{} failed to allocate SoundTouch object", log_tag));
-    return;
+  /**
+   * The settings callbacks run in the main thread and may be using the old
+   * object right now. That is why it is only replaced while holding the mutex.
+   */
+
+  {
+    std::scoped_lock<std::mutex> lock(data_mutex);
+
+    delete snd_touch;
+
+    snd_touch = new_snd_touch.release();
   }
-
-  snd_touch->setSampleRate(rate);
-  snd_touch->setChannels(2);
 
   set_semitones();
   set_quick_seek();

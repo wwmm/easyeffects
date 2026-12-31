@@ -69,6 +69,14 @@ class VoiceSuppressor : public PluginBase {
   DbVoiceSuppressor* settings = nullptr;
 
   bool ready = false;
+
+  /**
+   * Incremented under data_mutex by every setup() call. It allows the worker
+   * to discard an initialization that has been superseded by a newer one.
+   */
+
+  uint setup_generation = 0U;
+
   bool notify_latency = false;
 
   uint fft_size = 0U;

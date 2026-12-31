@@ -51,6 +51,8 @@ LevelMeter::LevelMeter(const std::string& tag, pw::Manager* pipe_manager, Pipeli
 }
 
 LevelMeter::~LevelMeter() {
+  stop_worker();
+
   std::scoped_lock<std::mutex> lock(data_mutex);
 
   ebur128_ready = false;
@@ -76,18 +78,14 @@ void LevelMeter::clear_data() {
   setup();
 }
 
-auto LevelMeter::init_ebur128() -> bool {
-  if (n_samples == 0U || rate == 0U) {
-    return false;
-  }
-
+auto LevelMeter::init_ebur128(uint worker_rate) -> bool {
   if (ebur_state != nullptr) {
     ebur128_destroy(&ebur_state);
 
     ebur_state = nullptr;
   }
 
-  ebur_state = ebur128_init(2U, rate,
+  ebur_state = ebur128_init(2U, worker_rate,
                             EBUR128_MODE_S | EBUR128_MODE_I | EBUR128_MODE_LRA | EBUR128_MODE_TRUE_PEAK |
                                 EBUR128_MODE_SAMPLE_PEAK | EBUR128_MODE_HISTOGRAM);
 
@@ -107,23 +105,40 @@ void LevelMeter::setup() {
 
   ebur128_ready = false;
 
+  const auto generation = ++setup_generation;
+
+  /**
+   * Quantum changes can arrive in bursts, so the realtime thread may call
+   * setup() again while the worker is still busy with the previous call. The
+   * worker only uses the values captured here and a superseded initialization
+   * is never published. Otherwise process() would run with a buffer that is
+   * too small for the new quantum and write past its end.
+   */
+
+  const auto worker_rate = rate;
+  const auto worker_n_samples = n_samples;
+
   // NOLINTBEGIN(clang-analyzer-cplusplus.NewDeleteLeaks)
   QMetaObject::invokeMethod(
       baseWorker,
-      [this] {
-        if (ebur128_ready) {
-          return;
+      [this, generation, worker_rate, worker_n_samples] {
+        {
+          std::scoped_lock<std::mutex> lock(data_mutex);
+
+          if (generation != setup_generation) {
+            // The lambda queued by the newer setup() call does the work
+
+            return;
+          }
         }
 
-        if (2U * static_cast<size_t>(n_samples) != data.size()) {
-          data.resize(static_cast<size_t>(n_samples) * 2U);
-        }
+        data.resize(2U * static_cast<size_t>(worker_n_samples));
 
-        auto status = init_ebur128();
+        auto status = init_ebur128(worker_rate);
 
         std::scoped_lock<std::mutex> lock(data_mutex);
 
-        ebur128_ready = status;
+        ebur128_ready = status && generation == setup_generation;
       },
       Qt::QueuedConnection);
   // NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
