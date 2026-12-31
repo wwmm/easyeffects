@@ -51,6 +51,8 @@ LevelMeter::LevelMeter(const std::string& tag, pw::Manager* pipe_manager, Pipeli
 }
 
 LevelMeter::~LevelMeter() {
+  stop_worker();
+
   std::scoped_lock<std::mutex> lock(data_mutex);
 
   ebur128_ready = false;

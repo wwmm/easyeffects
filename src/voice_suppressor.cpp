@@ -57,6 +57,8 @@ VoiceSuppressor::VoiceSuppressor(const std::string& tag,
 }
 
 VoiceSuppressor::~VoiceSuppressor() {
+  stop_worker();
+
   std::scoped_lock<std::mutex> lock(data_mutex);
 
   if (connected_to_pw) {
