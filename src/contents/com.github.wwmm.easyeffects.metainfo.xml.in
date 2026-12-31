@@ -64,6 +64,53 @@
     <color type="primary" scheme_preference="dark">#004079</color>
   </branding>
   <releases>
+    <release type="stable" version="8.4.0" date="2026-12-31T00:00:00Z">
+      <description>
+        <ul>
+          <li>Features:</li>
+          <li>Added the Multiband Limiter effect from Linux Studio Plugins.</li>
+          <li>Added a simple PreAmplification effect to adjust gain level.</li>
+          <li>Effects in the input/output pipeline list can be renamed using custom labels.</li>
+          <li>Effects native windows can be shown even when players are not reproducing or the microphone
+          is not recording audio.</li>
+          <li>Exposed level meters for LSP Loudness effect.</li>
+          <li>Vertical level meters in various effects UI are now showing the measurement unit.</li>
+          <li>Added delay control to the Crossfeed effect. It delays the signal sent to the opposite
+          channel to simulate the time sound takes to reach the farther ear.</li>
+          <li>Renaming a local preset to a name already in use does not overwrite the other preset anymore.</li>
+          <li>Additional controls were added to the autogain plugin.</li>
+          <li>Bug fixes:</li>
+          <li>The application is not crashing anymore when an autoload preset cannot be parsed.</li>
+          <li>The application is not crashing anymore when presets cannot be exported.</li>
+          <li>Renaming a local preset now updates the last loaded preset, autoload profiles and fallback
+          preset.</li>
+          <li>The Crossfeed cutoff control was changing the feed level instead of the cutoff frequency.
+          Presets with a custom cutoff may need retuning.</li>
+          <li>The Crossfeed feed value was rounded down to a whole decibel, and saved settings were also
+          not applied when the effect started.</li>
+          <li>The Convolver level does not change anymore with the sampling rate of the server. Impulse
+          responses with a different rate were too loud or too quiet after resampling.</li>
+          <li>The fallback preset does not replace the autoload preset anymore when a device shows up
+          at about the same time as Easy Effects starts.</li>
+          <li>When renaming or combining Convolver impulse responses, a number is added if the name is
+          already in use.</li>
+          <li>Combining two impulse responses in the Convolver does not damage the result anymore when
+          its samples are larger than 1.0.</li>
+          <li>Combining two impulse responses in the Convolver does not leave out the last sample of
+          the first one anymore.</li>
+          <li>The Convolver is put in the passthrough mode when settings are reset.</li>
+          <li>The application is not crashing anymore when one of the Crystalizer filters cannot be initialized.</li>
+          <li>The effects are linked to the output device again as soon as its ports come back after
+          a DSD stream was played directly to it.</li>
+          <li>Command line options return a failure exit status when they are given an invalid value
+          or a preset that does not exist, and Easy Effects is already running.</li>
+          <li>Other notes:</li>
+          <li>Our desktop files for applications menu and autostart service have been updated removing
+          the StartupNotify key which caused a little issue on Gnome. If this change causes problems
+          on other desktop environments, let us know in the issue section.</li>
+        </ul>
+      </description>
+    </release>
     <release type="stable" version="8.3.3" date="2026-11-21T00:00:00Z">
       <description>
         <ul>
