@@ -155,13 +155,15 @@ auto remove_filename_extension(const std::string& basename) -> std::string {
   return basename.substr(0U, basename.find_last_of('.'));
 }
 
-auto random_string(const size_t& length) -> std::string {
+auto random_string(const size_t length) -> std::string {
   static const std::string characters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
   std::random_device rd;      // Non-deterministic random number generator
   std::mt19937 engine(rd());  // Mersenne Twister engine
-  std::uniform_int_distribution<> dist(0, characters.size() - 1);
+  std::uniform_int_distribution<size_t> dist(0U, characters.size() - 1U);
+
   std::string result;
+  result.reserve(length);
 
   for (size_t i = 0U; i < length; ++i) {
     result += characters[dist(engine)];
