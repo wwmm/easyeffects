@@ -114,7 +114,9 @@ class Manager : public QObject {
 
   Q_INVOKABLE bool add(const PipelineType& pipeline_type, const QString& name);
 
-  Q_INVOKABLE bool savePresetFile(const PipelineType& pipeline_type, const QString& name);
+  Q_INVOKABLE bool savePresetFile(const PipelineType pipeline_type, const QString& name);
+
+  Q_INVOKABLE bool duplicateEffect(const PipelineType pipeline_type, const uint position);
 
   Q_INVOKABLE bool remove(const PipelineType& pipeline_type, const QString& name);
 
@@ -187,6 +189,8 @@ class Manager : public QObject {
 
   void prepare_filesystem_watchers();
 
+  auto savePreset(const PipelineType pipeline_type) -> std::optional<nlohmann::json>;
+
   static void write_plugins_preset(const PipelineType& pipeline_type, const QStringList& plugins, nlohmann::json& json);
 
   auto read_effects_pipeline_from_preset(const PipelineType& pipeline_type,
@@ -210,7 +214,7 @@ class Manager : public QObject {
                                    const QString& preset_name = "",
                                    const QString& package_name = "");
 
-  auto load_preset_file(const PipelineType& pipeline_type, const std::filesystem::path& input_file) -> bool;
+  auto load_preset_file(const PipelineType pipeline_type, const std::filesystem::path& input_file) -> bool;
 
   void notify_error(const PresetError& preset_error, const std::string& plugin_name = "");
 

@@ -111,16 +111,18 @@ ColumnLayout {
                         // remove the final preset extension if specified
                         const newName = newPresetName.text.replace(Validators.removeExtRegex, "");
                         // trim to exclude names containing only multiple spaces
-                        if (newName.trim().length !== 0) {
-                            if (PresetsManager.add(columnLayout.pipeline, newName) === true) {
-                                newPresetName.accepted();
+                        if (newName.trim().length === 0) {
+                            return;
+                        }
 
-                                appWindow.showStatus(i18n("Created a new local preset: %1", `<strong>${newName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable
+                        if (PresetsManager.add(columnLayout.pipeline, newName) === true) {
+                            newPresetName.accepted();
 
-                                newPresetName.text = "";
-                            } else {
-                                appWindow.showStatus(i18n("Failed to create a new local preset: %1", `<strong>${newName}</strong>`), Kirigami.MessageType.Error, false); // qmllint disable
-                            }
+                            appWindow.showStatus(i18n("Created a new local preset: %1", `<strong>${newName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable
+
+                            newPresetName.text = "";
+                        } else {
+                            appWindow.showStatus(i18n("Failed to create a new local preset: %1", `<strong>${newName}</strong>`), Kirigami.MessageType.Error, false); // qmllint disable
                         }
                     }
                 }
