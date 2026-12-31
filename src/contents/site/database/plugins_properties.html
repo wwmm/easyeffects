@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2297,6 +2297,30 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>autogain</strong></td>
+<td style="text-align: left;"><code>minimumHistory</code></td>
+<td style="text-align: left;">Int</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>autogain</strong></td>
+<td style="text-align: left;"><code>enableMaximumGain</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>autogain</strong></td>
+<td style="text-align: left;"><code>maximumGain</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>autogain</strong></td>
+<td style="text-align: left;"><code>resetAfterSilence</code></td>
+<td style="text-align: left;">Int</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>autogain</strong></td>
 <td style="text-align: left;"><code>silenceThreshold</code></td>
 <td style="text-align: left;">Double</td>
 <td style="text-align: left;"><code>-70</code></td>
@@ -2864,6 +2888,12 @@
 <td style="text-align: left;"><code>feed</code></td>
 <td style="text-align: left;">Double</td>
 <td style="text-align: left;"><code>4.5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>crossfeed</strong></td>
+<td style="text-align: left;"><code>delay</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>crosstalk_canceller</strong></td>
@@ -7378,6 +7408,1026 @@
 <td style="text-align: left;"><code>0</code></td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>bypass</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>inputGain</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>outputGain</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>outputLimiter</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>operatingMode</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Classic</code>, 1: <code>Linear Phase</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>limiterMode</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Herm Thin</code>, 1: <code>Herm Wide</code>, 2: <code>Herm Tail</code>, 3: <code>Herm Duck</code>, 4: <code>Exp Thin</code>, 5: <code>Exp Wide</code>, 6: <code>Exp Tail</code>, 7: <code>Exp Duck</code>, 8: <code>Line Thin</code>, 9: <code>Line Wide</code>, 10: <code>Line Tail</code>, 11: <code>Line Duck</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>oversampling</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>None</code>, 1: <code>Half x2/16 bit</code>, 2: <code>Half x2/24 bit</code>, 3: <code>Half x3/16 bit</code>, 4: <code>Half x3/24 bit</code>, 5: <code>Half x4/16 bit</code>, 6: <code>Half x4/24 bit</code>, 7: <code>Half x6/16 bit</code>, 8: <code>Half x6/24 bit</code>, 9: <code>Half x8/16 bit</code>, 10: <code>Half x8/24 bit</code>, 11: <code>Full x2/16 bit</code>, 12: <code>Full x2/24 bit</code>, 13: <code>Full x3/16 bit</code>, 14: <code>Full x3/24 bit</code>, 15: <code>Full x4/16 bit</code>, 16: <code>Full x4/24 bit</code>, 17: <code>Full x6/16 bit</code>, 18: <code>Full x6/24 bit</code>, 19: <code>Full x8/16 bit</code>, 20: <code>Full x8/24 bit</code>, 21: <code>True Peak/16 bit</code>, 22: <code>True Peak/24 bit</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>dithering</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>None</code>, 1: <code>7bit</code>, 2: <code>8bit</code>, 3: <code>11bit</code>, 4: <code>12bit</code>, 5: <code>15bit</code>, 6: <code>16bit</code>, 7: <code>23bit</code>, 8: <code>24bit</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>envelopeBoost</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>1</code> <br><small>(Choices: 0: <code>None</code>, 1: <code>Pink BT</code>, 2: <code>Pink MT</code>, 3: <code>Brown BT</code>, 4: <code>Brown MT</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>sidechainInputDevice</code></td>
+<td style="text-align: left;">String</td>
+<td style="text-align: left;"><code>""</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>sidechainSource</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Internal</code>, 1: <code>External</code>, 2: <code>Link</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>lookahead</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>attack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>release</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>threshold</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>gainBoost</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>stereoLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>alr</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>alrAttack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>alrRelease</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>50</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>alrKnee</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>alrKneeSmooth</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>inputToSidechain</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-80.01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>inputToLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-80.01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>sidechainToInput</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-80.01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>sidechainToLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-80.01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>linkToSidechain</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-80.01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>linkToInput</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-80.01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1Enable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2Enable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3Enable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4Enable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5Enable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6Enable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7Enable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1SplitFrequency</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>40</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2SplitFrequency</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3SplitFrequency</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>252</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4SplitFrequency</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>632</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5SplitFrequency</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>1587</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6SplitFrequency</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>3984</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7SplitFrequency</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>10000</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0LimiterEnable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1LimiterEnable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2LimiterEnable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3LimiterEnable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4LimiterEnable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5LimiterEnable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6LimiterEnable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7LimiterEnable</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0Solo</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1Solo</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2Solo</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3Solo</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4Solo</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5Solo</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6Solo</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7Solo</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0Mute</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1Mute</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2Mute</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3Mute</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4Mute</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5Mute</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6Mute</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7Mute</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0Preamp</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1Preamp</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2Preamp</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3Preamp</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4Preamp</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5Preamp</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6Preamp</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7Preamp</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0Makeup</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1Makeup</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2Makeup</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3Makeup</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4Makeup</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5Makeup</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6Makeup</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7Makeup</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0Alr</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1Alr</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2Alr</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3Alr</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4Alr</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5Alr</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6Alr</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7Alr</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0AlrAttack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1AlrAttack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2AlrAttack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3AlrAttack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4AlrAttack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5AlrAttack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6AlrAttack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7AlrAttack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0AlrRelease</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>50</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1AlrRelease</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>50</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2AlrRelease</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>50</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3AlrRelease</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>50</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4AlrRelease</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>50</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5AlrRelease</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>50</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6AlrRelease</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>50</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7AlrRelease</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>50</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0AlrKnee</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1AlrKnee</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2AlrKnee</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3AlrKnee</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4AlrKnee</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5AlrKnee</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6AlrKnee</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7AlrKnee</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0AlrKneeSmooth</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1AlrKneeSmooth</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2AlrKneeSmooth</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3AlrKneeSmooth</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4AlrKneeSmooth</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5AlrKneeSmooth</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6AlrKneeSmooth</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7AlrKneeSmooth</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>-5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0LimiterMode</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Herm Thin</code>, 1: <code>Herm Wide</code>, 2: <code>Herm Tail</code>, 3: <code>Herm Duck</code>, 4: <code>Exp Thin</code>, 5: <code>Exp Wide</code>, 6: <code>Exp Tail</code>, 7: <code>Exp Duck</code>, 8: <code>Line Thin</code>, 9: <code>Line Wide</code>, 10: <code>Line Tail</code>, 11: <code>Line Duck</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1LimiterMode</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Herm Thin</code>, 1: <code>Herm Wide</code>, 2: <code>Herm Tail</code>, 3: <code>Herm Duck</code>, 4: <code>Exp Thin</code>, 5: <code>Exp Wide</code>, 6: <code>Exp Tail</code>, 7: <code>Exp Duck</code>, 8: <code>Line Thin</code>, 9: <code>Line Wide</code>, 10: <code>Line Tail</code>, 11: <code>Line Duck</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2LimiterMode</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Herm Thin</code>, 1: <code>Herm Wide</code>, 2: <code>Herm Tail</code>, 3: <code>Herm Duck</code>, 4: <code>Exp Thin</code>, 5: <code>Exp Wide</code>, 6: <code>Exp Tail</code>, 7: <code>Exp Duck</code>, 8: <code>Line Thin</code>, 9: <code>Line Wide</code>, 10: <code>Line Tail</code>, 11: <code>Line Duck</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3LimiterMode</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Herm Thin</code>, 1: <code>Herm Wide</code>, 2: <code>Herm Tail</code>, 3: <code>Herm Duck</code>, 4: <code>Exp Thin</code>, 5: <code>Exp Wide</code>, 6: <code>Exp Tail</code>, 7: <code>Exp Duck</code>, 8: <code>Line Thin</code>, 9: <code>Line Wide</code>, 10: <code>Line Tail</code>, 11: <code>Line Duck</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4LimiterMode</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Herm Thin</code>, 1: <code>Herm Wide</code>, 2: <code>Herm Tail</code>, 3: <code>Herm Duck</code>, 4: <code>Exp Thin</code>, 5: <code>Exp Wide</code>, 6: <code>Exp Tail</code>, 7: <code>Exp Duck</code>, 8: <code>Line Thin</code>, 9: <code>Line Wide</code>, 10: <code>Line Tail</code>, 11: <code>Line Duck</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5LimiterMode</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Herm Thin</code>, 1: <code>Herm Wide</code>, 2: <code>Herm Tail</code>, 3: <code>Herm Duck</code>, 4: <code>Exp Thin</code>, 5: <code>Exp Wide</code>, 6: <code>Exp Tail</code>, 7: <code>Exp Duck</code>, 8: <code>Line Thin</code>, 9: <code>Line Wide</code>, 10: <code>Line Tail</code>, 11: <code>Line Duck</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6LimiterMode</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Herm Thin</code>, 1: <code>Herm Wide</code>, 2: <code>Herm Tail</code>, 3: <code>Herm Duck</code>, 4: <code>Exp Thin</code>, 5: <code>Exp Wide</code>, 6: <code>Exp Tail</code>, 7: <code>Exp Duck</code>, 8: <code>Line Thin</code>, 9: <code>Line Wide</code>, 10: <code>Line Tail</code>, 11: <code>Line Duck</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7LimiterMode</code></td>
+<td style="text-align: left;">Enum</td>
+<td style="text-align: left;"><code>0</code> <br><small>(Choices: 0: <code>Herm Thin</code>, 1: <code>Herm Wide</code>, 2: <code>Herm Tail</code>, 3: <code>Herm Duck</code>, 4: <code>Exp Thin</code>, 5: <code>Exp Wide</code>, 6: <code>Exp Tail</code>, 7: <code>Exp Duck</code>, 8: <code>Line Thin</code>, 9: <code>Line Wide</code>, 10: <code>Line Tail</code>, 11: <code>Line Duck</code>)</small></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0Threshold</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1Threshold</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2Threshold</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3Threshold</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4Threshold</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5Threshold</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6Threshold</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7Threshold</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0GainBoost</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1GainBoost</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2GainBoost</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3GainBoost</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4GainBoost</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5GainBoost</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6GainBoost</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7GainBoost</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0Attack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1Attack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2Attack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3Attack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4Attack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5Attack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6Attack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7Attack</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0Release</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1Release</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2Release</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3Release</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4Release</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5Release</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6Release</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7Release</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band0StereoLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band1StereoLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band2StereoLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band3StereoLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band4StereoLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band5StereoLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band6StereoLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>multiband_limiter</strong></td>
+<td style="text-align: left;"><code>band7StereoLink</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>100</code></td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>pitch</strong></td>
 <td style="text-align: left;"><code>bypass</code></td>
 <td style="text-align: left;">Bool</td>
@@ -7466,6 +8516,42 @@
 <td style="text-align: left;"><code>rateDifference</code></td>
 <td style="text-align: left;">Double</td>
 <td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>preamp</strong></td>
+<td style="text-align: left;"><code>bypass</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>preamp</strong></td>
+<td style="text-align: left;"><code>leftGain</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>preamp</strong></td>
+<td style="text-align: left;"><code>rightGain</code></td>
+<td style="text-align: left;">Double</td>
+<td style="text-align: left;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>preamp</strong></td>
+<td style="text-align: left;"><code>muteLeft</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>preamp</strong></td>
+<td style="text-align: left;"><code>muteRight</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>preamp</strong></td>
+<td style="text-align: left;"><code>splitChannels</code></td>
+<td style="text-align: left;">Bool</td>
+<td style="text-align: left;"><code>false</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>reverb</strong></td>

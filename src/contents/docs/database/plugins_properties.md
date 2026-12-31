@@ -15,6 +15,10 @@ The following properties can be modified or queried via the [local server](../us
 | **autogain** | `target` | Double | `-23` |
 | **autogain** | `reference` | Enum | `3` <br><small>(Choices: 0: `Momentary`, 1: `Shortterm`, 2: `Integrated`, 3: `Geometric Mean (MSI)`, 4: `Geometric Mean (MS)`, 5: `Geometric Mean (MI)`, 6: `Geometric Mean (SI)`)</small> |
 | **autogain** | `maximumHistory` | Int | `15` |
+| **autogain** | `minimumHistory` | Int | `0` |
+| **autogain** | `enableMaximumGain` | Bool | `false` |
+| **autogain** | `maximumGain` | Double | `0` |
+| **autogain** | `resetAfterSilence` | Int | `0` |
 | **autogain** | `silenceThreshold` | Double | `-70` |
 | **autogain** | `forceSilence` | Bool | `false` |
 | **autotune** | `bypass` | Bool | `false` |
@@ -1048,6 +1052,12 @@ The following properties can be modified or queried via the [local server](../us
 | **pitch** | `overlapLength` | Int | `8` |
 | **pitch** | `tempoDifference` | Double | `0` |
 | **pitch** | `rateDifference` | Double | `0` |
+| **preamp** | `bypass` | Bool | `false` |
+| **preamp** | `leftGain` | Double | `0` |
+| **preamp** | `rightGain` | Double | `0` |
+| **preamp** | `muteLeft` | Bool | `false` |
+| **preamp** | `muteRight` | Bool | `false` |
+| **preamp** | `splitChannels` | Bool | `false` |
 | **reverb** | `bypass` | Bool | `false` |
 | **reverb** | `inputGain` | Double | `0` |
 | **reverb** | `outputGain` | Double | `0` |
