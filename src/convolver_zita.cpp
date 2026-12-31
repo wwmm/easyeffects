@@ -44,6 +44,8 @@ ConvolverZita::ConvolverZita() = default;
 ConvolverZita::~ConvolverZita() {
   stop();
 
+  std::scoped_lock<std::mutex> lock(util::fftw_lock());
+
   delete conv;
 
   conv = nullptr;
