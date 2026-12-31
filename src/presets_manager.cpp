@@ -517,24 +517,36 @@ bool Manager::duplicateEffect(const PipelineType pipeline_type, const uint posit
   return load_preset_file(pipeline_type, temp_preset_file);
 }
 
-bool Manager::add(const PipelineType pipeline_type, const QString& name) {
+QString Manager::add(const PipelineType pipeline_type, const QString& name) {
   // This method assumes the filename is valid.
 
-  for (const auto& p : dir_manager.getLocalPresetsPaths(pipeline_type)) {
-    if (p.stem().string() == name.toStdString()) {
-      return false;
+  constexpr auto max_rename_attempts = 100U;
+
+  const auto presets_paths = dir_manager.getLocalPresetsPaths(pipeline_type);
+
+  auto preset_name = name;
+
+  for (auto i = 0U; i <= max_rename_attempts; ++i) {
+    const auto name_exists = std::ranges::any_of(
+        presets_paths, [&preset_name](const auto& p) { return p.stem().string() == preset_name.toStdString(); });
+
+    if (!name_exists) {
+      if (!savePresetFile(pipeline_type, preset_name)) {
+        return {};
+      }
+
+      // Adding this here just to increase how frequently we update the
+      // most used presets list.
+      update_used_presets_list(pipeline_type, "");
+
+      return preset_name;
     }
+
+    // If the name already exists, try a new one.
+    preset_name = QStringLiteral("%1 (%2)").arg(name).arg(i + 1U);
   }
 
-  if (!savePresetFile(pipeline_type, name)) {
-    return false;
-  };
-
-  // Adding this here just to increase how frequently we update the most used
-  // presets list.
-  update_used_presets_list(pipeline_type, "");
-
-  return true;
+  return {};
 }
 
 auto Manager::is_last_loaded_local_preset(const PipelineType pipeline_type, const QString& name) -> bool {

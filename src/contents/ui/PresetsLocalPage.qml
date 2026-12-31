@@ -115,14 +115,16 @@ ColumnLayout {
                             return;
                         }
 
-                        if (PresetsManager.add(columnLayout.pipeline, newName) === true) {
+                        const savedPresetName = PresetsManager.add(columnLayout.pipeline, newName);
+
+                        if (savedPresetName.length !== 0) {
                             newPresetName.accepted();
 
-                            appWindow.showStatus(i18n("Created a new local preset: %1", `<strong>${newName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable
+                            appWindow.showStatus(i18n("Created a new local preset: %1", `<strong>${savedPresetName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable
 
                             newPresetName.text = "";
                         } else {
-                            appWindow.showStatus(i18n("Failed to create a new local preset: %1", `<strong>${newName}</strong>`), Kirigami.MessageType.Error, false); // qmllint disable
+                            appWindow.showStatus(i18n("Failed to create a new local preset: %1", `<strong>${savedPresetName}</strong>`), Kirigami.MessageType.Error, false); // qmllint disable
                         }
                     }
                 }

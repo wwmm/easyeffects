@@ -112,7 +112,7 @@ class Manager : public QObject {
 
   auto get_local_presets_paths(const PipelineType pipeline_type) -> QList<std::filesystem::path>;
 
-  Q_INVOKABLE bool add(const PipelineType pipeline_type, const QString& name);
+  Q_INVOKABLE QString add(const PipelineType pipeline_type, const QString& name);
 
   Q_INVOKABLE bool savePresetFile(const PipelineType pipeline_type, const QString& name);
 
