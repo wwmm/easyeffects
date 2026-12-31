@@ -67,7 +67,11 @@ VoiceSuppressor::~VoiceSuppressor() {
 
   settings->disconnect();
 
-  free_fftw();
+  {
+    std::scoped_lock<std::mutex> fftw_lock(util::fftw_lock());
+
+    free_fftw();
+  }
 
   util::debug(std::format("{}{} destroyed", log_tag, name.toStdString()));
 }
@@ -90,46 +94,73 @@ void VoiceSuppressor::setup() {
 
   ready = false;
 
+  const auto generation = ++setup_generation;
+
+  /**
+   * The realtime thread updates rate and n_samples before it calls setup(), so
+   * they can change while the worker is running. The worker only uses the
+   * values captured here and a superseded initialization is never published.
+   */
+
+  const auto worker_rate = rate;
+  const auto worker_n_samples = n_samples;
+
   // NOLINTBEGIN(clang-analyzer-cplusplus.NewDeleteLeaks)
   QMetaObject::invokeMethod(
       baseWorker,
-      [this] {
-        if (ready) {
-          return;
+      [this, generation, worker_rate, worker_n_samples] {
+        {
+          std::scoped_lock<std::mutex> lock(data_mutex);
+
+          if (generation != setup_generation) {
+            // The lambda queued by the newer setup() call does the work
+
+            return;
+          }
         }
 
-        std::scoped_lock<std::mutex> lock(data_mutex);
+        /**
+         * process() does not touch any of this while ready is false. So
+         * data_mutex is not held here. Otherwise the realtime thread would
+         * have to wait for the FFTW work of other plugins.
+         */
 
-        block_time = static_cast<double>(n_samples) / static_cast<double>(rate);
+        block_time = static_cast<double>(worker_n_samples) / static_cast<double>(worker_rate);
 
         buf_in_L.clear();
         buf_in_R.clear();
         buf_out_L.clear();
         buf_out_R.clear();
 
-        ola_L.resize(n_samples, 0.0F);
-        ola_R.resize(n_samples, 0.0F);
+        ola_L.resize(worker_n_samples, 0.0F);
+        ola_R.resize(worker_n_samples, 0.0F);
 
-        data_L.resize(n_samples);
-        data_R.resize(n_samples);
+        data_L.resize(worker_n_samples);
+        data_R.resize(worker_n_samples);
 
-        free_fftw();
+        {
+          // The FFTW planner is not thread safe and is shared with other plugins
 
-        realL = static_cast<double*>(fftw_malloc(sizeof(double) * n_samples));
-        realR = static_cast<double*>(fftw_malloc(sizeof(double) * n_samples));
+          std::scoped_lock<std::mutex> fftw_lock(util::fftw_lock());
 
-        fft_size = (n_samples / 2U) + 1U;
+          free_fftw();
 
-        hop = n_samples / 2;
+          realL = static_cast<double*>(fftw_malloc(sizeof(double) * worker_n_samples));
+          realR = static_cast<double*>(fftw_malloc(sizeof(double) * worker_n_samples));
 
-        complexL = fftw_alloc_complex(fft_size);
-        complexR = fftw_alloc_complex(fft_size);
+          fft_size = (worker_n_samples / 2U) + 1U;
 
-        planL = fftw_plan_dft_r2c_1d(static_cast<int>(n_samples), realL, complexL, FFTW_ESTIMATE);
-        planR = fftw_plan_dft_r2c_1d(static_cast<int>(n_samples), realR, complexR, FFTW_ESTIMATE);
+          hop = worker_n_samples / 2;
 
-        planInvL = fftw_plan_dft_c2r_1d(static_cast<int>(n_samples), complexL, realL, FFTW_ESTIMATE);
-        planInvR = fftw_plan_dft_c2r_1d(static_cast<int>(n_samples), complexR, realR, FFTW_ESTIMATE);
+          complexL = fftw_alloc_complex(fft_size);
+          complexR = fftw_alloc_complex(fft_size);
+
+          planL = fftw_plan_dft_r2c_1d(static_cast<int>(worker_n_samples), realL, complexL, FFTW_ESTIMATE);
+          planR = fftw_plan_dft_r2c_1d(static_cast<int>(worker_n_samples), realR, complexR, FFTW_ESTIMATE);
+
+          planInvL = fftw_plan_dft_c2r_1d(static_cast<int>(worker_n_samples), complexL, realL, FFTW_ESTIMATE);
+          planInvR = fftw_plan_dft_c2r_1d(static_cast<int>(worker_n_samples), complexR, realR, FFTW_ESTIMATE);
+        }
 
         freqs.resize(fft_size);
 
@@ -142,20 +173,24 @@ void VoiceSuppressor::setup() {
         fft_cross_real.resize(fft_size, 0.0);
         fft_cross_img.resize(fft_size, 0.0);
 
-        hanning_window.resize(n_samples);
+        hanning_window.resize(worker_n_samples);
 
         for (uint k = 0; k < fft_size; k++) {
-          freqs[k] = k * static_cast<float>(rate) / n_samples;
+          freqs[k] = k * static_cast<float>(worker_rate) / worker_n_samples;
         }
 
-        for (uint n = 0U; n < n_samples; n++) {
+        for (uint n = 0U; n < worker_n_samples; n++) {
           hanning_window[n] = 0.5F * (1.0F - std::cos(2.0F * std::numbers::pi_v<float> * static_cast<float>(n) /
-                                                      static_cast<float>(n_samples - 1U)));
+                                                      static_cast<float>(worker_n_samples - 1U)));
         }
 
-        ready = true;
+        std::scoped_lock<std::mutex> lock(data_mutex);
 
-        notify_latency = true;
+        if (generation == setup_generation) {
+          ready = true;
+
+          notify_latency = true;
+        }
       },
       Qt::QueuedConnection);
   // NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
