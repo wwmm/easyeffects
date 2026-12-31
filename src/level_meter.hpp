@@ -90,6 +90,13 @@ class LevelMeter : public PluginBase {
 
   bool ebur128_ready = false;
 
+  /**
+   * Incremented under data_mutex by every setup() call. It allows the worker
+   * to discard an initialization that has been superseded by a newer one.
+   */
+
+  uint setup_generation = 0U;
+
   double momentary = 0.0;
   double shortterm = 0.0;
   double global = 0.0;
@@ -106,5 +113,5 @@ class LevelMeter : public PluginBase {
 
   ebur128_state* ebur_state = nullptr;
 
-  auto init_ebur128() -> bool;
+  auto init_ebur128(uint worker_rate) -> bool;
 };

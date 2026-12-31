@@ -120,27 +120,44 @@ void Pitch::setup() {
 
   soundtouch_ready = false;
 
+  const auto generation = ++setup_generation;
+
+  /**
+   * Quantum changes can arrive in bursts, so the realtime thread may call
+   * setup() again while the worker is still busy with the previous call. The
+   * worker only uses the values captured here and a superseded initialization
+   * is never published. Otherwise process() would run with a buffer that is
+   * too small for the new quantum and write past its end.
+   */
+
+  const auto worker_rate = rate;
+  const auto worker_n_samples = n_samples;
+
   QMetaObject::invokeMethod(
       baseWorker,
-      [this] {
-        if (soundtouch_ready) {
-          return;
+      [this, generation, worker_rate, worker_n_samples] {
+        {
+          std::scoped_lock<std::mutex> lock(data_mutex);
+
+          if (generation != setup_generation) {
+            // The lambda queued by the newer setup() call does the work
+
+            return;
+          }
         }
 
         latency_n_frames = 0U;
 
-        if (data.size() != static_cast<size_t>(n_samples) * 2) {
-          data.resize(2U * static_cast<size_t>(n_samples));
-        }
+        data.resize(2U * static_cast<size_t>(worker_n_samples));
 
         deque_out_L.resize(0U);
         deque_out_R.resize(0U);
 
-        init_soundtouch();
+        init_soundtouch(worker_rate);
 
         std::scoped_lock<std::mutex> lock(data_mutex);
 
-        soundtouch_ready = true;
+        soundtouch_ready = generation == setup_generation;
       },
       Qt::QueuedConnection);
 }
@@ -332,7 +349,7 @@ void Pitch::set_rate_difference() {
   snd_touch->setRateChange(settings->rateDifference());
 }
 
-void Pitch::init_soundtouch() {
+void Pitch::init_soundtouch(uint worker_rate) {
   delete snd_touch;
 
   snd_touch = new soundtouch::SoundTouch();
@@ -342,7 +359,7 @@ void Pitch::init_soundtouch() {
     return;
   }
 
-  snd_touch->setSampleRate(rate);
+  snd_touch->setSampleRate(worker_rate);
   snd_touch->setChannels(2);
 
   set_semitones();
