@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-30 22:21-0300\n"
-"PO-Revision-Date: 2026-12-11 21:51+0000\n"
+"PO-Revision-Date: 2027-01-01 15:01+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin "
 "<aindriu80@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Irish <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -17,8 +17,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 :"
-"(n>6 && n<11) ? 3 : 4;\n"
+"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 :(n>"
+"6 && n<11) ? 3 : 4;\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: src/autostart.cpp:94
@@ -229,23 +229,20 @@ msgid "Maximum history"
 msgstr "Stair Uasta"
 
 #: src/contents/ui/Autogain.qml:136
-#, fuzzy
 msgid "Minimum history"
-msgstr "Stair Uasta"
+msgstr "Íosmhéid staire"
 
 #: src/contents/ui/Autogain.qml:152
 msgid "Limit maximum gain"
-msgstr ""
+msgstr "Teorainn a chur leis an ngnóthachan uasta"
 
 #: src/contents/ui/Autogain.qml:163
-#, fuzzy
 msgid "Maximum gain"
-msgstr "Uasmhéid chandamach"
+msgstr "Gnóthachan uasta"
 
 #: src/contents/ui/Autogain.qml:180
-#, fuzzy
 msgid "Reset after silence"
-msgstr "Tagairt"
+msgstr "Athshocraigh tar éis ciúnais"
 
 #: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
@@ -1104,9 +1101,8 @@ msgid "Failed to load the %1 impulse. The Convolver is in passthrough mode."
 msgstr "Theip ar luchtú an impulse %1. Tá an Convolver i mód pasáiste."
 
 #: src/contents/ui/Convolver.qml:134
-#, fuzzy
 msgid "Combine Impulse Responses"
-msgstr "Bain Freagairt Impulse"
+msgstr "Comhcheangail Freagraí Impulse"
 
 #: src/contents/ui/Convolver.qml:150
 msgctxt "Convolver impulse selection"
@@ -1119,9 +1115,8 @@ msgid "Second"
 msgstr "Dara"
 
 #: src/contents/ui/Convolver.qml:175
-#, fuzzy
 msgid "Combined impulse name"
-msgstr "Bain Freagairt Impulse"
+msgstr "Ainm an phléasca chomhcheangailte"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -1355,7 +1350,6 @@ msgid "Model"
 msgstr "Samhail"
 
 #: src/contents/ui/DeepFilterNet.qml:105
-#, fuzzy
 msgid "Process as mono"
 msgstr "Próiseáil mar mhonafónach"
 
@@ -2483,9 +2477,8 @@ msgid "Limiter"
 msgstr "Teorainn"
 
 #: src/contents/ui/Limiter.qml:178
-#, fuzzy
 msgid "Stereo link"
-msgstr "Nasc Steirió"
+msgstr "Nasc steiréó"
 
 #: src/contents/ui/Limiter.qml:406 src/contents/ui/MultibandLimiter.qml:225
 #: src/contents/ui/MultibandLimiter.qml:655
@@ -2848,20 +2841,17 @@ msgid "Reaction"
 msgstr "Imoibriú"
 
 #: src/contents/ui/MultibandLimiter.qml:77
-#, fuzzy
 msgid "Limiter Modes"
-msgstr "Teorainn"
+msgstr "Modhanna Teorannaitheora"
 
 #: src/contents/ui/MultibandLimiter.qml:95
 #: src/contents/ui/MultibandLimiter.qml:375
-#, fuzzy
 msgid "Limiter mode"
-msgstr "Mód scagaire"
+msgstr "Mód teorann"
 
 #: src/contents/ui/MultibandLimiter.qml:133
-#, fuzzy
 msgid "Output Limiter"
-msgstr "Méadar Leibhéal Aschurtha"
+msgstr "Teorannaitheoir Aschuir"
 
 #: src/contents/ui/MultibandLimiter.qml:205
 #: src/contents/ui/MultibandLimiter.qml:608
@@ -2869,19 +2859,16 @@ msgid "Stereo Link"
 msgstr "Nasc Steirió"
 
 #: src/contents/ui/MultibandLimiter.qml:361
-#, fuzzy
 msgid "Band Limiter"
-msgstr "Teorainn"
+msgstr "Teorannóir Banda"
 
 #: src/contents/ui/MultibandLimiter.qml:745
-#, fuzzy
 msgid "Input gain"
-msgstr "Gnóthachan Ionchurtha Breiseáin"
+msgstr "Gnóthachan ionchuir"
 
 #: src/contents/ui/MultibandLimiter.qml:983
-#, fuzzy
 msgid "Output limiter"
-msgstr "Méadar Leibhéal Aschurtha"
+msgstr "Teorannóir aschuir"
 
 #: src/contents/ui/PageStreamsEffects.qml:55
 msgid "Rename Effect"
@@ -3111,44 +3098,36 @@ msgid "%1 cannot be used because %2 is not installed on the system."
 msgstr "Ní féidir %1 a úsáid mar níl %2 suiteáilte ar an gcóras."
 
 #: src/contents/ui/Preamp.qml:60
-#, fuzzy
 msgid "Input left"
-msgstr "Inbhéartaigh ar chlé"
+msgstr "Ionchur ar chlé"
 
 #: src/contents/ui/Preamp.qml:72
-#, fuzzy
 msgid "Input right"
-msgstr "Inbhéartaigh ar dheis"
+msgstr "Ionchur ceart"
 
 #: src/contents/ui/Preamp.qml:83
-#, fuzzy
 msgid "Left gain"
-msgstr "Cainéal Ar Chlé"
+msgstr "Gnóthachan clé"
 
 #: src/contents/ui/Preamp.qml:100
-#, fuzzy
 msgid "Right gain"
-msgstr "Cainéal Ar Dheis"
+msgstr "Gnóthachan ar dheis"
 
 #: src/contents/ui/Preamp.qml:117
-#, fuzzy
 msgid "Output left"
-msgstr "Réamhshocraithe Aschur"
+msgstr "Aschur ar chlé"
 
 #: src/contents/ui/Preamp.qml:127
-#, fuzzy
 msgid "Output right"
-msgstr "Réamhshocraithe Aschur"
+msgstr "Aschur ar dheis"
 
 #: src/contents/ui/Preamp.qml:144
-#, fuzzy
 msgid "Mute left"
-msgstr "Páirc ar chlé"
+msgstr "Balbhaigh an taobh clé"
 
 #: src/contents/ui/Preamp.qml:155
-#, fuzzy
 msgid "Mute right"
-msgstr "Páirc ar dheis"
+msgstr "Balbhaigh an taobh deas"
 
 #: src/contents/ui/PreferencesSheet.qml:43
 msgid "Background Service"
@@ -4275,9 +4254,8 @@ msgid "Global audio effects"
 msgstr "Éifeachtaí fuaime domhanda"
 
 #: src/main.cpp:420
-#, fuzzy
 msgid "© 2017-2027 Easy Effects Team"
-msgstr "© 2017-2026 Foireann Easy Effects"
+msgstr "© 2017-2027 Foireann Easy Effects"
 
 #: src/main.cpp:422
 msgid "Wellington Wallace"
@@ -4465,9 +4443,8 @@ msgid "Multiband Gate"
 msgstr "Geata Ilbhanda"
 
 #: src/tags_plugin_name.cpp:74
-#, fuzzy
 msgid "Multiband Limiter"
-msgstr "Geata Ilbhanda"
+msgstr "Teorannóir Ilbhanna"
 
 #: src/tags_plugin_name.cpp:75
 msgctxt "Effect title"
@@ -4475,10 +4452,9 @@ msgid "Pitch"
 msgstr "Tuinairde"
 
 #: src/tags_plugin_name.cpp:76
-#, fuzzy
 msgctxt "Effect title"
 msgid "PreAmplification"
-msgstr "Réamh-Aimpliú"
+msgstr "Réamh-mhéadú"
 
 #: src/tags_plugin_name.cpp:77
 msgid "Reverberation"
