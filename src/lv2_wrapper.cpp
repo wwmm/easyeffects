@@ -317,7 +317,14 @@ auto Lv2Wrapper::create_instance(const uint& rate) -> bool {
   const auto features = std::to_array<const LV2_Feature*>(
       {&lv2_log_feature, &lv2_map_feature, &lv2_unmap_feature, &feature_options, static_features.data(), nullptr});
 
-  instance = lilv_plugin_instantiate(plugin, rate, features.data());
+  {
+    // Some plugins, like the one used by Autotune, use the FFTW planner while
+    // they are being instantiated
+
+    std::scoped_lock<std::mutex> fftw_lock(util::fftw_lock());
+
+    instance = lilv_plugin_instantiate(plugin, rate, features.data());
+  }
 
   if (instance == nullptr) {
     util::warning(std::format("Failed to instantiate {}", plugin_uri));
@@ -365,7 +372,13 @@ void Lv2Wrapper::destroy_instance() {
     instance_active = false;
   }
 
-  lilv_instance_free(instance);
+  {
+    // The plugin may destroy FFTW plans
+
+    std::scoped_lock<std::mutex> fftw_lock(util::fftw_lock());
+
+    lilv_instance_free(instance);
+  }
 
   instance = nullptr;
 }
