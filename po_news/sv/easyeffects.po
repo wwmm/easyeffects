@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-06-28 14:40+0000\n"
-"PO-Revision-Date: 2026-12-30 21:52+0000\n"
+"PO-Revision-Date: 2027-01-01 18:18+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/"
@@ -809,8 +809,8 @@ msgid ""
 "EasyEffects should not crash anymore when the user locale is not properly "
 "configured."
 msgstr ""
-"EasyEffects ska inte längre krascha när användarens lokala inställningar är "
-"felkonfigurerade."
+"EasyEffects ska inte längre krascha när användarens språkinställningar är "
+"felaktigt konfigurerade."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:328
 msgid ""
@@ -1203,7 +1203,7 @@ msgstr "Förhoppningsvis är krascher som den i ärende 1172 nu rättade."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:464
 msgid "Prevented a case in which Spectrum was crashing."
-msgstr "Förhindrade ett fall där spektrumet kraschade."
+msgstr "Rättade ett fel som kunde få insticksprogrammet Spectrum att krascha."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:465
 msgid ""
@@ -1362,7 +1362,7 @@ msgid ""
 "bars could not be aligned."
 msgstr ""
 "Beroende på värdena för ingångs- och utgångsförstärkning kunde motsvarande "
-"nivåmätare hamna ur linje."
+"nivåstaplar hamna ur linje."
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:510
 msgid "When adding more equalizer bands they are set to Bell instead of Off."
@@ -1485,7 +1485,8 @@ msgid ""
 "autoloading profile or removing presets"
 msgstr ""
 "Rättade några segmenteringsfel som kunde inträffa när en profil för "
-"automatisk inläsning skapades eller förinställningar togs bort"
+"automatisk inläsning av förinställningar skapades eller förinställningar "
+"togs bort"
 
 #: data/com.github.wwmm.easyeffects.metainfo.xml.in:561
 msgid ""
