@@ -534,7 +534,7 @@ Kirigami.Page {
                             }
                         }
                         onDuplicateRequested: function (index: int, translatedName: string) {
-                            const pipelineType = pageType == 0 ? 1 : 0;
+                            const pipelineType = pageType === 0 ? 1 : 0;
 
                             if (PresetsManager.duplicateEffect(pipelineType, index)) {
                                 appWindow.showStatus(i18n("%1 effect has been duplicated.", `<strong>${translatedName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable
