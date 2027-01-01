@@ -9,9 +9,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2027-01-01 18:13+0000\n"
-"PO-Revision-Date: 2026-12-29 20:32+0000\n"
-"Last-Translator: Giusy Digital "
-"<digitalone1@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2027-01-01 22:55+0000\n"
+"Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
 "it/>\n"
 "Language: it_IT\n"
@@ -1520,9 +1520,8 @@ msgid "Rename this effect"
 msgstr "Rinomina questo effetto"
 
 #: src/contents/ui/DelegatePluginsList.qml:136
-#, fuzzy
 msgid "Duplicate this effect"
-msgstr "Abilita/disabilita questo effetto"
+msgstr "Duplica questo effetto"
 
 #: src/contents/ui/DelegatePluginsList.qml:142
 msgid "Remove this effect"
@@ -2901,12 +2900,11 @@ msgstr "Riduci la lista della pipeline degli effetti"
 
 #: src/contents/ui/PageStreamsEffects.qml:540
 msgid "%1 effect has been duplicated."
-msgstr ""
+msgstr "L'effetto %1 è stato duplicato."
 
 #: src/contents/ui/PageStreamsEffects.qml:542
-#, fuzzy
 msgid "An error occurred while duplicating the %1 effect."
-msgstr "Errore generico nel caricamento dell'effetto"
+msgstr "Si è verificato un errore durante la duplicazione dell'effetto %1."
 
 #: src/contents/ui/PageStreamsEffects.qml:569
 msgid "Output device"
