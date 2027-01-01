@@ -26,6 +26,7 @@ Kirigami.Card {
     id: root
 
     property alias title: heading.text // qmllint disable
+    property alias contentSpacing: innerLayout.spacing
     default property alias content: innerLayout.children
 
     leftPadding: 0

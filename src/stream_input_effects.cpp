@@ -464,7 +464,7 @@ void StreamInputEffects::set_bypass() {
   Q_EMIT pipelineChanged();
 }
 
-void StreamInputEffects::set_listen_to_mic(const bool& state) {
+void StreamInputEffects::set_listen_to_mic(const bool state) {
   if (!list_proxies_listen_mic.empty()) {
     pm->destroy_links(list_proxies_listen_mic);
 

@@ -199,6 +199,7 @@ Kirigami.ScrollablePage {
                 id: cardLevels
 
                 implicitWidth: cardLayout.maximumColumnWidth
+                contentSpacing: Kirigami.Units.smallSpacing
 
                 title: i18n("Loudness") // qmllint disable
 

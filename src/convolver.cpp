@@ -415,7 +415,7 @@ void Convolver::process([[maybe_unused]] std::span<float>& left_in,
                         [[maybe_unused]] std::span<float>& probe_left,
                         [[maybe_unused]] std::span<float>& probe_right) {}
 
-void Convolver::load_kernel_file(const bool& init_zita, const uint& server_sampling_rate) {
+void Convolver::load_kernel_file(const bool init_zita, const uint server_sampling_rate) {
   if (destructor_called) {
     return;
   }

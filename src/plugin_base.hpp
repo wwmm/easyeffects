@@ -54,7 +54,7 @@ class PluginBase : public QObject {
              QString instance_id,
              pw::Manager* pipe_manager,
              PipelineType pipe_type,
-             const bool& enable_probe = false);
+             const bool enable_probe = false);
   PluginBase(const PluginBase&) = delete;
   auto operator=(const PluginBase&) -> PluginBase& = delete;
   PluginBase(const PluginBase&&) = delete;
@@ -121,7 +121,7 @@ class PluginBase : public QObject {
 
   [[nodiscard]] auto get_node_id() const -> uint;
 
-  void set_active(const bool& state) const;
+  void set_active(const bool state) const;
 
   void set_node_passive(const std::string& value) const;
 
@@ -131,7 +131,7 @@ class PluginBase : public QObject {
 
   void disconnect_from_pw();
 
-  void set_native_ui_update_frequency(const uint& value);
+  void set_native_ui_update_frequency(const uint value);
 
   virtual void clear_data();
 
@@ -199,7 +199,7 @@ class PluginBase : public QObject {
                  const std::span<float>& left_out,
                  const std::span<float>& right_out);
 
-  void apply_gain(std::span<float>& left, std::span<float>& right, const float& gain) const;
+  void apply_gain(std::span<float>& left, std::span<float>& right, const float gain) const;
 
   void update_filter_params();
 

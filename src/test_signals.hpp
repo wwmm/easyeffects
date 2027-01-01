@@ -117,13 +117,13 @@ class TestSignals : public QObject {
 
   std::atomic<TestSignalType> signal_type{TestSignalType::sine_wave};
 
-  void set_state(const bool& state);
+  void set_state(const bool state);
 
-  void set_frequency(const float& value);
+  void set_frequency(const float value);
 
   [[nodiscard]] auto get_node_id() const -> uint;
 
-  void set_active(const bool& state) const;
+  void set_active(const bool state) const;
 
   auto white_noise() -> float;
 
@@ -149,5 +149,5 @@ class TestSignals : public QObject {
 
   std::normal_distribution<float> normal_distribution{0.0F, 0.3F};
 
-  void set_channel(const int& value);
+  void set_channel(const int value);
 };

@@ -43,6 +43,7 @@ Item {
 
     signal selectedChanged(string name)
     signal renameRequested
+    signal duplicateRequested(int index, string translatedName)
 
     width: ListView.view.width
 
@@ -130,6 +131,12 @@ Item {
                         icon.name: "edit-rename"
                         displayHint: Kirigami.DisplayHint.AlwaysHide
                         onTriggered: delegateItem.renameRequested()
+                    },
+                    Kirigami.Action {
+                        text: i18n("Duplicate this effect") // qmllint disable
+                        icon.name: "edit-copy"
+                        displayHint: Kirigami.DisplayHint.AlwaysHide
+                        onTriggered: delegateItem.duplicateRequested(index, translatedName)
                     },
                     Kirigami.Action {
                         text: i18n("Remove this effect") // qmllint disable

@@ -67,8 +67,8 @@ void ConvolverZita::stop() {
 
 auto ConvolverZita::init(ConvolverKernelManager::KernelData data,
                          uint bufferSize,
-                         const int& ir_width,
-                         const bool& apply_autogain) -> bool {
+                         const int ir_width,
+                         const bool apply_autogain) -> bool {
   std::scoped_lock<std::mutex> lock(util::fftw_lock());
 
   ready = false;
@@ -264,7 +264,7 @@ void ConvolverZita::apply_kernel_autogain() {
 
 // Mid-Side based Stereo width effect taken from
 // https://github.com/tomszilagyi/ir.lv2/blob/automatable/ir.cc
-void ConvolverZita::set_kernel_stereo_width(const int& ir_width) {
+void ConvolverZita::set_kernel_stereo_width(const int ir_width) {
   if (!kernel.isValid()) {
     return;
   }
@@ -302,9 +302,7 @@ void ConvolverZita::set_kernel_stereo_width(const int& ir_width) {
   }
 }
 
-void ConvolverZita::update_ir_width_and_autogain(const int& ir_width,
-                                                 const bool& apply_autogain,
-                                                 const bool& clear_zita) {
+void ConvolverZita::update_ir_width_and_autogain(const int ir_width, const bool apply_autogain, const bool clear_zita) {
   reset_kernel_to_original();
 
   set_kernel_stereo_width(ir_width);

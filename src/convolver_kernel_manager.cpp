@@ -45,7 +45,7 @@
 #include "tags_app.hpp"
 #include "util.hpp"
 
-ConvolverKernelManager::ConvolverKernelManager(DbConvolver* settings, const PipelineType& pipeline_type)
+ConvolverKernelManager::ConvolverKernelManager(DbConvolver* settings, const PipelineType pipeline_type)
     : settings(settings),
       pipeline_type(pipeline_type),
       app_data_dir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation).toStdString()),
@@ -212,7 +212,7 @@ auto ConvolverKernelManager::searchKernelPath(const std::string& name) -> std::s
   return kernel_full_path;
 }
 
-auto ConvolverKernelManager::resampleKernel(const KernelData& kernel, const uint& target_rate) -> KernelData {
+auto ConvolverKernelManager::resampleKernel(const KernelData& kernel, const uint target_rate) -> KernelData {
   if (target_rate == 0) {
     util::debug(std::format("Target rate value is zero. Aborting resampling of kernel {}", kernel.name.toStdString()));
 
@@ -482,7 +482,7 @@ auto ConvolverKernelManager::validateKernel(const KernelData& kernel) -> bool {
   }
 
   const auto has_invalid_values = [](const std::vector<float>& channel) {
-    return std::ranges::any_of(channel, [](const auto& value) { return std::isnan(value) || std::isinf(value); });
+    return std::ranges::any_of(channel, [](const auto value) { return std::isnan(value) || std::isinf(value); });
   };
 
   if (has_invalid_values(kernel.channel_L) || has_invalid_values(kernel.channel_R)) {

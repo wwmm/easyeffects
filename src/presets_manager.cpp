@@ -27,7 +27,10 @@
 #include <qtypes.h>
 #include <qurl.h>
 #include <KLocalizedString>
+#include <QFile>
+#include <QIODevice>
 #include <QString>
+#include <QTemporaryDir>
 #include <algorithm>
 #include <exception>
 #include <filesystem>
@@ -134,7 +137,7 @@ void Manager::prepare_filesystem_watchers() {
           [&] { outputListModel->update(dir_manager.getLocalPresetsPaths(PipelineType::output)); });
 }
 
-void Manager::prepare_last_used_preset_key(const PipelineType& pipeline_type) {
+void Manager::prepare_last_used_preset_key(const PipelineType pipeline_type) {
   const auto preset_name =
       pipeline_type == PipelineType::input ? DbMain::lastLoadedInputPreset() : DbMain::lastLoadedOutputPreset();
 
@@ -164,15 +167,15 @@ void Manager::prepare_last_used_preset_key(const PipelineType& pipeline_type) {
   }
 }
 
-auto Manager::get_local_presets_paths(const PipelineType& pipeline_type) -> QList<std::filesystem::path> {
+auto Manager::get_local_presets_paths(const PipelineType pipeline_type) -> QList<std::filesystem::path> {
   return dir_manager.getLocalPresetsPaths(pipeline_type);
 }
 
-void Manager::refreshCommunityPresets(const PipelineType& pipeline_type) {
+void Manager::refreshCommunityPresets(const PipelineType pipeline_type) {
   community_manager.refresh_list_model(pipeline_type);
 }
 
-void Manager::save_blocklist(const PipelineType& pipeline_type, nlohmann::json& json) {
+void Manager::save_blocklist(const PipelineType pipeline_type, nlohmann::json& json) {
   std::vector<std::string> blocklist;
 
   switch (pipeline_type) {
@@ -201,7 +204,7 @@ void Manager::save_blocklist(const PipelineType& pipeline_type, nlohmann::json& 
   }
 }
 
-auto Manager::load_blocklist(const PipelineType& pipeline_type, const nlohmann::json& json) -> bool {
+auto Manager::load_blocklist(const PipelineType pipeline_type, const nlohmann::json& json) -> bool {
   if (DbMain::ignorePresetBlocklist()) {
     return true;
   }
@@ -272,51 +275,25 @@ auto Manager::load_blocklist(const PipelineType& pipeline_type, const nlohmann::
   return true;
 }
 
-bool Manager::savePresetFile(const PipelineType& pipeline_type, const QString& name) {
-  nlohmann::json json;
+bool Manager::savePresetFile(const PipelineType pipeline_type, const QString& name) {
+  auto json_opt = savePreset(pipeline_type);
+
+  if (json_opt == std::nullopt) {
+    return false;
+  }
+
+  auto& json = json_opt.value();
 
   std::filesystem::path output_file;
 
-  save_blocklist(pipeline_type, json);
-
   switch (pipeline_type) {
     case PipelineType::output: {
-      const auto plugins = DbStreamOutputs::plugins();
-
-      std::vector<std::string> list;
-
-      list.reserve(plugins.size());
-
-      for (const auto& p : plugins) {
-        list.push_back(p.toStdString());
-      }
-
-      json["output"]["plugins_order"] = list;
-      write_plugin_labels(json["output"], DbStreamOutputs::pluginLabels().toStdString(), list);
-
-      write_plugins_preset(pipeline_type, plugins, json);
-
       output_file =
           dir_manager.userOutputDir() / std::filesystem::path{name.toStdString() + DirectoryManager::json_ext};
 
       break;
     }
     case PipelineType::input: {
-      const auto plugins = DbStreamInputs::plugins();
-
-      std::vector<std::string> list;
-
-      list.reserve(plugins.size());
-
-      for (const auto& p : plugins) {
-        list.push_back(p.toStdString());
-      }
-
-      json["input"]["plugins_order"] = list;
-      write_plugin_labels(json["input"], DbStreamInputs::pluginLabels().toStdString(), list);
-
-      write_plugins_preset(pipeline_type, plugins, json);
-
       output_file = dir_manager.userInputDir() / std::filesystem::path{name.toStdString() + DirectoryManager::json_ext};
 
       break;
@@ -340,27 +317,239 @@ bool Manager::savePresetFile(const PipelineType& pipeline_type, const QString& n
   return true;
 }
 
-bool Manager::add(const PipelineType& pipeline_type, const QString& name) {
-  // This method assumes the filename is valid.
+auto Manager::savePreset(const PipelineType pipeline_type) -> std::optional<nlohmann::json> {
+  nlohmann::json json;
 
-  for (const auto& p : dir_manager.getLocalPresetsPaths(pipeline_type)) {
-    if (p.stem().string() == name.toStdString()) {
-      return false;
+  try {
+    save_blocklist(pipeline_type, json);
+
+    switch (pipeline_type) {
+      case PipelineType::output: {
+        const auto plugins = DbStreamOutputs::plugins();
+
+        std::vector<std::string> list;
+
+        list.reserve(plugins.size());
+
+        for (const auto& p : plugins) {
+          list.push_back(p.toStdString());
+        }
+
+        json["output"]["plugins_order"] = list;
+        write_plugin_labels(json["output"], DbStreamOutputs::pluginLabels().toStdString(), list);
+
+        write_plugins_preset(pipeline_type, plugins, json);
+
+        break;
+      }
+      case PipelineType::input: {
+        const auto plugins = DbStreamInputs::plugins();
+
+        std::vector<std::string> list;
+
+        list.reserve(plugins.size());
+
+        for (const auto& p : plugins) {
+          list.push_back(p.toStdString());
+        }
+
+        json["input"]["plugins_order"] = list;
+        write_plugin_labels(json["input"], DbStreamInputs::pluginLabels().toStdString(), list);
+
+        write_plugins_preset(pipeline_type, plugins, json);
+
+        break;
+      }
+    }
+  } catch (...) {
+    return std::nullopt;
+  }
+
+  return json;
+}
+
+bool Manager::duplicateEffect(const PipelineType pipeline_type, const uint position) {
+  auto json_opt = savePreset(pipeline_type);
+
+  if (json_opt == std::nullopt) {
+    return false;
+  }
+
+  auto& json = json_opt.value();
+
+  const auto* plugins_order_key = "plugins_order";
+  const auto* pipeline_type_str = pipeline_type == PipelineType::input ? "input" : "output";
+
+  if (!json.contains(pipeline_type_str) || !json[pipeline_type_str].is_object()) {
+    return false;
+  }
+
+  auto& section = json[pipeline_type_str];
+
+  if (!section.contains(plugins_order_key) || !section[plugins_order_key].is_array()) {
+    return false;
+  }
+
+  const auto& plugins_order = section[plugins_order_key];
+
+  if (position >= plugins_order.size()) {
+    return false;
+  }
+
+  // Retrieve the selected plugin.
+
+  if (!plugins_order[position].is_string()) {
+    return false;
+  }
+
+  const auto original_name = QString::fromStdString(plugins_order[position].get<std::string>());
+
+  const auto separator = original_name.lastIndexOf('#');
+
+  if (separator <= 0) {
+    return false;
+  }
+
+  bool ok = false;
+  const auto plugin_name = original_name.first(separator);
+  const auto original_instance = original_name.sliced(separator + 1).toUInt(&ok);
+
+  if (!ok) {
+    return false;
+  }
+
+  // Verify that the selected plugin exists.
+
+  const auto original_name_str = original_name.toStdString();
+
+  if (!section.contains(original_name_str) || !section[original_name_str].is_object()) {
+    return false;
+  }
+
+  // Find the highest existing instance number.
+
+  auto max_instance = original_instance;
+
+  const auto prefix = plugin_name + '#';
+
+  for (auto it = section.begin(); it != section.end(); ++it) {
+    const auto key = QString::fromStdString(it.key());
+
+    if (!key.startsWith(prefix)) {
+      continue;
+    }
+
+    bool ok = false;
+
+    const auto instance = key.sliced(prefix.size()).toUInt(&ok);
+
+    if (ok) {
+      max_instance = std::max(max_instance, instance);
     }
   }
 
-  if (!savePresetFile(pipeline_type, name)) {
+  // Generate the new plugin name.
+
+  const auto new_name = prefix + QString::number(max_instance + 1);
+  const auto new_name_str = new_name.toStdString();
+
+  // Duplicate the plugin JSON object.
+
+  auto new_json = json;
+
+  auto& new_section = new_json[pipeline_type_str];
+
+  new_section[new_name_str] = section[original_name_str];
+
+  // Duplicate the plugin label, if available.
+
+  if (const auto plugins_labels_key = "plugin_labels";
+      section.contains(plugins_labels_key) && section[plugins_labels_key].is_object()) {
+    const auto& plugin_labels = section[plugins_labels_key];
+
+    if (plugin_labels.contains(original_name_str)) {
+      new_section[plugins_labels_key][new_name_str] = plugin_labels[original_name_str];
+    }
+  }
+
+  // Insert the new plugin immediately after the original.
+
+  auto& new_order = new_section[plugins_order_key];
+
+  new_order.insert(new_order.begin() + static_cast<nlohmann::json::difference_type>(position + 1), new_name_str);
+
+  // Save to the new JSON object to a temporary directory.
+
+  const auto conf_dir =
+      (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
+  const auto dir = QString::fromStdString(conf_dir);
+  const QTemporaryDir temp_dir(dir + "/.XXXXXX");
+
+  if (!temp_dir.isValid()) {
+    util::warning(std::format("Failed to create temporary directory for duplicated effect: {}",
+                              temp_dir.errorString().toStdString()));
+
     return false;
-  };
+  }
 
-  // Adding this here just to increase how frequently we update the most used
-  // presets list.
-  update_used_presets_list(pipeline_type, "");
+  const auto temp_preset_file = std::filesystem::path(temp_dir.filePath("preset.json").toStdString());
 
-  return true;
+  QFile file(temp_preset_file);
+
+  if (!file.open(QIODevice::WriteOnly)) {
+    return false;
+  }
+
+  const auto data = QByteArray::fromStdString(new_json.dump(2));
+
+  if (file.write(data) != data.size()) {
+    return false;
+  }
+
+  file.close();
+
+  if (file.error() != QFileDevice::NoError) {
+    return false;
+  }
+
+  // Load temporary preset.
+
+  return load_preset_file(pipeline_type, temp_preset_file);
 }
 
-auto Manager::is_last_loaded_local_preset(const PipelineType& pipeline_type, const QString& name) -> bool {
+QString Manager::add(const PipelineType pipeline_type, const QString& name) {
+  // This method assumes the filename is valid.
+
+  constexpr auto max_rename_attempts = 100U;
+
+  const auto presets_paths = dir_manager.getLocalPresetsPaths(pipeline_type);
+
+  auto preset_name = name;
+
+  for (auto i = 0U; i <= max_rename_attempts; ++i) {
+    const auto name_exists = std::ranges::any_of(
+        presets_paths, [&preset_name](const auto& p) { return p.stem().string() == preset_name.toStdString(); });
+
+    if (!name_exists) {
+      if (!savePresetFile(pipeline_type, preset_name)) {
+        return {};
+      }
+
+      // Adding this here just to increase how frequently we update the
+      // most used presets list.
+      update_used_presets_list(pipeline_type, "");
+
+      return preset_name;
+    }
+
+    // If the name already exists, try a new one.
+    preset_name = QStringLiteral("%1 (%2)").arg(name).arg(i + 1U);
+  }
+
+  return {};
+}
+
+auto Manager::is_last_loaded_local_preset(const PipelineType pipeline_type, const QString& name) -> bool {
   if (pipeline_type == PipelineType::output) {
     return DbMain::lastLoadedOutputCommunityPackage().isEmpty() && name == DbMain::lastLoadedOutputPreset();
   }
@@ -368,7 +557,7 @@ auto Manager::is_last_loaded_local_preset(const PipelineType& pipeline_type, con
   return DbMain::lastLoadedInputCommunityPackage().isEmpty() && name == DbMain::lastLoadedInputPreset();
 }
 
-bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
+bool Manager::remove(const PipelineType pipeline_type, const QString& name) {
   std::filesystem::path preset_file;
 
   const auto conf_dir =
@@ -393,9 +582,7 @@ bool Manager::remove(const PipelineType& pipeline_type, const QString& name) {
   return true;
 }
 
-QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
-                                       const QString& name,
-                                       const QString& new_name) {
+QString Manager::renameLocalPresetFile(const PipelineType pipeline_type, const QString& name, const QString& new_name) {
   /**
    * This method assumes that name and new_name are different (equality check
    * is performed outside), trimmed and without extensions.
@@ -430,7 +617,7 @@ QString Manager::renameLocalPresetFile(const PipelineType& pipeline_type,
   return renamed_name;
 }
 
-auto Manager::read_effects_pipeline_from_preset(const PipelineType& pipeline_type,
+auto Manager::read_effects_pipeline_from_preset(const PipelineType pipeline_type,
                                                 const std::filesystem::path& input_file,
                                                 nlohmann::json& json,
                                                 std::vector<std::string>& plugins) -> bool {
@@ -445,7 +632,7 @@ auto Manager::read_effects_pipeline_from_preset(const PipelineType& pipeline_typ
       for (const auto& v : tags::plugin_name::Model::self().getBaseNames()) {
         if (p.starts_with(v.toStdString())) {
           // Old format presets do not have the instance id number in the
-          //  filter names. They are equal to the base name.
+          // filter names. They are equal to the base name.
 
           if (p != v.toStdString()) {
             plugins.push_back(p);
@@ -487,7 +674,7 @@ auto Manager::read_effects_pipeline_from_preset(const PipelineType& pipeline_typ
   return true;
 }
 
-auto Manager::read_plugins_preset(const PipelineType& pipeline_type,
+auto Manager::read_plugins_preset(const PipelineType pipeline_type,
                                   const std::vector<std::string>& plugins,
                                   const nlohmann::json& json) -> bool {
   for (const auto& name : plugins) {
@@ -513,9 +700,7 @@ auto Manager::read_plugins_preset(const PipelineType& pipeline_type,
   return true;
 }
 
-void Manager::write_plugins_preset(const PipelineType& pipeline_type,
-                                   const QStringList& plugins,
-                                   nlohmann::json& json) {
+void Manager::write_plugins_preset(const PipelineType pipeline_type, const QStringList& plugins, nlohmann::json& json) {
   for (const auto& name : plugins) {
     if (auto wrapper = create_wrapper(pipeline_type, name); wrapper != std::nullopt && wrapper.has_value()) {
       wrapper.value()->write(json);
@@ -523,7 +708,7 @@ void Manager::write_plugins_preset(const PipelineType& pipeline_type,
   }
 }
 
-auto Manager::load_preset_file(const PipelineType& pipeline_type, const std::filesystem::path& input_file) -> bool {
+auto Manager::load_preset_file(const PipelineType pipeline_type, const std::filesystem::path& input_file) -> bool {
   nlohmann::json json;
 
   std::vector<std::string> plugins;
@@ -552,7 +737,7 @@ auto Manager::load_preset_file(const PipelineType& pipeline_type, const std::fil
   return false;
 }
 
-bool Manager::loadLocalPresetFile(const PipelineType& pipeline_type, const QString& name) {
+bool Manager::loadLocalPresetFile(const PipelineType pipeline_type, const QString& name) {
   const auto conf_dir =
       (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
 
@@ -580,7 +765,7 @@ bool Manager::loadLocalPresetFile(const PipelineType& pipeline_type, const QStri
   return loaded;
 }
 
-bool Manager::loadCommunityPresetFile(const PipelineType& pipeline_type,
+bool Manager::loadCommunityPresetFile(const PipelineType pipeline_type,
                                       const QString& file_path,
                                       const QString& package_name) {
   const auto input_file = std::filesystem::path{file_path.toStdString()};
@@ -603,7 +788,7 @@ bool Manager::loadCommunityPresetFile(const PipelineType& pipeline_type,
   return loaded;
 }
 
-bool Manager::importPresets(const PipelineType& pipeline_type, const QList<QString>& url_list) {
+bool Manager::importPresets(const PipelineType pipeline_type, const QList<QString>& url_list) {
   return std::ranges::all_of(url_list, [&](auto u) {
     auto url = QUrl(u);
 
@@ -637,7 +822,7 @@ bool Manager::importPresets(const PipelineType& pipeline_type, const QList<QStri
   });
 }
 
-bool Manager::exportPresets(const PipelineType& pipeline_type, const QString& dirUrl) {
+bool Manager::exportPresets(const PipelineType pipeline_type, const QString& dirUrl) {
   auto url = QUrl(dirUrl);
 
   if (url.isLocalFile()) {
@@ -697,13 +882,13 @@ bool Manager::removeRNNoiseModel(const QString& filePath) {
   return RnnoiseManager::remove_model(filePath);
 }
 
-bool Manager::importFromCommunityPackage(const PipelineType& pipeline_type,
+bool Manager::importFromCommunityPackage(const PipelineType pipeline_type,
                                          const QString& file_path,
                                          const QString& package) {
   return community_manager.import_from_community_package(pipeline_type, file_path, package);
 }
 
-void Manager::addAutoload(const PipelineType& pipelineType,
+void Manager::addAutoload(const PipelineType pipelineType,
                           const QString& presetName,
                           const QString& deviceName,
                           const QString& deviceDescription,
@@ -711,18 +896,18 @@ void Manager::addAutoload(const PipelineType& pipelineType,
   autoload_manager.add(pipelineType, presetName, deviceName, deviceDescription, deviceProfile);
 }
 
-void Manager::removeAutoload(const PipelineType& pipelineType,
+void Manager::removeAutoload(const PipelineType pipelineType,
                              const QString& presetName,
                              const QString& deviceName,
                              const QString& deviceProfile) {
   autoload_manager.remove(pipelineType, presetName, deviceName, deviceProfile);
 }
 
-void Manager::autoload(const PipelineType& pipeline_type, const QString& device_name, const QString& device_route) {
+void Manager::autoload(const PipelineType pipeline_type, const QString& device_name, const QString& device_route) {
   autoload_manager.load(pipeline_type, device_name, device_route);
 }
 
-void Manager::set_last_preset_keys(const PipelineType& pipeline_type,
+void Manager::set_last_preset_keys(const PipelineType pipeline_type,
                                    const QString& preset_name,
                                    const QString& package_name) {
   // In order to avoid race conditions, the community package key should be
@@ -769,7 +954,7 @@ void Manager::set_last_preset_keys(const PipelineType& pipeline_type,
   }
 }
 
-auto Manager::preset_file_exists(const PipelineType& pipeline_type, const std::string& name) -> bool {
+auto Manager::preset_file_exists(const PipelineType pipeline_type, const std::string& name) -> bool {
   const auto conf_dir =
       (pipeline_type == PipelineType::output) ? dir_manager.userOutputDir() : dir_manager.userInputDir();
 
@@ -778,7 +963,7 @@ auto Manager::preset_file_exists(const PipelineType& pipeline_type, const std::s
   return QFile::exists(input_file);
 }
 
-void Manager::notify_error(const PresetError& preset_error, const std::string& plugin_name) {
+void Manager::notify_error(const PresetError preset_error, const std::string& plugin_name) {
   QString plugin_translated;
 
   if (!plugin_name.empty()) {
@@ -849,7 +1034,7 @@ void Manager::notify_error(const PresetError& preset_error, const std::string& p
   }
 }
 
-auto Manager::create_wrapper(const PipelineType& pipeline_type, const QString& filter_name)
+auto Manager::create_wrapper(const PipelineType pipeline_type, const QString& filter_name)
     -> std::optional<std::unique_ptr<PluginPresetBase>> {
   if (filter_name.startsWith(tags::plugin_name::BaseName::autogain)) {
     return std::make_unique<AutoGainPreset>(pipeline_type, filter_name.toStdString());
@@ -960,7 +1145,7 @@ auto Manager::create_wrapper(const PipelineType& pipeline_type, const QString& f
   return std::nullopt;
 }
 
-void Manager::update_used_presets_list(const PipelineType& pipeline_type, const QString& name) {
+void Manager::update_used_presets_list(const PipelineType pipeline_type, const QString& name) {
   QList<QString> names;
   QList<int> count_list;
 

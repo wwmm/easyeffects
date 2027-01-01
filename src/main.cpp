@@ -310,7 +310,7 @@ static int runSecondaryInstance(const QLockFile& lockFile,
   QObject::connect(&parser, &CommandLineParser::onLoadPreset,
                    [&](PipelineType type, QString preset) { local_client->load_preset(type, preset.toStdString()); });
 
-  QObject::connect(&parser, &CommandLineParser::onSetMicrophoneMonitoring, [&](const bool& state) {
+  QObject::connect(&parser, &CommandLineParser::onSetMicrophoneMonitoring, [&](const bool state) {
     local_client->setMicrophoneMonitoring(state);
     show_window = false;
   });
@@ -326,7 +326,7 @@ static int runSecondaryInstance(const QLockFile& lockFile,
     show_window = false;
   });
 
-  QObject::connect(&parser, &CommandLineParser::onSetAudioSharing, [&](const bool& state) {
+  QObject::connect(&parser, &CommandLineParser::onSetAudioSharing, [&](const bool state) {
     local_client->setAudioSharing(state);
     show_window = false;
   });
@@ -342,7 +342,7 @@ static int runSecondaryInstance(const QLockFile& lockFile,
     show_window = false;
   });
 
-  QObject::connect(&parser, &CommandLineParser::onSetGlobalBypass, [&](const bool& state) {
+  QObject::connect(&parser, &CommandLineParser::onSetGlobalBypass, [&](const bool state) {
     local_client->setGlobalBypass(state);
     show_window = false;
   });

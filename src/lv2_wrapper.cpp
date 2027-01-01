@@ -232,7 +232,7 @@ void Lv2Wrapper::create_ports() {
   lilv_node_free(lv2_InputPort);
 }
 
-auto Lv2Wrapper::create_instance(const uint& rate) -> bool {
+auto Lv2Wrapper::create_instance(const uint rate) -> bool {
   std::scoped_lock<std::mutex> lock(instance_mutex);
 
   if (instance != nullptr && this->rate == rate) {
@@ -447,7 +447,7 @@ void Lv2Wrapper::connect_data_ports(std::span<float>& left_in,
   }
 }
 
-void Lv2Wrapper::set_n_samples(const uint& value) {
+void Lv2Wrapper::set_n_samples(const uint value) {
   this->n_samples = value;
 }
 
@@ -489,7 +489,7 @@ void Lv2Wrapper::deactivate() {
   instance_active = false;
 }
 
-void Lv2Wrapper::set_control_port_value(const std::string& symbol, const float& value) {
+void Lv2Wrapper::set_control_port_value(const std::string& symbol, const float value) {
   auto found = false;
 
   for (auto& p : ports) {
@@ -602,7 +602,7 @@ void Lv2Wrapper::close_ui() {
 
   native_ui.close();
 }
-void Lv2Wrapper::ui_port_event(const uint& port_index, const float& value) {
+void Lv2Wrapper::ui_port_event(const uint port_index, const float value) {
   native_ui.port_event(port_index, value);
 }
 void Lv2Wrapper::native_ui_to_database() {

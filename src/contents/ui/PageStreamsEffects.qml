@@ -524,13 +524,22 @@ Kirigami.Page {
                             effectNameField.placeholderText = effectDelegate.translatedName;
                             renameEffectDialog.open();
                         }
-                        onSelectedChanged: name => {
+                        onSelectedChanged: function (name: string) {
                             if (pageStreamsEffects.streamDB.visiblePlugin !== name) {
                                 pageStreamsEffects.streamDB.visiblePlugin = name;
 
                                 let baseName = pluginsListModel.get(pluginsListView.currentIndex).baseName;
 
                                 pagePluginsGrid.createPluginStack(name, baseName, pageStreamsEffects.pluginsDB[name]);
+                            }
+                        }
+                        onDuplicateRequested: function (index: int, translatedName: string) {
+                            const pipelineType = pageType === 0 ? 1 : 0;
+
+                            if (PresetsManager.duplicateEffect(pipelineType, index)) {
+                                appWindow.showStatus(i18n("%1 effect has been duplicated.", `<strong>${translatedName}</strong>`), Kirigami.MessageType.Positive); // qmllint disable
+                            } else {
+                                appWindow.showStatus(i18n("An error occurred while duplicating the %1 effect.", `<strong>${translatedName}</strong>`), Kirigami.MessageType.Error, false); // qmllint disable
                             }
                         }
                     }

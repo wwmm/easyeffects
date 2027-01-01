@@ -149,5 +149,5 @@ class Autogain : public PluginBase {
 
   void clear_positive_gain();
 
-  void set_maximum_history(const int& seconds);
+  void set_maximum_history(const int seconds);
 };

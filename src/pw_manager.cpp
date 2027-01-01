@@ -543,17 +543,15 @@ Manager::~Manager() {
   pw_thread_loop_destroy(thread_loop);
 }
 
-void Manager::connectStreamOutput(const uint& id) const {
+void Manager::connectStreamOutput(const uint id) const {
   set_metadata_target_node(id, ee_sink_node.id, ee_sink_node.serial);
 }
 
-void Manager::connectStreamInput(const uint& id) const {
+void Manager::connectStreamInput(const uint id) const {
   set_metadata_target_node(id, ee_source_node.id, ee_source_node.serial);
 }
 
-void Manager::set_metadata_target_node(const uint& origin_id,
-                                       const uint& target_id,
-                                       const uint64_t& target_serial) const {
+void Manager::set_metadata_target_node(const uint origin_id, const uint target_id, const uint64_t target_serial) const {
   lock();
 
   // target.node for backward compatibility with old PW session managers
@@ -563,7 +561,7 @@ void Manager::set_metadata_target_node(const uint& origin_id,
   sync_wait_unlock();
 }
 
-void Manager::disconnectStream(const uint& stream_id) const {
+void Manager::disconnectStream(const uint stream_id) const {
   lock();
 
   // target.node for backward compatibility with old PW session managers
@@ -573,7 +571,7 @@ void Manager::disconnectStream(const uint& stream_id) const {
   sync_wait_unlock();
 }
 
-void Manager::setNodeVolume(const uint& serial, const uint& n_vol_ch, const float& value) {
+void Manager::setNodeVolume(const uint serial, const uint n_vol_ch, const float value) {
   lock();
 
   node_manager.setNodeVolume(serial, n_vol_ch, value);
@@ -581,7 +579,7 @@ void Manager::setNodeVolume(const uint& serial, const uint& n_vol_ch, const floa
   sync_wait_unlock();
 }
 
-void Manager::setNodeMonitorVolume(const uint& serial, const uint& n_vol_ch, const float& value) {
+void Manager::setNodeMonitorVolume(const uint serial, const uint n_vol_ch, const float value) {
   lock();
 
   node_manager.setNodeMonitorVolume(serial, n_vol_ch, value);
@@ -589,7 +587,7 @@ void Manager::setNodeMonitorVolume(const uint& serial, const uint& n_vol_ch, con
   sync_wait_unlock();
 }
 
-void Manager::setNodeMute(const uint& serial, const bool& state) {
+void Manager::setNodeMute(const uint serial, const bool state) {
   lock();
 
   node_manager.setNodeMute(serial, state);
@@ -597,11 +595,11 @@ void Manager::setNodeMute(const uint& serial, const bool& state) {
   sync_wait_unlock();
 }
 
-auto Manager::count_node_ports(const uint& node_id) const -> uint {
+auto Manager::count_node_ports(const uint node_id) const -> uint {
   return link_manager.count_node_ports(node_id);
 }
 
-auto Manager::link_nodes(const uint& output_node_id, const uint& input_node_id, const bool& probe_link)
+auto Manager::link_nodes(const uint output_node_id, const uint input_node_id, const bool probe_link)
     -> std::vector<pw_proxy*> {
   return link_manager.link_nodes(output_node_id, input_node_id, probe_link);
 }
@@ -631,7 +629,7 @@ auto Manager::wait_full() const -> int {
   return pw_thread_loop_timed_wait_full(thread_loop, &abstime);
 }
 
-void Manager::destroy_object(const int& id) const {
+void Manager::destroy_object(const int id) const {
   lock();
 
   pw_registry_destroy(registry, id);  // NOLINT

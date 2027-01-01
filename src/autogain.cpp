@@ -299,9 +299,8 @@ void Autogain::request_ebur128_reinit_locked(uint target_rate, uint target_n_sam
   ebur128_ready = false;
   ebur_measured_frames = 0U;
 
-  const uint64_t packed_format =
-      (static_cast<uint64_t>(static_cast<uint32_t>(target_rate)) << 32U) |
-      static_cast<uint64_t>(static_cast<uint32_t>(target_n_samples));
+  const uint64_t packed_format = (static_cast<uint64_t>(static_cast<uint32_t>(target_rate)) << 32U) |
+                                 static_cast<uint64_t>(static_cast<uint32_t>(target_n_samples));
   pending_format.store(packed_format, std::memory_order_release);
   reinit_state.fetch_add(k_reinit_epoch_step, std::memory_order_acq_rel);
   reinit_state.notify_one();
@@ -330,7 +329,7 @@ void Autogain::clear_positive_gain() {
   internal_output_gain = std::min(internal_output_gain, 1.0);
 }
 
-void Autogain::set_maximum_history(const int& seconds) {
+void Autogain::set_maximum_history(const int seconds) {
   if (ebur_state == nullptr) {
     return;
   }
@@ -416,9 +415,8 @@ void Autogain::process(std::span<float>& left_in,
       const double elapsed = std::chrono::duration<double>(now - *last_process_time).count();
       const double raw_gap = std::max(0.0, elapsed - last_block_time);
       const double missing_quantum = (block_time > 0.0) ? std::min(last_block_time, block_time) : last_block_time;
-      const bool meets_remaining_deadline =
-          has_audible_history && (raw_gap > 0.0) &&
-          (silence_elapsed_seconds + raw_gap + k_gap_epsilon >= reset_after_silence);
+      const bool meets_remaining_deadline = has_audible_history && (raw_gap > 0.0) &&
+                                            (silence_elapsed_seconds + raw_gap + k_gap_epsilon >= reset_after_silence);
 
       if (meets_remaining_deadline || (raw_gap + k_gap_epsilon >= missing_quantum)) {
         gap_seconds = raw_gap;
@@ -706,8 +704,8 @@ void Autogain::process(std::span<float>& left_in,
 
           const double corrected_global = global_fallback ? corrected_momentary : global;
 
-          gain_loudness =
-              combine_reference_loudness(reference, corrected_momentary, corrected_shortterm, corrected_global, loudness);
+          gain_loudness = combine_reference_loudness(reference, corrected_momentary, corrected_shortterm,
+                                                     corrected_global, loudness);
         }
 
         const double diff = settings->target() - gain_loudness;

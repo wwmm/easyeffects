@@ -4,7 +4,8 @@ Date: UNRELEASED_DATE
 
 Description: 
 - Features∶
-- 
+- Added the ability to duplicate an effect copying its settings into a new one.
+- The preset creation is not aborted anymore when an existing filename is given for a new local preset. A renamed preset is added to the presets menu avoiding conflicts.
 
 - Bug fixes∶
 - 

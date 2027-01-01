@@ -90,11 +90,11 @@ class Lv2Wrapper {
 
   std::vector<std::function<void()>> sync_funcs;
 
-  auto create_instance(const uint& rate) -> bool;
+  auto create_instance(const uint rate) -> bool;
 
   void destroy_instance_locked();
 
-  void set_n_samples(const uint& value);
+  void set_n_samples(const uint value);
 
   [[nodiscard]] auto get_n_samples() const -> uint;
 
@@ -118,7 +118,7 @@ class Lv2Wrapper {
 
   void deactivate();
 
-  void set_control_port_value(const std::string& symbol, const float& value);
+  void set_control_port_value(const std::string& symbol, const float value);
 
   auto get_control_port_value(const std::string& symbol) -> float;
 
@@ -134,7 +134,7 @@ class Lv2Wrapper {
 
   void close_ui();
 
-  void ui_port_event(const uint& port_index, const float& value);
+  void ui_port_event(const uint port_index, const float value);
 
   void native_ui_to_database();
 

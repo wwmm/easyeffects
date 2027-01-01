@@ -63,7 +63,7 @@ class KColorManager : public QObject {
     return &self();
   }
 
-  Q_INVOKABLE void activateScheme(const int& index);
+  Q_INVOKABLE void activateScheme(const int index);
 
   Q_INVOKABLE int activeScheme();
 

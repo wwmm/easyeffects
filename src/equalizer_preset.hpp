@@ -39,9 +39,9 @@ class EqualizerPreset : public PluginPresetBase {
 
   void load(const nlohmann::json& json) override;
 
-  static void save_channel(nlohmann::json& json, DbEqualizerChannel* settings, const int& nbands);
+  static void save_channel(nlohmann::json& json, DbEqualizerChannel* settings, const int nbands);
 
-  static void load_channel(const nlohmann::json& json, DbEqualizerChannel* settings, const int& nbands);
+  static void load_channel(const nlohmann::json& json, DbEqualizerChannel* settings, const int nbands);
 
   void load_legacy_preset();
 };

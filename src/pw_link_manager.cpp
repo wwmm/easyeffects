@@ -170,8 +170,10 @@ auto LinkManager::register_port(pw_registry* registry, uint32_t id, const char* 
   port_info.id = id;
   port_info.serial = serial;
 
-  // std::cout << port_info.name << "\t" << port_info.audio_channel << "\t" << port_info.direction << "\t"
-  //           << port_info.format_dsp << "\t" << port_info.port_id << "\t" << port_info.node_id << std::endl;
+  /*
+  std::cout << port_info.name << "\t" << port_info.audio_channel << "\t" << port_info.direction << "\t"
+            << port_info.format_dsp << "\t" << port_info.port_id << "\t" << port_info.node_id << std::endl;
+  */
 
   list_ports.push_back(port_info);
 
@@ -247,7 +249,7 @@ auto LinkManager::get_ports() const -> const std::vector<PortInfo>& {
   return list_ports;
 }
 
-auto LinkManager::link_nodes(const uint& output_node_id, const uint& input_node_id, const bool& probe_link)
+auto LinkManager::link_nodes(const uint output_node_id, const uint input_node_id, const bool probe_link)
     -> std::vector<pw_proxy*> {
   std::vector<pw_proxy*> list;
 
@@ -312,12 +314,12 @@ void LinkManager::destroy_links(const std::vector<pw_proxy*>& list) {
   }
 }
 
-auto LinkManager::count_node_ports(const uint& node_id) const -> uint {
+auto LinkManager::count_node_ports(const uint node_id) const -> uint {
   return std::count_if(list_ports.begin(), list_ports.end(),
-                       [node_id](const auto& port) { return port.node_id == node_id; });
+                       [node_id](const auto port) { return port.node_id == node_id; });
 }
 
-auto LinkManager::get_node_ports(const uint& node_id, const QString& direction) const -> std::vector<PortInfo> {
+auto LinkManager::get_node_ports(const uint node_id, const QString& direction) const -> std::vector<PortInfo> {
   std::vector<PortInfo> result;
   for (const auto& port : list_ports) {
     if (port.node_id == node_id && (direction.isEmpty() || port.direction == direction)) {
@@ -329,7 +331,7 @@ auto LinkManager::get_node_ports(const uint& node_id, const QString& direction) 
 
 auto LinkManager::find_matching_ports(const std::vector<PortInfo>& output_ports,
                                       const std::vector<PortInfo>& input_ports,
-                                      const bool& probe_link) -> std::vector<std::pair<PortInfo, PortInfo>> {
+                                      const bool probe_link) -> std::vector<std::pair<PortInfo, PortInfo>> {
   std::vector<std::pair<PortInfo, PortInfo>> matches;
   bool use_audio_channel = true;
 

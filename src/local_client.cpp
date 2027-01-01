@@ -65,7 +65,7 @@ void LocalClient::load_preset(PipelineType pipeline_type, std::string preset_nam
   client->flush();
 }
 
-void LocalClient::setMicrophoneMonitoring(const bool& state) {
+void LocalClient::setMicrophoneMonitoring(const bool state) {
   auto msg = std::format("{}:{}\n", tags::local_server::microphone_monitoring, static_cast<int>(state));
 
   client->write(msg.c_str());
@@ -88,7 +88,7 @@ void LocalClient::toggleMicrophoneMonitoring() {
   client->flush();
 }
 
-void LocalClient::setAudioSharing(const bool& state) {
+void LocalClient::setAudioSharing(const bool state) {
   auto msg = std::format("{}:{}\n", tags::local_server::audio_sharing, static_cast<int>(state));
 
   client->write(msg.c_str());
@@ -111,7 +111,7 @@ void LocalClient::toggleAudioSharing() {
   client->flush();
 }
 
-void LocalClient::setGlobalBypass(const bool& state) {
+void LocalClient::setGlobalBypass(const bool state) {
   auto msg = std::format("{}:{}\n", tags::local_server::global_bypass, static_cast<int>(state));
 
   client->write(msg.c_str());

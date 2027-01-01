@@ -38,19 +38,19 @@ class LocalClient : public QObject {
 
   void load_preset(PipelineType pipeline_type, std::string preset_name);
 
-  void setGlobalBypass(const bool& state);
+  void setGlobalBypass(const bool state);
 
   auto getGlobalBypass() -> QString;
 
   void toggleGlobalBypass();
 
-  void setAudioSharing(const bool& state);
+  void setAudioSharing(const bool state);
 
   auto getAudioSharing() -> QString;
 
   void toggleAudioSharing();
 
-  void setMicrophoneMonitoring(const bool& state);
+  void setMicrophoneMonitoring(const bool state);
 
   auto getMicrophoneMonitoring() -> QString;
 

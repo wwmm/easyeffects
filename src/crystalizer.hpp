@@ -73,7 +73,7 @@ class Crystalizer : public PluginBase {
 
   auto get_latency_seconds() -> float override;
 
-  Q_INVOKABLE float getBandFrequency(const int& index);
+  Q_INVOKABLE float getBandFrequency(const int index);
 
   Q_INVOKABLE QList<float> getAdaptiveIntensities();
 
@@ -180,13 +180,13 @@ class Crystalizer : public PluginBase {
 
   auto compute_spectral_flux(float* data, float* previous_data) const -> float;
 
-  void compute_global_crest(float* data, const bool& isLeft);
+  void compute_global_crest(float* data, const bool isLeft);
 
-  void compute_global_kurtosis(float* data, const bool& isLeft);
+  void compute_global_kurtosis(float* data, const bool isLeft);
 
-  void compute_global_flux(float* data, const bool& isLeft);
+  void compute_global_flux(float* data, const bool isLeft);
 
-  auto compute_adaptive_intensity(const uint& band_index, float base_intensity, float* band_data, const bool& isLeft)
+  auto compute_adaptive_intensity(const uint band_index, float base_intensity, float* band_data, const bool isLeft)
       -> float;
 
   template <typename T1>

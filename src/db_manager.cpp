@@ -365,7 +365,7 @@ void Manager::create_plugin_db(const QString& parentGroup,
   }
 }
 
-void Manager::enableAutosave(const bool& state) {
+void Manager::enableAutosave(const bool state) {
   if (state) {
     timer->start();
   } else {

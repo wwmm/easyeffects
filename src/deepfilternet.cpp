@@ -128,19 +128,21 @@ void DeepFilterNet::clear_data() {
    * See https://github.com/wwmm/easyeffects/issues/4652#issuecomment-4657311365
    */
 
-  // {
-  //   if (ladspa_wrapper == nullptr) {
-  //     return;
-  //   }
+  /*
+  {
+    if (ladspa_wrapper == nullptr) {
+      return;
+    }
 
-  //   std::scoped_lock<std::mutex> lock(data_mutex);
+    std::scoped_lock<std::mutex> lock(data_mutex);
 
-  //   if (ready && ladspa_wrapper->has_instance()) {
-  //     ready = false;
+    if (ready && ladspa_wrapper->has_instance()) {
+      ready = false;
 
-  //     ladspa_wrapper->destroy_instance();
-  //   }
-  // }
+      ladspa_wrapper->destroy_instance();
+    }
+  }
+  */
 
   // setup();
 }

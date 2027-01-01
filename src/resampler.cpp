@@ -22,7 +22,7 @@
 #include <format>
 #include "util.hpp"
 
-Resampler::Resampler(const int& input_rate, const int& output_rate)
+Resampler::Resampler(const int input_rate, const int output_rate)
     : resample_ratio(static_cast<double>(output_rate) / static_cast<double>(input_rate)) {
   int err = 0;
 
@@ -41,6 +41,6 @@ Resampler::~Resampler() {
   }
 }
 
-void Resampler::set_quality(const int& value) {
+void Resampler::set_quality(const int value) {
   speex_resampler_set_quality(state, value);
 }

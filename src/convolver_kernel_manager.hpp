@@ -74,7 +74,7 @@ class ConvolverKernelManager {
     [[nodiscard]] auto sampleCount() const -> size_t;
   };
 
-  ConvolverKernelManager(DbConvolver* settings, const PipelineType& pipeline_type);
+  ConvolverKernelManager(DbConvolver* settings, const PipelineType pipeline_type);
 
   auto loadKernel(const std::string& name) -> KernelData;
 
@@ -83,7 +83,7 @@ class ConvolverKernelManager {
 
   auto searchKernelPath(const std::string& name) -> std::string;
 
-  static auto resampleKernel(const KernelData& kernel, const uint& target_rate) -> KernelData;
+  static auto resampleKernel(const KernelData& kernel, const uint target_rate) -> KernelData;
 
   static void normalizeKernel(KernelData& kernel);
 
