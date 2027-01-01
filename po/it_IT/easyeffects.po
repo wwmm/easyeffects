@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-30 22:21-0300\n"
+"POT-Creation-Date: 2027-01-01 18:13+0000\n"
 "PO-Revision-Date: 2026-12-29 20:32+0000\n"
 "Last-Translator: Giusy Digital "
 "<digitalone1@users.noreply.hosted.weblate.org>\n"
@@ -179,19 +179,19 @@ msgstr "Parametri"
 msgid "Reference"
 msgstr "Riferimento"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:208
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:209
 #: src/contents/ui/LevelMeter.qml:199
 msgctxt "EBU R 128 loudness measure"
 msgid "Momentary"
 msgstr "Momentaneo"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:218
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:219
 #: src/contents/ui/LevelMeter.qml:209
 msgctxt "EBU R 128 loudness measure"
 msgid "Short-term"
 msgstr "Breve-termine"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:228
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:229
 #: src/contents/ui/LevelMeter.qml:219
 msgctxt "EBU R 128 loudness measure"
 msgid "Integrated"
@@ -245,25 +245,25 @@ msgstr "Guadagno massimo"
 msgid "Reset after silence"
 msgstr "Reimposta dopo il silenzio"
 
-#: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
+#: src/contents/ui/Autogain.qml:204 src/contents/ui/Autogain.qml:259
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
 msgid "Loudness"
 msgstr "Loudness"
 
-#: src/contents/ui/Autogain.qml:238 src/contents/ui/LevelMeter.qml:229
+#: src/contents/ui/Autogain.qml:239 src/contents/ui/LevelMeter.qml:229
 msgid "Relative"
 msgstr "Relativo"
 
-#: src/contents/ui/Autogain.qml:248 src/contents/ui/Crusher.qml:192
+#: src/contents/ui/Autogain.qml:249 src/contents/ui/Crusher.qml:192
 #: src/contents/ui/LevelMeter.qml:239
 msgid "Range"
 msgstr "Gamma"
 
-#: src/contents/ui/Autogain.qml:268
+#: src/contents/ui/Autogain.qml:269
 msgid "Output gain"
 msgstr "Guadagno in uscita"
 
-#: src/contents/ui/Autogain.qml:293 src/contents/ui/Autotune.qml:409
+#: src/contents/ui/Autogain.qml:294 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
 #: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
@@ -278,27 +278,27 @@ msgstr "Guadagno in uscita"
 #: src/contents/ui/MultibandCompressor.qml:1009
 #: src/contents/ui/MultibandGate.qml:984
 #: src/contents/ui/MultibandLimiter.qml:952 src/contents/ui/Pitch.qml:268
-#: src/contents/ui/Reverb.qml:318 src/contents/ui/RNNoise.qml:320
+#: src/contents/ui/RNNoise.qml:320 src/contents/ui/Reverb.qml:318
 #: src/contents/ui/Speex.qml:177 src/contents/ui/StereoTools.qml:392
 msgctxt "Library in use (plugin credit)"
 msgid "Using %1"
 msgstr "Utilizzo %1"
 
-#: src/contents/ui/Autogain.qml:310 src/contents/ui/DeepFilterNet.qml:287
+#: src/contents/ui/Autogain.qml:311 src/contents/ui/DeepFilterNet.qml:287
 #: src/contents/ui/LevelMeter.qml:273 src/contents/ui/Pitch.qml:285
 msgid "Reset history"
 msgstr "Reimposta cronologia"
 
-#: src/contents/ui/Autogain.qml:317
+#: src/contents/ui/Autogain.qml:318
 msgid "Force silence"
 msgstr "Forza silenzio"
 
-#: src/contents/ui/Autogain.qml:318
+#: src/contents/ui/Autogain.qml:319
 msgid "Force silence when the level is below the silence threshold"
 msgstr ""
 "Forza il silenzio quando il livello è al di sotto della soglia del silenzio"
 
-#: src/contents/ui/Autogain.qml:330 src/contents/ui/Autotune.qml:437
+#: src/contents/ui/Autogain.qml:331 src/contents/ui/Autotune.qml:437
 #: src/contents/ui/DeepFilterNet.qml:295 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 msgid "Reset settings"
@@ -311,8 +311,8 @@ msgstr "Accordatura"
 #: src/contents/ui/Autotune.qml:108 src/contents/ui/Compressor.qml:79
 #: src/contents/ui/Compressor.qml:318 src/contents/ui/Crusher.qml:97
 #: src/contents/ui/Deesser.qml:89 src/contents/ui/Delay.qml:71
-#: src/contents/ui/Delay.qml:224 src/contents/ui/EqualizerBandMenu.qml:61
-#: src/contents/ui/Equalizer.qml:144 src/contents/ui/Expander.qml:79
+#: src/contents/ui/Delay.qml:224 src/contents/ui/Equalizer.qml:144
+#: src/contents/ui/EqualizerBandMenu.qml:61 src/contents/ui/Expander.qml:79
 #: src/contents/ui/Expander.qml:278 src/contents/ui/Gate.qml:295
 #: src/contents/ui/Limiter.qml:72 src/contents/ui/Loudness.qml:74
 #: src/contents/ui/MidSideEqualizer.qml:138
@@ -527,7 +527,7 @@ msgstr "Ascolta"
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
 #: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:184
-#: src/contents/ui/Reverb.qml:357 src/contents/ui/RNNoise.qml:345
+#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
 #: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
 #: src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
@@ -562,7 +562,7 @@ msgstr "Aggiungi alle applicazioni escluse"
 #: src/contents/ui/PageStreamsEffects.qml:170
 #: src/contents/ui/PresetsAutoloadPage.qml:176
 #: src/contents/ui/PresetsCommunityPage.qml:104
-#: src/contents/ui/PresetsLocalPage.qml:193 src/contents/ui/RNNoise.qml:228
+#: src/contents/ui/PresetsLocalPage.qml:197 src/contents/ui/RNNoise.qml:228
 msgid "Empty List"
 msgstr "Elenco Vuoto"
 
@@ -729,7 +729,7 @@ msgstr "Link"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:551
+#: src/contents/ui/PageStreamsEffects.qml:560
 msgid "Input device"
 msgstr "Dispositivo di ingresso"
 
@@ -887,7 +887,7 @@ msgid "High-pass"
 msgstr "Passa-alto"
 
 #: src/contents/ui/Compressor.qml:433 src/contents/ui/Compressor.qml:447
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Equalizer.qml:162
+#: src/contents/ui/Equalizer.qml:162 src/contents/ui/EqualizerBandMenu.qml:51
 #: src/contents/ui/Expander.qml:389 src/contents/ui/Expander.qml:403
 #: src/contents/ui/Filter.qml:111 src/contents/ui/Gate.qml:407
 #: src/contents/ui/Gate.qml:421 src/contents/ui/MidSideEqualizer.qml:156
@@ -1009,80 +1009,6 @@ msgstr "Envelope"
 msgid "Stereo split"
 msgstr "Separazione stereo"
 
-#: src/contents/ui/ConvolverImpulseDialog.qml:49
-msgid "Imported a new Convolver impulse file."
-msgstr "Importato un nuovo file di risposta impulsiva del Convolver."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:51
-msgid "Failed to import the Convolver impulse file."
-msgstr ""
-"Importazione del file di risposta impulsiva del Convolver non riuscita."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:65
-#: src/contents/ui/MenuAddPlugins.qml:194
-#: src/contents/ui/PresetsCommunityPage.qml:64
-#: src/contents/ui/PresetsLocalPage.qml:164
-msgid "Search"
-msgstr "Cerca"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:108
-msgid "Remove Impulse Response"
-msgstr "Rimuovi Risposta Impulsiva"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:109
-msgid "Are you sure you want to remove this impulse response from the list?"
-msgstr "Vuoi davvero rimuovere questa risposta impulsiva dalla lista?"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:113
-msgid "Removed the %1 Convolver impulse."
-msgstr "Rimosso l'impulso %1 del Convolver."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:115
-msgid "Failed to remove the %1 Convolver impulse."
-msgstr "Rimozione dell'impulso %1 del Convolver non riuscita."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:123
-msgid "Rename Impulse"
-msgstr "Rinomina Impulso"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:128
-#: src/contents/ui/PresetsLocalPage.qml:253
-msgid "Rename"
-msgstr "Rinomina"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:138
-msgid "Renamed the %1 impulse to %2"
-msgstr "Impulso %1 rinominato in %2"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:140
-msgid "Failed to rename the %1 impulse to %2"
-msgstr "Modifica del nome dell'impulso da %1 a %2 non riuscita"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:148
-#: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:287
-msgid "Cancel"
-msgstr "Annulla"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:187
-msgid "Rename this impulse"
-msgstr "Rinomina questo impulso"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:195
-msgid "Delete this impulse"
-msgstr "Elimina questo impulso"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:234
-msgid "Import impulse"
-msgstr "Importa impulso"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:244
-#: src/contents/ui/HearingTestDialog.qml:47
-#: src/contents/ui/MenuAddPlugins.qml:210 src/contents/ui/PresetsDialog.qml:126
-msgctxt "@action:button"
-msgid "Close"
-msgstr "Chiudi"
-
 #: src/contents/ui/Convolver.qml:65
 msgid "Loaded the %1 Convolver impulse."
 msgstr "Caricato l'impulso %1 del Convolver."
@@ -1185,6 +1111,80 @@ msgstr "Ampiezza stereo"
 msgid "Autogain"
 msgstr "Guadagno automatico"
 
+#: src/contents/ui/ConvolverImpulseDialog.qml:49
+msgid "Imported a new Convolver impulse file."
+msgstr "Importato un nuovo file di risposta impulsiva del Convolver."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:51
+msgid "Failed to import the Convolver impulse file."
+msgstr ""
+"Importazione del file di risposta impulsiva del Convolver non riuscita."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:65
+#: src/contents/ui/MenuAddPlugins.qml:194
+#: src/contents/ui/PresetsCommunityPage.qml:64
+#: src/contents/ui/PresetsLocalPage.qml:168
+msgid "Search"
+msgstr "Cerca"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:108
+msgid "Remove Impulse Response"
+msgstr "Rimuovi Risposta Impulsiva"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:109
+msgid "Are you sure you want to remove this impulse response from the list?"
+msgstr "Vuoi davvero rimuovere questa risposta impulsiva dalla lista?"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:113
+msgid "Removed the %1 Convolver impulse."
+msgstr "Rimosso l'impulso %1 del Convolver."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:115
+msgid "Failed to remove the %1 Convolver impulse."
+msgstr "Rimozione dell'impulso %1 del Convolver non riuscita."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:123
+msgid "Rename Impulse"
+msgstr "Rinomina Impulso"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:128
+#: src/contents/ui/PresetsLocalPage.qml:257
+msgid "Rename"
+msgstr "Rinomina"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:138
+msgid "Renamed the %1 impulse to %2"
+msgstr "Impulso %1 rinominato in %2"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:140
+msgid "Failed to rename the %1 impulse to %2"
+msgstr "Modifica del nome dell'impulso da %1 a %2 non riuscita"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:148
+#: src/contents/ui/HearingTestDialog.qml:224
+#: src/contents/ui/PresetsLocalPage.qml:291
+msgid "Cancel"
+msgstr "Annulla"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:187
+msgid "Rename this impulse"
+msgstr "Rinomina questo impulso"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:195
+msgid "Delete this impulse"
+msgstr "Elimina questo impulso"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:234
+msgid "Import impulse"
+msgstr "Importa impulso"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:244
+#: src/contents/ui/HearingTestDialog.qml:47
+#: src/contents/ui/MenuAddPlugins.qml:210 src/contents/ui/PresetsDialog.qml:126
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Chiudi"
+
 #: src/contents/ui/ConvolverSofaDialog.qml:32
 msgid "Target Orientation"
 msgstr "Orientamento"
@@ -1248,7 +1248,7 @@ msgstr "Profili del Crossfeed"
 msgid "Default"
 msgstr "Predefinito"
 
-#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:720
+#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:729
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Profili"
@@ -1305,22 +1305,6 @@ msgstr "Riduzione"
 msgid "Low frequency oscillator"
 msgstr "Oscillatore basse frequenze"
 
-#: src/contents/ui/CrystalizerBand.qml:58
-#: src/contents/ui/EqualizerBandMenu.qml:187
-#: src/contents/ui/MultibandCompressor.qml:90
-#: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
-#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
-msgid "Mute"
-msgstr "Silenzia"
-
-#: src/contents/ui/CrystalizerBand.qml:69
-#: src/contents/ui/MultibandCompressor.qml:108
-#: src/contents/ui/MultibandGate.qml:108
-#: src/contents/ui/MultibandLimiter.qml:430
-msgid "Bypass"
-msgstr "Bypass"
-
 #: src/contents/ui/Crystalizer.qml:110
 msgid "Oversampling quality"
 msgstr "Qualità sovracampionamento"
@@ -1341,6 +1325,22 @@ msgstr "Intensità adattiva"
 #: src/contents/ui/Crystalizer.qml:192
 msgid "Fixed quantum"
 msgstr "Quantum fisso"
+
+#: src/contents/ui/CrystalizerBand.qml:58
+#: src/contents/ui/EqualizerBandMenu.qml:187
+#: src/contents/ui/MultibandCompressor.qml:90
+#: src/contents/ui/MultibandGate.qml:90
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
+#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
+msgid "Mute"
+msgstr "Silenzia"
+
+#: src/contents/ui/CrystalizerBand.qml:69
+#: src/contents/ui/MultibandCompressor.qml:108
+#: src/contents/ui/MultibandGate.qml:108
+#: src/contents/ui/MultibandLimiter.qml:430
+msgid "Bypass"
+msgstr "Bypass"
 
 #: src/contents/ui/DeepFilterNet.qml:67
 msgid "%1 model is not installed. Audio passes through unprocessed."
@@ -1511,15 +1511,20 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "Descrizione non impostata"
 
-#: src/contents/ui/DelegatePluginsList.qml:121
+#: src/contents/ui/DelegatePluginsList.qml:122
 msgid "Toggle this effect"
 msgstr "Abilita/disabilita questo effetto"
 
-#: src/contents/ui/DelegatePluginsList.qml:129
+#: src/contents/ui/DelegatePluginsList.qml:130
 msgid "Rename this effect"
 msgstr "Rinomina questo effetto"
 
-#: src/contents/ui/DelegatePluginsList.qml:135
+#: src/contents/ui/DelegatePluginsList.qml:136
+#, fuzzy
+msgid "Duplicate this effect"
+msgstr "Abilita/disabilita questo effetto"
+
+#: src/contents/ui/DelegatePluginsList.qml:142
 msgid "Remove this effect"
 msgstr "Rimuovi questo effetto"
 
@@ -1609,123 +1614,6 @@ msgstr ""
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "Ingresso"
-
-#: src/contents/ui/EqualizerBandMenu.qml:34
-#: src/contents/ui/MultibandCompressor.qml:708
-#: src/contents/ui/MultibandCompressor.qml:984
-#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:959
-#: src/contents/ui/MultibandLimiter.qml:800
-#: src/contents/ui/MultibandLimiter.qml:860
-msgctxt "Number of the band"
-msgid "Band %1"
-msgstr "Banda %1"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Bell"
-msgstr "Campana"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "High-shelf"
-msgstr "Sopra-soglia"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Low-shelf"
-msgstr "Sotto-soglia"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Notch"
-msgstr "Fessura"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Resonance"
-msgstr "Risonanza"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Allpass"
-msgstr "Passa-tutto"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Bandpass"
-msgstr "Passa-banda"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Ladder-pass"
-msgstr "Passa-scalino"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Ladder-rejection"
-msgstr "Respingi-scalino"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "RLC (BT)"
-msgstr "RLC (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "RLC (MT)"
-msgstr "RLC (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "BWC (BT)"
-msgstr "BWC (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "BWC (MT)"
-msgstr "BWC (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "LRX (BT)"
-msgstr "LRX (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "LRX (MT)"
-msgstr "LRX (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "APO (DR)"
-msgstr "APO (DR)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:75 src/contents/ui/Filter.qml:121
-#: src/contents/ui/PreferencesSheet.qml:724
-msgctxt "Filter parameter"
-msgid "Slope"
-msgstr "Inclinazione"
-
-#: src/contents/ui/EqualizerBandMenu.qml:96 src/contents/ui/Filter.qml:142
-#: src/contents/ui/PipeWirePage.qml:429
-msgid "Frequency"
-msgstr "Frequenza"
-
-#: src/contents/ui/EqualizerBandMenu.qml:142 src/contents/ui/Filter.qml:189
-msgid "Quality"
-msgstr "Qualità"
-
-#: src/contents/ui/EqualizerBandMenu.qml:165 src/contents/ui/Filter.qml:158
-msgid "Width"
-msgstr "Ampiezza"
-
-#: src/contents/ui/EqualizerBandMenu.qml:199
-#: src/contents/ui/MultibandCompressor.qml:99
-#: src/contents/ui/MultibandGate.qml:99
-#: src/contents/ui/MultibandLimiter.qml:421
-msgctxt "Audio isolation"
-msgid "Solo"
-msgstr "Isola"
 
 #: src/contents/ui/Equalizer.qml:72 src/contents/ui/Equalizer.qml:112
 #: src/contents/ui/MidSideEqualizer.qml:66
@@ -1912,6 +1800,123 @@ msgstr "Importa APO (GraphicEQ)"
 #: src/contents/ui/Equalizer.qml:403 src/contents/ui/MidSideEqualizer.qml:391
 msgid "Export APO"
 msgstr "Esporta APO"
+
+#: src/contents/ui/EqualizerBandMenu.qml:34
+#: src/contents/ui/MultibandCompressor.qml:708
+#: src/contents/ui/MultibandCompressor.qml:984
+#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:959
+#: src/contents/ui/MultibandLimiter.qml:800
+#: src/contents/ui/MultibandLimiter.qml:860
+msgctxt "Number of the band"
+msgid "Band %1"
+msgstr "Banda %1"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Bell"
+msgstr "Campana"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "High-shelf"
+msgstr "Sopra-soglia"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Low-shelf"
+msgstr "Sotto-soglia"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Notch"
+msgstr "Fessura"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Resonance"
+msgstr "Risonanza"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Allpass"
+msgstr "Passa-tutto"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Bandpass"
+msgstr "Passa-banda"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Ladder-pass"
+msgstr "Passa-scalino"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Ladder-rejection"
+msgstr "Respingi-scalino"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "RLC (BT)"
+msgstr "RLC (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "RLC (MT)"
+msgstr "RLC (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "BWC (BT)"
+msgstr "BWC (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "BWC (MT)"
+msgstr "BWC (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "LRX (BT)"
+msgstr "LRX (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "LRX (MT)"
+msgstr "LRX (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "APO (DR)"
+msgstr "APO (DR)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:75 src/contents/ui/Filter.qml:121
+#: src/contents/ui/PreferencesSheet.qml:724
+msgctxt "Filter parameter"
+msgid "Slope"
+msgstr "Inclinazione"
+
+#: src/contents/ui/EqualizerBandMenu.qml:96 src/contents/ui/Filter.qml:142
+#: src/contents/ui/PipeWirePage.qml:429
+msgid "Frequency"
+msgstr "Frequenza"
+
+#: src/contents/ui/EqualizerBandMenu.qml:142 src/contents/ui/Filter.qml:189
+msgid "Quality"
+msgstr "Qualità"
+
+#: src/contents/ui/EqualizerBandMenu.qml:165 src/contents/ui/Filter.qml:158
+msgid "Width"
+msgstr "Ampiezza"
+
+#: src/contents/ui/EqualizerBandMenu.qml:199
+#: src/contents/ui/MultibandCompressor.qml:99
+#: src/contents/ui/MultibandGate.qml:99
+#: src/contents/ui/MultibandLimiter.qml:421
+msgctxt "Audio isolation"
+msgid "Solo"
+msgstr "Isola"
 
 #: src/contents/ui/Exciter.qml:161
 msgid "Ceil active"
@@ -2608,12 +2613,12 @@ msgstr "Gli effetti per l'audio sono abilitati."
 msgid "Audio effects are disabled."
 msgstr "Gli effetti per l'audio sono disabilitati."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:551
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:560
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Riproduttori"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:560
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:569
 msgctxt "Devices recording audio"
 msgid "Recorders"
 msgstr "Registratori"
@@ -2894,36 +2899,45 @@ msgstr "Espandi la lista della pipeline degli effetti"
 msgid "Reduce the list of effects pipeline"
 msgstr "Riduci la lista della pipeline degli effetti"
 
-#: src/contents/ui/PageStreamsEffects.qml:560
+#: src/contents/ui/PageStreamsEffects.qml:540
+msgid "%1 effect has been duplicated."
+msgstr ""
+
+#: src/contents/ui/PageStreamsEffects.qml:542
+#, fuzzy
+msgid "An error occurred while duplicating the %1 effect."
+msgstr "Errore generico nel caricamento dell'effetto"
+
+#: src/contents/ui/PageStreamsEffects.qml:569
 msgid "Output device"
 msgstr "Dispositivo di uscita"
 
-#: src/contents/ui/PageStreamsEffects.qml:733
+#: src/contents/ui/PageStreamsEffects.qml:742
 msgid "Excluded apps"
 msgstr "App escluse"
 
-#: src/contents/ui/PageStreamsEffects.qml:746
-#: src/contents/ui/PageStreamsEffects.qml:764
+#: src/contents/ui/PageStreamsEffects.qml:755
+#: src/contents/ui/PageStreamsEffects.qml:773
 msgid "Input monitoring"
 msgstr "Monitoraggio del microfono"
 
-#: src/contents/ui/PageStreamsEffects.qml:773
+#: src/contents/ui/PageStreamsEffects.qml:782
 msgid "Toggle input monitoring"
 msgstr "Abilita/disabilita il monitoraggio dell'ingresso"
 
-#: src/contents/ui/PageStreamsEffects.qml:793
+#: src/contents/ui/PageStreamsEffects.qml:802
 msgid "Set input monitoring volume"
 msgstr "Imposta il monitoraggio del volume del microfono"
 
-#: src/contents/ui/PageStreamsEffects.qml:812
+#: src/contents/ui/PageStreamsEffects.qml:821
 msgid "Monitoring volume"
 msgstr "Volume del monitoraggio"
 
-#: src/contents/ui/PageStreamsEffects.qml:847
+#: src/contents/ui/PageStreamsEffects.qml:856
 msgid "Share audio"
 msgstr "Condividi audio"
 
-#: src/contents/ui/PageStreamsEffects.qml:848
+#: src/contents/ui/PageStreamsEffects.qml:857
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "Invia l'audio processato alla sorgente virtuale"
 
@@ -3732,7 +3746,7 @@ msgid "Refresh"
 msgstr "Aggiorna"
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:326
+#: src/contents/ui/PresetsLocalPage.qml:330
 msgid "Load this preset"
 msgstr "Carica questo profilo"
 
@@ -3807,74 +3821,148 @@ msgstr "Importa file di profilo"
 msgid "Create new preset"
 msgstr "Crea nuovo profilo"
 
-#: src/contents/ui/PresetsLocalPage.qml:118
+#: src/contents/ui/PresetsLocalPage.qml:123
 msgid "Created a new local preset: %1"
 msgstr "Creato un nuovo profilo locale: %1"
 
-#: src/contents/ui/PresetsLocalPage.qml:122
+#: src/contents/ui/PresetsLocalPage.qml:127
 msgid "Failed to create a new local preset: %1"
 msgstr "Creazione di un nuovo profilo locale non riuscita: %1"
 
-#: src/contents/ui/PresetsLocalPage.qml:150
+#: src/contents/ui/PresetsLocalPage.qml:154
 msgid "Export presets"
 msgstr "Esporta profili"
 
-#: src/contents/ui/PresetsLocalPage.qml:212
+#: src/contents/ui/PresetsLocalPage.qml:216
 msgid "Save Preset"
 msgstr "Salva Profilo"
 
-#: src/contents/ui/PresetsLocalPage.qml:214
+#: src/contents/ui/PresetsLocalPage.qml:218
 msgid "Save current settings to the preset: %1"
 msgstr "Salva la configurazione attuale nel profilo: %1"
 
-#: src/contents/ui/PresetsLocalPage.qml:220
+#: src/contents/ui/PresetsLocalPage.qml:224
 msgid "Saved the current settings to %1 local preset."
 msgstr "Salvate le impostazioni attuali nel profilo locale %1."
 
-#: src/contents/ui/PresetsLocalPage.qml:222
+#: src/contents/ui/PresetsLocalPage.qml:226
 msgid "Failed to save the current settings to %1 local preset."
 msgstr ""
 "Salvataggio delle impostazioni attuali nel profilo locale %1 non riuscito."
 
-#: src/contents/ui/PresetsLocalPage.qml:230
+#: src/contents/ui/PresetsLocalPage.qml:234
 msgid "Remove Preset"
 msgstr "Rimuovi Profilo"
 
-#: src/contents/ui/PresetsLocalPage.qml:232
+#: src/contents/ui/PresetsLocalPage.qml:236
 msgid "Are you sure you want to remove the preset %1 from the list?"
 msgstr "Vuoi davvero rimuovere il profilo %1 dalla lista?"
 
-#: src/contents/ui/PresetsLocalPage.qml:238
+#: src/contents/ui/PresetsLocalPage.qml:242
 msgid "Removed the %1 local preset."
 msgstr "Rimosso il profilo locale %1."
 
-#: src/contents/ui/PresetsLocalPage.qml:240
+#: src/contents/ui/PresetsLocalPage.qml:244
 msgid "Failed to remove the %1 local preset."
 msgstr "Rimozione del profilo locale %1 non riuscita."
 
-#: src/contents/ui/PresetsLocalPage.qml:248
+#: src/contents/ui/PresetsLocalPage.qml:252
 msgid "Rename Preset"
 msgstr "Rinomina Profilo"
 
-#: src/contents/ui/PresetsLocalPage.qml:278
+#: src/contents/ui/PresetsLocalPage.qml:282
 msgid "Renamed the %1 local preset to %2"
 msgstr "Modificato il profilo locale %1 in %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:280
+#: src/contents/ui/PresetsLocalPage.qml:284
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "Modifica del profilo locale %1 in %2 non riuscita"
 
-#: src/contents/ui/PresetsLocalPage.qml:334
+#: src/contents/ui/PresetsLocalPage.qml:338
 msgid "Save settings to this preset"
 msgstr "Salva configurazione in questo profilo"
 
-#: src/contents/ui/PresetsLocalPage.qml:342
+#: src/contents/ui/PresetsLocalPage.qml:346
 msgid "Rename this preset"
 msgstr "Rinomina questo profilo"
 
-#: src/contents/ui/PresetsLocalPage.qml:350
+#: src/contents/ui/PresetsLocalPage.qml:354
 msgid "Delete this preset"
 msgstr "Elimina questo profilo"
+
+#: src/contents/ui/RNNoise.qml:60
+msgid "Imported a new RNNoise model file."
+msgstr "Importato un nuovo file del modello RNNoise."
+
+#: src/contents/ui/RNNoise.qml:62
+msgid "Failed to import the RNNoise model file."
+msgstr "Importazione di un nuovo file del modello RNNoise non riuscita."
+
+#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
+#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
+msgid "Standard RNNoise model"
+msgstr "Modello RNNoise Standard"
+
+#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
+#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
+msgctxt "RNNoise model in use"
+msgid "Using %1"
+msgstr "Utilizzo %1"
+
+#: src/contents/ui/RNNoise.qml:75
+msgid "Standard RNNoise model loaded."
+msgstr "Caricato il modello Standard di RNNoise."
+
+#: src/contents/ui/RNNoise.qml:80 src/contents/ui/RNNoise.qml:302
+msgid "Using %1 Model"
+msgstr "Utilizzo Modello %1"
+
+#: src/contents/ui/RNNoise.qml:82
+msgid "Loaded the %1 RNNoise model."
+msgstr "Caricato il modello RNNoise %1."
+
+#: src/contents/ui/RNNoise.qml:86
+msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
+msgstr ""
+"Caricamento del modello %1 non riuscito. Modello Standard di RNNoise usato "
+"come alternativa."
+
+#: src/contents/ui/RNNoise.qml:105
+msgid "Voice Detection"
+msgstr "Rilevamento Voce"
+
+#: src/contents/ui/RNNoise.qml:142
+msgid "Wet level"
+msgstr "Livello wet"
+
+#: src/contents/ui/RNNoise.qml:158
+msgctxt "Noise reduction control"
+msgid "Release"
+msgstr "Rilascio"
+
+#: src/contents/ui/RNNoise.qml:182
+msgid "Use the Standard model"
+msgstr "Usa il modello Standard"
+
+#: src/contents/ui/RNNoise.qml:193
+msgid "User Models"
+msgstr "Modelli Utente"
+
+#: src/contents/ui/RNNoise.qml:259
+msgid "Delete this model"
+msgstr "Elimina questo modello"
+
+#: src/contents/ui/RNNoise.qml:264
+msgid "Removed the %1 RNNoise model."
+msgstr "Rimosso il modello RNNoise %1."
+
+#: src/contents/ui/RNNoise.qml:266
+msgid "Failed to remove the %1 RNNoise model."
+msgstr "Rimozione del modello RNNoise %1 non riuscita."
+
+#: src/contents/ui/RNNoise.qml:337
+msgid "Import model"
+msgstr "Importa modello"
 
 #: src/contents/ui/Reverb.qml:66
 msgid "Room size"
@@ -3967,80 +4055,6 @@ msgstr "Discoteca"
 msgctxt "Reverb preset"
 msgid "Large occupied hall"
 msgstr "Sala grande occupata"
-
-#: src/contents/ui/RNNoise.qml:60
-msgid "Imported a new RNNoise model file."
-msgstr "Importato un nuovo file del modello RNNoise."
-
-#: src/contents/ui/RNNoise.qml:62
-msgid "Failed to import the RNNoise model file."
-msgstr "Importazione di un nuovo file del modello RNNoise non riuscita."
-
-#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
-#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
-msgid "Standard RNNoise model"
-msgstr "Modello RNNoise Standard"
-
-#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
-#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
-msgctxt "RNNoise model in use"
-msgid "Using %1"
-msgstr "Utilizzo %1"
-
-#: src/contents/ui/RNNoise.qml:75
-msgid "Standard RNNoise model loaded."
-msgstr "Caricato il modello Standard di RNNoise."
-
-#: src/contents/ui/RNNoise.qml:80 src/contents/ui/RNNoise.qml:302
-msgid "Using %1 Model"
-msgstr "Utilizzo Modello %1"
-
-#: src/contents/ui/RNNoise.qml:82
-msgid "Loaded the %1 RNNoise model."
-msgstr "Caricato il modello RNNoise %1."
-
-#: src/contents/ui/RNNoise.qml:86
-msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
-msgstr ""
-"Caricamento del modello %1 non riuscito. Modello Standard di RNNoise usato "
-"come alternativa."
-
-#: src/contents/ui/RNNoise.qml:105
-msgid "Voice Detection"
-msgstr "Rilevamento Voce"
-
-#: src/contents/ui/RNNoise.qml:142
-msgid "Wet level"
-msgstr "Livello wet"
-
-#: src/contents/ui/RNNoise.qml:158
-msgctxt "Noise reduction control"
-msgid "Release"
-msgstr "Rilascio"
-
-#: src/contents/ui/RNNoise.qml:182
-msgid "Use the Standard model"
-msgstr "Usa il modello Standard"
-
-#: src/contents/ui/RNNoise.qml:193
-msgid "User Models"
-msgstr "Modelli Utente"
-
-#: src/contents/ui/RNNoise.qml:259
-msgid "Delete this model"
-msgstr "Elimina questo modello"
-
-#: src/contents/ui/RNNoise.qml:264
-msgid "Removed the %1 RNNoise model."
-msgstr "Rimosso il modello RNNoise %1."
-
-#: src/contents/ui/RNNoise.qml:266
-msgid "Failed to remove the %1 RNNoise model."
-msgstr "Rimozione del modello RNNoise %1 non riuscita."
-
-#: src/contents/ui/RNNoise.qml:337
-msgid "Import model"
-msgstr "Importa modello"
 
 #: src/contents/ui/ShortcutsSheet.qml:67
 msgid "Show help"
@@ -4276,33 +4290,33 @@ msgstr "(Altoparlanti)"
 msgid "Output Level Meter"
 msgstr "Misuratore Livello Uscita"
 
-#: src/presets_manager.cpp:799 src/presets_manager.cpp:806
-#: src/presets_manager.cpp:816 src/presets_manager.cpp:823
-#: src/presets_manager.cpp:833 src/presets_manager.cpp:842
+#: src/presets_manager.cpp:984 src/presets_manager.cpp:991
+#: src/presets_manager.cpp:1001 src/presets_manager.cpp:1008
+#: src/presets_manager.cpp:1018 src/presets_manager.cpp:1027
 msgid "Preset not loaded correctly"
 msgstr "Profilo non caricato correttamente"
 
-#: src/presets_manager.cpp:799
+#: src/presets_manager.cpp:984
 msgid "Wrong format in excluded apps list"
 msgstr "Formato errato nella lista delle applicazioni escluse"
 
-#: src/presets_manager.cpp:807
+#: src/presets_manager.cpp:992
 msgid "Generic error while loading excluded apps list"
 msgstr "Errore generico nel caricamento della lista delle applicazioni escluse"
 
-#: src/presets_manager.cpp:816
+#: src/presets_manager.cpp:1001
 msgid "Wrong format in effects list"
 msgstr "Formato errato nella lista degli effetti"
 
-#: src/presets_manager.cpp:823
+#: src/presets_manager.cpp:1008
 msgid "Generic error while loading effects list"
 msgstr "Errore generico nel caricamento della lista degli effetti"
 
-#: src/presets_manager.cpp:834
+#: src/presets_manager.cpp:1019
 msgid "One or more parameters have a wrong format"
 msgstr "Uno o più parametri hanno un formato errato"
 
-#: src/presets_manager.cpp:843
+#: src/presets_manager.cpp:1028
 msgid "Generic error while loading the effect"
 msgstr "Errore generico nel caricamento dell'effetto"
 
