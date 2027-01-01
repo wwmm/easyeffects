@@ -476,7 +476,7 @@ bool Manager::duplicateEffect(const PipelineType pipeline_type, const uint posit
 
   auto& new_order = new_section[plugins_order_key];
 
-  new_order.insert(new_order.begin() + static_cast<nlohmann::json::difference_type>(position + 1), new_name_str);
+  new_order.insert(new_order.begin() + position + 1, new_name_str);
 
   // Save to the new JSON object to a temporary directory.
 
