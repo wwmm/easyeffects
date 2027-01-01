@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
-"PO-Revision-Date: 2027-01-01 18:18+0000\n"
+"PO-Revision-Date: 2027-01-01 18:24+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -32,7 +32,7 @@ msgstr ""
 
 #: src/command_line_parser.cpp:44
 msgid "Quit Easy Effects. Useful when running in service mode."
-msgstr "Avsluta Easy Effects. Användbart när programmet körs som tjänst."
+msgstr "Avsluta Easy Effects. Användbart om programmet körs i tjänsteläge."
 
 #: src/command_line_parser.cpp:45
 msgid "Reset Easy Effects."
