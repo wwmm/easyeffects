@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
-"PO-Revision-Date: 2026-12-31 01:23+0000\n"
+"PO-Revision-Date: 2027-01-01 15:01+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -225,11 +225,11 @@ msgstr "Tystnadströskel"
 
 #: src/contents/ui/Autogain.qml:120
 msgid "Maximum history"
-msgstr "Historiklängd"
+msgstr "Maximal historiklängd"
 
 #: src/contents/ui/Autogain.qml:136
 msgid "Minimum history"
-msgstr "Minsta historik"
+msgstr "Minsta historiklängd"
 
 #: src/contents/ui/Autogain.qml:152
 msgid "Limit maximum gain"
@@ -630,7 +630,7 @@ msgstr "Tröskelvärde för förstärkning"
 #: src/contents/ui/Compressor.qml:113
 #: src/contents/ui/MultibandCompressor.qml:159
 msgid "Boost amount"
-msgstr "Förstärkningsmängd"
+msgstr "Förstärkning"
 
 #: src/contents/ui/Compressor.qml:132 src/contents/ui/Deesser.qml:119
 #: src/contents/ui/Expander.qml:92 src/contents/ui/MultibandCompressor.qml:372
@@ -675,7 +675,7 @@ msgstr "Attacktid"
 #: src/contents/ui/MultibandLimiter.qml:674
 msgctxt "Compressor control"
 msgid "Release"
-msgstr "Släpptid"
+msgstr "Återgångstid"
 
 #: src/contents/ui/Compressor.qml:246 src/contents/ui/Expander.qml:206
 #: src/contents/ui/Gate.qml:134 src/contents/ui/MultibandCompressor.qml:338
@@ -875,7 +875,7 @@ msgstr "Reaktionstid"
 #: src/contents/ui/MultibandLimiter.qml:141
 msgctxt "Compressor control"
 msgid "Lookahead"
-msgstr "Framåtblick"
+msgstr "Tid för förhandsanalys"
 
 #: src/contents/ui/Compressor.qml:429 src/contents/ui/EqualizerBandMenu.qml:51
 #: src/contents/ui/Expander.qml:385 src/contents/ui/Filter.qml:69
@@ -2103,47 +2103,47 @@ msgstr "Förminskat septimackord"
 #: src/contents/ui/Harmonizer.qml:147
 msgctxt "Musical chord"
 msgid "Dominant 7"
-msgstr "Dominant 7"
+msgstr "Dominantseptimackord"
 
 #: src/contents/ui/Harmonizer.qml:150
 msgctxt "Musical chord"
 msgid "Dominant 7 sus4"
-msgstr "Dominant 7 sus4"
+msgstr "Dominantseptimackord med sus4"
 
 #: src/contents/ui/Harmonizer.qml:153
 msgctxt "Musical chord"
 msgid "Dominant 7 flat 5"
-msgstr "Dominant 7 med sänkt kvint"
+msgstr "Dominantseptimackord med sänkt kvint"
 
 #: src/contents/ui/Harmonizer.qml:156
 msgctxt "Musical chord"
 msgid "Dominant 9"
-msgstr "Dominant 9"
+msgstr "Dominantnonackord"
 
 #: src/contents/ui/Harmonizer.qml:159
 msgctxt "Musical chord"
 msgid "Dominant 7 sharp 11"
-msgstr "Dominant 7 med höjd undecima"
+msgstr "Dominantseptimackord med höjd undecima"
 
 #: src/contents/ui/Harmonizer.qml:162
 msgctxt "Musical chord"
 msgid "Dominant 13"
-msgstr "Dominant 13"
+msgstr "Dominanttredecimackord"
 
 #: src/contents/ui/Harmonizer.qml:165
 msgctxt "Musical chord"
 msgid "Dominant 7 flat 9"
-msgstr "Dominant 7 med sänkt nona"
+msgstr "Dominantseptimackord med sänkt nona"
 
 #: src/contents/ui/Harmonizer.qml:168
 msgctxt "Musical chord"
 msgid "Dominant 7 flat 13"
-msgstr "Dominant 7 med sänkt tredecima"
+msgstr "Dominantseptimackord med sänkt tredecima"
 
 #: src/contents/ui/Harmonizer.qml:171
 msgctxt "Musical chord"
 msgid "Dominant 7 sharp 9"
-msgstr "Dominant 7 med höjd nona"
+msgstr "Dominantseptimackord med höjd nona"
 
 #: src/contents/ui/Harmonizer.qml:174
 msgctxt "Musical chord"
@@ -2452,11 +2452,11 @@ msgstr "Full 8×/24 bitar"
 
 #: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "True peak/16 bits"
-msgstr "Äkta toppvärde/16 bitar"
+msgstr "Verklig toppnivå/16 bitar"
 
 #: src/contents/ui/Limiter.qml:90 src/contents/ui/MultibandLimiter.qml:110
 msgid "True peak/24 bits"
-msgstr "Äkta toppvärde/24 bitar"
+msgstr "Verklig toppnivå/24 bitar"
 
 #: src/contents/ui/Limiter.qml:100 src/contents/ui/MultibandLimiter.qml:117
 msgid "Dithering"
@@ -2473,7 +2473,7 @@ msgstr "Stereolänkning"
 #: src/contents/ui/Limiter.qml:406 src/contents/ui/MultibandLimiter.qml:225
 #: src/contents/ui/MultibandLimiter.qml:655
 msgid "Automatic Level"
-msgstr "Automatisk nivå"
+msgstr "Automatisk nivåreglering"
 
 #: src/contents/ui/Limiter.qml:468 src/contents/ui/MultibandLimiter.qml:282
 #: src/contents/ui/MultibandLimiter.qml:705
@@ -3088,11 +3088,11 @@ msgstr "%1 kan inte användas eftersom %2 inte är installerat på systemet."
 
 #: src/contents/ui/Preamp.qml:60
 msgid "Input left"
-msgstr "Ingång till vänster"
+msgstr "Vänster ingång"
 
 #: src/contents/ui/Preamp.qml:72
 msgid "Input right"
-msgstr "Ingång till höger"
+msgstr "Höger ingång"
 
 #: src/contents/ui/Preamp.qml:83
 msgid "Left gain"
@@ -3104,11 +3104,11 @@ msgstr "Förstärkning för höger kanal"
 
 #: src/contents/ui/Preamp.qml:117
 msgid "Output left"
-msgstr "Utgång vänster"
+msgstr "Vänster utgång"
 
 #: src/contents/ui/Preamp.qml:127
 msgid "Output right"
-msgstr "Utgång höger"
+msgstr "Höger utgång"
 
 #: src/contents/ui/Preamp.qml:144
 msgid "Mute left"
@@ -3168,9 +3168,9 @@ msgid ""
 "should not be enabled. It is intended only as a workaround for systems that "
 "do not work well with the autostart of Easy Effects."
 msgstr ""
-"Dölj fönstret när programmet startar. Låt normalt alternativet vara "
-"avstängt. Det är avsett för system där Easy Effects inte fungerar som det "
-"ska vid automatisk start."
+"Dölj fönstret när programmet startar. Normalt bör alternativet vara "
+"avstängt. Det är endast avsett som en lösning för system där automatisk "
+"start av Easy Effects fungerar dåligt."
 
 #: src/contents/ui/PreferencesSheet.qml:153
 msgid "Process all output streams"
@@ -3281,7 +3281,7 @@ msgstr "Aktivera effekterna automatiskt när ljudenheten byts."
 
 #: src/contents/ui/PreferencesSheet.qml:366
 msgid "Enable the link delay"
-msgstr "Fördröj sammankopplingen"
+msgstr "Aktivera fördröjning före sammankoppling"
 
 #: src/contents/ui/PreferencesSheet.qml:367
 msgid "When enabled, a delay is applied before linking the audio filters."
@@ -3295,7 +3295,7 @@ msgstr "Fördröjning före sammankoppling"
 
 #: src/contents/ui/PreferencesSheet.qml:396
 msgid "Enable the output inactivity timeout"
-msgstr "Använd en tidsgräns för inaktiv utgång"
+msgstr "Aktivera tidsgräns för inaktiv utgång"
 
 #: src/contents/ui/PreferencesSheet.qml:397
 msgid ""
@@ -3311,7 +3311,7 @@ msgstr "Tidsgräns för inaktiv utgång"
 
 #: src/contents/ui/PreferencesSheet.qml:426
 msgid "Enable the input inactivity timeout"
-msgstr "Använd en tidsgräns för inaktiv ingång"
+msgstr "Aktivera tidsgräns för inaktiv ingång"
 
 #: src/contents/ui/PreferencesSheet.qml:427
 msgid ""
@@ -3424,8 +3424,8 @@ msgstr "Automatiskt"
 msgid ""
 "Follows the loudest and the quieter bands within the minimum and maximum."
 msgstr ""
-"Anpassa skalan efter de starkaste och svagaste frekvensbanden inom de "
-"angivna gränserna."
+"Skalan följer det starkaste och de svagare frekvensbanden inom de angivna "
+"gränserna."
 
 #: src/contents/ui/PreferencesSheet.qml:681
 msgid "Minimum span"
@@ -3915,7 +3915,7 @@ msgstr "Nivå för bearbetad signal"
 #: src/contents/ui/RNNoise.qml:158
 msgctxt "Noise reduction control"
 msgid "Release"
-msgstr "Släpptid"
+msgstr "Återgångstid"
 
 #: src/contents/ui/RNNoise.qml:182
 msgid "Use the Standard model"
