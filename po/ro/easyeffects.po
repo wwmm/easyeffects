@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2027-01-01 18:13+0000\n"
-"PO-Revision-Date: 2026-12-29 21:49+0000\n"
+"PO-Revision-Date: 2027-01-01 22:55+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remus-"
 "gabriel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/easyeffects/"
@@ -1522,9 +1522,8 @@ msgid "Rename this effect"
 msgstr "Redenumește acest efect"
 
 #: src/contents/ui/DelegatePluginsList.qml:136
-#, fuzzy
 msgid "Duplicate this effect"
-msgstr "Activează acest efect"
+msgstr "Duplică acest efect"
 
 #: src/contents/ui/DelegatePluginsList.qml:142
 msgid "Remove this effect"
@@ -2915,12 +2914,11 @@ msgstr "Reduce lista de efecte ale canalului (pipeline)"
 
 #: src/contents/ui/PageStreamsEffects.qml:540
 msgid "%1 effect has been duplicated."
-msgstr ""
+msgstr "Efectul %1 a fost duplicat."
 
 #: src/contents/ui/PageStreamsEffects.qml:542
-#, fuzzy
 msgid "An error occurred while duplicating the %1 effect."
-msgstr "Eroare generică în timpul încărcării efectului"
+msgstr "A apărut o eroare în timpul duplicării efectului %1."
 
 #: src/contents/ui/PageStreamsEffects.qml:569
 msgid "Output device"
