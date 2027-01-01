@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-29 15:45+0000\n"
+"POT-Creation-Date: 2027-01-01 18:13+0000\n"
 "PO-Revision-Date: 2027-01-01 15:01+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -177,19 +177,19 @@ msgstr "Reglage"
 msgid "Reference"
 msgstr "Referens"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:208
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:209
 #: src/contents/ui/LevelMeter.qml:199
 msgctxt "EBU R 128 loudness measure"
 msgid "Momentary"
 msgstr "Momentan"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:218
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:219
 #: src/contents/ui/LevelMeter.qml:209
 msgctxt "EBU R 128 loudness measure"
 msgid "Short-term"
 msgstr "Korttidsvärde"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:228
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:229
 #: src/contents/ui/LevelMeter.qml:219
 msgctxt "EBU R 128 loudness measure"
 msgid "Integrated"
@@ -243,25 +243,25 @@ msgstr "Maximal förstärkning"
 msgid "Reset after silence"
 msgstr "Återställ efter tystnad"
 
-#: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
+#: src/contents/ui/Autogain.qml:204 src/contents/ui/Autogain.qml:259
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
 msgid "Loudness"
 msgstr "Ljudstyrka"
 
-#: src/contents/ui/Autogain.qml:238 src/contents/ui/LevelMeter.qml:229
+#: src/contents/ui/Autogain.qml:239 src/contents/ui/LevelMeter.qml:229
 msgid "Relative"
 msgstr "Relativ"
 
-#: src/contents/ui/Autogain.qml:248 src/contents/ui/Crusher.qml:192
+#: src/contents/ui/Autogain.qml:249 src/contents/ui/Crusher.qml:192
 #: src/contents/ui/LevelMeter.qml:239
 msgid "Range"
 msgstr "Omfång"
 
-#: src/contents/ui/Autogain.qml:268
+#: src/contents/ui/Autogain.qml:269
 msgid "Output gain"
 msgstr "Utgångsförstärkning"
 
-#: src/contents/ui/Autogain.qml:293 src/contents/ui/Autotune.qml:409
+#: src/contents/ui/Autogain.qml:294 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
 #: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
@@ -282,20 +282,20 @@ msgctxt "Library in use (plugin credit)"
 msgid "Using %1"
 msgstr "Använder %1"
 
-#: src/contents/ui/Autogain.qml:310 src/contents/ui/DeepFilterNet.qml:287
+#: src/contents/ui/Autogain.qml:311 src/contents/ui/DeepFilterNet.qml:287
 #: src/contents/ui/LevelMeter.qml:273 src/contents/ui/Pitch.qml:285
 msgid "Reset history"
 msgstr "Nollställ historiken"
 
-#: src/contents/ui/Autogain.qml:317
+#: src/contents/ui/Autogain.qml:318
 msgid "Force silence"
 msgstr "Tysta signalen"
 
-#: src/contents/ui/Autogain.qml:318
+#: src/contents/ui/Autogain.qml:319
 msgid "Force silence when the level is below the silence threshold"
 msgstr "Tysta signalen när nivån understiger tystnadströskeln"
 
-#: src/contents/ui/Autogain.qml:330 src/contents/ui/Autotune.qml:437
+#: src/contents/ui/Autogain.qml:331 src/contents/ui/Autotune.qml:437
 #: src/contents/ui/DeepFilterNet.qml:295 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 msgid "Reset settings"
@@ -559,7 +559,7 @@ msgstr "Lägg till bland undantagna program"
 #: src/contents/ui/PageStreamsEffects.qml:170
 #: src/contents/ui/PresetsAutoloadPage.qml:176
 #: src/contents/ui/PresetsCommunityPage.qml:104
-#: src/contents/ui/PresetsLocalPage.qml:193 src/contents/ui/RNNoise.qml:228
+#: src/contents/ui/PresetsLocalPage.qml:197 src/contents/ui/RNNoise.qml:228
 msgid "Empty List"
 msgstr "Tom lista"
 
@@ -727,7 +727,7 @@ msgstr "Länk"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:551
+#: src/contents/ui/PageStreamsEffects.qml:560
 msgid "Input device"
 msgstr "Ingångsenhet"
 
@@ -1120,7 +1120,7 @@ msgstr "Det gick inte att importera impulssvarsfilen till konvolveraren."
 #: src/contents/ui/ConvolverImpulseDialog.qml:65
 #: src/contents/ui/MenuAddPlugins.qml:194
 #: src/contents/ui/PresetsCommunityPage.qml:64
-#: src/contents/ui/PresetsLocalPage.qml:164
+#: src/contents/ui/PresetsLocalPage.qml:168
 msgid "Search"
 msgstr "Sök"
 
@@ -1145,7 +1145,7 @@ msgid "Rename Impulse"
 msgstr "Byt namn på impulssvar"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:128
-#: src/contents/ui/PresetsLocalPage.qml:253
+#: src/contents/ui/PresetsLocalPage.qml:257
 msgid "Rename"
 msgstr "Byt namn"
 
@@ -1159,7 +1159,7 @@ msgstr "Det gick inte att byta namn på impulssvaret %1 till %2"
 
 #: src/contents/ui/ConvolverImpulseDialog.qml:148
 #: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:287
+#: src/contents/ui/PresetsLocalPage.qml:291
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -1245,7 +1245,7 @@ msgstr "Förinställningar för korsmatning"
 msgid "Default"
 msgstr "Standard"
 
-#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:720
+#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:729
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Förinställningar"
@@ -1507,15 +1507,20 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "Ingen beskrivning angiven"
 
-#: src/contents/ui/DelegatePluginsList.qml:121
+#: src/contents/ui/DelegatePluginsList.qml:122
 msgid "Toggle this effect"
 msgstr "Slå på eller av effekten"
 
-#: src/contents/ui/DelegatePluginsList.qml:129
+#: src/contents/ui/DelegatePluginsList.qml:130
 msgid "Rename this effect"
 msgstr "Byt namn på den här effekten"
 
-#: src/contents/ui/DelegatePluginsList.qml:135
+#: src/contents/ui/DelegatePluginsList.qml:136
+#, fuzzy
+msgid "Duplicate this effect"
+msgstr "Slå på eller av effekten"
+
+#: src/contents/ui/DelegatePluginsList.qml:142
 msgid "Remove this effect"
 msgstr "Ta bort effekten"
 
@@ -2603,12 +2608,12 @@ msgstr "Ljudeffekterna är på."
 msgid "Audio effects are disabled."
 msgstr "Ljudeffekterna är av."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:551
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:560
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Uppspelare"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:560
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:569
 msgctxt "Devices recording audio"
 msgid "Recorders"
 msgstr "Inspelare"
@@ -2890,36 +2895,45 @@ msgstr "Fäll ut effektlistan"
 msgid "Reduce the list of effects pipeline"
 msgstr "Fäll ihop effektlistan"
 
-#: src/contents/ui/PageStreamsEffects.qml:560
+#: src/contents/ui/PageStreamsEffects.qml:540
+msgid "%1 effect has been duplicated."
+msgstr ""
+
+#: src/contents/ui/PageStreamsEffects.qml:542
+#, fuzzy
+msgid "An error occurred while duplicating the %1 effect."
+msgstr "Ett fel uppstod när effekten lästes in"
+
+#: src/contents/ui/PageStreamsEffects.qml:569
 msgid "Output device"
 msgstr "Utgångsenhet"
 
-#: src/contents/ui/PageStreamsEffects.qml:733
+#: src/contents/ui/PageStreamsEffects.qml:742
 msgid "Excluded apps"
 msgstr "Undantagna program"
 
-#: src/contents/ui/PageStreamsEffects.qml:746
-#: src/contents/ui/PageStreamsEffects.qml:764
+#: src/contents/ui/PageStreamsEffects.qml:755
+#: src/contents/ui/PageStreamsEffects.qml:773
 msgid "Input monitoring"
 msgstr "Medhörning av ingången"
 
-#: src/contents/ui/PageStreamsEffects.qml:773
+#: src/contents/ui/PageStreamsEffects.qml:782
 msgid "Toggle input monitoring"
 msgstr "Slå på eller av medhörning av ingången"
 
-#: src/contents/ui/PageStreamsEffects.qml:793
+#: src/contents/ui/PageStreamsEffects.qml:802
 msgid "Set input monitoring volume"
 msgstr "Ställ in medhörningsvolymen för ingången"
 
-#: src/contents/ui/PageStreamsEffects.qml:812
+#: src/contents/ui/PageStreamsEffects.qml:821
 msgid "Monitoring volume"
 msgstr "Medhörningsvolym"
 
-#: src/contents/ui/PageStreamsEffects.qml:847
+#: src/contents/ui/PageStreamsEffects.qml:856
 msgid "Share audio"
 msgstr "Dela ljud"
 
-#: src/contents/ui/PageStreamsEffects.qml:848
+#: src/contents/ui/PageStreamsEffects.qml:857
 msgid "Send the processed desktop audio to the virtual source"
 msgstr "Skicka det bearbetade skrivbordsljudet till den virtuella ljudkällan"
 
@@ -3720,7 +3734,7 @@ msgid "Refresh"
 msgstr "Uppdatera"
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:326
+#: src/contents/ui/PresetsLocalPage.qml:330
 msgid "Load this preset"
 msgstr "Läs in den här förinställningen"
 
@@ -3796,74 +3810,74 @@ msgstr "Importera förinställningsfil"
 msgid "Create new preset"
 msgstr "Skapa ny förinställning"
 
-#: src/contents/ui/PresetsLocalPage.qml:118
+#: src/contents/ui/PresetsLocalPage.qml:123
 msgid "Created a new local preset: %1"
 msgstr "Den lokala förinställningen %1 har skapats"
 
-#: src/contents/ui/PresetsLocalPage.qml:122
+#: src/contents/ui/PresetsLocalPage.qml:127
 msgid "Failed to create a new local preset: %1"
 msgstr "Det gick inte att skapa den lokala förinställningen %1"
 
-#: src/contents/ui/PresetsLocalPage.qml:150
+#: src/contents/ui/PresetsLocalPage.qml:154
 msgid "Export presets"
 msgstr "Exportera förinställningar"
 
-#: src/contents/ui/PresetsLocalPage.qml:212
+#: src/contents/ui/PresetsLocalPage.qml:216
 msgid "Save Preset"
 msgstr "Spara förinställning"
 
-#: src/contents/ui/PresetsLocalPage.qml:214
+#: src/contents/ui/PresetsLocalPage.qml:218
 msgid "Save current settings to the preset: %1"
 msgstr "Spara de aktuella inställningarna i förinställningen %1"
 
-#: src/contents/ui/PresetsLocalPage.qml:220
+#: src/contents/ui/PresetsLocalPage.qml:224
 msgid "Saved the current settings to %1 local preset."
 msgstr ""
 "De aktuella inställningarna har sparats i den lokala förinställningen %1."
 
-#: src/contents/ui/PresetsLocalPage.qml:222
+#: src/contents/ui/PresetsLocalPage.qml:226
 msgid "Failed to save the current settings to %1 local preset."
 msgstr ""
 "Det gick inte att spara de aktuella inställningarna i den lokala "
 "förinställningen %1."
 
-#: src/contents/ui/PresetsLocalPage.qml:230
+#: src/contents/ui/PresetsLocalPage.qml:234
 msgid "Remove Preset"
 msgstr "Ta bort förinställning"
 
-#: src/contents/ui/PresetsLocalPage.qml:232
+#: src/contents/ui/PresetsLocalPage.qml:236
 msgid "Are you sure you want to remove the preset %1 from the list?"
 msgstr "Vill du ta bort förinställningen %1 från listan?"
 
-#: src/contents/ui/PresetsLocalPage.qml:238
+#: src/contents/ui/PresetsLocalPage.qml:242
 msgid "Removed the %1 local preset."
 msgstr "Den lokala förinställningen %1 har tagits bort."
 
-#: src/contents/ui/PresetsLocalPage.qml:240
+#: src/contents/ui/PresetsLocalPage.qml:244
 msgid "Failed to remove the %1 local preset."
 msgstr "Det gick inte att ta bort den lokala förinställningen %1."
 
-#: src/contents/ui/PresetsLocalPage.qml:248
+#: src/contents/ui/PresetsLocalPage.qml:252
 msgid "Rename Preset"
 msgstr "Byt namn på förinställning"
 
-#: src/contents/ui/PresetsLocalPage.qml:278
+#: src/contents/ui/PresetsLocalPage.qml:282
 msgid "Renamed the %1 local preset to %2"
 msgstr "Förinställningen %1 har bytt namn till %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:280
+#: src/contents/ui/PresetsLocalPage.qml:284
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "Det gick inte att byta namn på förinställningen %1 till %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:334
+#: src/contents/ui/PresetsLocalPage.qml:338
 msgid "Save settings to this preset"
 msgstr "Spara inställningarna i den här förinställningen"
 
-#: src/contents/ui/PresetsLocalPage.qml:342
+#: src/contents/ui/PresetsLocalPage.qml:346
 msgid "Rename this preset"
 msgstr "Byt namn på den här förinställningen"
 
-#: src/contents/ui/PresetsLocalPage.qml:350
+#: src/contents/ui/PresetsLocalPage.qml:354
 msgid "Delete this preset"
 msgstr "Ta bort den här förinställningen"
 
@@ -4267,33 +4281,33 @@ msgstr "(Högtalare)"
 msgid "Output Level Meter"
 msgstr "Nivåmätare för utgången"
 
-#: src/presets_manager.cpp:799 src/presets_manager.cpp:806
-#: src/presets_manager.cpp:816 src/presets_manager.cpp:823
-#: src/presets_manager.cpp:833 src/presets_manager.cpp:842
+#: src/presets_manager.cpp:984 src/presets_manager.cpp:991
+#: src/presets_manager.cpp:1001 src/presets_manager.cpp:1008
+#: src/presets_manager.cpp:1018 src/presets_manager.cpp:1027
 msgid "Preset not loaded correctly"
 msgstr "Förinställningen kunde inte läsas in korrekt"
 
-#: src/presets_manager.cpp:799
+#: src/presets_manager.cpp:984
 msgid "Wrong format in excluded apps list"
 msgstr "Felaktigt format i listan över undantagna program"
 
-#: src/presets_manager.cpp:807
+#: src/presets_manager.cpp:992
 msgid "Generic error while loading excluded apps list"
 msgstr "Ett fel uppstod när listan över undantagna program lästes in"
 
-#: src/presets_manager.cpp:816
+#: src/presets_manager.cpp:1001
 msgid "Wrong format in effects list"
 msgstr "Felaktigt format i effektlistan"
 
-#: src/presets_manager.cpp:823
+#: src/presets_manager.cpp:1008
 msgid "Generic error while loading effects list"
 msgstr "Ett fel uppstod när effektlistan lästes in"
 
-#: src/presets_manager.cpp:834
+#: src/presets_manager.cpp:1019
 msgid "One or more parameters have a wrong format"
 msgstr "En eller flera parametrar har fel format"
 
-#: src/presets_manager.cpp:843
+#: src/presets_manager.cpp:1028
 msgid "Generic error while loading the effect"
 msgstr "Ett fel uppstod när effekten lästes in"
 

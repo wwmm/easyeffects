@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2026-12-30 22:21-0300\n"
+"POT-Creation-Date: 2027-01-01 18:13+0000\n"
 "PO-Revision-Date: 2026-12-29 21:49+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remus-"
 "gabriel@users.noreply.hosted.weblate.org>\n"
@@ -179,19 +179,19 @@ msgstr "Controale"
 msgid "Reference"
 msgstr "Referință"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:208
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:209
 #: src/contents/ui/LevelMeter.qml:199
 msgctxt "EBU R 128 loudness measure"
 msgid "Momentary"
 msgstr "Momentană"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:218
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:219
 #: src/contents/ui/LevelMeter.qml:209
 msgctxt "EBU R 128 loudness measure"
 msgid "Short-term"
 msgstr "Pe termen scurt"
 
-#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:228
+#: src/contents/ui/Autogain.qml:79 src/contents/ui/Autogain.qml:229
 #: src/contents/ui/LevelMeter.qml:219
 msgctxt "EBU R 128 loudness measure"
 msgid "Integrated"
@@ -245,25 +245,25 @@ msgstr "Câștigul maxim"
 msgid "Reset after silence"
 msgstr "Reinițializează după ieșirea din modul silențios"
 
-#: src/contents/ui/Autogain.qml:203 src/contents/ui/Autogain.qml:258
+#: src/contents/ui/Autogain.qml:204 src/contents/ui/Autogain.qml:259
 #: src/contents/ui/BassLoudness.qml:67 src/contents/ui/LevelMeter.qml:187
 msgid "Loudness"
 msgstr "Intensitate sonoră"
 
-#: src/contents/ui/Autogain.qml:238 src/contents/ui/LevelMeter.qml:229
+#: src/contents/ui/Autogain.qml:239 src/contents/ui/LevelMeter.qml:229
 msgid "Relative"
 msgstr "Relativă"
 
-#: src/contents/ui/Autogain.qml:248 src/contents/ui/Crusher.qml:192
+#: src/contents/ui/Autogain.qml:249 src/contents/ui/Crusher.qml:192
 #: src/contents/ui/LevelMeter.qml:239
 msgid "Range"
 msgstr "Interval"
 
-#: src/contents/ui/Autogain.qml:268
+#: src/contents/ui/Autogain.qml:269
 msgid "Output gain"
 msgstr "Câștig de ieșire"
 
-#: src/contents/ui/Autogain.qml:293 src/contents/ui/Autotune.qml:409
+#: src/contents/ui/Autogain.qml:294 src/contents/ui/Autotune.qml:409
 #: src/contents/ui/BassEnhancer.qml:205 src/contents/ui/BassLoudness.qml:126
 #: src/contents/ui/Compressor.qml:916 src/contents/ui/Convolver.qml:522
 #: src/contents/ui/Crossfeed.qml:166 src/contents/ui/Crusher.qml:236
@@ -278,26 +278,26 @@ msgstr "Câștig de ieșire"
 #: src/contents/ui/MultibandCompressor.qml:1009
 #: src/contents/ui/MultibandGate.qml:984
 #: src/contents/ui/MultibandLimiter.qml:952 src/contents/ui/Pitch.qml:268
-#: src/contents/ui/Reverb.qml:318 src/contents/ui/RNNoise.qml:320
+#: src/contents/ui/RNNoise.qml:320 src/contents/ui/Reverb.qml:318
 #: src/contents/ui/Speex.qml:177 src/contents/ui/StereoTools.qml:392
 msgctxt "Library in use (plugin credit)"
 msgid "Using %1"
 msgstr "Se utilizează %1"
 
-#: src/contents/ui/Autogain.qml:310 src/contents/ui/DeepFilterNet.qml:287
+#: src/contents/ui/Autogain.qml:311 src/contents/ui/DeepFilterNet.qml:287
 #: src/contents/ui/LevelMeter.qml:273 src/contents/ui/Pitch.qml:285
 msgid "Reset history"
 msgstr "Reinițiere istoric"
 
-#: src/contents/ui/Autogain.qml:317
+#: src/contents/ui/Autogain.qml:318
 msgid "Force silence"
 msgstr "Forțează modul silențios"
 
-#: src/contents/ui/Autogain.qml:318
+#: src/contents/ui/Autogain.qml:319
 msgid "Force silence when the level is below the silence threshold"
 msgstr "Forțează modul silențios când nivelul este sub pragul de liniște"
 
-#: src/contents/ui/Autogain.qml:330 src/contents/ui/Autotune.qml:437
+#: src/contents/ui/Autogain.qml:331 src/contents/ui/Autotune.qml:437
 #: src/contents/ui/DeepFilterNet.qml:295 src/contents/ui/LevelMeter.qml:281
 #: src/contents/ui/Pitch.qml:313
 msgid "Reset settings"
@@ -310,8 +310,8 @@ msgstr "Reglare"
 #: src/contents/ui/Autotune.qml:108 src/contents/ui/Compressor.qml:79
 #: src/contents/ui/Compressor.qml:318 src/contents/ui/Crusher.qml:97
 #: src/contents/ui/Deesser.qml:89 src/contents/ui/Delay.qml:71
-#: src/contents/ui/Delay.qml:224 src/contents/ui/EqualizerBandMenu.qml:61
-#: src/contents/ui/Equalizer.qml:144 src/contents/ui/Expander.qml:79
+#: src/contents/ui/Delay.qml:224 src/contents/ui/Equalizer.qml:144
+#: src/contents/ui/EqualizerBandMenu.qml:61 src/contents/ui/Expander.qml:79
 #: src/contents/ui/Expander.qml:278 src/contents/ui/Gate.qml:295
 #: src/contents/ui/Limiter.qml:72 src/contents/ui/Loudness.qml:74
 #: src/contents/ui/MidSideEqualizer.qml:138
@@ -526,7 +526,7 @@ msgstr "Ascultă"
 #: src/contents/ui/MultibandCompressor.qml:1058
 #: src/contents/ui/MultibandGate.qml:1033
 #: src/contents/ui/MultibandLimiter.qml:1021 src/contents/ui/Preamp.qml:184
-#: src/contents/ui/Reverb.qml:357 src/contents/ui/RNNoise.qml:345
+#: src/contents/ui/RNNoise.qml:345 src/contents/ui/Reverb.qml:357
 #: src/contents/ui/Speex.qml:195 src/contents/ui/StereoTools.qml:424
 #: src/contents/ui/VoiceSuppressor.qml:186
 msgid "Reset"
@@ -561,7 +561,7 @@ msgstr "Adăugați la aplicațiile excluse"
 #: src/contents/ui/PageStreamsEffects.qml:170
 #: src/contents/ui/PresetsAutoloadPage.qml:176
 #: src/contents/ui/PresetsCommunityPage.qml:104
-#: src/contents/ui/PresetsLocalPage.qml:193 src/contents/ui/RNNoise.qml:228
+#: src/contents/ui/PresetsLocalPage.qml:197 src/contents/ui/RNNoise.qml:228
 msgid "Empty List"
 msgstr "Listă goală"
 
@@ -729,7 +729,7 @@ msgstr "Legătură"
 #: src/contents/ui/Compressor.qml:294 src/contents/ui/Expander.qml:254
 #: src/contents/ui/Gate.qml:271 src/contents/ui/Limiter.qml:227
 #: src/contents/ui/MultibandLimiter.qml:320
-#: src/contents/ui/PageStreamsEffects.qml:551
+#: src/contents/ui/PageStreamsEffects.qml:560
 msgid "Input device"
 msgstr "Dispozitiv de intrare"
 
@@ -887,7 +887,7 @@ msgid "High-pass"
 msgstr "Trece-sus"
 
 #: src/contents/ui/Compressor.qml:433 src/contents/ui/Compressor.qml:447
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Equalizer.qml:162
+#: src/contents/ui/Equalizer.qml:162 src/contents/ui/EqualizerBandMenu.qml:51
 #: src/contents/ui/Expander.qml:389 src/contents/ui/Expander.qml:403
 #: src/contents/ui/Filter.qml:111 src/contents/ui/Gate.qml:407
 #: src/contents/ui/Gate.qml:421 src/contents/ui/MidSideEqualizer.qml:156
@@ -1009,80 +1009,6 @@ msgstr "Anvelopă"
 msgid "Stereo split"
 msgstr "Separare stereo"
 
-#: src/contents/ui/ConvolverImpulseDialog.qml:49
-msgid "Imported a new Convolver impulse file."
-msgstr "A fost importat un nou fișier de impuls al procesorului de convoluție."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:51
-msgid "Failed to import the Convolver impulse file."
-msgstr "Importarea fișierului de impuls al procesorului de convoluție a eșuat."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:65
-#: src/contents/ui/MenuAddPlugins.qml:194
-#: src/contents/ui/PresetsCommunityPage.qml:64
-#: src/contents/ui/PresetsLocalPage.qml:164
-msgid "Search"
-msgstr "Caută"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:108
-msgid "Remove Impulse Response"
-msgstr "Elimină răspunsul la impuls"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:109
-msgid "Are you sure you want to remove this impulse response from the list?"
-msgstr ""
-"Sunteți sigur că doriți să eliminați acest răspuns la impuls din listă?"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:113
-msgid "Removed the %1 Convolver impulse."
-msgstr "S-a eliminat impulsul procesorului de convoluție %1."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:115
-msgid "Failed to remove the %1 Convolver impulse."
-msgstr "Eliminarea impulsului procesorului de convoluție %1 a eșuat."
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:123
-msgid "Rename Impulse"
-msgstr "Redenumire impuls"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:128
-#: src/contents/ui/PresetsLocalPage.qml:253
-msgid "Rename"
-msgstr "Redenumește"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:138
-msgid "Renamed the %1 impulse to %2"
-msgstr "Impulsul %1 a fost redenumit %2"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:140
-msgid "Failed to rename the %1 impulse to %2"
-msgstr "Redenumirea impulsului %1 în %2 a eșuat"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:148
-#: src/contents/ui/HearingTestDialog.qml:224
-#: src/contents/ui/PresetsLocalPage.qml:287
-msgid "Cancel"
-msgstr "Anulare"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:187
-msgid "Rename this impulse"
-msgstr "Redenumește acest impuls"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:195
-msgid "Delete this impulse"
-msgstr "Elimină acest impuls"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:234
-msgid "Import impulse"
-msgstr "Importă impuls"
-
-#: src/contents/ui/ConvolverImpulseDialog.qml:244
-#: src/contents/ui/HearingTestDialog.qml:47
-#: src/contents/ui/MenuAddPlugins.qml:210 src/contents/ui/PresetsDialog.qml:126
-msgctxt "@action:button"
-msgid "Close"
-msgstr "Închide"
-
 #: src/contents/ui/Convolver.qml:65
 msgid "Loaded the %1 Convolver impulse."
 msgstr "S-a încărcat impulsul procesorului de convoluție %1."
@@ -1187,6 +1113,80 @@ msgstr "Amplitudine stereo"
 msgid "Autogain"
 msgstr "Câștig automat"
 
+#: src/contents/ui/ConvolverImpulseDialog.qml:49
+msgid "Imported a new Convolver impulse file."
+msgstr "A fost importat un nou fișier de impuls al procesorului de convoluție."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:51
+msgid "Failed to import the Convolver impulse file."
+msgstr "Importarea fișierului de impuls al procesorului de convoluție a eșuat."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:65
+#: src/contents/ui/MenuAddPlugins.qml:194
+#: src/contents/ui/PresetsCommunityPage.qml:64
+#: src/contents/ui/PresetsLocalPage.qml:168
+msgid "Search"
+msgstr "Caută"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:108
+msgid "Remove Impulse Response"
+msgstr "Elimină răspunsul la impuls"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:109
+msgid "Are you sure you want to remove this impulse response from the list?"
+msgstr ""
+"Sunteți sigur că doriți să eliminați acest răspuns la impuls din listă?"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:113
+msgid "Removed the %1 Convolver impulse."
+msgstr "S-a eliminat impulsul procesorului de convoluție %1."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:115
+msgid "Failed to remove the %1 Convolver impulse."
+msgstr "Eliminarea impulsului procesorului de convoluție %1 a eșuat."
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:123
+msgid "Rename Impulse"
+msgstr "Redenumire impuls"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:128
+#: src/contents/ui/PresetsLocalPage.qml:257
+msgid "Rename"
+msgstr "Redenumește"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:138
+msgid "Renamed the %1 impulse to %2"
+msgstr "Impulsul %1 a fost redenumit %2"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:140
+msgid "Failed to rename the %1 impulse to %2"
+msgstr "Redenumirea impulsului %1 în %2 a eșuat"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:148
+#: src/contents/ui/HearingTestDialog.qml:224
+#: src/contents/ui/PresetsLocalPage.qml:291
+msgid "Cancel"
+msgstr "Anulare"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:187
+msgid "Rename this impulse"
+msgstr "Redenumește acest impuls"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:195
+msgid "Delete this impulse"
+msgstr "Elimină acest impuls"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:234
+msgid "Import impulse"
+msgstr "Importă impuls"
+
+#: src/contents/ui/ConvolverImpulseDialog.qml:244
+#: src/contents/ui/HearingTestDialog.qml:47
+#: src/contents/ui/MenuAddPlugins.qml:210 src/contents/ui/PresetsDialog.qml:126
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Închide"
+
 #: src/contents/ui/ConvolverSofaDialog.qml:32
 msgid "Target Orientation"
 msgstr "Orientarea către obiectiv"
@@ -1250,7 +1250,7 @@ msgstr "Preconfigurări pentru amestecare încrucișată"
 msgid "Default"
 msgstr "Implicit"
 
-#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:720
+#: src/contents/ui/Crossfeed.qml:183 src/contents/ui/PageStreamsEffects.qml:729
 #: src/contents/ui/PreferencesSheet.qml:67 src/contents/ui/Reverb.qml:335
 msgid "Presets"
 msgstr "Preconfigurări"
@@ -1307,22 +1307,6 @@ msgstr "Reducere"
 msgid "Low frequency oscillator"
 msgstr "Oscilator de joasă frecvență"
 
-#: src/contents/ui/CrystalizerBand.qml:58
-#: src/contents/ui/EqualizerBandMenu.qml:187
-#: src/contents/ui/MultibandCompressor.qml:90
-#: src/contents/ui/MultibandGate.qml:90
-#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
-#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
-msgid "Mute"
-msgstr "Dezactivare sunet"
-
-#: src/contents/ui/CrystalizerBand.qml:69
-#: src/contents/ui/MultibandCompressor.qml:108
-#: src/contents/ui/MultibandGate.qml:108
-#: src/contents/ui/MultibandLimiter.qml:430
-msgid "Bypass"
-msgstr "Derivare"
-
 #: src/contents/ui/Crystalizer.qml:110
 msgid "Oversampling quality"
 msgstr "Calitatea supraeșantionării"
@@ -1343,6 +1327,22 @@ msgstr "Intensitate adaptativă"
 #: src/contents/ui/Crystalizer.qml:192
 msgid "Fixed quantum"
 msgstr "Cuantum fix"
+
+#: src/contents/ui/CrystalizerBand.qml:58
+#: src/contents/ui/EqualizerBandMenu.qml:187
+#: src/contents/ui/MultibandCompressor.qml:90
+#: src/contents/ui/MultibandGate.qml:90
+#: src/contents/ui/MultibandLimiter.qml:412 src/contents/ui/Preamp.qml:144
+#: src/contents/ui/StereoTools.qml:210 src/contents/ui/StereoTools.qml:242
+msgid "Mute"
+msgstr "Dezactivare sunet"
+
+#: src/contents/ui/CrystalizerBand.qml:69
+#: src/contents/ui/MultibandCompressor.qml:108
+#: src/contents/ui/MultibandGate.qml:108
+#: src/contents/ui/MultibandLimiter.qml:430
+msgid "Bypass"
+msgstr "Derivare"
 
 #: src/contents/ui/DeepFilterNet.qml:67
 msgid "%1 model is not installed. Audio passes through unprocessed."
@@ -1513,15 +1513,20 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "Nu există descriere"
 
-#: src/contents/ui/DelegatePluginsList.qml:121
+#: src/contents/ui/DelegatePluginsList.qml:122
 msgid "Toggle this effect"
 msgstr "Activează acest efect"
 
-#: src/contents/ui/DelegatePluginsList.qml:129
+#: src/contents/ui/DelegatePluginsList.qml:130
 msgid "Rename this effect"
 msgstr "Redenumește acest efect"
 
-#: src/contents/ui/DelegatePluginsList.qml:135
+#: src/contents/ui/DelegatePluginsList.qml:136
+#, fuzzy
+msgid "Duplicate this effect"
+msgstr "Activează acest efect"
+
+#: src/contents/ui/DelegatePluginsList.qml:142
 msgid "Remove this effect"
 msgstr "Elimină acest efect"
 
@@ -1613,123 +1618,6 @@ msgstr ""
 #: src/contents/ui/Main.qml:388 src/contents/ui/StereoTools.qml:59
 msgid "Input"
 msgstr "Intrare"
-
-#: src/contents/ui/EqualizerBandMenu.qml:34
-#: src/contents/ui/MultibandCompressor.qml:708
-#: src/contents/ui/MultibandCompressor.qml:984
-#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:959
-#: src/contents/ui/MultibandLimiter.qml:800
-#: src/contents/ui/MultibandLimiter.qml:860
-msgctxt "Number of the band"
-msgid "Band %1"
-msgstr "Banda %1"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Bell"
-msgstr "Clopot"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "High-shelf"
-msgstr "Atenuare/Accentuară înalte"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Low-shelf"
-msgstr "Atenuare/Accentuară joase"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Notch"
-msgstr "Decupaj de frecvență"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Resonance"
-msgstr "Rezonanță"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Allpass"
-msgstr "Trece-tot"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Bandpass"
-msgstr "Trece-bandă"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Ladder-pass"
-msgstr "Trece-scară"
-
-#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
-msgctxt "Filter type"
-msgid "Ladder-rejection"
-msgstr "Rejectare-scară"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "RLC (BT)"
-msgstr "RLC (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "RLC (MT)"
-msgstr "RLC (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "BWC (BT)"
-msgstr "BWC (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "BWC (MT)"
-msgstr "BWC (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "LRX (BT)"
-msgstr "LRX (BT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "LRX (MT)"
-msgstr "LRX (MT)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
-msgctxt "Filter mode"
-msgid "APO (DR)"
-msgstr "APO (DR)"
-
-#: src/contents/ui/EqualizerBandMenu.qml:75 src/contents/ui/Filter.qml:121
-#: src/contents/ui/PreferencesSheet.qml:724
-msgctxt "Filter parameter"
-msgid "Slope"
-msgstr "Pantă"
-
-#: src/contents/ui/EqualizerBandMenu.qml:96 src/contents/ui/Filter.qml:142
-#: src/contents/ui/PipeWirePage.qml:429
-msgid "Frequency"
-msgstr "Frecvență"
-
-#: src/contents/ui/EqualizerBandMenu.qml:142 src/contents/ui/Filter.qml:189
-msgid "Quality"
-msgstr "Calitate"
-
-#: src/contents/ui/EqualizerBandMenu.qml:165 src/contents/ui/Filter.qml:158
-msgid "Width"
-msgstr "Lățime"
-
-#: src/contents/ui/EqualizerBandMenu.qml:199
-#: src/contents/ui/MultibandCompressor.qml:99
-#: src/contents/ui/MultibandGate.qml:99
-#: src/contents/ui/MultibandLimiter.qml:421
-msgctxt "Audio isolation"
-msgid "Solo"
-msgstr "Solo"
 
 #: src/contents/ui/Equalizer.qml:72 src/contents/ui/Equalizer.qml:112
 #: src/contents/ui/MidSideEqualizer.qml:66
@@ -1921,6 +1809,123 @@ msgstr "Importare APO (egalizator grafic)"
 #: src/contents/ui/Equalizer.qml:403 src/contents/ui/MidSideEqualizer.qml:391
 msgid "Export APO"
 msgstr "Exportare APO"
+
+#: src/contents/ui/EqualizerBandMenu.qml:34
+#: src/contents/ui/MultibandCompressor.qml:708
+#: src/contents/ui/MultibandCompressor.qml:984
+#: src/contents/ui/MultibandGate.qml:683 src/contents/ui/MultibandGate.qml:959
+#: src/contents/ui/MultibandLimiter.qml:800
+#: src/contents/ui/MultibandLimiter.qml:860
+msgctxt "Number of the band"
+msgid "Band %1"
+msgstr "Banda %1"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Bell"
+msgstr "Clopot"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "High-shelf"
+msgstr "Atenuare/Accentuară înalte"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Low-shelf"
+msgstr "Atenuare/Accentuară joase"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Notch"
+msgstr "Decupaj de frecvență"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Resonance"
+msgstr "Rezonanță"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Allpass"
+msgstr "Trece-tot"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Bandpass"
+msgstr "Trece-bandă"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Ladder-pass"
+msgstr "Trece-scară"
+
+#: src/contents/ui/EqualizerBandMenu.qml:51 src/contents/ui/Filter.qml:69
+msgctxt "Filter type"
+msgid "Ladder-rejection"
+msgstr "Rejectare-scară"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "RLC (BT)"
+msgstr "RLC (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "RLC (MT)"
+msgstr "RLC (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "BWC (BT)"
+msgstr "BWC (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "BWC (MT)"
+msgstr "BWC (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "LRX (BT)"
+msgstr "LRX (BT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "LRX (MT)"
+msgstr "LRX (MT)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:65 src/contents/ui/Filter.qml:83
+msgctxt "Filter mode"
+msgid "APO (DR)"
+msgstr "APO (DR)"
+
+#: src/contents/ui/EqualizerBandMenu.qml:75 src/contents/ui/Filter.qml:121
+#: src/contents/ui/PreferencesSheet.qml:724
+msgctxt "Filter parameter"
+msgid "Slope"
+msgstr "Pantă"
+
+#: src/contents/ui/EqualizerBandMenu.qml:96 src/contents/ui/Filter.qml:142
+#: src/contents/ui/PipeWirePage.qml:429
+msgid "Frequency"
+msgstr "Frecvență"
+
+#: src/contents/ui/EqualizerBandMenu.qml:142 src/contents/ui/Filter.qml:189
+msgid "Quality"
+msgstr "Calitate"
+
+#: src/contents/ui/EqualizerBandMenu.qml:165 src/contents/ui/Filter.qml:158
+msgid "Width"
+msgstr "Lățime"
+
+#: src/contents/ui/EqualizerBandMenu.qml:199
+#: src/contents/ui/MultibandCompressor.qml:99
+#: src/contents/ui/MultibandGate.qml:99
+#: src/contents/ui/MultibandLimiter.qml:421
+msgctxt "Audio isolation"
+msgid "Solo"
+msgstr "Solo"
 
 #: src/contents/ui/Exciter.qml:161
 msgid "Ceil active"
@@ -2617,12 +2622,12 @@ msgstr "Efectele audio sunt activate."
 msgid "Audio effects are disabled."
 msgstr "Efectele audio sunt dezactivate."
 
-#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:551
+#: src/contents/ui/Main.qml:405 src/contents/ui/PageStreamsEffects.qml:560
 msgctxt "Applications reproducing audio"
 msgid "Players"
 msgstr "Reproducătoare"
 
-#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:560
+#: src/contents/ui/Main.qml:421 src/contents/ui/PageStreamsEffects.qml:569
 msgctxt "Devices recording audio"
 msgid "Recorders"
 msgstr "Înregistrătoare"
@@ -2908,36 +2913,45 @@ msgstr "Extinde lista de efecte ale canalului (pipeline)"
 msgid "Reduce the list of effects pipeline"
 msgstr "Reduce lista de efecte ale canalului (pipeline)"
 
-#: src/contents/ui/PageStreamsEffects.qml:560
+#: src/contents/ui/PageStreamsEffects.qml:540
+msgid "%1 effect has been duplicated."
+msgstr ""
+
+#: src/contents/ui/PageStreamsEffects.qml:542
+#, fuzzy
+msgid "An error occurred while duplicating the %1 effect."
+msgstr "Eroare generică în timpul încărcării efectului"
+
+#: src/contents/ui/PageStreamsEffects.qml:569
 msgid "Output device"
 msgstr "Dispozitiv de ieșire"
 
-#: src/contents/ui/PageStreamsEffects.qml:733
+#: src/contents/ui/PageStreamsEffects.qml:742
 msgid "Excluded apps"
 msgstr "Aplicații excluse"
 
-#: src/contents/ui/PageStreamsEffects.qml:746
-#: src/contents/ui/PageStreamsEffects.qml:764
+#: src/contents/ui/PageStreamsEffects.qml:755
+#: src/contents/ui/PageStreamsEffects.qml:773
 msgid "Input monitoring"
 msgstr "Monitorizarea intrării"
 
-#: src/contents/ui/PageStreamsEffects.qml:773
+#: src/contents/ui/PageStreamsEffects.qml:782
 msgid "Toggle input monitoring"
 msgstr "Activează/dezactivează monitorizarea semnalului de intrare"
 
-#: src/contents/ui/PageStreamsEffects.qml:793
+#: src/contents/ui/PageStreamsEffects.qml:802
 msgid "Set input monitoring volume"
 msgstr "Stabilește volumul de monitorizare a semnalului de intrare"
 
-#: src/contents/ui/PageStreamsEffects.qml:812
+#: src/contents/ui/PageStreamsEffects.qml:821
 msgid "Monitoring volume"
 msgstr "Monitorizează volumul"
 
-#: src/contents/ui/PageStreamsEffects.qml:847
+#: src/contents/ui/PageStreamsEffects.qml:856
 msgid "Share audio"
 msgstr "Partajează fluxul audio"
 
-#: src/contents/ui/PageStreamsEffects.qml:848
+#: src/contents/ui/PageStreamsEffects.qml:857
 msgid "Send the processed desktop audio to the virtual source"
 msgstr ""
 "Trimite fluxul audio procesat al mediului de birou către sursa virtuală"
@@ -3746,7 +3760,7 @@ msgid "Refresh"
 msgstr "Actualizare"
 
 #: src/contents/ui/PresetsCommunityPage.qml:129
-#: src/contents/ui/PresetsLocalPage.qml:326
+#: src/contents/ui/PresetsLocalPage.qml:330
 msgid "Load this preset"
 msgstr "Încarcă această preconfigurare"
 
@@ -3822,73 +3836,146 @@ msgstr "Importă fișierul de preconfigurare"
 msgid "Create new preset"
 msgstr "Creează o preconfigurare nouă"
 
-#: src/contents/ui/PresetsLocalPage.qml:118
+#: src/contents/ui/PresetsLocalPage.qml:123
 msgid "Created a new local preset: %1"
 msgstr "A fost creată o preconfigurare locală nouă: %1"
 
-#: src/contents/ui/PresetsLocalPage.qml:122
+#: src/contents/ui/PresetsLocalPage.qml:127
 msgid "Failed to create a new local preset: %1"
 msgstr "Crearea unei noi preconfigurării locale a eșuat: %1"
 
-#: src/contents/ui/PresetsLocalPage.qml:150
+#: src/contents/ui/PresetsLocalPage.qml:154
 msgid "Export presets"
 msgstr "Exportă preconfigurări"
 
-#: src/contents/ui/PresetsLocalPage.qml:212
+#: src/contents/ui/PresetsLocalPage.qml:216
 msgid "Save Preset"
 msgstr "Salvează preconfigurarea"
 
-#: src/contents/ui/PresetsLocalPage.qml:214
+#: src/contents/ui/PresetsLocalPage.qml:218
 msgid "Save current settings to the preset: %1"
 msgstr "Salvează parametrii actuali în preconfigurarea: %1"
 
-#: src/contents/ui/PresetsLocalPage.qml:220
+#: src/contents/ui/PresetsLocalPage.qml:224
 msgid "Saved the current settings to %1 local preset."
 msgstr "Configurația curentă a fost salvată în preconfigurarea locală %1."
 
-#: src/contents/ui/PresetsLocalPage.qml:222
+#: src/contents/ui/PresetsLocalPage.qml:226
 msgid "Failed to save the current settings to %1 local preset."
 msgstr "Salvarea configurației curente în preconfigurarea locală %1 a eșuat."
 
-#: src/contents/ui/PresetsLocalPage.qml:230
+#: src/contents/ui/PresetsLocalPage.qml:234
 msgid "Remove Preset"
 msgstr "Elimină preconfigurarea"
 
-#: src/contents/ui/PresetsLocalPage.qml:232
+#: src/contents/ui/PresetsLocalPage.qml:236
 msgid "Are you sure you want to remove the preset %1 from the list?"
 msgstr "Sunteți sigur că doriți să eliminați preconfigurarea %1 din listă?"
 
-#: src/contents/ui/PresetsLocalPage.qml:238
+#: src/contents/ui/PresetsLocalPage.qml:242
 msgid "Removed the %1 local preset."
 msgstr "A fost eliminată preconfigurarea locală %1."
 
-#: src/contents/ui/PresetsLocalPage.qml:240
+#: src/contents/ui/PresetsLocalPage.qml:244
 msgid "Failed to remove the %1 local preset."
 msgstr "Eliminarea preconfigurării locale %1 a eșuat."
 
-#: src/contents/ui/PresetsLocalPage.qml:248
+#: src/contents/ui/PresetsLocalPage.qml:252
 msgid "Rename Preset"
 msgstr "Redenumește preconfigurarea"
 
-#: src/contents/ui/PresetsLocalPage.qml:278
+#: src/contents/ui/PresetsLocalPage.qml:282
 msgid "Renamed the %1 local preset to %2"
 msgstr "Preconfigurarea locală %1 a fost redenumită %2"
 
-#: src/contents/ui/PresetsLocalPage.qml:280
+#: src/contents/ui/PresetsLocalPage.qml:284
 msgid "Failed to rename the %1 local preset to %2"
 msgstr "Redenumirea preconfigurării locale %1 în %2 a eșuat"
 
-#: src/contents/ui/PresetsLocalPage.qml:334
+#: src/contents/ui/PresetsLocalPage.qml:338
 msgid "Save settings to this preset"
 msgstr "Salvează parametrii în această preconfigurare"
 
-#: src/contents/ui/PresetsLocalPage.qml:342
+#: src/contents/ui/PresetsLocalPage.qml:346
 msgid "Rename this preset"
 msgstr "Redenumește această preconfigurare"
 
-#: src/contents/ui/PresetsLocalPage.qml:350
+#: src/contents/ui/PresetsLocalPage.qml:354
 msgid "Delete this preset"
 msgstr "Șterge această preconfigurare"
+
+#: src/contents/ui/RNNoise.qml:60
+msgid "Imported a new RNNoise model file."
+msgstr "A fost importat un nou fișier de model RNNoise."
+
+#: src/contents/ui/RNNoise.qml:62
+msgid "Failed to import the RNNoise model file."
+msgstr "Importarea fișierului de model RNNoise a eșuat."
+
+#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
+#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
+msgid "Standard RNNoise model"
+msgstr "Model standard RNNoise"
+
+#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
+#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
+msgctxt "RNNoise model in use"
+msgid "Using %1"
+msgstr "Se utilizează %1"
+
+#: src/contents/ui/RNNoise.qml:75
+msgid "Standard RNNoise model loaded."
+msgstr "Model standard RNNoise a fost încărcat."
+
+#: src/contents/ui/RNNoise.qml:80 src/contents/ui/RNNoise.qml:302
+msgid "Using %1 Model"
+msgstr "Utilizând modelul %1"
+
+#: src/contents/ui/RNNoise.qml:82
+msgid "Loaded the %1 RNNoise model."
+msgstr "A fost încărcat modelul RNNoise %1."
+
+#: src/contents/ui/RNNoise.qml:86
+msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
+msgstr ""
+"Nu s-a putut încărca modelul %1. Se revine la modelul standard RNNoise."
+
+#: src/contents/ui/RNNoise.qml:105
+msgid "Voice Detection"
+msgstr "Detectare voce"
+
+#: src/contents/ui/RNNoise.qml:142
+msgid "Wet level"
+msgstr "Nivelul umed"
+
+#: src/contents/ui/RNNoise.qml:158
+msgctxt "Noise reduction control"
+msgid "Release"
+msgstr "Restaurare"
+
+#: src/contents/ui/RNNoise.qml:182
+msgid "Use the Standard model"
+msgstr "Utilizează modelul standard"
+
+#: src/contents/ui/RNNoise.qml:193
+msgid "User Models"
+msgstr "Modele utilizator"
+
+#: src/contents/ui/RNNoise.qml:259
+msgid "Delete this model"
+msgstr "Șterge acest model"
+
+#: src/contents/ui/RNNoise.qml:264
+msgid "Removed the %1 RNNoise model."
+msgstr "A fost eliminat modelul RNNoise %1."
+
+#: src/contents/ui/RNNoise.qml:266
+msgid "Failed to remove the %1 RNNoise model."
+msgstr "Eliminarea modelului RNNoise %1 a eșuat."
+
+#: src/contents/ui/RNNoise.qml:337
+msgid "Import model"
+msgstr "Importare model"
 
 #: src/contents/ui/Reverb.qml:66
 msgid "Room size"
@@ -3981,79 +4068,6 @@ msgstr "Discotecă"
 msgctxt "Reverb preset"
 msgid "Large occupied hall"
 msgstr "Sală mare ocupată"
-
-#: src/contents/ui/RNNoise.qml:60
-msgid "Imported a new RNNoise model file."
-msgstr "A fost importat un nou fișier de model RNNoise."
-
-#: src/contents/ui/RNNoise.qml:62
-msgid "Failed to import the RNNoise model file."
-msgstr "Importarea fișierului de model RNNoise a eșuat."
-
-#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
-#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
-msgid "Standard RNNoise model"
-msgstr "Model standard RNNoise"
-
-#: src/contents/ui/RNNoise.qml:73 src/contents/ui/RNNoise.qml:84
-#: src/contents/ui/RNNoise.qml:298 src/contents/ui/RNNoise.qml:300
-msgctxt "RNNoise model in use"
-msgid "Using %1"
-msgstr "Se utilizează %1"
-
-#: src/contents/ui/RNNoise.qml:75
-msgid "Standard RNNoise model loaded."
-msgstr "Model standard RNNoise a fost încărcat."
-
-#: src/contents/ui/RNNoise.qml:80 src/contents/ui/RNNoise.qml:302
-msgid "Using %1 Model"
-msgstr "Utilizând modelul %1"
-
-#: src/contents/ui/RNNoise.qml:82
-msgid "Loaded the %1 RNNoise model."
-msgstr "A fost încărcat modelul RNNoise %1."
-
-#: src/contents/ui/RNNoise.qml:86
-msgid "Failed to load the %1 model. Fallback to Standard RNNoise model."
-msgstr ""
-"Nu s-a putut încărca modelul %1. Se revine la modelul standard RNNoise."
-
-#: src/contents/ui/RNNoise.qml:105
-msgid "Voice Detection"
-msgstr "Detectare voce"
-
-#: src/contents/ui/RNNoise.qml:142
-msgid "Wet level"
-msgstr "Nivelul umed"
-
-#: src/contents/ui/RNNoise.qml:158
-msgctxt "Noise reduction control"
-msgid "Release"
-msgstr "Restaurare"
-
-#: src/contents/ui/RNNoise.qml:182
-msgid "Use the Standard model"
-msgstr "Utilizează modelul standard"
-
-#: src/contents/ui/RNNoise.qml:193
-msgid "User Models"
-msgstr "Modele utilizator"
-
-#: src/contents/ui/RNNoise.qml:259
-msgid "Delete this model"
-msgstr "Șterge acest model"
-
-#: src/contents/ui/RNNoise.qml:264
-msgid "Removed the %1 RNNoise model."
-msgstr "A fost eliminat modelul RNNoise %1."
-
-#: src/contents/ui/RNNoise.qml:266
-msgid "Failed to remove the %1 RNNoise model."
-msgstr "Eliminarea modelului RNNoise %1 a eșuat."
-
-#: src/contents/ui/RNNoise.qml:337
-msgid "Import model"
-msgstr "Importare model"
 
 #: src/contents/ui/ShortcutsSheet.qml:67
 msgid "Show help"
@@ -4289,33 +4303,33 @@ msgstr "(Difuzoare)"
 msgid "Output Level Meter"
 msgstr "Vumetru de ieșire"
 
-#: src/presets_manager.cpp:799 src/presets_manager.cpp:806
-#: src/presets_manager.cpp:816 src/presets_manager.cpp:823
-#: src/presets_manager.cpp:833 src/presets_manager.cpp:842
+#: src/presets_manager.cpp:984 src/presets_manager.cpp:991
+#: src/presets_manager.cpp:1001 src/presets_manager.cpp:1008
+#: src/presets_manager.cpp:1018 src/presets_manager.cpp:1027
 msgid "Preset not loaded correctly"
 msgstr "Preconfigurarea nu a fost încărcată corect"
 
-#: src/presets_manager.cpp:799
+#: src/presets_manager.cpp:984
 msgid "Wrong format in excluded apps list"
 msgstr "Format greșit în lista de aplicații excluse"
 
-#: src/presets_manager.cpp:807
+#: src/presets_manager.cpp:992
 msgid "Generic error while loading excluded apps list"
 msgstr "Eroare generică în timpul încărcării listei de aplicații excluse"
 
-#: src/presets_manager.cpp:816
+#: src/presets_manager.cpp:1001
 msgid "Wrong format in effects list"
 msgstr "Format greșit în lista de efecte"
 
-#: src/presets_manager.cpp:823
+#: src/presets_manager.cpp:1008
 msgid "Generic error while loading effects list"
 msgstr "Eroare generică în timpul încărcării listei de efecte"
 
-#: src/presets_manager.cpp:834
+#: src/presets_manager.cpp:1019
 msgid "One or more parameters have a wrong format"
 msgstr "Unul sau mai mulți parametri au un format greșit"
 
-#: src/presets_manager.cpp:843
+#: src/presets_manager.cpp:1028
 msgid "Generic error while loading the effect"
 msgstr "Eroare generică în timpul încărcării efectului"
 
