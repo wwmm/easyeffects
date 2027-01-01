@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
-"PO-Revision-Date: 2027-01-01 15:01+0000\n"
+"PO-Revision-Date: 2027-01-01 18:18+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -1005,7 +1005,7 @@ msgstr "Envelopp"
 #: src/contents/ui/Gate.qml:1039 src/contents/ui/MultibandCompressor.qml:1040
 #: src/contents/ui/MultibandGate.qml:1015
 msgid "Stereo split"
-msgstr "Separata stereokanaler"
+msgstr "Dela stereokanaler"
 
 #: src/contents/ui/Convolver.qml:65
 msgid "Loaded the %1 Convolver impulse."
@@ -4359,7 +4359,7 @@ msgstr "Korsmatning"
 
 #: src/tags_plugin_name.cpp:55
 msgid "Crosstalk Canceller"
-msgstr "Överhörningsreducering"
+msgstr "Överhörningsdämpare"
 
 #: src/tags_plugin_name.cpp:56
 msgid "Crusher"
