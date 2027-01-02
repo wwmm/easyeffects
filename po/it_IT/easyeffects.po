@@ -8,10 +8,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2027-01-01 18:13+0000\n"
+"POT-Creation-Date: 2027-01-02 15:08+0000\n"
 "PO-Revision-Date: 2027-01-01 22:55+0000\n"
-"Last-Translator: Giusy Digital <digitalone1@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: Giusy Digital "
+"<digitalone1@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/easyeffects/main/"
 "it/>\n"
 "Language: it_IT\n"
@@ -1511,19 +1511,23 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "Descrizione non impostata"
 
-#: src/contents/ui/DelegatePluginsList.qml:122
+#: src/contents/ui/DelegatePluginsList.qml:133
 msgid "Toggle this effect"
 msgstr "Abilita/disabilita questo effetto"
 
-#: src/contents/ui/DelegatePluginsList.qml:130
+#: src/contents/ui/DelegatePluginsList.qml:141
 msgid "Rename this effect"
 msgstr "Rinomina questo effetto"
 
-#: src/contents/ui/DelegatePluginsList.qml:136
+#: src/contents/ui/DelegatePluginsList.qml:147
 msgid "Duplicate this effect"
 msgstr "Duplica questo effetto"
 
-#: src/contents/ui/DelegatePluginsList.qml:142
+#: src/contents/ui/DelegatePluginsList.qml:153
+msgid "Open the manual page"
+msgstr ""
+
+#: src/contents/ui/DelegatePluginsList.qml:160
 msgid "Remove this effect"
 msgstr "Rimuovi questo effetto"
 

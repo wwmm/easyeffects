@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2027-01-01 18:13+0000\n"
+"POT-Creation-Date: 2027-01-02 15:08+0000\n"
 "PO-Revision-Date: 2025-12-13 15:00+0000\n"
 "Last-Translator: SloppyPuppy <momo.injac@gmail.com>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -1496,19 +1496,23 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr ""
 
-#: src/contents/ui/DelegatePluginsList.qml:122
+#: src/contents/ui/DelegatePluginsList.qml:133
 msgid "Toggle this effect"
 msgstr ""
 
-#: src/contents/ui/DelegatePluginsList.qml:130
+#: src/contents/ui/DelegatePluginsList.qml:141
 msgid "Rename this effect"
 msgstr ""
 
-#: src/contents/ui/DelegatePluginsList.qml:136
+#: src/contents/ui/DelegatePluginsList.qml:147
 msgid "Duplicate this effect"
 msgstr ""
 
-#: src/contents/ui/DelegatePluginsList.qml:142
+#: src/contents/ui/DelegatePluginsList.qml:153
+msgid "Open the manual page"
+msgstr ""
+
+#: src/contents/ui/DelegatePluginsList.qml:160
 msgid "Remove this effect"
 msgstr ""
 
