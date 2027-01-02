@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2027-01-02 15:08+0000\n"
-"PO-Revision-Date: 2026-12-30 13:52+0000\n"
+"POT-Creation-Date: 2027-01-01 18:13+0000\n"
+"PO-Revision-Date: 2027-01-02 14:59+0000\n"
 "Last-Translator: Andrei Stepanov <adem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/easyeffects/main/"
 "ru/>\n"
@@ -1526,23 +1526,21 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "Описание не задано"
 
+#: src/contents/ui/DelegatePluginsList.qml:122
 #: src/contents/ui/DelegatePluginsList.qml:133
 msgid "Toggle this effect"
 msgstr "Включить/отключить этот эффект"
 
+#: src/contents/ui/DelegatePluginsList.qml:130
 #: src/contents/ui/DelegatePluginsList.qml:141
 msgid "Rename this effect"
 msgstr "Переименовать этот эффект"
 
-#: src/contents/ui/DelegatePluginsList.qml:147
-#, fuzzy
+#: src/contents/ui/DelegatePluginsList.qml:136
 msgid "Duplicate this effect"
-msgstr "Включить/отключить этот эффект"
+msgstr "Дублировать этот эффект"
 
-#: src/contents/ui/DelegatePluginsList.qml:153
-msgid "Open the manual page"
-msgstr ""
-
+#: src/contents/ui/DelegatePluginsList.qml:142
 #: src/contents/ui/DelegatePluginsList.qml:160
 msgid "Remove this effect"
 msgstr "Убрать этот эффект"
@@ -2940,12 +2938,11 @@ msgstr "Свернуть список эффектов канала обрабо
 
 #: src/contents/ui/PageStreamsEffects.qml:540
 msgid "%1 effect has been duplicated."
-msgstr ""
+msgstr "Эффект %1 был дублирован."
 
 #: src/contents/ui/PageStreamsEffects.qml:542
-#, fuzzy
 msgid "An error occurred while duplicating the %1 effect."
-msgstr "Общая ошибка при загрузке эффекта"
+msgstr "Произошла ошибка при дублировании эффекта %1."
 
 #: src/contents/ui/PageStreamsEffects.qml:569
 msgid "Output device"
@@ -4658,6 +4655,10 @@ msgstr "Эквалайзер, компрессор и прочие звуков�
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "Простые звуковые эффекты"
+
+#: src/contents/ui/DelegatePluginsList.qml:153
+msgid "Open the manual page"
+msgstr ""
 
 #, fuzzy
 #~ msgctxt "Crossfeed control"
