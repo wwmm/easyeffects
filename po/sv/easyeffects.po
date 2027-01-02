@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
-"PO-Revision-Date: 2027-01-01 18:24+0000\n"
+"PO-Revision-Date: 2027-01-01 22:55+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/main/"
@@ -2267,7 +2267,7 @@ msgstr "Spela upp tonen"
 
 #: src/contents/ui/HearingTestDialog.qml:173
 msgid "Record threshold"
-msgstr "Registrera hörtröskeln"
+msgstr "Registrera tröskelvärdet"
 
 #: src/contents/ui/HearingTestDialog.qml:195
 msgid ""
@@ -2496,7 +2496,7 @@ msgstr "Mjukhet"
 #: src/contents/ui/Limiter.qml:642 src/contents/ui/MultibandLimiter.qml:394
 #: src/contents/ui/MultibandLimiter.qml:993
 msgid "Threshold boost"
-msgstr "Tröskelförstärkning"
+msgstr "Kompensera för tröskelvärdet"
 
 #: src/contents/ui/Limiter.qml:652 src/contents/ui/MultibandLimiter.qml:403
 #: src/contents/ui/MultibandLimiter.qml:1003
@@ -4295,7 +4295,7 @@ msgstr "Jonatan Nyberg"
 #: src/main.cpp:425
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
-msgstr "84130654+NickWick13@users.noreply.github.com"
+msgstr "Dina e-postadresser"
 
 #: src/plugin_base.cpp:326
 msgid "(Mic)"
@@ -4644,18 +4644,16 @@ msgid "Simple audio effects"
 msgstr "Enkla ljudeffekter"
 
 #: src/contents/ui/DelegatePluginsList.qml:136
-#, fuzzy
 msgid "Duplicate this effect"
-msgstr "Slå på eller av effekten"
+msgstr "Duplicera den här effekten"
 
 #: src/contents/ui/PageStreamsEffects.qml:540
 msgid "%1 effect has been duplicated."
-msgstr ""
+msgstr "Effekten %1 har duplicerats."
 
 #: src/contents/ui/PageStreamsEffects.qml:542
-#, fuzzy
 msgid "An error occurred while duplicating the %1 effect."
-msgstr "Ett fel uppstod när effekten lästes in"
+msgstr "Ett fel uppstod när effekten %1 skulle dupliceras."
 
 #, fuzzy
 #~ msgctxt "Crossfeed control"
