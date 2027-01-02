@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2026-12-29 15:45+0000\n"
-"PO-Revision-Date: 2027-01-01 22:55+0000\n"
-"Last-Translator: Daniel Nylander "
-"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2027-01-02 15:00+0000\n"
+"Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/easyeffects/main/"
 "sv/>\n"
 "Language: sv\n"
@@ -126,19 +125,19 @@ msgstr "Ange förinställningstyp: input eller output."
 
 #: src/command_line_parser.cpp:185
 msgid "Output presets"
-msgstr "Förinställningar för utgång"
+msgstr "Förinställningar för utgången"
 
 #: src/command_line_parser.cpp:187
 msgid "No output presets."
-msgstr "Inga förinställningar för utgång."
+msgstr "Inga förinställningar för utgången."
 
 #: src/command_line_parser.cpp:198
 msgid "Input presets"
-msgstr "Förinställningar för ingång"
+msgstr "Förinställningar för ingången"
 
 #: src/command_line_parser.cpp:200
 msgid "No input presets."
-msgstr "Inga förinställningar för ingång."
+msgstr "Inga förinställningar för ingången."
 
 #: src/command_line_parser.cpp:230
 msgid "Specified preset does not exist."
@@ -334,12 +333,12 @@ msgstr "Manuellt"
 
 #: src/contents/ui/Autotune.qml:138
 msgid "Correction"
-msgstr "Korrigeringsgrad"
+msgstr "Korrigeringsstyrka"
 
 #: src/contents/ui/Autotune.qml:154
 msgctxt "Autotune preference"
 msgid "Bias"
-msgstr "Prioritet för aktuell ton"
+msgstr "Viktning mot aktuell ton"
 
 #: src/contents/ui/Autotune.qml:170 src/contents/ui/Deesser.qml:171
 #: src/contents/ui/Filter.qml:137 src/contents/ui/Reverb.qml:126
@@ -625,7 +624,7 @@ msgstr "Uppåtgående"
 #: src/contents/ui/MultibandCompressor.qml:131
 msgctxt "Compressor mode"
 msgid "Boosting"
-msgstr "Förstärkande"
+msgstr "Förstärkningsläge"
 
 #: src/contents/ui/Compressor.qml:93
 #: src/contents/ui/MultibandCompressor.qml:140
@@ -635,7 +634,7 @@ msgstr "Tröskelvärde för förstärkning"
 #: src/contents/ui/Compressor.qml:113
 #: src/contents/ui/MultibandCompressor.qml:159
 msgid "Boost amount"
-msgstr "Förstärkning"
+msgstr "Förstärkningsmängd"
 
 #: src/contents/ui/Compressor.qml:132 src/contents/ui/Deesser.qml:119
 #: src/contents/ui/Expander.qml:92 src/contents/ui/MultibandCompressor.qml:372
@@ -881,7 +880,7 @@ msgstr "Reaktionstid"
 #: src/contents/ui/MultibandLimiter.qml:141
 msgctxt "Compressor control"
 msgid "Lookahead"
-msgstr "Tid för förhandsanalys"
+msgstr "Förhandsanalys"
 
 #: src/contents/ui/Compressor.qml:429 src/contents/ui/EqualizerBandMenu.qml:51
 #: src/contents/ui/Expander.qml:385 src/contents/ui/Filter.qml:69
@@ -947,7 +946,7 @@ msgstr "Nivåkompensation"
 #: src/contents/ui/MultibandGate.qml:1025
 #: src/contents/ui/MultibandLimiter.qml:1013
 msgid "Pre-Mix"
-msgstr "Förmix"
+msgstr "Förmixning"
 
 #: src/contents/ui/Compressor.qml:585 src/contents/ui/Expander.qml:545
 #: src/contents/ui/Gate.qml:561 src/contents/ui/Limiter.qml:302
@@ -1047,7 +1046,7 @@ msgstr "Andra"
 
 #: src/contents/ui/Convolver.qml:175
 msgid "Combined impulse name"
-msgstr "Kombinerat impulsnamn"
+msgstr "Namn på kombinerat impulssvar"
 
 #: src/contents/ui/Convolver.qml:195 src/contents/ui/Convolver.qml:230
 msgid "Combine"
@@ -1271,7 +1270,7 @@ msgstr "Avklingning"
 
 #: src/contents/ui/Crusher.qml:56
 msgid "Bit reduction"
-msgstr "Bitdjupsreducering"
+msgstr "Minskning av bitdjup"
 
 #: src/contents/ui/Crusher.qml:91 src/contents/ui/PreferencesSheet.qml:556
 msgid "Shape"
@@ -1306,7 +1305,7 @@ msgstr "Samplingsfrekvens"
 #: src/contents/ui/MultibandGate.qml:262 src/contents/ui/MultibandGate.qml:759
 #: src/contents/ui/MultibandLimiter.qml:753
 msgid "Reduction"
-msgstr "Reducering"
+msgstr "Minskning"
 
 #: src/contents/ui/Crusher.qml:181
 msgid "Low frequency oscillator"
@@ -1395,7 +1394,7 @@ msgstr "Minsta bearbetningsbuffert"
 
 #: src/contents/ui/DeepFilterNet.qml:243
 msgid "Post filter Beta"
-msgstr "Efterfiltrets betavärde"
+msgstr "Betavärde för efterfiltret"
 
 #: src/contents/ui/Deesser.qml:63 src/tags_plugin_name.cpp:59
 msgid "Deesser"
@@ -2299,11 +2298,11 @@ msgstr "Ingångsnivå"
 
 #: src/contents/ui/LevelMeter.qml:108
 msgid "True Peak"
-msgstr "Äkta toppvärde"
+msgstr "Verklig toppnivå"
 
 #: src/contents/ui/LevelMeter.qml:147
 msgid "Sample Peak"
-msgstr "Samplat toppvärde"
+msgstr "Toppnivå för samplingar"
 
 #: src/contents/ui/Limiter.qml:76 src/contents/ui/MultibandLimiter.qml:99
 #: src/contents/ui/MultibandLimiter.qml:379
@@ -2491,7 +2490,7 @@ msgstr "Automatisk nivåreglering"
 #: src/contents/ui/Limiter.qml:468 src/contents/ui/MultibandLimiter.qml:282
 #: src/contents/ui/MultibandLimiter.qml:705
 msgid "Smooth"
-msgstr "Mjukhet"
+msgstr "Utjämning"
 
 #: src/contents/ui/Limiter.qml:642 src/contents/ui/MultibandLimiter.qml:394
 #: src/contents/ui/MultibandLimiter.qml:993
@@ -4144,7 +4143,7 @@ msgstr "Sannolikhet för tal"
 
 #: src/contents/ui/Speex.qml:118
 msgid "Voice detection"
-msgstr "Röstdetektering"
+msgstr "Taldetektering"
 
 #: src/contents/ui/Speex.qml:149
 msgid "Continue"
@@ -4240,11 +4239,11 @@ msgstr "Vill du rensa listan?"
 
 #: src/contents/ui/TrayIcon.qml:158
 msgid "Input Presets"
-msgstr "Förinställningar för ingång"
+msgstr "Förinställningar för ingången"
 
 #: src/contents/ui/TrayIcon.qml:173
 msgid "Output Presets"
-msgstr "Förinställningar för utgång"
+msgstr "Förinställningar för utgången"
 
 #: src/contents/ui/TrayIcon.qml:204
 msgid "Active"
@@ -4392,7 +4391,7 @@ msgstr "Basförstärkare"
 
 #: src/tags_plugin_name.cpp:51
 msgid "Bass Loudness"
-msgstr "Loudnesskompensation för basen"
+msgstr "Ljudstyrkekompensation för basen"
 
 #: src/tags_plugin_name.cpp:53
 msgid "Convolver"
@@ -4456,7 +4455,7 @@ msgstr "Ljudstyrkekompensation"
 
 #: src/tags_plugin_name.cpp:71
 msgid "Maximizer"
-msgstr "Maximerare"
+msgstr "Nivåmaximerare"
 
 #: src/tags_plugin_name.cpp:72
 msgid "Multiband Compressor"
