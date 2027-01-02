@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2027-01-01 18:13+0000\n"
-"PO-Revision-Date: 2026-12-30 13:52+0000\n"
+"PO-Revision-Date: 2027-01-02 15:19+0000\n"
 "Last-Translator: 麋麓 BigELK176 <BigELK176@gmail.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/easyeffects/main/zh_Hant/>\n"
@@ -1502,9 +1502,8 @@ msgid "Rename this effect"
 msgstr "重新命名此音效"
 
 #: src/contents/ui/DelegatePluginsList.qml:136
-#, fuzzy
 msgid "Duplicate this effect"
-msgstr "切換此音效"
+msgstr "複製此音效"
 
 #: src/contents/ui/DelegatePluginsList.qml:142
 msgid "Remove this effect"
@@ -2856,12 +2855,11 @@ msgstr "減少音效管道列表"
 
 #: src/contents/ui/PageStreamsEffects.qml:540
 msgid "%1 effect has been duplicated."
-msgstr ""
+msgstr "%1 音效已經被複製。"
 
 #: src/contents/ui/PageStreamsEffects.qml:542
-#, fuzzy
 msgid "An error occurred while duplicating the %1 effect."
-msgstr "載入音效時出現一般錯誤"
+msgstr "出現錯誤，當進行複製 %1 音效時。"
 
 #: src/contents/ui/PageStreamsEffects.qml:569
 msgid "Output device"
