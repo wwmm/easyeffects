@@ -33,6 +33,7 @@ Item {
     required property var listView
     required property int index
     required property string name
+    required property string baseName
     required property string translatedName
     required property string customName
     required property var pluginDB
@@ -40,6 +41,16 @@ Item {
 
     readonly property bool bypass: delegateItem.pluginDB?.bypass ?? false
     readonly property string displayName: customName || translatedName
+    readonly property string manualUrl: {
+        // Effects that have no page in the manual yet.
+        if ([PluginsBaseName.levelMeter, PluginsBaseName.multibandLimiter, PluginsBaseName.preamp].includes(baseName))
+            return "";
+
+        // The manual pages are named after the effects, without the underscores. This one keeps it.
+        const page = baseName === PluginsBaseName.midsideEqualizer ? baseName : baseName.replace(/_/g, "");
+
+        return `https://wwmm.github.io/easyeffects/plugins/${page}.html`;
+    }
 
     signal selectedChanged(string name)
     signal renameRequested
@@ -137,6 +148,13 @@ Item {
                         icon.name: "edit-copy"
                         displayHint: Kirigami.DisplayHint.AlwaysHide
                         onTriggered: delegateItem.duplicateRequested(index, translatedName)
+                    },
+                    Kirigami.Action {
+                        text: i18n("Open the manual page") // qmllint disable
+                        icon.name: "help-contents-symbolic"
+                        displayHint: Kirigami.DisplayHint.AlwaysHide
+                        visible: delegateItem.manualUrl !== ""
+                        onTriggered: Qt.openUrlExternally(delegateItem.manualUrl)
                     },
                     Kirigami.Action {
                         text: i18n("Remove this effect") // qmllint disable

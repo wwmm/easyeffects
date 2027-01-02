@@ -1518,16 +1518,19 @@ msgstr "Ingen beskrivning angiven"
 
 #: src/contents/ui/DelegatePluginsList.qml:121
 #: src/contents/ui/DelegatePluginsList.qml:122
+#: src/contents/ui/DelegatePluginsList.qml:133
 msgid "Toggle this effect"
 msgstr "Slå på eller av effekten"
 
 #: src/contents/ui/DelegatePluginsList.qml:129
 #: src/contents/ui/DelegatePluginsList.qml:130
+#: src/contents/ui/DelegatePluginsList.qml:141
 msgid "Rename this effect"
 msgstr "Byt namn på den här effekten"
 
 #: src/contents/ui/DelegatePluginsList.qml:135
 #: src/contents/ui/DelegatePluginsList.qml:142
+#: src/contents/ui/DelegatePluginsList.qml:160
 msgid "Remove this effect"
 msgstr "Ta bort effekten"
 
@@ -4643,6 +4646,7 @@ msgid "Simple audio effects"
 msgstr "Enkla ljudeffekter"
 
 #: src/contents/ui/DelegatePluginsList.qml:136
+#: src/contents/ui/DelegatePluginsList.qml:147
 msgid "Duplicate this effect"
 msgstr "Duplicera den här effekten"
 
@@ -4653,6 +4657,10 @@ msgstr "Effekten %1 har duplicerats."
 #: src/contents/ui/PageStreamsEffects.qml:542
 msgid "An error occurred while duplicating the %1 effect."
 msgstr "Ett fel uppstod när effekten %1 skulle dupliceras."
+
+#: src/contents/ui/DelegatePluginsList.qml:153
+msgid "Open the manual page"
+msgstr ""
 
 #, fuzzy
 #~ msgctxt "Crossfeed control"

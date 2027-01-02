@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easyeffects\n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
-"POT-Creation-Date: 2027-01-01 18:13+0000\n"
+"POT-Creation-Date: 2027-01-02 15:08+0000\n"
 "PO-Revision-Date: 2025-05-26 11:48+0200\n"
 "Last-Translator: Noel <chatenium@gmail.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/easyeffects/"
@@ -1622,22 +1622,26 @@ msgctxt "@info:placeholder"
 msgid "No description set"
 msgstr "Leírás"
 
-#: src/contents/ui/DelegatePluginsList.qml:122
+#: src/contents/ui/DelegatePluginsList.qml:133
 #, fuzzy
 msgid "Toggle this effect"
 msgstr "Beállítás Importálás"
 
-#: src/contents/ui/DelegatePluginsList.qml:130
+#: src/contents/ui/DelegatePluginsList.qml:141
 #, fuzzy
 msgid "Rename this effect"
 msgstr "Beállítás Importálás"
 
-#: src/contents/ui/DelegatePluginsList.qml:136
+#: src/contents/ui/DelegatePluginsList.qml:147
 #, fuzzy
 msgid "Duplicate this effect"
 msgstr "Beállítás Importálás"
 
-#: src/contents/ui/DelegatePluginsList.qml:142
+#: src/contents/ui/DelegatePluginsList.qml:153
+msgid "Open the manual page"
+msgstr ""
+
+#: src/contents/ui/DelegatePluginsList.qml:160
 #, fuzzy
 msgid "Remove this effect"
 msgstr "Beállítás Importálás"

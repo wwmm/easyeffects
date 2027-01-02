@@ -17,8 +17,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 :(n>"
-"6 && n<11) ? 3 : 4;\n"
+"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 :"
+"(n>6 && n<11) ? 3 : 4;\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: src/autostart.cpp:94
@@ -1510,10 +1510,12 @@ msgid "No description set"
 msgstr "Níl aon tuairisc socraithe"
 
 #: src/contents/ui/DelegatePluginsList.qml:122
+#: src/contents/ui/DelegatePluginsList.qml:133
 msgid "Toggle this effect"
 msgstr "Scoraigh an éifeacht seo"
 
 #: src/contents/ui/DelegatePluginsList.qml:130
+#: src/contents/ui/DelegatePluginsList.qml:141
 msgid "Rename this effect"
 msgstr "Athainmnigh an éifeacht seo"
 
@@ -1522,6 +1524,7 @@ msgid "Duplicate this effect"
 msgstr "Déan an éifeacht seo a dhúbláil"
 
 #: src/contents/ui/DelegatePluginsList.qml:142
+#: src/contents/ui/DelegatePluginsList.qml:160
 msgid "Remove this effect"
 msgstr "Bain an éifeacht seo"
 
@@ -4630,6 +4633,10 @@ msgstr "Cothromóir, Comhbhrúiteoir agus Éifeachtaí Fuaime Eile"
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "Éifeachtaí fuaime simplí"
+
+#: src/contents/ui/DelegatePluginsList.qml:153
+msgid "Open the manual page"
+msgstr ""
 
 #, fuzzy
 #~ msgctxt "Crossfeed control"

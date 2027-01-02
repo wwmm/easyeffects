@@ -1494,10 +1494,12 @@ msgid "No description set"
 msgstr "沒有描述設定"
 
 #: src/contents/ui/DelegatePluginsList.qml:122
+#: src/contents/ui/DelegatePluginsList.qml:133
 msgid "Toggle this effect"
 msgstr "切換此音效"
 
 #: src/contents/ui/DelegatePluginsList.qml:130
+#: src/contents/ui/DelegatePluginsList.qml:141
 msgid "Rename this effect"
 msgstr "重新命名此音效"
 
@@ -1506,6 +1508,7 @@ msgid "Duplicate this effect"
 msgstr "複製此音效"
 
 #: src/contents/ui/DelegatePluginsList.qml:142
+#: src/contents/ui/DelegatePluginsList.qml:160
 msgid "Remove this effect"
 msgstr "移除此音效"
 
@@ -4537,6 +4540,10 @@ msgstr "等化器、壓縮器、及其他音效處理"
 #: com.github.wwmm.easyeffects.desktop.in.template.h:2
 msgid "Simple audio effects"
 msgstr "簡易音效處理"
+
+#: src/contents/ui/DelegatePluginsList.qml:153
+msgid "Open the manual page"
+msgstr ""
 
 #, fuzzy
 #~ msgctxt "Crossfeed control"
