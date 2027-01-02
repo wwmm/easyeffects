@@ -42,7 +42,6 @@ Item {
     readonly property bool bypass: delegateItem.pluginDB?.bypass ?? false
     readonly property string displayName: customName || translatedName
     readonly property string manualUrl: {
-        // The manual pages are named after the effects, without the underscores. This one keeps it.
         const page = baseName.replace(/_/g, "");
 
         return `https://wwmm.github.io/easyeffects/plugins/${page}.html`;
