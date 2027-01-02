@@ -4,4 +4,4 @@ Easy Effects uses the Sidechain Multiband Limiter Stereo developed by Linux Stud
 
 ## References
 
-- [LSP Sidechain Multiband Compressor Stereo](https://lsp-plug.in/?page=manuals&section=sc_mb_limiter_stereo)
+- [LSP Sidechain Multiband Limiter Stereo](https://lsp-plug.in/?page=manuals&section=sc_mb_limiter_stereo)
