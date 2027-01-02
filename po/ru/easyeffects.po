@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/wwmm/easyeffects/issues\n"
 "POT-Creation-Date: 2027-01-01 18:13+0000\n"
-"PO-Revision-Date: 2026-12-30 13:52+0000\n"
+"PO-Revision-Date: 2027-01-02 14:59+0000\n"
 "Last-Translator: Andrei Stepanov <adem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/easyeffects/main/"
 "ru/>\n"
@@ -1535,9 +1535,8 @@ msgid "Rename this effect"
 msgstr "Переименовать этот эффект"
 
 #: src/contents/ui/DelegatePluginsList.qml:136
-#, fuzzy
 msgid "Duplicate this effect"
-msgstr "Включить/отключить этот эффект"
+msgstr "Дублировать этот эффект"
 
 #: src/contents/ui/DelegatePluginsList.qml:142
 msgid "Remove this effect"
@@ -2936,12 +2935,11 @@ msgstr "Свернуть список эффектов канала обрабо
 
 #: src/contents/ui/PageStreamsEffects.qml:540
 msgid "%1 effect has been duplicated."
-msgstr ""
+msgstr "Эффект %1 был дублирован."
 
 #: src/contents/ui/PageStreamsEffects.qml:542
-#, fuzzy
 msgid "An error occurred while duplicating the %1 effect."
-msgstr "Общая ошибка при загрузке эффекта"
+msgstr "Произошла ошибка при дублировании эффекта %1."
 
 #: src/contents/ui/PageStreamsEffects.qml:569
 msgid "Output device"
